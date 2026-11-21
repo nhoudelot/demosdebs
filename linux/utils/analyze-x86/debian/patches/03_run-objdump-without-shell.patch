@@ -1,0 +1,161 @@
+Description: run objdump without a shell and use an x86 capable objdump
+ The file name was put between single quotes in a shell command line, so a
+ name containing a quote broke the command, and could inject shell commands.
+ objdump is now started with fork() and execvp(), its errors are no longer
+ hidden, and analyze-x86 exits with status 1 when objdump fails (missing or
+ unreadable file, unrecognised format) instead of printing nothing with
+ status 0.
+ .
+ The native objdump of arm64, armhf or riscv64 cannot disassemble x86 code.
+ x86_64-linux-gnu-objdump is tried first, then objdump, and the OBJDUMP
+ environment variable can name another program.
+ .
+ Lines are read with getline() instead of a 256-byte buffer, so long objdump
+ lines are no longer split and counted twice.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
+--- a/analyze-x86.c
++++ b/analyze-x86.c
+@@ -29,6 +29,10 @@
+ #include <inttypes.h>
+ #include <stdbool.h>
+ #include <ctype.h>
++#include <errno.h>
++#include <unistd.h>
++#include <sys/types.h>
++#include <sys/wait.h>
+ 
+ #include "analyze-x86.h"
+ 
+@@ -67,9 +71,66 @@
+ #define log(fmt, ...) fprintf(stderr, fmt "\n", ## __VA_ARGS__)
+ 
+ #define _cleanup_(x) __attribute__((cleanup(x)))
+-static inline void pclosep(FILE **arg) { if (*arg) pclose(*arg); }
++static inline void fclosep(FILE **arg) { if (*arg) fclose(*arg); }
+ static inline void freep(void *arg) { if (*(void **)arg) free(*(void **)arg); }
+ 
++/*
++ * Start objdump on the binary, with its standard output connected to a pipe.
++ * No shell is involved, so any file name is passed unchanged.  If $OBJDUMP is
++ * set, it is used as is.  Otherwise x86_64-linux-gnu-objdump is preferred,
++ * because the native objdump of a non-x86 host cannot disassemble x86 code,
++ * then plain objdump (x86 host, or binutils-multiarch).
++ */
++static pid_t spawn_objdump(const char *binary, int *out_fd)
++{
++	int fds[2];
++	pid_t pid;
++
++	if (pipe(fds) < 0) {
++		log("pipe() failed: %m");
++		return -1;
++	}
++
++	pid = fork();
++	if (pid < 0) {
++		log("fork() failed: %m");
++		close(fds[0]);
++		close(fds[1]);
++		return -1;
++	}
++
++	if (pid == 0) {
++		const char *env = getenv("OBJDUMP");
++		const char *candidates[] = { "x86_64-linux-gnu-objdump", "objdump", NULL };
++		char *args[] = { NULL, "-d", "-M", "intel,intel-mnemonic", "--", (char *)binary, NULL };
++
++		close(fds[0]);
++		if (dup2(fds[1], STDOUT_FILENO) < 0)
++			_exit(127);
++		close(fds[1]);
++
++		if (env != NULL && *env != '\0') {
++			args[0] = (char *)env;
++			execvp(env, args);
++			log("cannot execute %s: %m", env);
++			_exit(127);
++		}
++
++		for (const char **c = candidates; *c != NULL; ++c) {
++			args[0] = (char *)*c;
++			execvp(*c, args);
++			if (errno != ENOENT)
++				break;
++		}
++		log("cannot execute objdump: %m");
++		_exit(127);
++	}
++
++	close(fds[1]);
++	*out_fd = fds[0];
++	return pid;
++}
++
+ static inline bool strword(const char *word, const char *line)
+ {
+ 	char c_word, c_line;
+@@ -96,22 +157,24 @@
+ 
+ 	char *binary = argv[1];
+ 
+-	_cleanup_(freep) char *objdump_cmdline = NULL;
+-	if (asprintf(&objdump_cmdline, "exec objdump -d '%s' -M intel,intel-mnemonic 2>/dev/null", binary) < 0) {
+-		objdump_cmdline = NULL;
+-		log("Out of memory");
++	int fd = -1;
++	pid_t pid = spawn_objdump(binary, &fd);
++	if (pid < 0)
+ 		return 1;
+-	}
+ 
+-	_cleanup_(pclosep) FILE *objdump_stdout = popen(objdump_cmdline, "r");
++	_cleanup_(fclosep) FILE *objdump_stdout = fdopen(fd, "r");
+ 	if (objdump_stdout == NULL) {
+-		log("popen(\"%s\") failed: %m", objdump_cmdline);
++		log("fdopen() failed: %m");
++		close(fd);
++		waitpid(pid, NULL, 0);
+ 		return 1;
+ 	}
+ 
+-	char line[256], *ptr;
++	_cleanup_(freep) char *line = NULL;
++	size_t line_size = 0;
++	char *ptr;
+ 	uint64_t insn_count = 0;
+-	while (fgets(line, sizeof(line), objdump_stdout) != NULL) {
++	while (getline(&line, &line_size, objdump_stdout) != -1) {
+ 
+ 		ptr = strtok(line, "\t"); /* address */
+ 		if (ptr == NULL) continue;
+@@ -137,8 +200,25 @@
+ done:;
+ 	}
+ 
+-	if (ferror(objdump_stdout)) {
+-		log("I/O error reading objdump output: %m");
++	bool read_error = ferror(objdump_stdout);
++	fclose(objdump_stdout);
++	objdump_stdout = NULL;
++
++	int status;
++	while (waitpid(pid, &status, 0) < 0) {
++		if (errno != EINTR) {
++			log("waitpid() failed: %m");
++			return 1;
++		}
++	}
++
++	if (read_error) {
++		log("I/O error reading objdump output");
++		return 1;
++	}
++
++	if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
++		/* objdump has already explained why on stderr */
+ 		return 1;
+ 	}
+ 

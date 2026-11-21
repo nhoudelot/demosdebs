@@ -1,9 +1,18 @@
 #!/usr/bin/make -f
 
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-export DEB_CFLAGS_MAINT_APPEND  = $(CPPFLAGS) -flto
-export DEB_CXXFLAGS_MAINT_APPEND  = $(CPPFLAGS) -flto
+include /usr/share/dpkg/architecture.mk
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=+lto
+
+# The native objdump of a non-x86 host cannot disassemble x86 code.
+ifneq (,$(filter $(DEB_HOST_ARCH_CPU),amd64 i386))
+OBJDUMP_DEPENDS = binutils
+else
+OBJDUMP_DEPENDS = binutils-x86-64-linux-gnu | binutils-multiarch
+endif
 
 %:
 	dh $@
 
+execute_before_dh_gencontrol:
+	echo 'objdump:Depends=$(OBJDUMP_DEPENDS)' >> debian/analyze-x86.substvars

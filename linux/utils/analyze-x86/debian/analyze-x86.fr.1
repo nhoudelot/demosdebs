@@ -14,68 +14,94 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "analyze-x86" "1" "2026-06-08" "analyze-x86 1.0+git20181231" ""
+.TH "analyze-x86" "1" "2026-11-21" "Version 1.0+git20181231" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-analyze-x86 - analyser un binaire x86 pour l\[cq]utilisation des jeux
-d\[cq]instructions
+analyze-x86 - deviner le jeu d\[cq]instructions x86 minimal utilisé par
+un binaire
 .SH SYNOPSIS
 .PP
 \f[B]analyze-x86\f[R] \f[I]binaire\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]analyze-x86\f[R] désassemble un binaire ELF x86 à l\[cq]aide de
-\f[B]objdump\f[R](1) et compte le nombre d\[cq]instructions appartenant
-à chaque extension du jeu d\[cq]instructions x86.
-Il affiche le nombre d\[cq]instructions détectées par classe ainsi
-qu\[cq]un total général, permettant de déterminer aisément le jeu
-d\[cq]instructions minimal requis pour exécuter le binaire.
-.SH ARGUMENTS
+\f[B]analyze-x86\f[R] désassemble un exécutable ou une bibliothèque ELF
+x86 ou x86-64 avec \f[B]objdump\f[R](1), et compte combien de ses
+instructions appartiennent à chaque extension du jeu d\[cq]instructions
+x86.
+Le résultat montre les fonctionnalités du processeur que le binaire
+utilise réellement, et donc le processeur le plus ancien capable de
+l\[cq]exécuter.
+.PP
+Chaque instruction est comptée dans la première classe qui la contient,
+dans l\[cq]ordre indiqué ci-dessous.
+Seules les instructions présentes dans le code sont vues : un programme
+qui choisit son code à l\[cq]exécution (avec \f[B]cpuid\f[R]) peut
+contenir des instructions qui ne sont jamais exécutées sur un processeur
+plus ancien.
+.SH OPTIONS
+.PP
+\f[B]analyze-x86\f[R] n\[cq]a aucune option.
+Il attend exactement un argument :
 .TP
 \f[I]binaire\f[R]
-Chemin vers le binaire ELF x86 ou x86-64 à analyser.
+Chemin du fichier x86 ou x86-64 à analyser.
+Tout nom de fichier est accepté, y compris un nom avec des espaces, des
+apostrophes ou un tiret initial.
 .SH SORTIE
 .PP
-Chaque ligne de la sortie est séparée par des tabulations et a la forme
-:
+Chaque ligne de la sortie standard comporte trois champs séparés par des
+tabulations :
 .IP
 .nf
 \f[C]
-binaire<TAB>classe<TAB>compteur
+binaire<TAB>classe<TAB>nombre
 \f[R]
 .fi
 .PP
-Où \f[I]binaire\f[R] est le chemin passé en argument, \f[I]classe\f[R]
-est l\[cq]un des noms de jeux d\[cq]instructions listés ci-dessous, et
-\f[I]compteur\f[R] est le nombre d\[cq]instructions appartenant à cette
-classe.
-Une dernière ligne avec la classe \f[B]total\f[R] donne le nombre total
+\f[I]binaire\f[R] est le chemin donné sur la ligne de commande,
+\f[I]classe\f[R] est l\[cq]une des classes d\[cq]instructions
+ci-dessous, et \f[I]nombre\f[R] est le nombre d\[cq]instructions de
+cette classe.
+Seules les classes dont le nombre n\[cq]est pas nul sont affichées.
+Une dernière ligne, avec la classe \f[B]total\f[R], donne le nombre
 d\[cq]instructions désassemblées.
 .PP
-Seules les classes ayant un compteur non nul sont affichées.
-.SS Jeux d\[cq]instructions détectés
-.PP
-Les classes d\[cq]instructions suivantes sont reconnues, dans
-l\[cq]ordre de détection :
-.PP
+Les classes reconnues, dans l\[cq]ordre de détection, sont :
 \f[B]cpuid\f[R], \f[B]nop\f[R], \f[B]call\f[R], \f[B]i486\f[R],
 \f[B]i586\f[R], \f[B]i686\f[R], \f[B]3dnow!\f[R], \f[B]3dnowext\f[R],
 \f[B]mmx\f[R], \f[B]sse\f[R], \f[B]sse2\f[R], \f[B]sse3\f[R],
 \f[B]ssse3\f[R], \f[B]sse4.1\f[R], \f[B]sse4.2\f[R], \f[B]sse4a\f[R],
-\f[B]aes\f[R], \f[B]avx\f[R], \f[B]avx2\f[R]
-.SH CODES DE RETOUR
+\f[B]aes\f[R], \f[B]pclmul\f[R], \f[B]avx\f[R] et \f[B]avx2\f[R].
+.PP
+Les messages d\[cq]erreur, y compris ceux d\[cq]\f[B]objdump\f[R](1),
+vont sur la sortie d\[cq]erreur.
+.SH ENVIRONNEMENT
+.TP
+\f[B]OBJDUMP\f[R]
+Programme utilisé pour désassembler le binaire.
+S\[cq]il n\[cq]est pas défini, \f[B]x86_64-linux-gnu-objdump\f[R] est
+essayé d\[cq]abord, puis \f[B]objdump\f[R].
+Sur une machine non x86 (arm64, armhf, riscv64\&...),
+l\[cq]\f[B]objdump\f[R] natif ne sait pas désassembler le code x86 : le
+paquet dépend donc de \f[B]binutils-x86-64-linux-gnu\f[R] ou de
+\f[B]binutils-multiarch\f[R].
+.TP
+\f[B]PATH\f[R]
+Utilisé pour trouver le programme \f[B]objdump\f[R].
+.SH CODE DE RETOUR
 .TP
 \f[B]0\f[R]
-Succès, ou le binaire ne contient aucune instruction.
+Succès.
+Rien n\[cq]est affiché si le fichier ne contient aucune instruction.
 .TP
 \f[B]1\f[R]
-Nombre d\[cq]arguments incorrect, échec de l\[cq]invocation de
-\f[B]objdump\f[R](1), ou erreur d\[cq]entrée/sortie lors de la lecture
-de sa sortie.
+Nombre d\[cq]arguments incorrect, \f[B]objdump\f[R](1) ne peut pas être
+lancé, ou il a échoué (fichier absent ou illisible, format inconnu,
+architecture autre que x86).
 .SH EXEMPLES
 .PP
-Analyser un binaire système :
+Analyser un programme du système :
 .IP
 .nf
 \f[C]
@@ -83,32 +109,51 @@ analyze-x86 /usr/bin/ls
 \f[R]
 .fi
 .PP
-Analyser tous les binaires ELF d\[cq]un répertoire et trier par
-utilisation de SSE4.2 :
+Lister les programmes d\[cq]un dossier qui utilisent AVX2, les plus
+exigeants d\[cq]abord :
 .IP
 .nf
 \f[C]
 for f in /usr/bin/*; do analyze-x86 \[dq]$f\[dq] 2>/dev/null; done \[rs]
-    | awk -F\[aq]\[rs]t\[aq] \[aq]$2==\[dq]sse4.2\[dq]{print $3, $1}\[aq] | sort -rn | head
+    | awk -F\[aq]\[rs]t\[aq] \[aq]$2==\[dq]avx2\[dq] {print $3, $1}\[aq] | sort -rn | head
 \f[R]
 .fi
+.PP
+Analyser un binaire x86 depuis une machine arm64 avec l\[cq]objdump
+multiarch :
+.IP
+.nf
+\f[C]
+OBJDUMP=objdump analyze-x86 jeu.x86_64
+\f[R]
+.fi
+.SH BOGUES
+.PP
+Les instructions plus récentes qu\[cq]AVX2 (FMA, AVX-512, AMX\&...)
+ne sont pas reconnues et ne sont comptées que dans le total.
+.PP
+Signalez les bogues amont sur
+<https://github.com/alexxy/analyze-x86/issues>.
 .SH VOIR AUSSI
 .PP
 \f[B]objdump\f[R](1), \f[B]readelf\f[R](1), \f[B]file\f[R](1)
-.SH BOGUES
-.PP
-Aucun bogue connu.
-Veuillez signaler les bogues à
-\f[B]https://github.com/alexxy/analyze-x86/issues\f[R].
 .SH AUTEURS
 .PP
-Meya Argenta <fierevere@ya.ru> (auteur original, 2010)
+Meya Argenta <fierevere@ya.ru> a écrit le programme d\[cq]origine en
+2010.
+Il a ensuite été maintenu par Alexey Shvetsov <alexxy@gentoo.org> et
+réécrit par Ivan Shapovalov <intelfx@intelfx.name>.
 .PP
-Alexey Shvetsov <alexxy@gentoo.org> (2012)
+Cette page de manuel a été écrite par Nicolas HOUDELOT
+<nicolas@demosdebs.org> avec Claude Opus 5.5, pour le paquet Debian.
+.SH COPYRIGHT
 .PP
-Ivan Shapovalov <intelfx@intelfx.name> (2016)
+Copyright 2010 Meya Argenta, 2012 Alexey Shvetsov, 2016 Ivan Shapovalov.
 .PP
-Nicolas HOUDELOT <nicolas@demosdebs.org> (empaquetage Debian)
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation; either version 2 of the License, or (at your
+option) any later version.
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>; Alexey Shvetsov; Ivan
-Shapovalov.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Alexey
+Shvetsov,Ivan Shapovalov.

@@ -1,20 +1,20 @@
-Description: updating makefile
- updated makefile to make it more compatible with packaging
+Description: adapt the Makefile for Debian packaging
+ Add an install target honouring DESTDIR, keep the build flags given by
+ dpkg-buildflags (no hardcoded CC, so cross-building works, and no -O3 or
+ -ffast-math overriding the Debian optimisation level).
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Last-Update: 2020-04-18
-Applied-Upstream: no
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
 --- a/Makefile
 +++ b/Makefile
-@@ -1,6 +1,21 @@
+@@ -1,6 +1,20 @@
  override CPPFLAGS += -Iinclude
  CFLAGS += -std=c99
  
 +#variables de compilation
 +SHELL := /bin/sh
-+CC    := gcc
-+CFLAGS +=-O3 -Wall -ffast-math
++CFLAGS += -Wall
 +#variable de nettoyage
 +RM_F := rm -f
 +#variables d’installation
@@ -29,17 +29,19 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  PROGS = analyze-x86
  SRCS = $(PROGS:%=%.c)
  DEPS = $(SRCS:%.c=%.d)
-@@ -12,7 +27,12 @@
+@@ -12,8 +26,13 @@
  all: $(PROGS)
  
  clean:
 -	rm -f $(PROGS) *.o *.d
 +	-@$(RM_F) $(PROGS) *.o *.d
 +
-+install: $(TARGET)
++install: $(PROGS)
 +	$(INSTALL_DIR) $(DESTDIR)$(bindir)
 +	-@$(RM_F) $(DESTDIR)$(bindir)/$(PROGS)
 +	$(INSTALL_PROGRAM) $(PROGS) $(DESTDIR)$(bindir)
  
- .PHONY: all clean
+-.PHONY: all clean
++.PHONY: all clean install
  
+ -include $(DEPS)

@@ -14,29 +14,40 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "analyze-x86" "1" "2026-06-08" "analyze-x86 1.0+git20181231" ""
+.TH "analyze-x86" "1" "2026-11-21" "Version 1.0+git20181231" "User Commands"
 .hy
 .SH NAME
 .PP
-analyze-x86 - analyze an x86 binary for instruction set usage
+analyze-x86 - guess the minimum x86 instruction set used by a binary
 .SH SYNOPSIS
 .PP
 \f[B]analyze-x86\f[R] \f[I]binary\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]analyze-x86\f[R] disassembles an x86 ELF binary using
-\f[B]objdump\f[R](1) and counts how many instructions from each x86
-instruction set extension are present.
-It reports the detected instruction class counts along with a total
-instruction count, making it easy to determine the minimum CPU
-instruction set required to execute the binary.
-.SH ARGUMENTS
+\f[B]analyze-x86\f[R] disassembles an x86 or x86-64 ELF executable or
+library with \f[B]objdump\f[R](1), and counts how many of its
+instructions belong to each x86 instruction set extension.
+The result shows which CPU features the binary really uses, and
+therefore the oldest processor able to run it.
+.PP
+Each instruction is counted in the first class that contains it, in the
+order listed below.
+Only instructions explicitly present in the code are seen: a program
+that selects its code path at run time (with \f[B]cpuid\f[R]) can
+contain instructions that are never executed on an older processor.
+.SH OPTIONS
+.PP
+\f[B]analyze-x86\f[R] has no option.
+It expects exactly one argument:
 .TP
 \f[I]binary\f[R]
-Path to the x86 or x86-64 ELF binary to analyze.
+Path of the x86 or x86-64 file to analyse.
+Any file name is accepted, including names with spaces, quotes or a
+leading dash.
 .SH OUTPUT
 .PP
-Each line of output is tab-separated and has the form:
+Each line of the standard output is made of three fields separated by
+tabs:
 .IP
 .nf
 \f[C]
@@ -44,34 +55,48 @@ binary<TAB>class<TAB>count
 \f[R]
 .fi
 .PP
-Where \f[I]binary\f[R] is the path passed on the command line,
-\f[I]class\f[R] is one of the detected instruction set names listed
-below, and \f[I]count\f[R] is the number of instructions belonging to
-that class.
-A final line with class \f[B]total\f[R] gives the total number of
+\f[I]binary\f[R] is the path given on the command line, \f[I]class\f[R]
+is one of the instruction classes below, and \f[I]count\f[R] is the
+number of instructions of this class.
+Only classes with a non-zero count are printed.
+A last line, with the class \f[B]total\f[R], gives the number of
 instructions disassembled.
 .PP
-Only classes with a non-zero count are printed.
-.SS Detected instruction sets
+The recognised classes, in detection order, are: \f[B]cpuid\f[R],
+\f[B]nop\f[R], \f[B]call\f[R], \f[B]i486\f[R], \f[B]i586\f[R],
+\f[B]i686\f[R], \f[B]3dnow!\f[R], \f[B]3dnowext\f[R], \f[B]mmx\f[R],
+\f[B]sse\f[R], \f[B]sse2\f[R], \f[B]sse3\f[R], \f[B]ssse3\f[R],
+\f[B]sse4.1\f[R], \f[B]sse4.2\f[R], \f[B]sse4a\f[R], \f[B]aes\f[R],
+\f[B]pclmul\f[R], \f[B]avx\f[R] and \f[B]avx2\f[R].
 .PP
-The following instruction classes are recognized, in detection order:
-.PP
-\f[B]cpuid\f[R], \f[B]nop\f[R], \f[B]call\f[R], \f[B]i486\f[R],
-\f[B]i586\f[R], \f[B]i686\f[R], \f[B]3dnow!\f[R], \f[B]3dnowext\f[R],
-\f[B]mmx\f[R], \f[B]sse\f[R], \f[B]sse2\f[R], \f[B]sse3\f[R],
-\f[B]ssse3\f[R], \f[B]sse4.1\f[R], \f[B]sse4.2\f[R], \f[B]sse4a\f[R],
-\f[B]aes\f[R], \f[B]avx\f[R], \f[B]avx2\f[R]
+Error messages, including those of \f[B]objdump\f[R](1), go to the
+standard error.
+.SH ENVIRONMENT
+.TP
+\f[B]OBJDUMP\f[R]
+Program used to disassemble the binary.
+When it is not set, \f[B]x86_64-linux-gnu-objdump\f[R] is tried first,
+then \f[B]objdump\f[R].
+On a non-x86 host (arm64, armhf, riscv64\&...), the native
+\f[B]objdump\f[R] cannot disassemble x86 code: the package therefore
+depends on \f[B]binutils-x86-64-linux-gnu\f[R] or
+\f[B]binutils-multiarch\f[R].
+.TP
+\f[B]PATH\f[R]
+Searched for the \f[B]objdump\f[R] program.
 .SH EXIT STATUS
 .TP
 \f[B]0\f[R]
-Success, or the binary contains no instructions.
+Success.
+Nothing is printed when the file contains no instruction.
 .TP
 \f[B]1\f[R]
-Wrong number of arguments, failure to invoke \f[B]objdump\f[R](1), or an
-I/O error while reading its output.
+Wrong number of arguments, \f[B]objdump\f[R](1) cannot be started, or it
+failed (missing or unreadable file, unknown format, non-x86
+architecture).
 .SH EXAMPLES
 .PP
-Analyze a system binary:
+Analyse a system program:
 .IP
 .nf
 \f[C]
@@ -79,31 +104,48 @@ analyze-x86 /usr/bin/ls
 \f[R]
 .fi
 .PP
-Analyze all ELF binaries in a directory and sort by SSE4.2 usage:
+List the programs of a directory that use AVX2, the most demanding
+first:
 .IP
 .nf
 \f[C]
 for f in /usr/bin/*; do analyze-x86 \[dq]$f\[dq] 2>/dev/null; done \[rs]
-    | awk -F\[aq]\[rs]t\[aq] \[aq]$2==\[dq]sse4.2\[dq]{print $3, $1}\[aq] | sort -rn | head
+    | awk -F\[aq]\[rs]t\[aq] \[aq]$2==\[dq]avx2\[dq] {print $3, $1}\[aq] | sort -rn | head
 \f[R]
 .fi
+.PP
+Analyse an x86 binary from an arm64 machine with the multiarch objdump:
+.IP
+.nf
+\f[C]
+OBJDUMP=objdump analyze-x86 game.x86_64
+\f[R]
+.fi
+.SH BUGS
+.PP
+Instructions newer than AVX2 (FMA, AVX-512, AMX\&...)
+are not recognised and are only counted in the total.
+.PP
+Report upstream bugs at <https://github.com/alexxy/analyze-x86/issues>.
 .SH SEE ALSO
 .PP
 \f[B]objdump\f[R](1), \f[B]readelf\f[R](1), \f[B]file\f[R](1)
-.SH BUGS
-.PP
-No known bugs.
-Please report bugs at
-\f[B]https://github.com/alexxy/analyze-x86/issues\f[R].
 .SH AUTHORS
 .PP
-Meya Argenta <fierevere@ya.ru> (original author, 2010)
+Meya Argenta <fierevere@ya.ru> wrote the original program in 2010.
+It was then maintained by Alexey Shvetsov <alexxy@gentoo.org> and
+rewritten by Ivan Shapovalov <intelfx@intelfx.name>.
 .PP
-Alexey Shvetsov <alexxy@gentoo.org> (2012)
+This manual page was written by Nicolas HOUDELOT <nicolas@demosdebs.org>
+with Claude Opus 5.5, for the Debian packaging.
+.SH COPYRIGHT
 .PP
-Ivan Shapovalov <intelfx@intelfx.name> (2016)
+Copyright 2010 Meya Argenta, 2012 Alexey Shvetsov, 2016 Ivan Shapovalov.
 .PP
-Nicolas HOUDELOT <nicolas@demosdebs.org> (Debian packaging)
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation; either version 2 of the License, or (at your
+option) any later version.
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>; Alexey Shvetsov; Ivan
-Shapovalov.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Alexey
+Shvetsov,Ivan Shapovalov.

@@ -1,3 +1,33 @@
+analyze-x86 (1.0+git20181231-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/01_adapt_makefile.patch : no hardcoded CC, -O3 and
+    -ffast-math, fixed the install target
+  * debian/patches/02_fix-compiler-warnings.patch : fixed GCC 13+
+    warnings (pclose, asprintf, empty initializer)
+  * debian/patches/03_run-objdump-without-shell.patch : run objdump
+    without a shell (file names with quotes no longer break or inject
+    commands), report objdump errors with exit status 1, use
+    x86_64-linux-gnu-objdump or $OBJDUMP so that x86 binaries can be analysed
+    on ARM and RISC-V
+  * debian/patches/04_count-pclmul-instructions.patch : count PCLMULQDQ
+    instructions, defined but never used upstream
+  * debian/control : depends on an x86 capable objdump
+    (${objdump:Depends}), Multi-Arch: foreign, longer description,
+    Vcs-Git points to the alexxy repository
+  * debian/rules : objdump dependency per architecture, LTO through
+    optimize=+lto
+  * debian/copyright : upstream license is GPL-2.0+, added all copyright
+    holders
+  * debian/upstream/metadata : added
+  * debian/clean, debian/install : removed obsolete files
+  * debian/analyze-x86.1.md, debian/analyze-x86.fr.1.md : updated to the
+    new behaviour
+  * debian/analyze-x86.lintian-overrides : override pandoc groff-message
+    false positives
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 16:13:12 +0100
+
 analyze-x86 (1.0+git20181231-0ddebs7) unstable; urgency=medium
 
   * better manuals, added French Manual

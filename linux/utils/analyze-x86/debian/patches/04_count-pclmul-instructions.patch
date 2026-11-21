@@ -1,0 +1,37 @@
+Description: count PCLMULQDQ instructions
+ include/pclmul.h defines the set of carry-less multiplication instructions,
+ but it was never added to the class table, so these instructions were not
+ reported.  objdump also prints the immediate operand forms as aliases
+ (pclmullqlqdq, pclmulhqhqdq...), and the VEX encoded forms start with a
+ "v": add them to the set.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
+--- a/analyze-x86.c
++++ b/analyze-x86.c
+@@ -63,6 +63,7 @@
+ 	{ .name = "sse4.2", .insns = setsse42 },
+ 	{ .name = "sse4a", .insns = setsse4a },
+ 	{ .name = "aes", .insns = setaes },
++	{ .name = "pclmul", .insns = setpclmul },
+ 	{ .name = "avx", .insns = setavx },
+ 	{ .name = "avx2", .insns = setavx2 },
+ 	{ .name = NULL, .insns = NULL }
+--- a/include/pclmul.h
++++ b/include/pclmul.h
+@@ -21,5 +21,14 @@
+ 
+ static const char *setpclmul[] = {
+ 	"pclmulqdq",
++	"pclmullqlqdq",
++	"pclmulhqlqdq",
++	"pclmullqhqdq",
++	"pclmulhqhqdq",
++	"vpclmulqdq",
++	"vpclmullqlqdq",
++	"vpclmulhqlqdq",
++	"vpclmullqhqdq",
++	"vpclmulhqhqdq",
+ 	NULL
+ };
