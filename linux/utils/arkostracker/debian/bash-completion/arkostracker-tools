@@ -1,0 +1,131 @@
+# bash completion for the command-line tools of Arkos Tracker
+# (SongToAkg, SongToAkm, SongToAky, SongToEvents, SongToFap, SongToRaw,
+# SongToRawLinear, SongToSamples, SongToSoundEffects, SongToVgm, SongToWav,
+# SongToYm, Z80Profiler).
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_arkostracker_tools()
+{
+    local cur prev words cword
+    _init_completion || return
+
+    local cmd=${words[0]##*/}
+
+    local help="-h --help"
+    local bin="-bin --exportAsBinary -adr --encodingAddress"
+    local src="--labelPrefix --sourceProfile --customSourceProfileFile"
+    local cfg="--exportPlayerConfig"
+    local samples="-sma --sampleExportAmplitude -smo --sampleExportOffset
+        -smpl --sampleExportPaddingLength -smfo --sampleExportFadeOutLength
+        -smmin --sampleExportPaddingAndFadeToMinValue
+        -smonly --sampleExportOnlyUsedLength"
+    local machines="cpc pcw spectrum specNext pentagon msx svi st xe xl apple2 oric vectrex"
+
+    # Options followed by a value, for this command.
+    local withvalue="-adr --encodingAddress --labelPrefix --sourceProfile
+        --customSourceProfileFile -sma --sampleExportAmplitude
+        -smo --sampleExportOffset -smpl --sampleExportPaddingLength
+        -smfo --sampleExportFadeOutLength --forcedPsgFrequency"
+    local opts
+    case $cmd in
+        SongToAkg)
+            opts="-s --subsongs -esf --exportSeveralFiles $bin $src $cfg
+                -smd --sampleExportDisabled $samples"
+            withvalue+=" -s --subsongs" ;;
+        SongToAkm)
+            opts="-s --subsongs -esf --exportSeveralFiles $bin $src $cfg
+                -twe --treatWarningAsError"
+            withvalue+=" -s --subsongs" ;;
+        SongToAky)
+            opts="-s --subsong $bin $src $cfg"
+            withvalue+=" -s --subsong" ;;
+        SongToEvents)
+            opts="-s --subsong -et --eventType $bin $src"
+            withvalue+=" -s --subsong -et --eventType" ;;
+        SongToFap)
+            opts="--forcedPsgFrequency -s --subsong $src"
+            withvalue+=" -s --subsong" ;;
+        SongToRaw)
+            opts="-s --subsong --dontEncodeSongSubsongMetadata
+                --dontEncodeReferenceTables --dontEncodeSpeedTracks
+                --dontEncodeEventTracks --dontEncodeInstruments
+                --dontEncodeArpeggios --dontEncodePitches --dontEncodeEffects
+                --dontEncodeEmptyLinesAsRLE --dontEncodetranspositionsInLinker
+                --dontEncodeHeightsInLinker $samples $bin $src $cfg"
+            withvalue+=" -s --subsong" ;;
+        SongToRawLinear)
+            opts="-et --exportType $bin $src"
+            withvalue+=" -et --exportType" ;;
+        SongToSamples)
+            opts="-seu --sampleExportUnused -sdg --sampleDontGenerateIndexTable
+                $samples $bin $src" ;;
+        SongToSoundEffects)
+            opts="$bin $src" ;;
+        SongToVgm)
+            opts="-s --subsong -n --noCompression"
+            withvalue+=" -s --subsong" ;;
+        SongToWav)
+            opts="-s --subsong -f --frequency -l --loopcount -i -m --mix
+                -x --stereoseparation"
+            withvalue+=" -s --subsong -f --frequency -l --loopcount -m --mix
+                -x --stereoseparation" ;;
+        SongToYm)
+            opts="--forcedPsgFrequency -s --subsong -p --psg
+                -n --non-interleaved -y --ym3"
+            withvalue+=" -s --subsong -p --psg" ;;
+        Z80Profiler)
+            opts="-l --loadAddress -i --initOffsetAddress -x --execOffsetAddress
+                -s --stopAddress --spAddress -n --maximumNops -c --execCalls
+                -a --initValueInA -o --execOverheadNops -r --removeC9FB"
+            withvalue="-l --loadAddress -i --initOffsetAddress
+                -x --execOffsetAddress -s --stopAddress --spAddress
+                -n --maximumNops -c --execCalls -a --initValueInA
+                -o --execOverheadNops" ;;
+        *)
+            return ;;
+    esac
+
+    # Value of the previous option.
+    case $prev in
+        --sourceProfile)
+            COMPREPLY=($(compgen -W "z80 68000 6502acme 6502mads" -- "$cur"))
+            return ;;
+        --customSourceProfileFile)
+            _filedir xml
+            return ;;
+        --forcedPsgFrequency)
+            COMPREPLY=($(compgen -W "$machines" -- "$cur"))
+            return ;;
+        -et|--eventType|--exportType)
+            if [[ $cmd == SongToEvents ]]; then
+                COMPREPLY=($(compgen -W "all sample event" -- "$cur"))
+            else
+                COMPREPLY=($(compgen -W "all psgOnly samplesOnly" -- "$cur"))
+            fi
+            return ;;
+        -m|--mix)
+            if [[ $cmd == SongToWav ]]; then
+                compopt -o nospace 2>/dev/null
+                COMPREPLY=($(compgen -W "flat cpc custom:" -- "$cur"))
+                [[ ${#COMPREPLY[@]} -eq 1 && ${COMPREPLY[0]} != custom: ]] && compopt +o nospace 2>/dev/null
+                return
+            fi ;;
+    esac
+    local w
+    for w in $withvalue; do
+        [[ $prev == "$w" ]] && return    # A number or a free text: nothing to propose.
+    done
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W "$opts $help" -- "$cur"))
+        return
+    fi
+
+    # Input song (or Z80 binary) and output file.
+    _filedir
+} &&
+    complete -F _arkostracker_tools SongToAkg SongToAkm SongToAky SongToEvents \
+        SongToFap SongToRaw SongToRawLinear SongToSamples SongToSoundEffects \
+        SongToVgm SongToWav SongToYm Z80Profiler
+
+# ex: filetype=sh

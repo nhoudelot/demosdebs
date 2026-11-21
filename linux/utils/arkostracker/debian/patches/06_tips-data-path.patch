@@ -1,0 +1,29 @@
+Description: Load the tips from /usr/share/arkostracker/tips
+ In release builds, the splash screen looks for its tips in a "private/tips"
+ folder next to the executable, which is /usr/bin/private/tips once
+ installed. Read them from /usr/share/arkostracker/tips instead.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/source/CMakeLists.txt
++++ b/source/CMakeLists.txt
+@@ -1568,6 +1568,7 @@
+         JUCE_APPLICATION_NAME_STRING="$<TARGET_PROPERTY:MainSoftware,JUCE_PRODUCT_NAME>"
+         JUCE_APPLICATION_VERSION_STRING="$<TARGET_PROPERTY:MainSoftware,JUCE_VERSION>"
+         JUCE_SILENCE_XCODE_15_LINKER_WARNING=1
++        DEBIAN_TIPS_PATH="/usr/share/arkostracker/tips/"
+ )
+ 
+ # This allows the generated file by CMake (such as projectinfo.h) to be seen by the sources.
+--- a/source/ui/splash/tips/TipsController.cpp
++++ b/source/ui/splash/tips/TipsController.cpp
+@@ -93,6 +93,8 @@
+ #endif
+         .getParentDirectory().getParentDirectory().getParentDirectory().getParentDirectory().getParentDirectory().getFullPathName() +
+                                     juce::File::getSeparatorString() + tipsPath + localPath;
++#elif defined(DEBIAN_TIPS_PATH)
++    const auto fileAbsolutePath = juce::String(DEBIAN_TIPS_PATH) + localPath;
+ #else
+     const juce::String tipsPath("private/tips/");
+ 

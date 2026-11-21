@@ -1,3 +1,46 @@
+arkostracker (3.7-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches : added DEP-3 headers to 01 and 03
+  * debian/patches/04_enable-hardening.patch : honour the Debian build flags
+    (no more -no-pie, -Werror, or forced CMAKE_EXE_LINKER_FLAGS)
+  * debian/patches/05_use-system-png-jpeg-zlib.patch : use the system libpng,
+    libjpeg and zlib instead of the copies embedded in JUCE
+  * debian/patches/06_tips-data-path.patch : load the splash screen tips from
+    /usr/share/arkostracker/tips (they were looked for in /usr/bin/private)
+  * debian/patches/07_xdg-config-dir.patch : store the preferences in
+    $XDG_CONFIG_HOME/arkostracker, copy the old ~/.ArkosTracker3 file
+  * debian/rules : enabled hardening=+all, C++ only warnings moved to
+    CXXFLAGS, ChangeLog.md installed as upstream changelog, .vscode
+    folders removed
+  * New package arkostracker-tools with the command-line tools, which
+    only need zlib and libstdc++: no need to install the GUI to export songs
+    (arkostracker recommends it, Breaks/Replaces for the moved files)
+  * debian/resources/arkostracker.xml : MIME types for the .aks (Arkos
+    Tracker), .vt2 (Vortex Tracker II), .sks (STarKos), .wyz (WYZ Tracker)
+    and .128 (SoundTrakker) songs, opened with Arkos Tracker
+  * debian/bash-completion/arkostracker-tools : bash completion for the
+    command-line tools
+  * debian/*.install : added SongToFap, SongToRawLinear, SongToSamples,
+    Z80Profiler and the tips, like the upstream packages
+  * debian/control : added libpng, libjpeg and zlib to Build-Depends,
+    removed libcurl (JUCE_USE_CURL=0), libgl-dev instead of mesa-common-dev,
+    added the X11 libraries opened with dlopen to Depends, versioned
+    dependency on arkostracker-data, longer descriptions
+  * debian/copyright : added JUCE, CPM.cmake and the third party libraries
+  * debian/watch : upstream tags are not signed (pgpmode=none)
+  * debian/source/include-binaries : removed (unused)
+  * debian/source/lintian-overrides, debian/*.lintian-overrides : Windows
+    tools of the upstream testers, Python 2 scripts of the CPC players,
+    pandoc groff messages
+  * debian/resources/ArkosTracker3.desktop : GenericName, categories,
+    MIME types, can open a song, French translation
+  * Manual pages : ArkosTracker3(1) rewritten, new arkostracker-tools(1) for
+    the command-line tools, French translations
+  * debian/README.Debian, debian/README.source : updated
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 16:35:25 +0100
+
 arkostracker (3.7-0ddebs1) unstable; urgency=medium
 
   * New upstream release.

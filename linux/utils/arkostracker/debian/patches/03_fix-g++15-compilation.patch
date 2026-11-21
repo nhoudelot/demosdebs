@@ -1,3 +1,11 @@
+Description: Fix compilation with GCC 15
+ The JUCE main() macro declared main() as extern "C" inside the
+ arkostracker namespace, which GCC 15 rejects. Declare the application
+ outside the namespace and drop the extern "C" linkage.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
 --- a/JUCE/modules/juce_events/messages/juce_Initialisation.h
 +++ b/JUCE/modules/juce_events/messages/juce_Initialisation.h
 @@ -137,7 +137,7 @@

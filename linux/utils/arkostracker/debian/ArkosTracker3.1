@@ -14,25 +14,89 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "arkostracker" "1" "2025-01-25" "Arkos Tracker User Manuals" ""
+.TH "ArkosTracker3" "1" "2026-11-21" "Version 3.7" "User Commands"
 .hy
 .SH NAME
 .PP
-arkostracker - the command to run Arkos Tracker.
+\f[B]ArkosTracker3\f[R] - music tracker for the AY-3-8912/YM2149
+soundchip
 .SH SYNOPSIS
 .PP
-arkostracker [\f[I]options\f[R]]
+\f[B]ArkosTracker3\f[R] [\f[I]song\f[R]]
+.PP
+\f[B]ArkosTracker3\f[R] \f[B]-h\f[R]|\f[B]--help\f[R]
 .SH DESCRIPTION
 .PP
-Arkos Tracker is a program released by Julien Névo in 2018.
+\f[B]Arkos Tracker\f[R] is a music tracker for retro-computers sharing
+the AY-3-8912/YM2149 soundchip: Amstrad CPC and PCW, ZX Spectrum,
+Pentagon, SpecNext, MSX, SVI, Atari ST/XE/XL, Oric, Apple II, Vectrex
+and Sharp MZ-700.
+It supports several PSGs, hardware envelopes, digidrums, samples,
+arpeggio and pitch tables, and sound effects.
 .PP
-songs are in /usr/share/arkostracker/songs/ instruments are in
-/usr/share/arkostracker/instruments
+Arkos Tracker 3 songs (\f[I].aks\f[R]) are loaded and saved, and songs
+from Arkos Tracker 1 and 2, STarKos, SoundTrakker 128,
+Chip\[cq]n\[cq]Sfx, Vortex Tracker II, WYZ Tracker, Furnace, MOD and
+MIDI files can be imported.
+.PP
+Songs can be exported for the original hardware (AKG, AKM, AKY, FAP,
+RAW, events, sound effects) with the players found in
+\f[I]/usr/share/arkostracker/hardware/\f[R], or to WAV, YM and VGM
+files.
+The same exports are available from the command line, see
+\f[B]arkostracker-tools\f[R](1).
 .SH OPTIONS
-.PP
-there is no options to this program
+.TP
+\f[I]song\f[R]
+Path to a song to load at startup.
+Any format that can be imported can be given.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Display the usage and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/arkostracker/songs/\f[R]
+Example songs.
+.TP
+\f[I]/usr/share/arkostracker/instruments/\f[R]
+Example instruments.
+.TP
+\f[I]/usr/share/arkostracker/hardware/\f[R]
+Sources of the players (Z80, 6502 and 68000) and their testers.
+.TP
+\f[I]/usr/share/arkostracker/tips/\f[R]
+Tips shown on the splash screen.
+.TP
+\f[I]$XDG_CONFIG_HOME/arkostracker/ArkosTracker3.properties\f[R]
+Preferences (\f[I]\[ti]/.config/arkostracker/\f[R] by default).
+On the first launch, an existing
+\f[I]\[ti]/.ArkosTracker3/ArkosTracker3.properties\f[R] from the
+upstream version is copied there.
+.TP
+\f[I]\[ti]/.config/ArkosTracker3/crashlog.txt\f[R]
+Report written if the program crashes.
 .SH BUGS
 .PP
-No known bugs.
+Report the bugs of the program to the author, see
+<https://www.julien-nevo.com/arkostracker/>.
+Report the problems of the Debian package to its maintainer.
+.SH SEE ALSO
+.PP
+\f[B]arkostracker-tools\f[R](1)
+.PP
+The online manual: <https://www.julien-nevo.com/arkostracker/>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Julien Névo.
+.PP
+Arkos Tracker is written by Julien Névo (Targhan/Arkos).
+The FAP player is by Hicks/Vanity and Gozeur/Contrast, the 68000 AKY
+player by ggn, the Apple II/Oric player by Arnaud Cocquière and the
+Atari XE/XL player by Krzysztof Dudek.
+.PP
+This manual page was written for the Debian package.
+.SH COPYRIGHT
+.PP
+Arkos Tracker is released under the MIT license.
+It uses the JUCE library under the terms of the GNU General Public
+License version 3.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Julien Névo.

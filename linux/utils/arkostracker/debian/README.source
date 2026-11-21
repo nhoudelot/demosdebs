@@ -1,21 +1,26 @@
 arkostracker for Debian
-----------------------
+-----------------------
 
-took the last stable version
+The orig tarball is made from the 3.7 tag of the upstream repository:
 
-git clone  --branch 3.7 https://bitbucket.org/JulienNevo/arkostracker3.git
+  git clone --branch 3.7 https://bitbucket.org/JulienNevo/arkostracker3.git
 
-look at CMakeLists.txt
-# Gets JUCE from GIT, via CPM.
-CPMAddPackage(
-        NAME JUCE
-        GITHUB_REPOSITORY juce-framework/JUCE
-        GIT_TAG 7.0.12)
+Upstream downloads two things at configure time, which is not possible in
+the build chroot (no network):
 
-added file: cmake/CPM.cmake
+ - cmake/CPM.cmake 0.40.8 (the CMake package manager). The file added to the
+   orig tarball has the SHA256 expected by upstream's CMakeLists.txt
+   (78ba32abdf798bc616bab7c73aac32a17bbd7b06ad9e26a6add69de8f3ae4791).
 
-git clone --branch 7.0.12 https://github.com/juce-framework/JUCE.git
+ - JUCE, from a fork made by upstream for Xcode 16 (JulienNevo/JUCE_7_0_1_2_Xcode16,
+   tag 7.0.12_patch). The changes of this fork only matter on macOS, so the
+   orig tarball contains the official JUCE 7.0.12 in JUCE/:
 
+     git clone --branch 7.0.12 https://github.com/juce-framework/JUCE.git
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 07 Nov 2026 01:54:43 +0100
+The patch 01_adapt_makefiles.patch makes CMakeLists.txt use these local
+copies instead of downloading them.
 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 16:40:00 +0100

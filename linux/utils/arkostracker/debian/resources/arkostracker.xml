@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-arkostracker-song">
+    <comment>Arkos Tracker song</comment>
+    <comment xml:lang="fr">Morceau Arkos Tracker</comment>
+    <sub-class-of type="application/zip"/>
+    <generic-icon name="audio-x-generic"/>
+    <glob pattern="*.aks"/>
+  </mime-type>
+  <mime-type type="text/x-vortex-tracker-module">
+    <comment>Vortex Tracker II module</comment>
+    <comment xml:lang="fr">Module Vortex Tracker II</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="audio-x-generic"/>
+    <glob pattern="*.vt2"/>
+    <magic priority="60">
+      <match type="string" offset="0" value="[Module]">
+        <match type="string" offset="9:10" value="VortexTrackerII"/>
+      </match>
+    </magic>
+  </mime-type>
+  <mime-type type="application/x-starkos-song">
+    <comment>STarKos song</comment>
+    <comment xml:lang="fr">Morceau STarKos</comment>
+    <generic-icon name="audio-x-generic"/>
+    <glob pattern="*.sks"/>
+    <magic priority="60">
+      <match type="string" offset="0" value="STK1.0SONG"/>
+      <match type="string" offset="128" value="STK1.0SONG"/>
+    </magic>
+  </mime-type>
+  <mime-type type="application/x-wyz-tracker-song">
+    <comment>WYZ Tracker song</comment>
+    <comment xml:lang="fr">Morceau WYZ Tracker</comment>
+    <sub-class-of type="application/gzip"/>
+    <generic-icon name="audio-x-generic"/>
+    <glob pattern="*.wyz"/>
+  </mime-type>
+  <mime-type type="application/x-soundtrakker-song">
+    <comment>SoundTrakker 128 song</comment>
+    <comment xml:lang="fr">Morceau SoundTrakker 128</comment>
+    <generic-icon name="audio-x-generic"/>
+    <glob pattern="*.128"/>
+  </mime-type>
+</mime-info>

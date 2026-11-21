@@ -1,6 +1,57 @@
 arkostracker for Debian
-----------------------
+-----------------------
 
-cross-compilation doesn't work atm, because of juice
+Programs
+ The tracker is installed as /usr/bin/ArkosTracker3. The command-line
+ exporters (SongToAkg, SongToAkm, SongToAky, SongToEvents, SongToFap,
+ SongToRaw, SongToRawLinear, SongToSamples, SongToSoundEffects, SongToVgm,
+ SongToWav, SongToYm) and Z80Profiler are in the arkostracker-tools
+ package, which does not depend on the graphical libraries (X11, OpenGL,
+ ALSA). Each tool prints its options when it is run without arguments,
+ see also arkostracker-tools(1).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Jan 2025 12:00:43 +0100
+File associations and completion
+ The package declares the following MIME types and associates them with
+ Arkos Tracker:
+  - application/x-arkostracker-song: Arkos Tracker songs (*.aks);
+  - text/x-vortex-tracker-module: Vortex Tracker II modules (*.vt2, also
+    recognised by their "[Module]" header);
+  - application/x-starkos-song: STarKos songs (*.sks, also recognised by
+    their "STK1.0SONG" header, with or without an AMSDOS header);
+  - application/x-wyz-tracker-song: WYZ Tracker songs (*.wyz);
+  - application/x-soundtrakker-song: SoundTrakker 128 songs (*.128, by the
+    extension only: the format has no header). The tools of
+ arkostracker-tools have a bash completion (options, values of
+ --sourceProfile, --forcedPsgFrequency, --eventType, --exportType, --mix).
+
+Data files (arkostracker-data)
+ /usr/share/arkostracker/songs        example songs
+ /usr/share/arkostracker/instruments  example instruments
+ /usr/share/arkostracker/hardware     players (Z80, 6502, 68000) and testers
+ /usr/share/arkostracker/tips         tips shown on the splash screen
+
+ The scripts/pyxfer.py helpers of the CPC players are Python 2 scripts
+ written by upstream to send files to a CPC over the network: Python 2 is
+ not available anymore, so they are shipped as they are.
+
+Preferences
+ Upstream stores the preferences in ~/.ArkosTracker3/ArkosTracker3.properties.
+ This package follows the XDG Base Directory specification and uses
+ $XDG_CONFIG_HOME/arkostracker/ArkosTracker3.properties
+ (~/.config/arkostracker/ by default). An existing file from the old
+ location is copied on the first launch; the old folder can then be removed.
+ The crash logs are written in ~/.config/ArkosTracker3/.
+
+Changes from the upstream build
+ - JUCE uses the system libpng, libjpeg and zlib instead of its own copies.
+ - The executables are built with the Debian hardening flags (PIE, RELRO,
+   BIND_NOW) instead of -no-pie.
+ - JUCE 7.0.12 and CPM.cmake are shipped in the orig tarball: the build does
+   not download anything (see README.source).
+ - The non-x86 architectures are cross-built (patch
+   02_fix-cross-compiling.patch passes the cross toolchain to the build of
+   juceaide); libatomic is linked on the architectures that need it.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 16:40:00 +0100

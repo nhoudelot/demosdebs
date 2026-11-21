@@ -1,0 +1,47 @@
+Description: Store the preferences in $XDG_CONFIG_HOME/arkostracker
+ On Linux, JUCE stores the PropertiesFile in ~/.<application name>/, here
+ ~/.ArkosTracker3/ArkosTracker3.properties. Follow the XDG Base Directory
+ specification instead: $XDG_CONFIG_HOME/arkostracker/ (by default
+ ~/.config/arkostracker/). An existing file from the old location is
+ copied to the new one on the first launch.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/source/app/preferences/PreferencesManager.cpp
++++ b/source/app/preferences/PreferencesManager.cpp
+@@ -11,6 +11,8 @@
+ #include "../../utils/StringUtil.h"
+ #include "LastFolderTempStorage.h"
+ 
++#include <cstdlib>
++
+ namespace arkostracker
+ {
+ 
+@@ -30,6 +32,25 @@
+     options.applicationName = getApplicationName();
+     options.filenameSuffix = ".properties";
+     options.osxLibrarySubFolder = "Application Support";                // Required for Mac OSX.
++#if JUCE_LINUX
++    // Debian: follow the XDG Base Directory specification. The preferences go to
++    // $XDG_CONFIG_HOME/arkostracker/ (~/.config/arkostracker/) instead of ~/.ArkosTracker3/.
++    // An existing file from the old location is copied on the first launch.
++    {
++        const auto* xdgConfigHome = std::getenv("XDG_CONFIG_HOME");
++        const auto configHome = ((xdgConfigHome != nullptr) && (*xdgConfigHome != '\0') && juce::File::isAbsolutePath(xdgConfigHome))
++                ? juce::File(xdgConfigHome) : juce::File("~/.config");
++        const auto folder = configHome.getChildFile("arkostracker");
++        options.folderName = folder.getFullPathName();
++
++        const auto fileName = getApplicationName() + options.filenameSuffix;
++        const auto newFile = folder.getChildFile(fileName);
++        const auto oldFile = juce::File("~").getChildFile("." + getApplicationName()).getChildFile(fileName);
++        if (!newFile.existsAsFile() && oldFile.existsAsFile() && folder.createDirectory().wasOk()) {
++            oldFile.copyFileTo(newFile);
++        }
++    }
++#endif
+     applicationProperties.setStorageParameters(options);
+ 
+     // Gets the file to store the data.

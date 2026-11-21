@@ -7,10 +7,12 @@ Build-Depends:
  debhelper-compat (= 13),
  cmake,
  pkgconf,
- mesa-common-dev,
+ libgl-dev,
  libasound2-dev,
  libfreetype-dev,
- libcurl4-openssl-dev,
+ libpng-dev,
+ libjpeg-dev,
+ zlib1g-dev,
  libxrandr-dev,
  libxinerama-dev,
  libxext-dev,
@@ -25,16 +27,67 @@ Multi-Arch: foreign
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
+ libx11-6,
+ libxext6,
+ libxinerama1,
+ libxrandr2,
+ arkostracker-data (>= ${source:Upstream-Version})
+Recommends:
+ arkostracker-tools,
+ libxss1
+Description: music tracker for the AY-3-8912/YM2149 soundchip
+ Arkos Tracker is a music tracker for retro-computers sharing the
+ AY-3-8912/YM2149 soundchip, such as the Amstrad CPC, ZX Spectrum, MSX,
+ Atari ST/XE/XL, Oric, Apple II, Vectrex or Sharp MZ-700. It also
+ supports digidrums, samples, sound effects and several PSGs (PlayCity,
+ TurboSound, SpecNext).
+ .
+ Songs can be exported to several formats and played on the original
+ hardware with the Z80, 6502 and 68000 players provided in the
+ arkostracker-data package (AKG, AKM, AKY, FAP, raw, events, sound
+ effects), or exported to WAV, YM and VGM files.
+ .
+ This package contains the tracker (ArkosTracker3). The command-line
+ exporters are in the arkostracker-tools package.
+
+Package: arkostracker-tools
+Architecture: any
+Multi-Arch: foreign
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Breaks:
+ arkostracker (<< 3.7-0ddebs2~)
+Replaces:
+ arkostracker (<< 3.7-0ddebs2~)
+Suggests:
  arkostracker-data
-Description: Music software specialised on retro-computers
- Music software specialised on retro-computers such Amstrad CPC, ZX Spectrum, 
- Atari ST and so on, which all share the same soundchip, the AY-3-8912 and 
- YM-2149F
+Description: music tracker for the AY-3-8912/YM2149 soundchip - command-line tools
+ Arkos Tracker is a music tracker for retro-computers sharing the
+ AY-3-8912/YM2149 soundchip, such as the Amstrad CPC, ZX Spectrum, MSX
+ or Atari ST.
+ .
+ This package contains the command-line tools, which do not need the
+ graphical interface: they can be used in the Makefile of a demo or a
+ game, or on a server.
+  - SongToAkg, SongToAkm, SongToAky, SongToFap, SongToRaw, SongToRawLinear,
+    SongToEvents, SongToSamples, SongToSoundEffects: export a song for the
+    players of the original hardware, as source or binary;
+  - SongToWav, SongToYm, SongToVgm: export a song to WAV, YM or VGM;
+  - Z80Profiler: count the cycles taken by a Z80 player.
+ .
+ The players are in the arkostracker-data package.
 
 Package: arkostracker-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Data files for arkostracker
- arkostracker data files
+Description: music tracker for the AY-3-8912/YM2149 soundchip - data files
+ Arkos Tracker is a music tracker for retro-computers sharing the
+ AY-3-8912/YM2149 soundchip, such as the Amstrad CPC, ZX Spectrum, MSX
+ or Atari ST.
+ .
+ This package contains the example songs and instruments, the tips shown
+ at startup, and the sources of the players (Z80, 6502 and 68000
+ assembly) used to play the exported songs on the original hardware.

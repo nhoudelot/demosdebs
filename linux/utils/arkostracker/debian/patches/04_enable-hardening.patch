@@ -1,0 +1,57 @@
+Description: Honour the Debian build flags
+ Upstream forces CMAKE_EXE_LINKER_FLAGS to "-flto=auto" (which discards
+ LDFLAGS such as -Wl,-z,relro -Wl,-z,now), links with -no-pie and builds
+ with -Werror. Append -flto=auto instead, drop -no-pie so that the
+ executables are PIE, and drop -Werror so that new compiler warnings
+ (_FORTIFY_SOURCE, newer GCC) do not break the build.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -90,7 +90,7 @@
+     # JUCE cannot compile with -Wundef -Wold-style-cast -Wcast-qual -Wlogical-op -Wconversion -Wnoexcept
+     set(WARNING_FLAGS
+             -Wall -Wextra -pedantic -pedantic-errors -Wunused-variable
+-            -Werror -Wsign-conversion -Wcast-align
++            -Wsign-conversion -Wcast-align
+             -Wctor-dtor-privacy -Wdisabled-optimization -Wformat=2
+             -Winit-self -Wmissing-include-dirs -Woverloaded-virtual
+             -Wredundant-decls -Wshadow -Wstrict-null-sentinel -Wstrict-overflow=5
+@@ -99,9 +99,7 @@
+ 
+     # GCC will emit a warning about serial compilation of LTRANS jobs when
+     # no explicit parameter is passed. It must be an integer, auto, or jobserver.
+-    set(CMAKE_EXE_LINKER_FLAGS
+-            "-flto=auto" CACHE STRING "Force enable Link-Time Optimization" FORCE
+-            )
++    string(APPEND CMAKE_EXE_LINKER_FLAGS " -flto=auto")
+ endif()
+ 
+ # For our code (only!), make sure we get all the warnings.
+--- a/source/CMakeLists.txt
++++ b/source/CMakeLists.txt
+@@ -1604,9 +1604,4 @@
+             PRIVATE
+             -Wl,-ld_classic     # To avoid Linker warnings. See https://forum.juce.com/t/vst-au-builds-fail-after-upgrading-to-xcode-15/57936/64?u=jnv
+     )
+-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+-    target_link_options(${TargetName}
+-            PRIVATE
+-            -no-pie             # To have mime type application/x-executable instead of application/x-sharedlib, and thus allowing direct launch.
+-    )
+ endif()
+\ No newline at end of file
+--- a/source/commandLineTools/baseCli/CMakeLists.txt
++++ b/source/commandLineTools/baseCli/CMakeLists.txt
+@@ -59,9 +59,4 @@
+             PUBLIC
+             -Wl,-ld_classic     # To avoid Linker warnings. See https://forum.juce.com/t/vst-au-builds-fail-after-upgrading-to-xcode-15/57936/64?u=jnv
+     )
+-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+-    target_link_options(${TargetName}
+-            PUBLIC
+-            -no-pie             # To have mime type application/x-executable instead of application/x-sharedlib, and thus allowing direct launch.
+-    )
+ endif()

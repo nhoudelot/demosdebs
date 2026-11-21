@@ -1,0 +1,29 @@
+Description: Use the system libpng, libjpeg and zlib
+ JUCE embeds copies of libpng, libjpeg and zlib. Build with
+ JUCE_INCLUDE_*_CODE=0 so that JUCE includes the system headers, and link
+ every target with the system libraries.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -40,6 +40,18 @@
+         JUCE_WEB_BROWSER=0
+ )
+ 
++# Debian: use the system libpng, libjpeg and zlib instead of the copies
++# embedded in JUCE.
++find_package(PNG REQUIRED)
++find_package(JPEG REQUIRED)
++find_package(ZLIB REQUIRED)
++add_compile_definitions(
++        JUCE_INCLUDE_PNGLIB_CODE=0
++        JUCE_INCLUDE_JPEGLIB_CODE=0
++        JUCE_INCLUDE_ZLIB_CODE=0
++)
++link_libraries(PNG::PNG JPEG::JPEG ZLIB::ZLIB)
++
+ add_subdirectory(binaryResources)
+ add_subdirectory(source)
+ add_subdirectory(thirdParty/fap)

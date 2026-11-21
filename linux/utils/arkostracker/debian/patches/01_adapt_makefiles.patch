@@ -1,3 +1,11 @@
+Description: Build without network access
+ Use the local copy of CPM.cmake (0.40.8, same SHA256 as the one upstream
+ downloads) and the JUCE 7.0.12 tree shipped in the orig tarball instead of
+ downloading them. CPack packaging is disabled: debian/*.install does it.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -11,13 +11,7 @@
