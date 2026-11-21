@@ -1,3 +1,23 @@
+aacgain (2.0-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : Homepage now points to the GitHub repository, fixed
+    description typo, explicit autoconf, automake and libtool
+    build-dependencies (autoreconf of faad2 and mp4v2)
+  * debian/rules : enable all hardening flags
+  * debian/copyright : fixed paths of faad2 and mp4v2 (3rdparty/),
+    mp3gain is LGPL-2.1+, full license texts
+  * debian/patches : completed DEP-3 headers (18_use_liblame-dev,
+    fix-lrintf-gcc15, 20_cross-compilation-support), removed unused
+    gcc10.patch
+  * debian/Claude.md : removed, superseded by the packaging notes
+  * debian/source/lintian-overrides : Windows binary shipped in the
+    faad2 submodule
+  * debian/aacgain.lintian-overrides : pandoc groff font warning in the
+    manual pages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 10:52:58 +0100
+
 aacgain (2.0-0ddebs1) unstable; urgency=medium
 
   * New upstream release

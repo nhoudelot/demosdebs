@@ -4,10 +4,13 @@ Priority: optional
 Maintainer: Christian Marillat <marillat@deb-multimedia.org>
 Build-Depends:
  debhelper-compat (= 13),
+ autoconf,
+ automake,
  cmake,
- libmp3lame-dev
+ libmp3lame-dev,
+ libtool
 Standards-Version: 4.7.3
-Homepage: https://altosdesign.com/aacgain/
+Homepage: https://github.com/dgilman/aacgain
 Rules-Requires-Root: no
 
 Package: aacgain
@@ -17,7 +20,7 @@ Description: Lossless mp4 normalizer with statistical analysis
  AACGain normalizes the volume of digital music files using the Replay Gain
  algorithm. It works by modifying the global_gain fields in the mp4 samples.
  Free-form metadata tags are added to the file to save undo information,
- making the normalization process reversable. It supports AAC
+ making the normalization process reversible. It supports AAC
  (mp4/m4a/QuickTime) audio files in addition to mp3 files.
  .
- AACGain uses the same command-line user interface as mp3gain
+ AACGain uses the same command-line user interface as mp3gain.

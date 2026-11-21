@@ -10,8 +10,9 @@ Description: Fix lrintf declaration conflicts with GCC 15 on i386
  HAVE_LRINTF via <math.h> on glibc >= 2.1, so HAS_LRINTF is always set
  before reaching the bottom guard. Remove both fallbacks and rely entirely
  on the system <math.h> lrintf() on all targets.
-Author: Claude sonnet 4.6, Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: no
 Last-Update: 2026-03-28
 --- a/3rdparty/faad2/libfaad/common.h
 +++ b/3rdparty/faad2/libfaad/common.h
