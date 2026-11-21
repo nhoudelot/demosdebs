@@ -1,108 +1,133 @@
----
-title: AMIGADEPACKER
-section: 1
-date: 2026-06-08
-header: Commandes utilisateur
-footer: amigadepacker 0.04
----
+% AMIGADEPACKER(1) amigadepacker 0.04 | Commandes utilisateur
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Heikki Orsila <heikki.orsila@iki.fi>
+% 2026-11-21
 
 # NOM
 
-amigadepacker - Outil de décompression de formats Amiga compressés
+amigadepacker - décompresser des fichiers compactés avec des compacteurs Amiga
 
 # SYNOPSIS
 
-**amigadepacker** [**-c**] [**-h**] [**-o** *fichier\_sortie*] [**-p**] [**-v**] *FICHIER* ...
+**amigadepacker** [**-p**] [*FICHIER*...]
+
+**amigadepacker** **-c** [**-p**] [*FICHIER*]
+
+**amigadepacker** **-o** *FICHIER_SORTIE* [**-p**] [*FICHIER*]
+
+**amigadepacker** **-h** | **-v**
 
 # DESCRIPTION
 
-**amigadepacker** décompresse des formats Amiga compressés. Les formats PowerPacker
-(PP20/PX20), XPK SQSH, MMCMP et StoneCracker 4.04 (S404) sont pris en charge.
-Amigadepacker détermine automatiquement le format compressé par analyse du contenu.
-L'outil est notamment utile pour jouer des formats musicaux Amiga compressés avec
-**uade**(1).
+**amigadepacker** décompresse les fichiers compactés avec les compacteurs
+Amiga suivants :
 
-Si aucun fichier n'est fourni, les données sont lues depuis l'entrée standard et
-écrites sur la sortie standard.
+**PowerPacker** (PP20 et PX20 chiffré)
+:   Compacteur très répandu à l'époque de l'Amiga, très utilisé pour les
+    modules musicaux.
 
-Si des fichiers sont fournis, amigadepacker tente de les décompresser sur place,
-en écrasant les fichiers avec les données décompressées.
+**XPK SQSH**
+:   Méthode « squash » de la bibliothèque XPK (eXternal PacKer).
 
-Si un seul fichier et l'option **-c** sont fournis, les données décompressées sont
-écrites sur la sortie standard.
+**MMCMP**
+:   Compression de modules musicaux, reconnue par la signature « ziRCONia ».
 
-Si un seul fichier et l'option **-o** *fichier_sortie* sont fournis, les données
-décompressées sont écrites dans *fichier_sortie*.
+**StoneCracker 4.04** (S404)
+:   Compacteur issu de la scène démo Amiga.
 
-L'outil peut également être utilisé pour déchiffrer des fichiers chiffrés avec
-PowerPacker. Cette opération peut prendre un temps conséquent.
+Le format est reconnu d'après le contenu du fichier, et non d'après son nom.
+L'outil sert notamment à jouer des modules musicaux Amiga compactés avec
+**uade123**(1).
+
+Si aucun *FICHIER* n'est donné, les données compactées sont lues sur l'entrée
+standard et les données décompressées sont écrites sur la sortie standard.
+
+Si un ou plusieurs *FICHIER*s sont donnés, chacun est décompressé sur place :
+les données décompressées sont écrites dans un fichier temporaire du même
+dossier, qui remplace ensuite le fichier compacté. Le fichier garde ses
+permissions. Les fichiers dans un format non pris en charge ne sont pas
+modifiés.
+
+Avec **-c** ou **-o**, un seul *FICHIER* peut être donné, et il n'est pas
+modifié.
+
+**amigadepacker** peut aussi déchiffrer les fichiers PowerPacker chiffrés
+(PX20) en essayant toutes les clés possibles. Cela prend de quelques secondes
+à environ une heure.
 
 # OPTIONS
 
-**-c**
-:   Décompresse vers la sortie standard (lorsque des fichiers réguliers sont
-    passés en paramètres).
+**-c**, **\-\-stdout**
+:   Écrit les données décompressées sur la sortie standard au lieu de
+    remplacer *FICHIER*. Incompatible avec **-o**.
 
-**-h**, **--help**
-:   Affiche l'aide et quitte.
+**-h**, **\-\-help**
+:   Affiche une aide courte et quitte.
 
-**-o** *fichier_sortie*, **--output-file** *fichier_sortie*
-:   Écrit les données décompressées dans *fichier_sortie* au lieu d'écraser le
-    fichier source.
+**-o** *FICHIER_SORTIE*, **\-\-output-file**=*FICHIER_SORTIE*
+:   Écrit les données décompressées dans *FICHIER_SORTIE* au lieu de
+    remplacer *FICHIER*. *FICHIER_SORTIE* est supprimé si la décompression
+    échoue.
 
-**-p**, **--pretend**
-:   Simule la décompression sans écrire aucune donnée. Affiche les noms des
-    fichiers compressés sur l'erreur standard. Le mode simulation retourne toujours
-    succès si les arguments sont valides. Utile pour rechercher des fichiers compressés.
+**-p**, **\-\-pretend**
+:   Ne décompresse rien. Affiche sur la sortie d'erreur le nom et le format
+    de chaque fichier compacté. Sert à rechercher des fichiers compactés.
 
-**-v**, **--version**
-:   Affiche les informations de version et quitte.
+**-v**, **\-\-version**
+:   Affiche la version et quitte.
+
+Le nom et le format de chaque fichier compacté sont toujours affichés sur la
+sortie d'erreur.
+
+# CODE DE RETOUR
+
+**0**
+:   Tous les fichiers ont été décompressés, ou **-p**, **-h** ou **-v** a été
+    donné avec des arguments valides.
+
+**1**
+:   Au moins un fichier n'était pas dans un format pris en charge, était
+    corrompu ou n'a pas pu être écrit, ou les options étaient invalides.
 
 # EXEMPLES
 
 Décompresser un fichier sur place :
 
-    amigadepacker foo
+    amigadepacker mod.foo
 
-Décompresser un fichier depuis l'entrée standard vers la sortie standard :
+Décompresser depuis l'entrée standard vers la sortie standard :
 
-    amigadepacker < foo > foo.depacked
+    amigadepacker < mod.foo > mod.foo.unpacked
 
-Trouver tous les fichiers compressés dans /path sans les décompresser :
+Décompresser dans un autre fichier en gardant le fichier compacté :
+
+    amigadepacker -o mod.foo.unpacked mod.foo
+
+Trouver tous les fichiers compactés d'un dossier sans les décompresser :
 
     find /path/ -type f -print0 | xargs -0 amigadepacker --pretend --
 
-# FORMATS SUPPORTÉS
+# BOGUES
 
-**PowerPacker (PP20/PX20)**
-:   Format de compression populaire de l'ère Amiga, très utilisé pour les modules musicaux.
+Un fichier corrompu n'est détecté que si le format le permet : un fichier
+endommagé peut se décompresser sans erreur en données fausses.
 
-**XPK SQSH**
-:   Format de compression squash de la bibliothèque XPK (eXternal PacKer).
-
-**MMCMP**
-:   Music Module Compression, identifié par la signature « ziRCONia ».
-
-**StoneCracker 4.04 (S404)**
-:   Format de compression issu de la scène démo Amiga.
-
-# DÉPÔT GIT
-
-La dernière version d'amigadepacker peut être obtenue avec :
-
-    git clone https://gitlab.com/heikkiorsila/amigadepacker.git 
-
-# AUTEURS
-
-**amigadepacker** a été écrit par Heikki Orsila \<heikki.orsila@iki.fi\>.
-
-- Décompresseur XPK SQSH par Bert Jahn \<jah@fh-zwickau.de\>
-- Dépaqueteur et déchiffreur PowerPacker par Stuart Caie \<kyzer@4u.net\>
-- Dépaqueteur MMCMP par Olivier Lapicque \<olivierl@jps.net\>
-- Dépaqueteur StoneCracker (S404) par Jouni « Spiv » Korhonen
-
-Le site web d'amigadepacker est disponible à : <https://gitlab.com/heikkiorsila/amigadepacker>
+Signalez les bogues du programme sur <https://gitlab.com/heikkiorsila/amigadepacker/-/issues>.
 
 # VOIR AUSSI
 
-**lha**(1), **ppcrack**(1), **unadf**(1), **unlzx**(1), **xdms**(1), **xPK**(1)
+**uade123**(1), **lha**(1), **unadf**(1), **unlzx**(1), **xdms**(1)
+
+# COPYRIGHT
+
+**amigadepacker** is Copyright (C) 2005-2008 Heikki Orsila, and is distributed
+under the terms of the GNU General Public License, version 2 or later.
+
+- Décompresseur XPK SQSH de Bert Jahn, modifié par Claudio Matsuoka et
+  Sipos Attila (GPL).
+- Décompresseur MMCMP d'Olivier Lapicque, modifié par Claudio Matsuoka
+  (GPL version 2 ou ultérieure).
+- Décompresseur et déchiffreur PowerPacker de Stuart Caie (domaine public).
+- Décompresseur StoneCracker S404 de Jouni « Mr.Spiv » Korhonen (domaine
+  public).
+
+Cette page de manuel a été écrite pour le projet Debian.

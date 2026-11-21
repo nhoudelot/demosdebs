@@ -1,0 +1,69 @@
+Description: fix command line bugs
+ * --version fell through to the error case and exited with status 1;
+   it now exits with status 0 and shows the current upstream web page.
+ * --pretend never closed the files it inspected, so a long file list
+   (find | xargs amigadepacker -p, as in the man page) ran out of file
+   descriptors after about 1000 files.
+ * in-place unpacking replaced the file with a mkstemp() file, so the
+   unpacked file always ended up with mode 0600. The mode of the packed
+   file is now kept.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
+--- a/decrunch.c
++++ b/decrunch.c
+@@ -28,6 +28,7 @@
+ #include <limits.h>
+ #include <unistd.h>
+ #include <assert.h>
++#include <sys/stat.h>
+ 
+ #include "decrunch.h"
+ #include "ppdepack.h"
+@@ -191,8 +192,11 @@
+     else
+ 	fprintf(stderr, "Stream is in %s format.\n", decruncher->name);
+ 
+-    if (pretend)
++    if (pretend) {
++      if (in != stdin)
++	fclose(in);
+       return 0;
++    }
+ 
+     if (read_packed_data_to_memory(&buf, &nbytes, b, in))
+ 	goto error;
+@@ -202,6 +206,7 @@
+ 
+     if (output_to_same_file) {
+ 	int fd;
++	struct stat st;
+ 
+ 	snprintf(tmpname, sizeof tmpname, "%s.XXXXXX", filename);
+ 
+@@ -212,6 +217,11 @@
+ 	    goto error;
+ 	}
+ 
++	/* mkstemp() creates the file with mode 0600: keep the mode of the
++	   packed file for the unpacked one. */
++	if (fstat(fileno(in), &st) == 0)
++	    fchmod(fd, st.st_mode & 07777);
++
+ 	out = fdopen(fd, "wb");
+ 	if (out == NULL) {
+ 	    fprintf(stderr, "Could not fdopen temporary file: %s\n", tmpname);
+--- a/main.c
++++ b/main.c
+@@ -105,8 +105,9 @@
+ 	case 'v':
+ 	    printf("\n");
+ 	    printf("amigadepacker v%s by Heikki Orsila <heikki.orsila@iki.fi>\n", VERSION);
+-	    printf("Web page: http://www.iki.fi/shd/foss/amigadepacker/\n");
++	    printf("Web page: https://gitlab.com/heikkiorsila/amigadepacker\n");
+ 	    printf("\n");
++	    return 0;
+ 
+ 	case '?':
+ 	case ':':

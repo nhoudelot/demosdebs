@@ -1,0 +1,584 @@
+Description: check malformed input in all decrunchers
+ The decrunchers trusted the sizes and offsets read from the packed file.
+ A corrupted or crafted file (fuzzing the test files is enough) caused
+ heap buffer overflows, reads past the input buffer, negative or too large
+ shifts and assertion failures. Packed files are often downloaded with
+ music modules and unpacked automatically (by uade, for instance).
+ .
+  * unsqsh.c: check chunk headers, chunk sizes and back references against
+    the input and output buffers, stop the bit readers at the end of the
+    input, reject a zero chunk size (endless loop) and a negative unpacked
+    size. Remove an unused copy of the input that overflowed with a bad
+    header length.
+  * mmcmp.c: check block and sub-block positions and sizes, the packed
+    data size, the bit count and the translation table size; never read
+    past the last sub-block. Write 16-bit samples with memcpy (unaligned
+    output offsets). Report an error instead of writing the packed file as
+    if it were unpacked, and free the output buffer.
+  * s404_dec.c: check the packed length and the efficiency value, and turn
+    the assertions on corrupted data into a clean error.
+  * ppdepack.c: reject bit counts that overflow the 32-bit bit buffer,
+    report write errors, and fail when no key decrypts an encrypted file.
+ .
+ Valid files give the same output as before (tests/check.sh, including
+ the encrypted PowerPacker test).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
+--- a/mmcmp.c
++++ b/mmcmp.c
+@@ -141,12 +141,27 @@
+ 	for (nBlock=0; nBlock<pmmh->nblocks; nBlock++)
+ 	{
+ 		uint32_t dwMemPos;
+-		memcpy(&dwMemPos, pblk_table + 4*nBlock, sizeof dwMemPos);
+-		LPMMCMPBLOCK pblk = (LPMMCMPBLOCK)(lpMemFile+dwMemPos);
+-		LPMMCMPSUBBLOCK psubblk = (LPMMCMPSUBBLOCK)(lpMemFile+dwMemPos+20);
++		LPMMCMPBLOCK pblk;
++		LPMMCMPSUBBLOCK psubblk;
++		uint8_t *pDataEnd;
+ 
+-		if ((dwMemPos + 20 >= dwMemLength) || (dwMemPos + 20 + pblk->sub_blk*8 >= dwMemLength)) break;
++		memcpy(&dwMemPos, pblk_table + 4*nBlock, sizeof dwMemPos);
++		if ((dwMemPos >= dwMemLength) || (dwMemLength - dwMemPos <= 20)) goto error;
++		pblk = (LPMMCMPBLOCK)(lpMemFile+dwMemPos);
++		psubblk = (LPMMCMPSUBBLOCK)(lpMemFile+dwMemPos+20);
++		if ((uint32_t) pblk->sub_blk*8 >= dwMemLength - dwMemPos - 20) goto error;
+ 		dwMemPos += 20 + pblk->sub_blk*8;
++
++		/* Every sub-block must fit in the output buffer */
++		for (i=0; i<pblk->sub_blk; i++)
++		{
++			if ((psubblk[i].unpk_pos > dwFileSize) || (psubblk[i].unpk_size > dwFileSize - psubblk[i].unpk_pos)) goto error;
++		}
++		if (pblk->sub_blk == 0) continue;
++
++		/* Packed data of this block must lie inside the file */
++		if ((pblk->flags & mmcmp_COMP) && (pblk->pk_size > dwMemLength - dwMemPos)) goto error;
++		pDataEnd = lpMemFile + dwMemPos + ((pblk->flags & mmcmp_COMP) ? pblk->pk_size : 0);
+ #ifdef mmcmp_LOG
+ 		Log("block %d: flags=%04X sub_blocks=%d", nBlock, (uint32_t)pblk->flags, (uint32_t)pblk->sub_blk);
+ 		Log(" pksize=%d unpksize=%d", pblk->pk_size, pblk->unpk_size);
+@@ -157,7 +172,7 @@
+ 		{
+ 			for (i=0; i<pblk->sub_blk; i++)
+ 			{
+-				if ((psubblk->unpk_pos > dwFileSize) || (psubblk->unpk_pos + psubblk->unpk_size > dwFileSize)) break;
++				if (psubblk->unpk_size > (uint32_t) (lpMemFile + dwMemLength - (lpMemFile + dwMemPos))) goto error;
+ #ifdef mmcmp_LOG
+ 				Log("  Unpacked sub-block %d: offset %d, size=%d\n", i, psubblk->unpk_pos, psubblk->unpk_size);
+ #endif
+@@ -170,7 +185,7 @@
+ 		if (pblk->flags & mmcmp_16BIT)
+ 		{
+ 			MMCMPBITBUFFER bb;
+-			uint16_t * pDest = (uint16_t *)(pBuffer + psubblk->unpk_pos);
++			uint8_t * pDest = pBuffer + psubblk->unpk_pos;
+ 			uint32_t dwSize = psubblk->unpk_size >> 1;
+ 			uint32_t dwPos = 0;
+ 			uint32_t numbits = pblk->num_bits;
+@@ -182,10 +197,11 @@
+ 			if (pblk->flags & mmcmp_ABS16) Log("ABS16 ");
+ 			Log("\n");
+ #endif
++			if (numbits > 15 || pblk->tt_entries > pblk->pk_size) goto error;
+ 			bb.bitcount = 0;
+ 			bb.bitbuffer = 0;
+ 			bb.pSrc = lpMemFile+dwMemPos+pblk->tt_entries;
+-			bb.pEnd = lpMemFile+dwMemPos+pblk->pk_size;
++			bb.pEnd = pDataEnd;
+ 			while (subblk < pblk->sub_blk)
+ 			{
+ 				uint32_t newval = 0x10000;
+@@ -225,14 +241,17 @@
+ 					{
+ 						newval ^= 0x8000;
+ 					}
+-					pDest[dwPos++] = (uint16_t)newval;
++					uint16_t v16 = (uint16_t)newval;
++					memcpy(pDest + 2*dwPos, &v16, sizeof v16);
++					dwPos++;
+ 				}
+ 				if (dwPos >= dwSize)
+ 				{
+ 					subblk++;
++					if (subblk >= pblk->sub_blk) break;
+ 					dwPos = 0;
+ 					dwSize = psubblk[subblk].unpk_size >> 1;
+-					pDest = (uint16_t *)(pBuffer + psubblk[subblk].unpk_pos);
++					pDest = pBuffer + psubblk[subblk].unpk_pos;
+ 				}
+ 			}
+ 		} else
+@@ -245,11 +264,13 @@
+ 			uint32_t numbits = pblk->num_bits;
+ 			uint32_t subblk = 0, oldval = 0;
+ 			uint8_t * ptable = lpMemFile+dwMemPos;
++			uint32_t ntable = pblk->tt_entries;
+ 
++			if (numbits > 7 || pblk->tt_entries > pblk->pk_size) goto error;
+ 			bb.bitcount = 0;
+ 			bb.bitbuffer = 0;
+ 			bb.pSrc = lpMemFile+dwMemPos+pblk->tt_entries;
+-			bb.pEnd = lpMemFile+dwMemPos+pblk->pk_size;
++			bb.pEnd = pDataEnd;
+ 			while (subblk < pblk->sub_blk)
+ 			{
+ 				uint32_t newval = 0x100;
+@@ -279,7 +300,7 @@
+ 				}
+ 				if (newval < 0x100)
+ 				{
+-					int n = ptable[newval];
++					int n = (newval < ntable) ? ptable[newval] : 0;
+ 					if (pblk->flags & mmcmp_DELTA)
+ 					{
+ 						n += oldval;
+@@ -290,6 +311,7 @@
+ 				if (dwPos >= dwSize)
+ 				{
+ 					subblk++;
++					if (subblk >= pblk->sub_blk) break;
+ 					dwPos = 0;
+ 					dwSize = psubblk[subblk].unpk_size;
+ 					pDest = pBuffer + psubblk[subblk].unpk_pos;
+@@ -300,19 +322,28 @@
+ 	*ppMemFile = pBuffer;
+ 	*pdwMemLength = dwFileSize;
+ 	return 0;
++
++error:
++	free(pBuffer);
++	return -1;
+ }
+ 
+ 
+ static int decrunch_mmcmp (uint8_t *src, size_t newsize, FILE *out)
+ {
+   uint32_t size = (uint32_t)newsize;
++  int ret = 0;
+ 
+-  mmcmp_unpack(&src, &size);
++  if (newsize > 0xffffffffU || mmcmp_unpack(&src, &size) < 0) {
++    fprintf(stderr, "MMCMP Error: invalid or corrupted file\n");
++    return -1;
++  }
+ 
+   if (atomic_fwrite(out, src, size) == 0)
+-    return -1;
++    ret = -1;
+ 
+-  return 0;
++  free(src);
++  return ret;
+ }
+ 
+ 
+--- a/ppdepack.c
++++ b/ppdepack.c
+@@ -97,8 +97,14 @@
+   buf_src = src + src_len;
+   out = dest_end = dest + dest_len;
+ 
+-  /* skip the first few bits */
+-  PP_READ_BITS(skip_bits, x);
++  /* skip the first few bits (at most 31, read in two steps so that the
++     bit buffer never overflows) */
++  if (skip_bits > 16) {
++    PP_READ_BITS(16, x);
++    PP_READ_BITS(skip_bits - 16, x);
++  } else {
++    PP_READ_BITS(skip_bits, x);
++  }
+ 
+   /* while there are input bits left */
+   while (written < dest_len) {
+@@ -151,8 +157,14 @@
+   /* set up input pointer */
+   buf_src = src + src_len;
+ 
+-  /* skip the first few bits */
+-  PP_READ_BITS(skip_bits, x);
++  /* skip the first few bits (at most 31, read in two steps so that the
++     bit buffer never overflows) */
++  if (skip_bits > 16) {
++    PP_READ_BITS(16, x);
++    PP_READ_BITS(skip_bits - 16, x);
++  } else {
++    PP_READ_BITS(skip_bits, x);
++  }
+ 
+   /* while there are input bits left */
+   while (written < dest_len) {
+@@ -226,6 +238,23 @@
+     return -1;
+   }
+ 
++  /* the last byte is the number of unused bits in the last longword, and
++     the efficiency table gives offset bit lengths: reject values that
++     would overflow the 32-bit bit buffer */
++  if (data[len-1] > 31) {
++    fprintf(stderr, "Invalid PowerPacker bit count\n");
++    return -1;
++  }
++  {
++    int i, effpos = crypted ? 6 : 4;
++    for (i = 0; i < 4; i++) {
++      if (data[effpos + i] > 24) {
++        fprintf(stderr, "Invalid PowerPacker efficiency table\n");
++        return -1;
++      }
++    }
++  }
++
+   outlen = ((ULONG)data[len-4]<<16) | ((ULONG)data[len-3]<<8) | data[len-2];
+ 
+   /* fprintf(stderr, "decrunched length = %u bytes\n", outlen); */
+@@ -240,7 +269,8 @@
+     /*fprintf(stderr, "not encrypted, decrunching anyway\n"); */
+     if (ppDecrunch(&data[8], output, &data[4], len-12, outlen, data[len-1])) {
+       /* fprintf(stderr, "Decrunch successful! "); */
+-      savefile(fo, (void *) output, outlen);
++      if (!savefile(fo, (void *) output, outlen))
++        success = -1;
+     } else {
+       success=-1;
+     } 
+@@ -275,6 +305,7 @@
+                        | ((ULONG)data[len-6]<<8)  |  data[len-5] ) & drop_mask;
+ 
+     UBYTE *temp = (UBYTE *) malloc(len-14);
++    int found = 0;
+ 
+ 
+     
+@@ -287,7 +318,7 @@
+     do {
+       if ((key & 0xFFF) == 0) {
+         fprintf(stderr, "key %08x\r", key);
+-        fflush(stdout);
++        fflush(stderr);
+       }
+ 
+       if ((key & drop_mask) != drop_value) continue;
+@@ -297,17 +328,18 @@
+ 
+       if (ppValidate(temp, &data[6], len-14, outlen, data[len-1])) {
+         fprintf(stderr, "key %08x success!\n", key);
+-	ppDecrunch(temp, output, &data[6], len-14, outlen, data[len-1]);
++	found = ppDecrunch(temp, output, &data[6], len-14, outlen, data[len-1])
++	        && savefile(fo, output, outlen);
+ 
+ 	/* key_match = key */
+         /* sprintf(output_name, "%s.%08x", name, key); */
+-	
+-        savefile(fo, output, outlen);
+ 	break;
+       }
+     } while (key++ != 0xFFFFFFFF);
+     free(temp);
+     fprintf(stderr, "All keys done!\n");
++    if (!found)
++      success = -1;
+ #else
+      fprintf(stderr, "\nWarning: support for encrypted powerpacker files not compiled in.\n");
+      success=-1;
+--- a/s404_dec.c
++++ b/s404_dec.c
+@@ -29,6 +29,9 @@
+   /* compressed data source */
+   uint16_t *src;
+   uint8_t *orgsrc;
++
++  /* set when the compressed stream is exhausted */
++  int err;
+ };
+ 
+ 
+@@ -38,6 +41,7 @@
+ 
+   bs->src = (uint16_t *) (src + src_length);
+   bs->orgsrc = src;
++  bs->err = 0;
+ 
+   bs->left = read_be_u16(bs->src); /* bit counter */
+   if (bs->left & (~0xf))
+@@ -65,10 +69,12 @@
+   /* If not enough bits in the bit buffer, get more */
+   if (bs->left < nbits) {
+     bs->word <<= bs->left;
+-    assert((bs->word & 0x0000ffffU) == 0);
+ 
+     /* Check that we don't go out of bounds */
+-    assert((intptr_t) bs->src >= (intptr_t) bs->orgsrc);
++    if ((intptr_t) bs->src < (intptr_t) bs->orgsrc) {
++      bs->err = 1;
++      return 0;
++    }
+ 
+     bs->word |= read_be_u16(bs->src);
+     bs->src--;
+@@ -108,7 +114,7 @@
+ }
+ 
+ 
+-static void decompressS404(uint8_t *src, uint8_t *orgdst,
++static int decompressS404(uint8_t *src, uint8_t *orgdst,
+ 			   int32_t dst_length, int32_t src_length)
+ {
+   uint16_t w;
+@@ -121,16 +127,23 @@
+   dst = orgdst + oLen;
+ 
+   eff = initGetb(&bs, src, src_length);
++  if (eff < 6 || eff > 16) {
++    fprintf(stderr, "S404 Error: invalid efficiency %d\n", (int) eff);
++    return -1;
++  }
+ 
+   /*printf("_bl: %02X, _bb: %04X, eff: %d\n",_bl,_bb, eff);*/
+ 
+   while (oLen > 0) {
++    if (bs.err)
++      return -1;
+     w = getb(&bs, 9);
+ 
+     /*printf("oLen: %d _bl: %02X, _bb: %04X, w: %04X\n",oLen,_bl,_bb,w);*/
+ 
+     if (w < 0x100) {
+-      assert((intptr_t) dst > (intptr_t) orgdst);
++      if (dst <= orgdst)
++        return -1;
+       *--dst = w;
+       /*printf("0+[8] -> %02X\n",w);*/
+       oLen--;
+@@ -144,7 +157,8 @@
+         w = getb(&bs, 8);
+ 
+         /*printf("1+001+1111+[4] -> [8] -> %02X\n",w);*/
+-	assert((intptr_t) dst > (intptr_t) orgdst);
++        if (dst <= orgdst)
++          return -1;
+         *--dst = w;
+       }
+     } else {
+@@ -255,13 +269,15 @@
+ 
+       while (n-- > 0) {
+         /* printf("Copying: %02X\n",dst[w]); */
++	if (dst <= orgdst || (int32_t) w + 1 >= (orgdst + dst_length) - (dst - 1))
++	  return -1;
+ 	dst--;
+-	assert((intptr_t) dst >= (intptr_t) orgdst);
+-	assert((intptr_t) (dst + w + 1) < (intptr_t) (orgdst + dst_length));
+ 	*dst = dst[w + 1];
+       }
+     }
+   }
++
++  return bs.err ? -1 : 0;
+ }
+ 
+ 
+@@ -275,13 +291,22 @@
+     goto error;
+   }
+ 
++  /* the last 16-bit word of the packed data is at src + 16 + pLen */
++  if (pLen < 6 || (size_t) pLen > s - 18) {
++    fprintf(stderr,"S404 Error: invalid packed length %d\n", pLen);
++    goto error;
++  }
++
+   if ((dst = malloc(oLen)) == NULL) {
+     fprintf(stderr,"S404 Error: malloc(%d) failed..\n", oLen);
+     goto error;
+   }
+ 
+   /* src + 16 skips S404 header */
+-  decompressS404(src + 16, dst, oLen, pLen);
++  if (decompressS404(src + 16, dst, oLen, pLen) < 0) {
++    fprintf(stderr,"S404 Error: corrupted data\n");
++    goto error;
++  }
+ 
+   if (fwrite(dst, oLen, 1, out) == 0) {
+       fprintf(stderr,"S404 Error: fwrite() failed..\n");
+--- a/unsqsh.c
++++ b/unsqsh.c
+@@ -27,46 +27,48 @@
+ typedef uint32_t ULONG;
+ 
+  
+-static int unpack(byte *src, byte *dst, int len);
++static int unpack(byte *src, byte *dst, int len, byte *end);
++
++/* End of the packed data, and error flag set when the bit readers would
++   go past it. */
++static byte *sqsh_in_end;
++static int sqsh_in_err;
+ 
+ 
+ static int decrunch_sqsh (uint8_t *src, size_t s, FILE *out)
+ {
+-  unsigned char *newsrc = NULL;
+   unsigned char *dst = NULL;
+-  int srclen;
+   int dstlen;
+ 
+-  if (memcmp(src, "XPKF", 4) != 0)
++  if (s < 36 + 8)
+     return -1;
+ 
+-  srclen = read_be_s32(&src[4]);
++  if (memcmp(src, "XPKF", 4) != 0)
++    return -1;
+ 
+   if (memcmp(&src[8], "SQSH", 4) != 0)
+     return -1;
+ 
+   dstlen = read_be_s32(&src[12]);
++  if (dstlen < 0)
++    return -1;
+ 
+-  newsrc = (unsigned char *) malloc(srclen + 3);
+-  dst = (unsigned char*) malloc(dstlen + 100);
++  /* unpack() may write a few bytes past the end of a chunk */
++  dst = (unsigned char*) malloc((size_t) dstlen + 100);
+ 
+-  if (newsrc == NULL || dst == NULL)
++  if (dst == NULL)
+     goto error;
+ 
+-  memcpy(newsrc, src + 16, srclen - 8);
+-
+-  if (unpack(src + 16, dst, dstlen) != dstlen)
++  if (unpack(src + 16, dst, dstlen, src + s) != dstlen)
+     goto error;
+ 
+   if (atomic_fwrite(out, dst, dstlen) == 0)
+     goto error;
+     
+-  free(newsrc);
+   free(dst);
+   return 0;
+ 
+  error:
+-  free(newsrc);
+   free(dst);
+   return -1;
+ }
+@@ -97,6 +99,10 @@
+   int r;
+   
+   p += bo / 8;
++  if (p + 2 >= sqsh_in_end) {
++    sqsh_in_err = 1;
++    return 0;
++  }
+   r = *(p++);
+   r <<= 8;
+   r |= *(p++);
+@@ -113,13 +119,19 @@
+ {
+   int r;
+   
++  if (bc <= 0)
++    return 0;
+   p += bo / 8;
++  if (p + 2 >= sqsh_in_end) {
++    sqsh_in_err = 1;
++    return 0;
++  }
+   r = *(p++);
+   r <<= 8;
+   r |= *(p++);
+   r <<= 8;
+   r |= *p;
+-  r <<= (bo % 8) + 8;
++  r = (int) ((unsigned int) r << ((bo % 8) + 8));
+   r >>= 32 - bc;
+ 
+   return r;
+@@ -143,7 +155,8 @@
+ ;   10	LABEL	bitstream...
+ */
+ 
+-static int unpack(byte *src, byte *dst, int len) {
++static int unpack(byte *src, byte *dst, int len, byte *end) {
++  byte *dst_start = dst;
+   int decrunched=0;
+   /*byte *osrc=src-16;*/
+   int type, hchk;
+@@ -158,8 +171,12 @@
+   
+    
+   c = src + 20;
++  sqsh_in_end = end;
++  sqsh_in_err = 0;
+   
+   while (len) {
++    if (end - c < 8)
++      return -1;
+     type = *c++; hchk = *c++;		/* type+hchk */
+ #if 0
+     u = (*c++); u |= (*c++)<<8;		/* checksum */
+@@ -168,6 +185,9 @@
+     cp = *c++; cp <<= 8; cp |= *c++;		/* packed */
+     cup1 = *c++; cup1 <<= 8; cup1 |= *c++;	/* unpacked */
+ 
++    if (cp <= 0 || cp + 3 > end - c)
++      return -1;
++
+     src = c+2;
+     bc1=c[cp+2];bc2=c[cp+1];bc3=c[cp];
+     c[cp+2]=0;c[cp+1]=0;c[cp]=0;
+@@ -179,6 +199,8 @@
+ 
+ 	if (type == 0 ) {
+ 	  /* RAW chunk */
++	  if (cp > len)
++	    return -1;
+ 	  memcpy(dst,c,cp);
+ 	  dst+=cp;
+ 	  c+=cp;
+@@ -190,6 +212,9 @@
+ 	if (type != 1)
+ 	  return decrunched;
+ 
++	if (cup1 > len)
++	  return -1;
++
+     len -= cup1;
+ 	decrunched+=cup1;
+     
+@@ -224,7 +249,9 @@
+   
+ l706:	d6 = 3;
+ l708:	d0 += 1;
+-l70a:	d6 = *(a3 + (8*a2) + d6 -17);
++l70a:	if ((8*a2) + d6 - 17 < 0 || (8*a2) + d6 - 17 >= (int) sizeof a3)
++	  return -1;
++	d6 = *(a3 + (8*a2) + d6 -17);
+ 	if (d6 != 8) goto l730;
+ l718:	if (d2 < 20) goto l722;
+ 	d5 = 1;
+@@ -251,6 +278,8 @@
+ l74c:	d6 = d2;
+ 	d6 >>= 3;
+ 	d2 -= d6;
++	if (sqsh_in_err)
++	  return -1;
+ 	if (dst < a6) goto l6c6;
+     /*
+     if (dst != a6) {
+@@ -319,6 +348,8 @@
+ 	if (d1 >= 0) goto l7e0;
+ 	d1 = 0;
+ l7e0:	d6 += 2;
++	if (dst - dst_start < 1 - a5 + d4)
++	  return -1;
+ 	a4 = -1 + dst + a5 - d4;
+ l7ex:	*dst++ = *a4++;
+ 	d6--;

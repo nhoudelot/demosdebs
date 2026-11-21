@@ -14,125 +14,154 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "AMIGADEPACKER" "1" "2026-06-08" "amigadepacker 0.04" "User Commands"
+.TH "AMIGADEPACKER" "1" "2026-11-21" "amigadepacker 0.04" "User Commands"
 .hy
 .SH NAME
 .PP
-amigadepacker - Tool for depacking compressed Amiga formats
+amigadepacker - unpack files compressed with Amiga packers
 .SH SYNOPSIS
 .PP
-\f[B]amigadepacker\f[R] [\f[B]-c\f[R]] [\f[B]-h\f[R]] [\f[B]-o\f[R]
-\f[I]outfile\f[R]] [\f[B]-p\f[R]] [\f[B]-v\f[R]] \f[I]FILE\f[R] \&...
+\f[B]amigadepacker\f[R] [\f[B]-p\f[R]] [\f[I]FILE\f[R]\&...]
+.PP
+\f[B]amigadepacker\f[R] \f[B]-c\f[R] [\f[B]-p\f[R]] [\f[I]FILE\f[R]]
+.PP
+\f[B]amigadepacker\f[R] \f[B]-o\f[R] \f[I]OUTFILE\f[R] [\f[B]-p\f[R]]
+[\f[I]FILE\f[R]]
+.PP
+\f[B]amigadepacker\f[R] \f[B]-h\f[R] | \f[B]-v\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]amigadepacker\f[R] depacks compressed Amiga formats.
-PowerPacker (PP20/PX20), XPK SQSH, MMCMP and StoneCracker 4.04 (S404)
-formats are supported.
-Amigadepacker will automatically determine the compressed format by
-content.
-Among other things, the tool is useful for playing packed Amiga music
-formats with \f[B]uade\f[R](1).
+\f[B]amigadepacker\f[R] unpacks files compressed with the following
+Amiga packers:
+.TP
+\f[B]PowerPacker\f[R] (PP20 and encrypted PX20)
+A popular packer of the Amiga era, widely used for music modules.
+.TP
+\f[B]XPK SQSH\f[R]
+The squash method of the XPK (eXternal PacKer) library.
+.TP
+\f[B]MMCMP\f[R]
+Music module compression, identified by the \[lq]ziRCONia\[rq]
+signature.
+.TP
+\f[B]StoneCracker 4.04\f[R] (S404)
+A packer from the Amiga demoscene.
 .PP
-If no files are given, the data is read from standard input and written
-to standard output.
+The format is detected from the content of the file, not from its name.
+Among other things, the tool is useful to play packed Amiga music
+modules with \f[B]uade123\f[R](1).
 .PP
-If files are given, amigadepacker tries to unpack them in place,
-overwriting the given files with unpacked data.
+If no \f[I]FILE\f[R] is given, the packed data is read from standard
+input and the unpacked data is written to standard output.
 .PP
-If a single file and \f[B]-c\f[R] is given, unpacked data is written to
-standard output.
+If one or more \f[I]FILE\f[R]s are given, each file is unpacked in
+place: the unpacked data is written to a temporary file in the same
+directory, which then replaces the packed file.
+The file keeps its permissions.
+Files that are not in a supported format are left untouched.
 .PP
-If a single file and \f[B]-o\f[R] \f[I]outfile\f[R] is given, unpacked
-data is written to \f[I]outfile\f[R].
+With \f[B]-c\f[R] or \f[B]-o\f[R], only one \f[I]FILE\f[R] can be given,
+and it is not modified.
 .PP
-The tool can also be used to decrypt PowerPacker encrypted files.
-Note that this operation may take a significant amount of time.
+\f[B]amigadepacker\f[R] can also decrypt encrypted PowerPacker files
+(PX20) by trying every possible key.
+This takes from a few seconds to about one hour.
 .SH OPTIONS
 .TP
-\f[B]-c\f[R]
-Unpack to standard output (when regular files have been given as
-parameters).
+\f[B]-c\f[R], \f[B]--stdout\f[R]
+Write the unpacked data to standard output instead of replacing
+\f[I]FILE\f[R].
+Cannot be used together with \f[B]-o\f[R].
 .TP
-\f[B]-h\f[R], \f[B]\[en]help\f[R]
-Display help and exit.
+\f[B]-h\f[R], \f[B]--help\f[R]
+Show a short help and exit.
 .TP
-\f[B]-o\f[R] \f[I]outfile\f[R], \f[B]\[en]output-file\f[R] \f[I]outfile\f[R]
-Write decrunched data into \f[I]outfile\f[R] instead of overwriting the
-source file.
+\f[B]-o\f[R] \f[I]OUTFILE\f[R], \f[B]--output-file\f[R]=\f[I]OUTFILE\f[R]
+Write the unpacked data to \f[I]OUTFILE\f[R] instead of replacing
+\f[I]FILE\f[R].
+\f[I]OUTFILE\f[R] is removed if unpacking fails.
 .TP
-\f[B]-p\f[R], \f[B]\[en]pretend\f[R]
-Pretend to unpack, but do not write any output.
-Prints names of packed files to standard error.
-Pretend mode always returns success if arguments are valid.
-This is useful for searching packed files.
+\f[B]-p\f[R], \f[B]--pretend\f[R]
+Do not unpack anything.
+Print the name and the format of every packed file on standard error.
+Useful to search for packed files.
 .TP
-\f[B]-v\f[R], \f[B]\[en]version\f[R]
-Display version information and exit.
+\f[B]-v\f[R], \f[B]--version\f[R]
+Show the version and exit.
+.PP
+The name and the format of each packed file are always printed on
+standard error.
+.SH EXIT STATUS
+.TP
+\f[B]0\f[R]
+All files were unpacked, or \f[B]-p\f[R], \f[B]-h\f[R] or \f[B]-v\f[R]
+was given with valid arguments.
+.TP
+\f[B]1\f[R]
+At least one file was not in a supported format, was corrupted or could
+not be written, or the options were invalid.
 .SH EXAMPLES
 .PP
 Unpack a file in place:
 .IP
 .nf
 \f[C]
-amigadepacker foo
+amigadepacker mod.foo
 \f[R]
 .fi
 .PP
-Unpack a file from standard input to standard output:
+Unpack from standard input to standard output:
 .IP
 .nf
 \f[C]
-amigadepacker < foo > foo.depacked
+amigadepacker < mod.foo > mod.foo.unpacked
 \f[R]
 .fi
 .PP
-Find all packed files under /path without unpacking:
+Unpack to another file, keeping the packed one:
+.IP
+.nf
+\f[C]
+amigadepacker -o mod.foo.unpacked mod.foo
+\f[R]
+.fi
+.PP
+Find all packed files under a directory without unpacking them:
 .IP
 .nf
 \f[C]
 find /path/ -type f -print0 | xargs -0 amigadepacker --pretend --
 \f[R]
 .fi
-.SH SUPPORTED FORMATS
-.TP
-\f[B]PowerPacker (PP20/PX20)\f[R]
-A popular compression format from the Amiga era, widely used for music
-modules.
-.TP
-\f[B]XPK SQSH\f[R]
-A squash compression format from the XPK (eXternal PacKer) library.
-.TP
-\f[B]MMCMP\f[R]
-Music Module Compression, identified by the \[lq]ziRCONia\[rq]
-signature.
-.TP
-\f[B]StoneCracker 4.04 (S404)\f[R]
-A compression format from the Amiga demoscene.
-.SH GIT REPOSITORY
+.SH BUGS
 .PP
-The latest version of amigadepacker can be obtained with:
-.IP
-.nf
-\f[C]
-git clone https://gitlab.com/heikkiorsila/amigadepacker.git 
-\f[R]
-.fi
-.SH AUTHORS
+Corrupted files are detected only when the format allows it: a damaged
+file may unpack without error into wrong data.
 .PP
-\f[B]amigadepacker\f[R] was written by Heikki Orsila
-<heikki.orsila\[at]iki.fi>.
-.IP \[bu] 2
-XPK SQSH decompressor by Bert Jahn <jah\[at]fh-zwickau.de>
-.IP \[bu] 2
-PowerPacker depacker and decrypter by Stuart Caie <kyzer\[at]4u.net>
-.IP \[bu] 2
-MMCMP depacker by Olivier Lapicque <olivierl\[at]jps.net>
-.IP \[bu] 2
-StoneCracker (S404) depacker by Jouni \[lq]Spiv\[rq] Korhonen
-.PP
-The amigadepacker web site is at:
-<https://gitlab.com/heikkiorsila/amigadepacker>
+Report bugs in the program to
+<https://gitlab.com/heikkiorsila/amigadepacker/-/issues>.
 .SH SEE ALSO
 .PP
-\f[B]lha\f[R](1), \f[B]ppcrack\f[R](1), \f[B]unadf\f[R](1),
-\f[B]unlzx\f[R](1), \f[B]xdms\f[R](1), \f[B]xPK\f[R](1)
+\f[B]uade123\f[R](1), \f[B]lha\f[R](1), \f[B]unadf\f[R](1),
+\f[B]unlzx\f[R](1), \f[B]xdms\f[R](1)
+.SH COPYRIGHT
+.PP
+\f[B]amigadepacker\f[R] is Copyright (C) 2005-2008 Heikki Orsila, and is
+distributed under the terms of the GNU General Public License, version 2
+or later.
+.IP \[bu] 2
+XPK SQSH decruncher by Bert Jahn, with changes by Claudio Matsuoka and
+Sipos Attila (GPL).
+.IP \[bu] 2
+MMCMP decruncher by Olivier Lapicque, with changes by Claudio Matsuoka
+(GPL version 2 or later).
+.IP \[bu] 2
+PowerPacker decruncher and decrypter by Stuart Caie (public domain).
+.IP \[bu] 2
+StoneCracker S404 decruncher by Jouni \[lq]Mr.Spiv\[rq] Korhonen (public
+domain).
+.PP
+This manual page was written for the Debian project.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Heikki Orsila
+<heikki.orsila@iki.fi>.

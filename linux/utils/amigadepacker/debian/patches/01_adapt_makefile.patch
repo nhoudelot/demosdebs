@@ -1,10 +1,12 @@
-Description: updating makefile
- updated makefile to make it more compatible with packaging
-Author: Nicolas HOUDELOT (nicolas@demosdebs.org)
-Applied-Upstream: no
-Last-Update: 2020-04-18
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Description: adapt the build system for Debian packaging
+ Rewrite Makefile.in so that it honours CC, CPPFLAGS, CFLAGS and LDFLAGS
+ from dpkg-buildflags (hardening, fortify, cross-compilation), installs
+ with DESTDIR and leaves the man page to debian/manpages.
+ Add a bash shebang to tests/check.sh and remove its temporary file.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
 --- a/tests/check.sh
 +++ b/tests/check.sh
 @@ -1,3 +1,5 @@
@@ -22,7 +24,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  exit $res
 --- a/Makefile.in
 +++ b/Makefile.in
-@@ -1,11 +1,29 @@
+@@ -1,48 +1,58 @@
 -CC = {CC}
 -CFLAGS = -Wall -O2 -g
 -LDFLAGS =
@@ -31,7 +33,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +#variables de compilation
 +SHELL := /bin/sh
 +CC    ?= gcc
-+CFLAGS += -Wall -ffast-math -std=gnu90 -pipe
++CFLAGS += -Wall -std=gnu90 -pipe
 +LDFLAGS +=
 +MODULES := main.o decrunch.o ppdepack.o mmcmp.o s404_dec.o unsqsh.o compat.o
 +RELDIR := amigadepacker-0.04
@@ -55,13 +57,35 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +all: $(TARGET)
 +
 +$(TARGET):	$(MODULES)
-+	$(CC) -o $@ $(MODULES) $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $(MODULES) $(LDFLAGS)
  
  main.o:	main.c decrunch.h version.h
- 	$(CC) $(CFLAGS) -c $<
-@@ -28,21 +46,13 @@
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ compat.o:	compat.c compat.h config.h
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ decrunch.o:	decrunch.c decrunch.h ppdepack.h compat.h config.h
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ ppdepack.o:	ppdepack.c ppdepack.h decrunch.h
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ mmcmp.o:	mmcmp.c mmcmp.h decrunch.h
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ s404_dec.o:	s404_dec.c s404_dec.h decrunch.h compat.h
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
  unsqsh.o:	unsqsh.c unsqsh.h decrunch.h compat.h
- 	$(CC) $(CFLAGS) -c $<
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
  
 -install:	amigadepacker
 -	mkdir -p {PREFIX}/bin
@@ -86,14 +110,3 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  clean:	
 -	rm -f *.o
 +	-@$(RM_F) *.o $(TARGET)
---- a/configure
-+++ b/configure
-@@ -27,7 +27,7 @@
- fi
- 
- if test -z "$CC" ; then
--    CC=gcc
-+    CC:=gcc
- fi
- 
- echo "#define VERSION \"$version\"" > version.h

@@ -6,17 +6,18 @@ Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://gitlab.com/heikkiorsila/amigadepacker
-Vcs-Git: https://gitlab.com/heikkiorsila/amigadepacker.git
 Rules-Requires-Root: no
 
 Package: amigadepacker
 Architecture: any
+Multi-Arch: foreign
 Depends:
  ${shlibs:Depends},
  ${misc:Depends}
-Description: Uncompressor for various AmigaOS formats
- amigadepacker depacks compressed Amiga formats. PowerPacker,
- XPK SQSH, MMCMP and StoneCracker 4.04 (S404) formats are supported.
- Amigadepacker will automatically determine the compressed
- format by content.  Among other things, the tool is
- useful for playing packed Amiga music formats with uade.
+Description: unpacker for files compressed with Amiga packers
+ amigadepacker unpacks files compressed with Amiga packers: PowerPacker
+ (including encrypted files), XPK SQSH, MMCMP and StoneCracker 4.04 (S404).
+ The format is detected from the content of the file.
+ .
+ Among other things, the tool is useful to play packed Amiga music
+ modules with uade.

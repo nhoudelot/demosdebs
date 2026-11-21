@@ -14,130 +14,161 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "AMIGADEPACKER" "1" "2026-06-08" "amigadepacker 0.04" "Commandes utilisateur"
+.TH "AMIGADEPACKER" "1" "2026-11-21" "amigadepacker 0.04" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-amigadepacker - Outil de décompression de formats Amiga compressés
+amigadepacker - décompresser des fichiers compactés avec des compacteurs
+Amiga
 .SH SYNOPSIS
 .PP
-\f[B]amigadepacker\f[R] [\f[B]-c\f[R]] [\f[B]-h\f[R]] [\f[B]-o\f[R]
-\f[I]fichier_sortie\f[R]] [\f[B]-p\f[R]] [\f[B]-v\f[R]]
-\f[I]FICHIER\f[R] \&...
+\f[B]amigadepacker\f[R] [\f[B]-p\f[R]] [\f[I]FICHIER\f[R]\&...]
+.PP
+\f[B]amigadepacker\f[R] \f[B]-c\f[R] [\f[B]-p\f[R]] [\f[I]FICHIER\f[R]]
+.PP
+\f[B]amigadepacker\f[R] \f[B]-o\f[R] \f[I]FICHIER_SORTIE\f[R]
+[\f[B]-p\f[R]] [\f[I]FICHIER\f[R]]
+.PP
+\f[B]amigadepacker\f[R] \f[B]-h\f[R] | \f[B]-v\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]amigadepacker\f[R] décompresse des formats Amiga compressés.
-Les formats PowerPacker (PP20/PX20), XPK SQSH, MMCMP et StoneCracker
-4.04 (S404) sont pris en charge.
-Amigadepacker détermine automatiquement le format compressé par analyse
-du contenu.
-L\[cq]outil est notamment utile pour jouer des formats musicaux Amiga
-compressés avec \f[B]uade\f[R](1).
+\f[B]amigadepacker\f[R] décompresse les fichiers compactés avec les
+compacteurs Amiga suivants :
+.TP
+\f[B]PowerPacker\f[R] (PP20 et PX20 chiffré)
+Compacteur très répandu à l\[cq]époque de l\[cq]Amiga, très utilisé pour
+les modules musicaux.
+.TP
+\f[B]XPK SQSH\f[R]
+Méthode « squash » de la bibliothèque XPK (eXternal PacKer).
+.TP
+\f[B]MMCMP\f[R]
+Compression de modules musicaux, reconnue par la signature « ziRCONia ».
+.TP
+\f[B]StoneCracker 4.04\f[R] (S404)
+Compacteur issu de la scène démo Amiga.
 .PP
-Si aucun fichier n\[cq]est fourni, les données sont lues depuis
-l\[cq]entrée standard et écrites sur la sortie standard.
+Le format est reconnu d\[cq]après le contenu du fichier, et non
+d\[cq]après son nom.
+L\[cq]outil sert notamment à jouer des modules musicaux Amiga compactés
+avec \f[B]uade123\f[R](1).
 .PP
-Si des fichiers sont fournis, amigadepacker tente de les décompresser
-sur place, en écrasant les fichiers avec les données décompressées.
+Si aucun \f[I]FICHIER\f[R] n\[cq]est donné, les données compactées sont
+lues sur l\[cq]entrée standard et les données décompressées sont écrites
+sur la sortie standard.
 .PP
-Si un seul fichier et l\[cq]option \f[B]-c\f[R] sont fournis, les
-données décompressées sont écrites sur la sortie standard.
+Si un ou plusieurs \f[I]FICHIER\f[R]s sont donnés, chacun est
+décompressé sur place : les données décompressées sont écrites dans un
+fichier temporaire du même dossier, qui remplace ensuite le fichier
+compacté.
+Le fichier garde ses permissions.
+Les fichiers dans un format non pris en charge ne sont pas modifiés.
 .PP
-Si un seul fichier et l\[cq]option \f[B]-o\f[R] \f[I]fichier_sortie\f[R]
-sont fournis, les données décompressées sont écrites dans
-\f[I]fichier_sortie\f[R].
+Avec \f[B]-c\f[R] ou \f[B]-o\f[R], un seul \f[I]FICHIER\f[R] peut être
+donné, et il n\[cq]est pas modifié.
 .PP
-L\[cq]outil peut également être utilisé pour déchiffrer des fichiers
-chiffrés avec PowerPacker.
-Cette opération peut prendre un temps conséquent.
+\f[B]amigadepacker\f[R] peut aussi déchiffrer les fichiers PowerPacker
+chiffrés (PX20) en essayant toutes les clés possibles.
+Cela prend de quelques secondes à environ une heure.
 .SH OPTIONS
 .TP
-\f[B]-c\f[R]
-Décompresse vers la sortie standard (lorsque des fichiers réguliers sont
-passés en paramètres).
+\f[B]-c\f[R], \f[B]--stdout\f[R]
+Écrit les données décompressées sur la sortie standard au lieu de
+remplacer \f[I]FICHIER\f[R].
+Incompatible avec \f[B]-o\f[R].
 .TP
-\f[B]-h\f[R], \f[B]\[en]help\f[R]
-Affiche l\[cq]aide et quitte.
+\f[B]-h\f[R], \f[B]--help\f[R]
+Affiche une aide courte et quitte.
 .TP
-\f[B]-o\f[R] \f[I]fichier_sortie\f[R], \f[B]\[en]output-file\f[R] \f[I]fichier_sortie\f[R]
-Écrit les données décompressées dans \f[I]fichier_sortie\f[R] au lieu
-d\[cq]écraser le fichier source.
+\f[B]-o\f[R] \f[I]FICHIER_SORTIE\f[R], \f[B]--output-file\f[R]=\f[I]FICHIER_SORTIE\f[R]
+Écrit les données décompressées dans \f[I]FICHIER_SORTIE\f[R] au lieu de
+remplacer \f[I]FICHIER\f[R].
+\f[I]FICHIER_SORTIE\f[R] est supprimé si la décompression échoue.
 .TP
-\f[B]-p\f[R], \f[B]\[en]pretend\f[R]
-Simule la décompression sans écrire aucune donnée.
-Affiche les noms des fichiers compressés sur l\[cq]erreur standard.
-Le mode simulation retourne toujours succès si les arguments sont
-valides.
-Utile pour rechercher des fichiers compressés.
+\f[B]-p\f[R], \f[B]--pretend\f[R]
+Ne décompresse rien.
+Affiche sur la sortie d\[cq]erreur le nom et le format de chaque fichier
+compacté.
+Sert à rechercher des fichiers compactés.
 .TP
-\f[B]-v\f[R], \f[B]\[en]version\f[R]
-Affiche les informations de version et quitte.
+\f[B]-v\f[R], \f[B]--version\f[R]
+Affiche la version et quitte.
+.PP
+Le nom et le format de chaque fichier compacté sont toujours affichés
+sur la sortie d\[cq]erreur.
+.SH CODE DE RETOUR
+.TP
+\f[B]0\f[R]
+Tous les fichiers ont été décompressés, ou \f[B]-p\f[R], \f[B]-h\f[R] ou
+\f[B]-v\f[R] a été donné avec des arguments valides.
+.TP
+\f[B]1\f[R]
+Au moins un fichier n\[cq]était pas dans un format pris en charge, était
+corrompu ou n\[cq]a pas pu être écrit, ou les options étaient invalides.
 .SH EXEMPLES
 .PP
 Décompresser un fichier sur place :
 .IP
 .nf
 \f[C]
-amigadepacker foo
+amigadepacker mod.foo
 \f[R]
 .fi
 .PP
-Décompresser un fichier depuis l\[cq]entrée standard vers la sortie
-standard :
+Décompresser depuis l\[cq]entrée standard vers la sortie standard :
 .IP
 .nf
 \f[C]
-amigadepacker < foo > foo.depacked
+amigadepacker < mod.foo > mod.foo.unpacked
 \f[R]
 .fi
 .PP
-Trouver tous les fichiers compressés dans /path sans les décompresser :
+Décompresser dans un autre fichier en gardant le fichier compacté :
+.IP
+.nf
+\f[C]
+amigadepacker -o mod.foo.unpacked mod.foo
+\f[R]
+.fi
+.PP
+Trouver tous les fichiers compactés d\[cq]un dossier sans les
+décompresser :
 .IP
 .nf
 \f[C]
 find /path/ -type f -print0 | xargs -0 amigadepacker --pretend --
 \f[R]
 .fi
-.SH FORMATS SUPPORTÉS
-.TP
-\f[B]PowerPacker (PP20/PX20)\f[R]
-Format de compression populaire de l\[cq]ère Amiga, très utilisé pour
-les modules musicaux.
-.TP
-\f[B]XPK SQSH\f[R]
-Format de compression squash de la bibliothèque XPK (eXternal PacKer).
-.TP
-\f[B]MMCMP\f[R]
-Music Module Compression, identifié par la signature « ziRCONia ».
-.TP
-\f[B]StoneCracker 4.04 (S404)\f[R]
-Format de compression issu de la scène démo Amiga.
-.SH DÉPÔT GIT
+.SH BOGUES
 .PP
-La dernière version d\[cq]amigadepacker peut être obtenue avec :
-.IP
-.nf
-\f[C]
-git clone https://gitlab.com/heikkiorsila/amigadepacker.git 
-\f[R]
-.fi
-.SH AUTEURS
+Un fichier corrompu n\[cq]est détecté que si le format le permet : un
+fichier endommagé peut se décompresser sans erreur en données fausses.
 .PP
-\f[B]amigadepacker\f[R] a été écrit par Heikki Orsila
-<heikki.orsila\[at]iki.fi>.
-.IP \[bu] 2
-Décompresseur XPK SQSH par Bert Jahn <jah\[at]fh-zwickau.de>
-.IP \[bu] 2
-Dépaqueteur et déchiffreur PowerPacker par Stuart Caie
-<kyzer\[at]4u.net>
-.IP \[bu] 2
-Dépaqueteur MMCMP par Olivier Lapicque <olivierl\[at]jps.net>
-.IP \[bu] 2
-Dépaqueteur StoneCracker (S404) par Jouni « Spiv » Korhonen
-.PP
-Le site web d\[cq]amigadepacker est disponible à :
-<https://gitlab.com/heikkiorsila/amigadepacker>
+Signalez les bogues du programme sur
+<https://gitlab.com/heikkiorsila/amigadepacker/-/issues>.
 .SH VOIR AUSSI
 .PP
-\f[B]lha\f[R](1), \f[B]ppcrack\f[R](1), \f[B]unadf\f[R](1),
-\f[B]unlzx\f[R](1), \f[B]xdms\f[R](1), \f[B]xPK\f[R](1)
+\f[B]uade123\f[R](1), \f[B]lha\f[R](1), \f[B]unadf\f[R](1),
+\f[B]unlzx\f[R](1), \f[B]xdms\f[R](1)
+.SH COPYRIGHT
+.PP
+\f[B]amigadepacker\f[R] is Copyright (C) 2005-2008 Heikki Orsila, and is
+distributed under the terms of the GNU General Public License, version 2
+or later.
+.IP \[bu] 2
+Décompresseur XPK SQSH de Bert Jahn, modifié par Claudio Matsuoka et
+Sipos Attila (GPL).
+.IP \[bu] 2
+Décompresseur MMCMP d\[cq]Olivier Lapicque, modifié par Claudio Matsuoka
+(GPL version 2 ou ultérieure).
+.IP \[bu] 2
+Décompresseur et déchiffreur PowerPacker de Stuart Caie (domaine
+public).
+.IP \[bu] 2
+Décompresseur StoneCracker S404 de Jouni « Mr.Spiv » Korhonen (domaine
+public).
+.PP
+Cette page de manuel a été écrite pour le projet Debian.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Heikki Orsila
+<heikki.orsila@iki.fi>.
