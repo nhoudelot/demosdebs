@@ -1,0 +1,20 @@
+Description: Line-buffer stdout so that the log file is written immediately
+ When aaruremote runs as a systemd service, stdout is appended to
+ /var/log/aaruremote.log and is therefore fully buffered by the C library:
+ messages only appeared by 4 KiB blocks. Switch stdout to line buffering.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/main.c
++++ b/main.c
+@@ -33,6 +33,9 @@
+     AaruPacketHello* pkt_server_hello;
+     int              ret;
+ 
++    /* Flush each line immediately, also when stdout is a log file (systemd) */
++    setvbuf(stdout, NULL, _IOLBF, BUFSIZ);
++
+     Initialize();
+ 
+     printf("Aaru Remote Server %s\n", AARUREMOTE_VERSION);

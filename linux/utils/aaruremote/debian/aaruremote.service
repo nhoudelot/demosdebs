@@ -1,25 +1,29 @@
 [Unit]
-Description=Aaru Remove server deamon on port 6666
+Description=Aaru Remote server daemon (TCP port 6666)
+Documentation=man:aaruremote(1)
+Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=simple
-User=aaruremote
 ExecStart=/usr/bin/aaruremote
-
-# On laisse systemd gérer l'arrêt (SIGTERM par défaut)
 KillMode=process
 Restart=on-failure
 
-# Sécurité et Accès
+DynamicUser=yes
 User=aaruremote
-Group=operator
-# Permet d'accéder aux disques sans être root
 SupplementaryGroups=disk cdrom
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
 
 StandardOutput=append:/var/log/aaruremote.log
 StandardError=append:/var/log/aaruremote.log
 
 [Install]
 WantedBy=multi-user.target
-

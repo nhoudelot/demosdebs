@@ -1,0 +1,48 @@
+aaruremote for Debian
+=====================
+
+Service
+-------
+
+The package installs the systemd unit aaruremote.service, which is enabled
+and started at installation. The server listens on all IPv4 interfaces, TCP
+port 6666.
+
+The Aaru remote protocol has NO authentication and gives raw access to the
+storage devices of the machine. Only run the service on a trusted network,
+or restrict port 6666 with a firewall. To stop and disable it:
+
+    systemctl disable --now aaruremote
+
+Unprivileged user
+-----------------
+
+The service runs with DynamicUser=yes: systemd allocates a temporary
+"aaruremote" user when the service starts, with the supplementary groups
+"disk" and "cdrom" to access the devices. Some commands (for example a few
+vendor SCSI commands) may still need root; in that case run aaruremote
+manually as root.
+
+Versions up to 1.0+git20261027-0ddebs1 created a static "aaruremote" system
+user in postinst. systemd would reuse a static user of the same name instead
+of the dynamic one, so the upgrade stops the service, removes this user and
+its group, gives /var/log/aaruremote.log to root:adm, removes
+/var/lib/aaruremote if it is empty, and starts the service again.
+
+Logs
+----
+
+The output of the service is appended to /var/log/aaruremote.log, rotated
+weekly by logrotate.
+
+Build options
+-------------
+
+The upstream option AARUREMOTE_BASELINE_ISA is disabled: it forced
+-march=armv6 on armhf and -march=i386 on i386, whereas the Debian toolchain
+already targets the baseline of each architecture. The version string is the
+upstream version of the package, because the tarball has no git metadata.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 13:00:00 +0100

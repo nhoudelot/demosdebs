@@ -1,0 +1,14 @@
+#!/bin/sh
+# postrm script for aaruremote
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -f /var/log/aaruremote.log /var/log/aaruremote.log.*
+fi
+
+#DEBHELPER#
+
+exit 0

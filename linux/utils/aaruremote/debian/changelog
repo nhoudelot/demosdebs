@@ -1,3 +1,29 @@
+aaruremote (1.0+git20261027-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/aaruremote.service : run with DynamicUser=yes and
+    supplementary groups disk and cdrom instead of a static user, add
+    sandboxing options, fix the description
+  * debian/postinst : remove the static aaruremote user and group on
+    upgrade, give the log file to root:adm
+  * debian/postrm : remove the log files on purge
+  * debian/aaruremote.logrotate : rotate /var/log/aaruremote.log weekly
+  * debian/control : rewrite the description, drop adduser, Architecture
+    linux-any
+  * debian/rules : enable all hardening flags, disable
+    AARUREMOTE_BASELINE_ISA (forced -march=armv6/i386), set the version
+    string from the package version
+  * debian/patches : fix the DEP-3 header of 01_adapt-cmakelists.patch,
+    add 02_line-buffered-stdout.patch so that the log file is written
+    immediately
+  * debian/aaruremote.1.md : update, add the French manual page
+    aaruremote.fr.1.md
+  * debian/README.Debian : added (service, security, DynamicUser
+    transition)
+  * debian/copyright : fill Upstream-Contact
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 12:50:13 +0100
+
 aaruremote (1.0+git20261027-0ddebs1) unstable; urgency=medium
 
   * New upstream release.
