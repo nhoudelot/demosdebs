@@ -1,3 +1,37 @@
+yellowroseoftexas-by-fit (1.0+2-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New orig tarball: portable C version of the intro published by the
+    authors in 2004, instead of the i386 assembler version for SDL 1.2
+    (libsdl1.2-compat is not available on Ubuntu 26.04)
+  * debian/patches : removed the patches of the assembler version, and the
+    unused 03_migrate_to_SDL2.patch (not in series)
+  * debian/patches/01_adapt_makefile.patch : pkg-config, dpkg-buildflags
+    (full hardening), install target
+  * debian/patches/02_fix_syna.patch : clear the echo buffers of the
+    synthesizer, check fread()
+  * debian/patches/03_port_to_sdl2.patch : port to SDL2, enable V-Sync,
+    desktop fullscreen keeping the 4:3 ratio, -w option, F toggles
+    fullscreen, quit with Escape, Q or the window close button
+  * debian/patches/04_fixed_animation_speed.patch : same animation speed
+    with V-Sync at 60 Hz as at the original 75 frames per second
+  * debian/control : Architecture any, Build-Depends on libsdl2-dev,
+    libgl-dev and pkgconf, removed the libsdl1.2-compat dependency,
+    rewrote the description
+  * debian/rules, debian/install : removed the launcher, the intro is
+    installed as /usr/bin/yellowroseoftexas-by-fit
+  * debian/resources/*.png : real icon (the file was empty)
+  * debian/resources/*.desktop : run the program directly, added Keywords
+    and a French comment
+  * debian/*.lintian-overrides : removed desktop-entry-lacks-keywords-entry,
+    added the pandoc groff-message override
+  * debian/*.6 : rewrote the manual page (no launcher, options, keys)
+  * debian/copyright : C version source, full GPL-2+ license text
+  * debian/README.source : documented the orig tarball and the patches
+  * debian/docs : README.txt
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 03:10:00 +0100
+
 yellowroseoftexas-by-fit (1.0+1-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

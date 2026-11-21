@@ -1,0 +1,188 @@
+Description: port to SDL2, enable V-Sync, fullscreen toggle and better quit
+ Port main.c from SDL 1.2 to SDL2 (SDL 1.2 and sdl12-compat are gone from
+ recent distributions). The audio device is opened without allowed
+ changes: the synthesizer writes signed 16-bit stereo samples and the
+ analysis reads BLKSIZE frames, SDL converts to the device format.
+ .
+ Enable V-Sync after the creation of the OpenGL context, and sleep for
+ 1 ms when osa() skips a frame instead of spinning on the CPU.
+ .
+ The intro starts on the desktop in fullscreen (-w or --window for a
+ 1024x768 window), the picture keeps its 4:3 ratio. F toggles fullscreen,
+ Escape, Q and the window close button quit (any key or mouse click used
+ to quit). quit is declared as a char, as in osa.c.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/main.c
++++ b/main.c
+@@ -1,10 +1,15 @@
+ 
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include <SDL/SDL.h>
++#include <SDL2/SDL.h>
++#include <SDL2/SDL_opengl.h>
+ #include "syna.h"
+ 
+-int quit=0;
++#define WIDTH 1024
++#define HEIGHT 768
++
++char quit=0;
+ extern char biisi[];
+ extern void analyysi(void *);
+ extern int osa(int);
+@@ -15,21 +20,57 @@
+     analyysi(stream);
+ }
+ 
++/* Keep the 4:3 picture of the intro, with bars of the background colour */
++static void set_viewport(SDL_Window *window)
++{
++    int w,h,vw,vh;
++
++    SDL_GL_GetDrawableSize(window,&w,&h);
++    if(w*3>h*4)
++    {
++        vh=h;
++        vw=h*4/3;
++    }
++    else
++    {
++        vw=w;
++        vh=w*3/4;
++    }
++    glViewport((w-vw)/2,(h-vh)/2,vw,vh);
++}
++
++static void toggle_fullscreen(SDL_Window *window)
++{
++    int full=SDL_GetWindowFlags(window)&SDL_WINDOW_FULLSCREEN;
++
++    SDL_SetWindowFullscreen(window,full?0:SDL_WINDOW_FULLSCREEN_DESKTOP);
++    SDL_ShowCursor(full?SDL_ENABLE:SDL_DISABLE);
++    set_viewport(window);
++}
++
+ int main(int argc,char *argv[])
+ {
+-    int orig,flags=SDL_OPENGL|SDL_FULLSCREEN;
++    int orig;
++    Uint32 flags=SDL_WINDOW_OPENGL|SDL_WINDOW_FULLSCREEN_DESKTOP;
+     SDL_Event e;
+     SDL_AudioSpec w;
++    SDL_AudioDeviceID device;
++    SDL_Window *window;
++    SDL_GLContext context;
+ 
+-    if(argc>1)
+-        if(!strcmp(argv[1],"-w"))
+-            flags-=SDL_FULLSCREEN;
++    if(argc>1 && (!strcmp(argv[1],"-w") || !strcmp(argv[1],"--window")))
++        flags&=~SDL_WINDOW_FULLSCREEN_DESKTOP;
+ 
+-    if(argv[0][strlen(argv[0])-1]=='w')
+-            flags-=SDL_FULLSCREEN;
++    if(argv[0] && strlen(argv[0])>0 && argv[0][strlen(argv[0])-1]=='w')
++        flags&=~SDL_WINDOW_FULLSCREEN_DESKTOP;
+ 
+-    SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_TIMER);
++    if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_TIMER)<0)
++    {
++        fprintf(stderr,"SDL_Init: %s\n",SDL_GetError());
++        return(EXIT_FAILURE);
++    }
+ 
++    SDL_zero(w);
+     w.freq=44100;
+     w.format=AUDIO_S16SYS;
+     w.channels=2;
+@@ -40,32 +81,75 @@
+ #endif
+     w.callback=pakki;
+     w.userdata=NULL;
+-    SDL_OpenAudio(&w,NULL);
++    /* No allowed changes: SDL converts to what the device wants, the
++       synthesizer and the analysis always get BLKSIZE stereo S16 frames */
++    device=SDL_OpenAudioDevice(NULL,0,&w,NULL,0);
++    if(device==0)
++        fprintf(stderr,"SDL_OpenAudioDevice: %s\n",SDL_GetError());
+     syna_init(44100);
+     if(syna_get(biisi)<0)
+         return(EXIT_FAILURE);
+ 
+-    SDL_SetVideoMode(1024,768,32,flags);
++    window=SDL_CreateWindow("Yellow Rose of Texas by Fit & Bandwagon",
++                            SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,
++                            WIDTH,HEIGHT,flags);
++    if(window==NULL)
++    {
++        fprintf(stderr,"SDL_CreateWindow: %s\n",SDL_GetError());
++        SDL_Quit();
++        return(EXIT_FAILURE);
++    }
++    context=SDL_GL_CreateContext(window);
++    if(context==NULL)
++    {
++        fprintf(stderr,"SDL_GL_CreateContext: %s\n",SDL_GetError());
++        SDL_DestroyWindow(window);
++        SDL_Quit();
++        return(EXIT_FAILURE);
++    }
++    SDL_GL_SetSwapInterval(1);
++    set_viewport(window);
++    if(flags&SDL_WINDOW_FULLSCREEN)
++        SDL_ShowCursor(SDL_DISABLE);
+ 
+-    SDL_WM_SetCaption("Yellow Rose of Texas",0);
+-    SDL_ShowCursor(0);
+-    SDL_PauseAudio(0);
++    if(device)
++        SDL_PauseAudioDevice(device,0);
+ 
+     orig=SDL_GetTicks();
+     while(!quit)
+     {
+         if(osa(SDL_GetTicks()-orig)==0)
+-            SDL_GL_SwapBuffers();
++            SDL_GL_SwapWindow(window);
++        else
++            SDL_Delay(1);
+ 
+         while(SDL_PollEvent(&e)>0)
+         {
+-            if(e.type==SDL_MOUSEBUTTONDOWN)
+-                quit=1;
+-            if(e.type==SDL_KEYDOWN)
++            if(e.type==SDL_QUIT)
+                 quit=1;
++            if(e.type==SDL_KEYDOWN && !e.key.repeat)
++            {
++                switch(e.key.keysym.sym)
++                {
++                    case SDLK_ESCAPE:
++                    case SDLK_q:
++                        quit=1;
++                        break;
++                    case SDLK_f:
++                        toggle_fullscreen(window);
++                        break;
++                }
++            }
++            if(e.type==SDL_WINDOWEVENT &&
++               e.window.event==SDL_WINDOWEVENT_SIZE_CHANGED)
++                set_viewport(window);
+         }
+     }
+ 
++    if(device)
++        SDL_CloseAudioDevice(device);
++    SDL_GL_DeleteContext(context);
++    SDL_DestroyWindow(window);
+     SDL_Quit();
+-    return(0);
++    return(EXIT_SUCCESS);
+ }

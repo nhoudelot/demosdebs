@@ -1,89 +1,51 @@
-Description: updating makefile
- updating makefile to make it more compatible with packaging
+Description: adapt the Makefile to Debian packaging
+ Use pkg-config for SDL2 and OpenGL, honour CC, CPPFLAGS, CFLAGS and
+ LDFLAGS from dpkg-buildflags (hardening), link the libraries after the
+ objects, add an install target and do not strip.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2020-04-26
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
 --- a/Makefile
 +++ b/Makefile
-@@ -1,38 +1,57 @@
+@@ -1,14 +1,30 @@
 -CC = gcc-3.3
--COPT = -O1 -ffast-math -fno-inline -fmove-all-movables \
--       -fno-loop-optimize -fexpensive-optimizations -fpeephole2 -fshort-double -S
--SOPT = -R .comment -R .note -R .note.ABI-tag -R .fini -R .gnu.version
+-COPT = -O2 -ffast-math -DBLKSIZE=1024 -Wall
 +SHELL = /bin/sh
-+CC    := gcc
-+CFLAGS += -Wall -pipe -fno-inline -fno-loop-optimize -fexpensive-optimizations -fpeephole2 -std=gnu90
-+LDFLAGS += -lc -ldl -lSDL -pthread -lm
-+#SOPT = -R .comment -R .note -R .note.ABI-tag -R .fini -R .gnu.version
- OBJ = syna_tiny.o tinymain.o osa.o minigl.o
-+NASM := nasm
- 
- # FULL = FULLSCREEN for fullscreen mode, something else for window
--FULL = FULLSCREEN
-+FULL = bla
++CC    ?= gcc
++PKG_CONFIG ?= pkg-config
++CFLAGS   += -Wall -pipe -ffast-math -DBLKSIZE=1024 $(shell $(PKG_CONFIG) --cflags sdl2 gl)
++LDLIBS   += $(shell $(PKG_CONFIG) --libs sdl2 gl) -lm
++TARGET := yellowroseoftexas-by-fit
 +RM_F := rm -f
- 
--intro: $(OBJ)
--	$(CC) -o intro -nostdlib $(OBJ) -lSDL -lpthread -lm
--	strip $(SOPT) intro
--
--final: intro
--	gzip --best -f intro
--	cat unpack.header intro.gz > yellow_rose
--	rm intro.gz
--	chmod a+rx yellow_rose
--	ls -l yellow_rose
-+prefix = /usr
-+exec_prefix = $(prefix)
-+bindir = $(exec_prefix)/bin
-+
 +INSTALL = install
-+INSTALL_PROGRAM = $(INSTALL) -p    -m  755
 +INSTALL_DIR     = $(INSTALL) -p -d -m  755
-+TARGET=yellowroseoftexas-by-fit
++INSTALL_PROGRAM = $(INSTALL) -p    -m  755
++prefix          = /usr
++exec_prefix     = $(prefix)
++bindir          = $(exec_prefix)/bin
 +
-+#parallel compilation if available
-+ifneq (,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
-+ NUMJOBS = $(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
-+ MAKEFLAGS += -j$(NUMJOBS)
-+endif
-+
-+export
-+
+ OBJ = syna.o main.o osa.o biisi.o
+ 
+-yellow_rose: $(OBJ)
+-	$(CC) -o $@ $(OBJ) `sdl-config --libs` -lGL -lm
+-	strip $@
+-
+-%.o: %.c
+-	$(CC) $(COPT) -c $<
+-       
 +all: $(TARGET)
 +
 +$(TARGET): $(OBJ)
-+	$(CC) -nostdlib $(CFLAGS) $(OBJ) -o $(TARGET) $(LDFLAGS)
- 
- syna_tiny.o: syna_tiny.asm
--	nasm -f elf syna_tiny.asm
-+	$(NASM) -f elf syna_tiny.asm
- 
- minigl.o: minigl.asm
--	nasm -f elf minigl.asm
-+	$(NASM) -f elf minigl.asm
- 
- tinymain.o: tinymain.asm
--	nasm -f elf -D$(FULL) tinymain.asm
-+	$(NASM) -f elf -D$(FULL) tinymain.asm
- 
- osa.o: osa.s
--	$(CC) -c $<
-+	$(CC) $(CFLAGS) -c $<
- 
- %.o: %.c
--	$(CC) $(COPT) -c $<
--       
-+	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(OBJ) $(LDLIBS)
++
++%.o: %.c syna.h
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
 +
  clean:
--	rm *.o intro yellow_rose *~
-+	-@$(RM_F) *.o intro $(TARGET) *~
-+
+-	rm *.o yellow_rose *~
++	-@$(RM_F) *.o $(TARGET) yellow_rose core *~
+ 
 +install: $(TARGET)
 +	$(INSTALL_DIR) $(DESTDIR)$(bindir)
-+	-@$(RM_F) $(DESTDIR)$(bindir)/$(TARGET)
 +	$(INSTALL_PROGRAM) $(TARGET) $(DESTDIR)$(bindir)
- 

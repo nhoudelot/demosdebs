@@ -4,18 +4,28 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- nasm,
- libsdl2-dev,
- libsdl1.2-compat-dev|libsdl1.2-dev
+ pkgconf,
+ libgl-dev,
+ libsdl2-dev
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=10562
 Rules-Requires-Root: no
 
 Package: yellowroseoftexas-by-fit
-Architecture: i386
+Architecture: any
 Depends:
- libsdl1.2-compat,
  ${shlibs:Depends},
  ${misc:Depends}
-Description: 4k intro ranked 1st at Assembly 2003
- combined 4k ranked 1st at Assembly 2003
+Description: Yellow Rose of Texas, 4k intro by Fit and Bandwagon (2003)
+ Yellow Rose of Texas is a 4k intro for Linux by the Finnish demogroups Fit
+ and Bandwagon, released at Assembly 2003 where it ranked 1st in the
+ combined 4k intro competition.
+ .
+ A spinning flower of twelve metallic petals that morph and ripple with the
+ music, over the waveform of the sound, driven by a small software
+ synthesizer, using SDL and OpenGL.
+ .
+ This package is built from the portable C version of the intro, published
+ by the authors in 2004.
+ .
+ Credits: Marq (code, soft synth) and neckfreak (code, visuals, music).

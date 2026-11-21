@@ -1,0 +1,27 @@
+yellowroseoftexas-by-fit for Debian
+-----------------------------------
+
+Up to 1.0+1, the package was built from the original Assembly 2003 release:
+a Linux-only 4k intro written in 32-bit x86 assembler for SDL 1.2, which
+limited the package to i386 and depended on sdl12-compat, no longer
+available on recent distributions.
+
+Since 1.0+2, the orig tarball contains the "pure C version for portability
+purposes" published by the authors in February 2004, unmodified:
+https://ftp.kameli.net/pub/fit/yellow_rose/yellow_rose.c-src.tar.gz
+(main.c, osa.c, syna.c, syna.h, biisi.c, Makefile and README.txt, without
+the yellow_rose_c_source/ top directory). It builds on any architecture.
+
+Patches (debian/patches):
+ 01  Makefile using pkg-config and the dpkg-buildflags (CPPFLAGS, CFLAGS,
+     LDFLAGS), with an install target and without strip
+ 02  clear the echo buffers of the synthesizer, check fread()
+ 03  port from SDL 1.2 to SDL2: V-Sync, audio format converted by SDL,
+     desktop fullscreen keeping the 4:3 ratio, -w/--window, F toggles
+     fullscreen, Escape, Q or the window close button quit
+ 04  smooth the parameters and turn the flower once per 1/75 s, so the
+     animation keeps its speed with V-Sync on a 60 Hz display
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 03:10:00 +0100

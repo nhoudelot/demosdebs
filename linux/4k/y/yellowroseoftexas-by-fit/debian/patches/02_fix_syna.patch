@@ -1,0 +1,87 @@
+Description: fix the synthesizer initialisation
+ The echo buffers were allocated with malloc() and never cleared, so the
+ echo of the first notes could play uninitialised memory: allocate them
+ with calloc(). Also check the return value of fread(), free the copy made
+ by cleanshit() and add parentheses around assignments used as truth
+ values.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/syna.c
++++ b/syna.c
+@@ -118,7 +118,12 @@
+     length=ftell(f);
+     fseek(f,0,SEEK_SET);
+     module=malloc(length+1);
+-    fread(module,1,length,f);
++    if(fread(module,1,length,f)!=(size_t)length)
++    {
++        fclose(f);
++        free(module);
++        return(-1);
++    }
+     module[length]=0; /* String ends in zero */
+     fclose(f);
+ 
+@@ -151,7 +156,7 @@
+         if(rows[i][0]=='#')
+             continue;
+ 
+-        if(key=strtok(rows[i],":"))
++        if((key=strtok(rows[i],":")))
+         {
+             if(!strcmp(key,"bpm"))
+             {
+@@ -163,7 +168,7 @@
+             {
+                 /* Get instrument number and wave form */
+                 tmp=atoi(&key[1]);
+-                echo[tmp]=malloc(ekolen*sizeof(float));
++                echo[tmp]=calloc(ekolen,sizeof(float));
+                 tnp=strtok(NULL,",");
+                 if(!strcmp(tnp,"kantti"))
+                     wave=0;
+@@ -183,13 +188,13 @@
+                 instr[tmp]=malloc(len[tmp]*sizeof(float));
+ 
+                 mod=atoi(strtok(NULL,","));
+-                if(tnp=strtok(NULL,","))
++                if((tnp=strtok(NULL,",")))
+                     sweep=atoi(tnp);
+                 else
+                     sweep=0;
+-                if(tnp=strtok(NULL,","))
++                if((tnp=strtok(NULL,",")))
+                     pan[tmp]=(float)atoi(tnp)/100.0;
+-                if(tnp=strtok(NULL,","))
++                if((tnp=strtok(NULL,",")))
+                     pola[tmp]=(float)atoi(tnp)/100.0;
+ 
+                 adsr(a,d,s,r,mod,sweep,tmp,wave);
+@@ -282,7 +287,7 @@
+                 }
+                 if(ti[i]!=END)
+                 {
+-                    if(note=ptn[trak[i][ti[i]]][pi[i]])
++                    if((note=ptn[trak[i][ti[i]]][pi[i]]))
+                     {
+                         switch(note)
+                         {
+@@ -382,11 +387,14 @@
+ #ifndef TINY
+ void cleanshit(char *s)
+ {
+-    char    *d=strdup(s);
++    char    *copy=strdup(s),*d;
+ 
+-    for(;*d;d++)
++    if(copy==NULL)
++        return;
++    for(d=copy;*d;d++)
+         if(*d!='\r' && *d!=' ')
+             *s++=*d;
+     *s=0;
++    free(copy);
+ }
+ #endif

@@ -1,0 +1,64 @@
+Description: keep the animation speed with V-Sync
+ osa() draws at most RATE (75) frames per second, and smooths the
+ parameters and turns the flower by one step per drawn frame. With V-Sync
+ on a 60 Hz display the animation ran 20% slower than intended. Do one
+ step per elapsed 1/RATE s instead. Also cast sizeof() to int in two
+ comparisons.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
+--- a/osa.c
++++ b/osa.c
+@@ -128,7 +128,7 @@
+     static float rf[17*NBTW*3];
+ 
+     c=0;
+-    for (i=0; i<sizeof(kukka)/sizeof(Vect)-3; i++) {
++    for (i=0; i<(int)(sizeof(kukka)/sizeof(Vect))-3; i++) {
+ 	for (j=0; j<NBTW; j++) {
+ 	    splineTCP((float)j/NBTW, &kukka[i], &r);
+ 	    splineTCP((float)j/NBTW, &kukka_morph[i], &r_morph);
+@@ -183,7 +183,7 @@
+     static int old_frame=1000;
+     static GLfloat light_ambient[]={0.2,0.2,0.2,0.0f};
+     static float rz=0.0;
+-    int i,j,n;
++    int i,j,n,step,steps;
+ 
+     timef=time;
+     beat=((float)(counter/44100.0)*(125.0/60.0)-0.3)/4.0;
+@@ -196,9 +196,15 @@
+     new_frame=(int)((time/1000.0)*RATE);
+     if (new_frame==old_frame)
+ 	return(-1);
++    /* One parameter and rotation step per 1/RATE s, whatever the display
++       refresh rate (V-Sync) */
++    steps=new_frame-old_frame;
++    if (steps<1 || steps>RATE)
++	steps=1;
+     old_frame=new_frame;
+ 
+-    for (i=0; i< sizeof(param)/NOF_PARAMS-1 ; i++) {
++    for (step=0; step<steps; step++) {
++    for (i=0; i< (int)(sizeof(param)/NOF_PARAMS)-1 ; i++) {
+ 	if (beat<param[(i+1)*NOF_PARAMS]) {
+ 	    for (j=1; j<=NOF_PARAMS; j++)
+ 		paramf[j]=
+@@ -207,6 +213,8 @@
+ 	    break;
+ 	}
+     }
++    rz+=paramf[RZSPD]*1.50;
++    }
+     f=paramf[TAUSTA];
+     glClearColor(f,f,f,1.0);
+     glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+@@ -221,7 +229,6 @@
+     glTranslatef(0.0,0.0,(paramf[TRANSLATEZ]));
+ 
+     glRotatef(-(paramf[ROTX])*90.0/5.0,1.0,0.0,0.0);
+-    rz+=paramf[RZSPD]*1.50;
+     glRotatef(rz,0.0,0.0,1.0);
+ 
+     /* aaltoMuoto */
