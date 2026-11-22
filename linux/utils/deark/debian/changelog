@@ -1,3 +1,31 @@
+deark (1.7.3-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/copyright : deark is under the Expat license since 1.4.x, not
+    public domain; added the files of the foreign directory and their
+    licenses
+  * debian/patches : removed 01_adapt_makefile.patch, the upstream
+    Makefile is now driven from debian/rules (AR, ARFLAGS, CFLAGS with
+    CPPFLAGS for _FORTIFY_SOURCE)
+  * debian/rules : use optimize=+lto (with the gcc-ar of the host
+    architecture) instead of hand-written -flto and LTO plugin;
+    keep the upstream warning flags and -std=c99
+  * debian/install : install the binary directly, upstream 'make
+    install' strips it
+  * debian/deark.1.md, debian/deark.fr.1.md : complete English and
+    French manual pages written from readme.md, replacing the help2man
+    page (help2man build-dependency removed)
+  * debian/control : rewritten description (the format list was rendered
+    as a single paragraph)
+  * debian/watch : removed pgpmode=auto, upstream tags are not signed
+    (lintian debian-watch-file-pubkey-file-is-missing)
+  * debian/completion : added bash completion (modules from
+    'deark -modules -a', -opt values from formats.txt)
+  * debian/deark.1.md, debian/deark.fr.1.md : documented -license and
+    -modtime, missing from readme.md
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 01:38:32 +0100
+
 deark (1.7.3-0ddebs1) unstable; urgency=medium
 
   * New upstream release.

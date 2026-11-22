@@ -1,16 +1,19 @@
 #!/usr/bin/make -f
-# -*- makefile -*-
 
-ifneq "$(DEB_HOST_MULTIARCH)" "m68k-linux-gnu" 
-	export DEB_CFLAGS_MAINT_APPEND  = -flto
-	export DEB_LDFLAGS_MAINT_APPEND  = -flto
-endif
+include /usr/share/dpkg/architecture.mk
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+ifneq ($(DEB_HOST_ARCH),m68k)
+export DEB_BUILD_MAINT_OPTIONS += optimize=+lto
+endif
+export DEB_CFLAGS_MAINT_PREPEND = -std=c99 -Wall -Wextra -Wmissing-prototypes -Wformat-security -Wno-unused-parameter
+
+include /usr/share/dpkg/buildflags.mk
 
 %:
 	dh $@
 
-override_dh_installman:
-	$(MAKE) man DESTDIR=debian/deark
-	dh_installman
+override_dh_auto_build:
+	dh_auto_build -- CFLAGS="$(CPPFLAGS) $(CFLAGS)" AR=$(DEB_HOST_GNU_TYPE)-gcc-ar DEARK_ARFLAGS=rcs
+
+override_dh_auto_install:

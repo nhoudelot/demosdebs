@@ -1,0 +1,122 @@
+# bash completion for deark(1)
+#
+# Modules come from "deark -modules -a", module options (-opt) from
+# formats.txt, with a built-in list of the general options as fallback.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_comp_deark_opts_general='font:output=font font:output=image font:charsperrow=
+font:tounicode=0 font:tounicode=1 char:output=html char:output=image
+char:charwidth=8 char:charwidth=9 archive:subdirs=0 archive:zipcmprlevel=
+pngcmprlevel= archive:timestamp= archive:repro keepdirentries=0
+keepdirentries=1 list:fileid=0 list:fileid=1 extrlist:append extractexif
+extractexif=0 extract8bim extractiptc extractiptc=0 extractplist execomp
+atari:palbits=9 atari:palbits=12 atari:palbits=15 macrsrc=raw macrsrc=as
+macrsrc=ad macrsrc=mbin macmeta riscos:appendtype deflatecodec=native'
+
+_comp_deark_formats_txt=/usr/share/doc/deark/formats.txt.gz
+
+_comp_deark_modules()
+{
+    "$1" -modules -a 2>/dev/null | awk '{print $1}'
+}
+
+_comp_deark_ext_options()
+{
+    printf '%s\n' $_comp_deark_opts_general
+    if [[ -r $_comp_deark_formats_txt ]]; then
+        zcat -- "$_comp_deark_formats_txt" 2>/dev/null |
+            sed -n 's/^ *-opt \([^ ]*\).*/\1/p' |
+            sed 's/<[^>]*>//g; s/\[.*\]//g'
+    fi
+}
+
+_deark()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $prev in
+        -m)
+            COMPREPLY=($(compgen -W "$(_comp_deark_modules "$1")" -- "$cur"))
+            return
+            ;;
+        -onlymods | -disablemods | -onlydetect | -nodetect)
+            local prefix=""
+            if [[ $cur == *,* ]]; then
+                prefix=${cur%,*},
+            fi
+            COMPREPLY=($(compgen -P "$prefix" \
+                -W "$(_comp_deark_modules "$1")" -- "${cur##*,}"))
+            [[ ${#COMPREPLY[@]} -gt 0 ]] && compopt -o nospace
+            return
+            ;;
+        -od)
+            _filedir -d
+            return
+            ;;
+        -file | -file2 | -o | -basefn | -t | -ta | -arcfn | -extrlist)
+            _filedir
+            return
+            ;;
+        -enc)
+            COMPREPLY=($(compgen -W 'ascii oem' -- "$cur"))
+            return
+            ;;
+        -inenc)
+            COMPREPLY=($(compgen -W 'ascii utf8 latin1 latin2 cp437 cp850
+                cp862 cp866 cp932 windows874 windows1250 windows1251
+                windows1252 windows1253 windows1254 macroman palm riscos
+                atarist' -- "$cur"))
+            return
+            ;;
+        -colormode)
+            COMPREPLY=($(compgen -W 'none auto ansi ansi24 winconsole' \
+                -- "$cur"))
+            return
+            ;;
+        -start)
+            COMPREPLY=($(compgen -W 'overlay' -- "$cur"))
+            return
+            ;;
+        -opt)
+            COMPREPLY=($(compgen -W "$(_comp_deark_ext_options | sort -u)" \
+                -- "$cur"))
+            if [[ ${#COMPREPLY[@]} -eq 1 && ${COMPREPLY[0]} == *= ]]; then
+                compopt -o nospace
+            fi
+            # readline only replaces the part after the last ':' or '='
+            local trim=${cur%"${cur##*[:=]}"}
+            if [[ -n $trim ]]; then
+                COMPREPLY=("${COMPREPLY[@]#"$trim"}")
+            fi
+            return
+            ;;
+        -size | -get | -firstfile | -maxfiles | -maxfilesize | -maxtotalsize | \
+            -maxdim | -dprefix | -intz | -tsopts | -modcodes)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-d -d2 -d3 -d4 -l -mp -noinfo -nowarn
+            -nobom -nodens -asciihtml -nonames -n -modtime -nomodtime -padpix
+            -q -version -h -help -modules -main -aux -a -extractall -zip -tar
+            -tostdout -msgstostderr -fromstdin -color -k -k2 -k3 -ka -ka2 -ka3
+            -license -id -nochcp -enc -opt -file -file2 -inenc -intz -start
+            -size -m -modcodes -o -od -t -ta -arcfn -get -firstfile -maxfiles
+            -maxfilesize -maxtotalsize -maxdim -dprefix -extrlist -onlymods
+            -disablemods -onlydetect -nodetect -colormode -tsopts' \
+            -- "$cur"))
+        return
+    fi
+
+    _filedir
+} &&
+    complete -F _deark deark
+
+# ex: filetype=sh

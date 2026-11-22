@@ -3,8 +3,7 @@ Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13),
- help2man
+ debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://entropymine.com/deark/
 Vcs-Git: https://github.com/jsummers/deark.git
@@ -16,41 +15,22 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends}
-Description: Command line utility that can convert old image files
- Portable command-line utility that can decode certain
- types of files, and either convert them to a more-modern
- or more-readable format, or extract embedded files from
- them.
+Description: extract data and images from old or obscure file formats
+ Deark is a portable command-line utility that can decode certain types of
+ files, and either convert them to a more modern or more readable format, or
+ extract embedded files from them.
  .
- Among the formats supported (in one way or another) are:
+ It recognizes several hundred formats, many of them from retro computing
+ platforms (Amiga, Atari, Commodore, Apple II and Macintosh, Acorn, Psion,
+ DOS, OS/2, early Windows...), including:
+  - bitmap images: ILBM, PCX, MacPaint, Degas, NEOchrome, GEM, TGA,
+    BMP, ICO/CUR, icns, Amiga icons, TIFF, JPEG 2000...;
+  - fonts: Windows FON/FNT, GEM, PSF...;
+  - archives and compressed files: ZIP (including old compression methods),
+    ARC, LHA/LZH, ZOO, StuffIt, ar, tar, CAB, RPM, BinHex, MacBinary...;
+  - disk images: Amiga ADF, Atari ST, Apple II, Commodore T64/D64...;
+  - executable compressors: PKLITE, LZEXE, EXEPACK, DIET...;
+  - character graphics: ANSI art, BIN, XBIN, ArtWorx...
  .
- Acorn Sprite
- Amiga icon / NewIcons / GlowIcons
- ANI (Windows animated cursor)
- ANSI Art
- BinHex (HQX)
- BLOAD/BSAVE
- Encapsulated PostScript
- EPOC MBM / Sketch / AIF
- EXE
- FON / FNT (Windows font)
- GEM Bit Image
- GRASP GL
- ICO / CUR (Windows icon/cursor)
- ILBM
- JPEG
- JPEG_2000
- MacPaint
- Mac icon (icns)
- Microsoft Paint
- Nokia Phone image formats (NGG, NLM, NOL, NPM, NSL)
- OS/2 Icon / Pointer / Bitmap array
- PCPaint PIC / CLP
- PCX
- Psion PIC
- Psion APP / IMG / OPA / OPO
- RPM
- T64
- TGA
- TI-83/89/92/etc. calculator pictures
- TIFF / Exif
+ Output images are written as PNG files, extracted files keep their original
+ contents, and the result can optionally be stored in a ZIP or tar archive.
