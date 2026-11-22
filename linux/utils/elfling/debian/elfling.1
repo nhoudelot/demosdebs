@@ -14,11 +14,11 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "elfling" "1" "2026-06-09" "elfling User Manuals" ""
+.TH "elfling" "1" "2026-11-22" "Version 1.0" "User Commands"
 .hy
 .SH NAME
 .PP
-elfling - a linking compressor for ELF files
+elfling - compressing linker for Linux 4k and 64k intros
 .SH SYNOPSIS
 .PP
 \f[B]elfling\f[R] [\f[B]-o\f[R]\f[I]output\f[R]]
@@ -27,130 +27,171 @@ elfling - a linking compressor for ELF files
 \f[I]file.o\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]elfling\f[R] is a context-modeling compressing linker that
-transforms an ELF relocatable object file (\f[I].o\f[R]) into a minimal
-self-decompressing ELF executable.
-It is inspired by \f[B]Crinkler\f[R], a compressing linker for the
-Windows demoscene, and targets the Linux demoscene where executable size
-is critical.
+\f[B]elfling\f[R] is a context-modeling compressing linker in the spirit
+of \f[B]Crinkler\f[R], the compressing linker of the Windows demoscene.
+It transforms a single relocatable ELF object file (\f[I].o\f[R]) into a
+minimal self-decompressing ELF executable, for intros where every byte
+counts.
 .PP
-\f[B]elfling\f[R] reads a single ELF object file (i386 or x86_64),
-resolves symbol relocations, builds an import jump table using a
-hash-based dynamic linker stub, compresses the resulting code and data
-with an adaptive arithmetic context model, and writes a
-self-decompressing ELF binary embedding the decompression stub.
+\f[B]elfling\f[R] reads an i386 or x86-64 object file, lays out its
+sections, applies the relocations, builds an import jump table whose
+entries are resolved by hash at run time, then compresses the result
+with an adaptive arithmetic coder.
+The context models used by the coder are chosen by a genetic search,
+whose progress is printed on standard output.
+The output file is made of a small uncompressed loader stub followed by
+the compressed code and data.
 .PP
-The following limitations apply in the current version:
+\f[B]elfling\f[R] runs on any architecture, but always generates i386 or
+x86-64 executables, depending on the architecture of the input object
+file.
+.SS Input object file
 .IP \[bu] 2
-Only a single input object file is supported.
+The entry point is the \f[B]_start\f[R] symbol.
+There is no C runtime: \f[B]_start\f[R] must never return and has to end
+the program itself, for example with the \f[B]exit\f[R] system call.
 .IP \[bu] 2
-Only SDL 1.2 and OpenGL library imports are resolved at run time; the
-\f[B]-l\f[R] option is parsed but ignored for library resolution.
+Only one object file is linked.
+Build the whole intro as a single compilation unit.
 .IP \[bu] 2
-Some ELF section types and relocation types may not be handled and may
-cause a crash.
+Position-independent code is not supported for i386 objects: compile
+them with \f[B]-fno-pic\f[R] (most distributions enable PIE by default).
 .IP \[bu] 2
-Running i386 output on a 64-bit system requires the matching 32-bit
-runtime libraries.
+The uncompressed linked image must not exceed 64 KiB.
+.SS Generated executable
+.PP
+The executable is loaded at address 0x08000000 and always requests
+\f[B]libGL.so.1\f[R] and \f[B]libSDL-1.2.so.0\f[R] (which also pulls in
+the C library); all imported functions are looked up in these libraries
+and their dependencies.
+Running it requires these libraries for the architecture of the
+executable, for example the \f[B]:i386\f[R] packages on an amd64 system.
+The output file is not made executable: use \f[B]chmod\f[R](1).
 .SH OPTIONS
+.PP
+Option values are attached to the option letter, without any space:
+\f[B]-o\f[R]\f[I]output\f[R], not \f[B]-o\f[R] \f[I]output\f[R].
+When an option is given several times, only the first value in
+alphabetical order is used.
+Unknown options are silently ignored.
 .TP
 \f[B]-o\f[R]\f[I]output\f[R]
 Write the compressed executable to \f[I]output\f[R].
 Default: \f[B]c.out\f[R].
 .TP
 \f[B]-c\f[R]\f[I]params\f[R]
-Set the compression context configuration.
-\f[I]params\f[R] is a hexadecimal string encoding the weight and size of
-each arithmetic context (up to 16 contexts).
-When omitted, default parameters are used automatically.
+Seed the genetic search with the context model configuration
+\f[I]params\f[R], a hexadecimal string: the number of contexts on two
+digits, then for each context its weight and its context mask, on two
+digits each.
+The loader stub uses 8 contexts, so \f[I]params\f[R] must start with
+\f[B]08\f[R] and be 34 digits long.
+The best configuration found is printed at the end of each run on the
+\f[B]Params:\f[R] line, and can be given back to \f[B]-c\f[R] to start
+the next run from it.
 Example: \f[B]-c0801010205070b0b0734273ac30403158d\f[R]
 .TP
 \f[B]-l\f[R]\f[I]library\f[R]
-Declare a shared library dependency (e.g., \f[B]-llibc.so.6\f[R],
-\f[B]-llibSDL-1.2.so.0\f[R], \f[B]-llibGL.so.1\f[R]).
-This option is parsed but currently ignored; SDL 1.2 and OpenGL are the
-only libraries resolved at run time.
+Shared library to link with (for example \f[B]-llibc.so.6\f[R]).
+This option is accepted for compatibility but currently ignored: the
+generated executable always loads \f[B]libGL.so.1\f[R] and
+\f[B]libSDL-1.2.so.0\f[R].
 .TP
 \f[B]-f\f[R]\f[I]flag\f[R]
-Enable a boolean flag.
-\f[I]flag\f[R] is appended directly to \f[B]-f\f[R] with no separator.
+Enable a flag.
 Recognized flags:
 .RS
 .TP
-\f[B]verbose\f[R]
-Print detailed information about sections, imports, and relocations
-during linking.
-Enabled with \f[B]-fverbose\f[R].
+\f[B]-fverbose\f[R]
+Print details about the loaded sections, the imports and the
+relocations.
+.TP
+\f[B]-fdump\f[R]
+Also write the uncompressed linked image to
+\f[I]output\f[R]\f[B].raw\f[R] (Debian addition: this image used to be
+written unconditionally to \f[B]test/tmp\f[R]).
 .RE
 .SH OUTPUT
 .PP
-\f[B]elfling\f[R] prints progress to standard output during linking:
+\f[B]elfling\f[R] prints its progress on standard output:
 .TP
 \f[B]Arch: i386\f[R] or \f[B]Arch: x86_64\f[R]
-Detected architecture of the input object file.
+Architecture of the input object file.
 .TP
-\f[B]Section\f[R] \f[I]name\f[R] **\[at]** \f[I]address\f[R]
-Virtual address assigned to each section in the output image.
+\f[B]Section\f[R] \f[I]name\f[R] **\[at]** \f[I]offset\f[R]
+Offset of each section in the linked image.
+.TP
+\f[B]I[\f[R]\f[I]iteration\f[R]\f[B],\f[R]\f[I]rank\f[R]\f[B]]:\f[R] \f[I]size\f[R] \f[I]weight\f[R]\f[B]*\f[R]\f[I]mask\f[R]\&...
+Best compressed sizes found by the genetic search.
+.TP
+\f[B]Params:\f[R] \f[I]params\f[R]
+Best context model configuration, to be reused with \f[B]-c\f[R].
 .TP
 \f[B]Wrote\f[R] \f[I]N\f[R] \f[B]bytes\f[R]
-Size of the final compressed executable in bytes.
+Size of the final executable.
+.SH EXIT STATUS
+.TP
+\f[B]0\f[R]
+The executable was written.
+.TP
+\f[B]1\f[R]
+No input file, unreadable or unsupported input, compression error or
+output file that could not be written.
 .SH EXAMPLES
 .PP
-Compress a 32-bit C program:
+Build and compress a 32-bit SDL/OpenGL intro:
 .IP
 .nf
 \f[C]
-gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o -m32
-elfling prog.o -oprog.out -llibc.so.6
-chmod 755 prog.out
+gcc -m32 -fno-pic -Os -fomit-frame-pointer -fno-exceptions \[rs]
+    -ffast-math -fsingle-precision-constant -c intro.c -o intro.o
+elfling intro.o -ointro
+chmod 755 intro
 \f[R]
 .fi
 .PP
-Compress a 64-bit program with explicit compression parameters:
+Build a 64-bit intro, starting the search from known parameters, and
+keep the uncompressed image in \f[B]intro.raw\f[R]:
 .IP
 .nf
 \f[C]
-gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o
-elfling prog.o -oprog.out -c0801010205070b0b0734273ac30403158d -llibc.so.6
-chmod 755 prog.out
-\f[R]
-.fi
-.PP
-Compress an SDL/OpenGL demo with verbose output:
-.IP
-.nf
-\f[C]
-gcc -Os -c demo.c -fomit-frame-pointer -fno-exceptions -ffast-math \[rs]
-    -fsingle-precision-constant -o demo.o -m32
-elfling demo.o -odemo.out -llibSDL-1.2.so.0 -llibGL.so.1 -fverbose
+gcc -Os -fomit-frame-pointer -fno-exceptions -c intro.c -o intro.o
+elfling intro.o -ointro -c080101020503070bc303c9361704030a2b -fdump
+chmod 755 intro
 \f[R]
 .fi
 .SH FILES
 .TP
-\f[B]test/tmp\f[R]
-Temporary file created during linking.
-Contains the uncompressed linked binary before compression.
-Overwritten on each run.
+\f[I]output\f[R]\f[B].raw\f[R]
+Uncompressed linked image, written only with \f[B]-fdump\f[R].
 .SH BUGS
 .IP \[bu] 2
-Only one input object file can be linked at a time.
+Only one input object file can be linked.
 .IP \[bu] 2
-Library flags (\f[B]-l\f[R]) are ignored; SDL 1.2 and OpenGL are always
-assumed.
+The \f[B]-l\f[R] options are ignored; SDL 1.2 and OpenGL are always
+loaded.
 .IP \[bu] 2
-Some ELF relocation types or unusual section layouts may cause a crash.
+Some relocation types or unusual section layouts are not supported and
+are reported as \f[B]Unknown type\f[R] or \f[B]Unknown section\f[R].
 .IP \[bu] 2
-32-bit output on a 64-bit system requires 32-bit compatibility
-libraries.
+An import that cannot be found in the loaded libraries makes the
+generated executable crash at start-up.
 .PP
-Report bugs at \f[B]https://github.com/google/elfling\f[R].
-.SH AUTHORS
-.PP
-Written by Minas and Calodox.
-Packaged for Debian by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Report upstream bugs at
+\f[B]https://github.com/google/elfling/issues\f[R].
 .SH SEE ALSO
 .PP
-\f[B]ld\f[R](1), \f[B]gcc\f[R](1), \f[B]nasm\f[R](1),
-\f[B]objdump\f[R](1), \f[B]readelf\f[R](1)
+\f[B]elfling-packer\f[R](1), \f[B]gcc\f[R](1), \f[B]ld\f[R](1),
+\f[B]nasm\f[R](1), \f[B]readelf\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org), Minas and Calodox.
+.PP
+elfling was written by Minas \[ha] Calodox.
+This manual page was written by Nicolas HOUDELOT <nicolas@demosdebs.org>
+with Claude Opus 5.5, for the Debian packaging.
+.SH COPYRIGHT
+.PP
+Copyright 2014 Google Inc.\ elfling is distributed under the Apache
+License, Version 2.0.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Minas \[ha]
+Calodox.

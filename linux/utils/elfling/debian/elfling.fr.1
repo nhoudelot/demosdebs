@@ -14,11 +14,11 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "elfling" "1" "2026-06-09" "Manuel de l\[cq]utilisateur elfling" ""
+.TH "elfling" "1" "2026-11-22" "Version 1.0" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-elfling - éditeur de liens compresseur pour fichiers ELF
+elfling - éditeur de liens compresseur pour les intros 4k et 64k Linux
 .SH SYNOPSIS
 .PP
 \f[B]elfling\f[R] [\f[B]-o\f[R]\f[I]sortie\f[R]]
@@ -29,136 +29,178 @@ elfling - éditeur de liens compresseur pour fichiers ELF
 .SH DESCRIPTION
 .PP
 \f[B]elfling\f[R] est un éditeur de liens compresseur à modélisation de
-contexte qui transforme un fichier objet ELF relocalisable
-(\f[I].o\f[R]) en un exécutable ELF minimal auto-décompresseur.
-Il s\[cq]inspire de \f[B]Crinkler\f[R], un éditeur de liens compresseur
-pour la scène demo Windows, et cible la scène demo Linux où la taille
-des exécutables est critique.
+contexte, dans l\[cq]esprit de \f[B]Crinkler\f[R], l\[cq]éditeur de
+liens compresseur de la scène démo Windows.
+Il transforme un unique fichier objet ELF relocalisable (\f[I].o\f[R])
+en un exécutable ELF minimal qui se décompresse lui-même, pour les
+intros où chaque octet compte.
 .PP
-\f[B]elfling\f[R] lit un unique fichier objet ELF (i386 ou x86_64),
-résout les relocalisations de symboles, construit une table de sauts
-pour les importations via un stub de liaison dynamique par hachage,
-compresse le code et les données résultants à l\[cq]aide d\[cq]un modèle
-de contexte arithmétique adaptatif, et produit un binaire ELF
-auto-décompresseur intégrant le stub de décompression.
+\f[B]elfling\f[R] lit un fichier objet i386 ou x86-64, place ses
+sections, applique les relocalisations, construit une table de sauts
+dont les entrées sont résolues par hachage à l\[cq]exécution, puis
+compresse le résultat avec un codeur arithmétique adaptatif.
+Les modèles de contexte du codeur sont choisis par une recherche
+génétique, dont la progression est affichée sur la sortie standard.
+Le fichier produit contient un petit chargeur non compressé, suivi du
+code et des données compressés.
 .PP
-Les limitations suivantes s\[cq]appliquent dans la version actuelle :
+\f[B]elfling\f[R] fonctionne sur toutes les architectures, mais produit
+toujours un exécutable i386 ou x86-64, selon l\[cq]architecture du
+fichier objet d\[cq]entrée.
+.SS Fichier objet d\[cq]entrée
 .IP \[bu] 2
-Un seul fichier objet d\[cq]entrée est supporté.
+Le point d\[cq]entrée est le symbole \f[B]_start\f[R].
+Il n\[cq]y a pas de runtime C : \f[B]_start\f[R] ne doit jamais rendre
+la main et doit terminer lui-même le programme, par exemple avec
+l\[cq]appel système \f[B]exit\f[R].
 .IP \[bu] 2
-Seules les importations des bibliothèques SDL 1.2 et OpenGL sont
-résolues à l\[cq]exécution ; l\[cq]option \f[B]-l\f[R] est analysée mais
-ignorée pour la résolution des bibliothèques.
+Un seul fichier objet est lié.
+Compilez toute l\[cq]intro en une seule unité de compilation.
 .IP \[bu] 2
-Certains types de sections ou de relocalisations ELF peuvent ne pas être
-gérés et provoquer un plantage.
+Le code indépendant de la position n\[cq]est pas géré pour les objets
+i386 : compilez-les avec \f[B]-fno-pic\f[R] (la plupart des
+distributions activent PIE par défaut).
 .IP \[bu] 2
-L\[cq]exécution d\[cq]une sortie i386 sur un système 64 bits nécessite
-les bibliothèques d\[cq]exécution 32 bits correspondantes.
+L\[cq]image liée non compressée ne doit pas dépasser 64 Kio.
+.SS Exécutable produit
+.PP
+L\[cq]exécutable est chargé à l\[cq]adresse 0x08000000 et demande
+toujours \f[B]libGL.so.1\f[R] et \f[B]libSDL-1.2.so.0\f[R] (qui charge
+aussi la bibliothèque C) ; toutes les fonctions importées sont cherchées
+dans ces bibliothèques et leurs dépendances.
+Pour le lancer, ces bibliothèques doivent être installées pour
+l\[cq]architecture de l\[cq]exécutable, par exemple les paquets
+\f[B]:i386\f[R] sur un système amd64.
+Le fichier produit n\[cq]est pas rendu exécutable : utilisez
+\f[B]chmod\f[R](1).
 .SH OPTIONS
+.PP
+La valeur d\[cq]une option est accolée à la lettre de l\[cq]option, sans
+espace : \f[B]-o\f[R]\f[I]sortie\f[R], et non \f[B]-o\f[R]
+\f[I]sortie\f[R].
+Si une option est donnée plusieurs fois, seule la première valeur dans
+l\[cq]ordre alphabétique est prise en compte.
+Les options inconnues sont ignorées sans message.
 .TP
 \f[B]-o\f[R]\f[I]sortie\f[R]
 Écrit l\[cq]exécutable compressé dans \f[I]sortie\f[R].
 Par défaut : \f[B]c.out\f[R].
 .TP
 \f[B]-c\f[R]\f[I]paramètres\f[R]
-Définit la configuration des contextes de compression.
-\f[I]paramètres\f[R] est une chaîne hexadécimale encodant le poids et la
-taille de chaque contexte arithmétique (jusqu\[cq]à 16 contextes).
-Lorsqu\[cq]elle est omise, des paramètres par défaut sont déterminés
-automatiquement.
+Initialise la recherche génétique avec la configuration de modèles de
+contexte \f[I]paramètres\f[R], une chaîne hexadécimale : le nombre de
+contextes sur deux chiffres, puis pour chaque contexte son poids et son
+masque de contexte, sur deux chiffres chacun.
+Le chargeur utilise 8 contextes : \f[I]paramètres\f[R] doit donc
+commencer par \f[B]08\f[R] et compter 34 chiffres.
+La meilleure configuration trouvée est affichée à la fin de chaque
+exécution sur la ligne \f[B]Params:\f[R], et peut être redonnée à
+\f[B]-c\f[R] pour repartir de celle-ci.
 Exemple : \f[B]-c0801010205070b0b0734273ac30403158d\f[R]
 .TP
 \f[B]-l\f[R]\f[I]bibliothèque\f[R]
-Déclare une dépendance vers une bibliothèque partagée (ex.
-: \f[B]-llibc.so.6\f[R], \f[B]-llibSDL-1.2.so.0\f[R],
-\f[B]-llibGL.so.1\f[R]).
-Cette option est analysée mais actuellement ignorée ; seules SDL 1.2 et
-OpenGL sont résolues à l\[cq]exécution.
+Bibliothèque partagée à lier (par exemple \f[B]-llibc.so.6\f[R]).
+Cette option est acceptée par compatibilité mais actuellement ignorée :
+l\[cq]exécutable produit charge toujours \f[B]libGL.so.1\f[R] et
+\f[B]libSDL-1.2.so.0\f[R].
 .TP
 \f[B]-f\f[R]\f[I]option\f[R]
-Active une option booléenne.
-\f[I]option\f[R] est accolée directement à \f[B]-f\f[R] sans séparateur.
+Active une option.
 Options reconnues :
 .RS
 .TP
-\f[B]verbose\f[R]
-Affiche des informations détaillées sur les sections, les importations
-et les relocalisations durant l\[cq]édition de liens.
-S\[cq]active avec \f[B]-fverbose\f[R].
+\f[B]-fverbose\f[R]
+Affiche le détail des sections chargées, des importations et des
+relocalisations.
+.TP
+\f[B]-fdump\f[R]
+Écrit aussi l\[cq]image liée non compressée dans
+\f[I]sortie\f[R]\f[B].raw\f[R] (ajout Debian : cette image était
+auparavant toujours écrite dans \f[B]test/tmp\f[R]).
 .RE
 .SH SORTIE
 .PP
-\f[B]elfling\f[R] affiche sur la sortie standard les informations de
-progression suivantes :
+\f[B]elfling\f[R] affiche sa progression sur la sortie standard :
 .TP
 \f[B]Arch: i386\f[R] ou \f[B]Arch: x86_64\f[R]
-Architecture détectée dans le fichier objet d\[cq]entrée.
+Architecture du fichier objet d\[cq]entrée.
 .TP
-\f[B]Section\f[R] \f[I]nom\f[R] **\[at]** \f[I]adresse\f[R]
-Adresse virtuelle assignée à chaque section dans l\[cq]image de sortie.
+\f[B]Section\f[R] \f[I]nom\f[R] **\[at]** \f[I]position\f[R]
+Position de chaque section dans l\[cq]image liée.
+.TP
+\f[B]I[\f[R]\f[I]itération\f[R]\f[B],\f[R]\f[I]rang\f[R]\f[B]]:\f[R] \f[I]taille\f[R] \f[I]poids\f[R]\f[B]*\f[R]\f[I]masque\f[R]\&...
+Meilleures tailles compressées trouvées par la recherche génétique.
+.TP
+\f[B]Params:\f[R] \f[I]paramètres\f[R]
+Meilleure configuration de modèles de contexte, à réutiliser avec
+\f[B]-c\f[R].
 .TP
 \f[B]Wrote\f[R] \f[I]N\f[R] \f[B]bytes\f[R]
-Taille finale de l\[cq]exécutable compressé en octets.
+Taille de l\[cq]exécutable final.
+.SH CODE DE RETOUR
+.TP
+\f[B]0\f[R]
+L\[cq]exécutable a été écrit.
+.TP
+\f[B]1\f[R]
+Pas de fichier d\[cq]entrée, entrée illisible ou non gérée, erreur de
+compression, ou fichier de sortie impossible à écrire.
 .SH EXEMPLES
 .PP
-Compresser un programme C 32 bits :
+Compiler et compresser une intro SDL/OpenGL 32 bits :
 .IP
 .nf
 \f[C]
-gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o -m32
-elfling prog.o -oprog.out -llibc.so.6
-chmod 755 prog.out
+gcc -m32 -fno-pic -Os -fomit-frame-pointer -fno-exceptions \[rs]
+    -ffast-math -fsingle-precision-constant -c intro.c -o intro.o
+elfling intro.o -ointro
+chmod 755 intro
 \f[R]
 .fi
 .PP
-Compresser un programme 64 bits avec des paramètres de compression
-explicites :
+Compiler une intro 64 bits, en partant de paramètres connus, et garder
+l\[cq]image non compressée dans \f[B]intro.raw\f[R] :
 .IP
 .nf
 \f[C]
-gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o
-elfling prog.o -oprog.out -c0801010205070b0b0734273ac30403158d -llibc.so.6
-chmod 755 prog.out
-\f[R]
-.fi
-.PP
-Compresser une demo SDL/OpenGL avec sortie verbeuse :
-.IP
-.nf
-\f[C]
-gcc -Os -c demo.c -fomit-frame-pointer -fno-exceptions -ffast-math \[rs]
-    -fsingle-precision-constant -o demo.o -m32
-elfling demo.o -odemo.out -llibSDL-1.2.so.0 -llibGL.so.1 -fverbose
+gcc -Os -fomit-frame-pointer -fno-exceptions -c intro.c -o intro.o
+elfling intro.o -ointro -c080101020503070bc303c9361704030a2b -fdump
+chmod 755 intro
 \f[R]
 .fi
 .SH FICHIERS
 .TP
-\f[B]test/tmp\f[R]
-Fichier temporaire créé durant l\[cq]édition de liens.
-Contient le binaire lié non compressé avant compression.
-Écrasé à chaque exécution.
+\f[I]sortie\f[R]\f[B].raw\f[R]
+Image liée non compressée, écrite seulement avec \f[B]-fdump\f[R].
 .SH BOGUES
 .IP \[bu] 2
-Un seul fichier objet d\[cq]entrée peut être lié à la fois.
+Un seul fichier objet peut être lié.
 .IP \[bu] 2
-Les options de bibliothèques (\f[B]-l\f[R]) sont ignorées ; SDL 1.2 et
-OpenGL sont toujours supposées disponibles.
+Les options \f[B]-l\f[R] sont ignorées ; SDL 1.2 et OpenGL sont toujours
+chargées.
 .IP \[bu] 2
-Certains types de relocalisations ELF ou agencements de sections
-inhabituels peuvent provoquer un plantage.
+Certains types de relocalisations ou agencements de sections inhabituels
+ne sont pas gérés et sont signalés par \f[B]Unknown type\f[R] ou
+\f[B]Unknown section\f[R].
 .IP \[bu] 2
-La sortie 32 bits sur un système 64 bits nécessite les bibliothèques de
-compatibilité 32 bits.
+Une importation introuvable dans les bibliothèques chargées fait planter
+l\[cq]exécutable produit dès son lancement.
 .PP
-Signalez les bogues sur \f[B]https://github.com/google/elfling\f[R].
-.SH AUTEURS
-.PP
-Écrit par Minas et Calodox.
-Paqueté pour Debian par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Signalez les bogues amont sur
+\f[B]https://github.com/google/elfling/issues\f[R].
 .SH VOIR AUSSI
 .PP
-\f[B]ld\f[R](1), \f[B]gcc\f[R](1), \f[B]nasm\f[R](1),
-\f[B]objdump\f[R](1), \f[B]readelf\f[R](1)
+\f[B]elfling-packer\f[R](1), \f[B]gcc\f[R](1), \f[B]ld\f[R](1),
+\f[B]nasm\f[R](1), \f[B]readelf\f[R](1)
+.SH AUTEURS
+.PP
+elfling a été écrit par Minas \[ha] Calodox.
+Cette page de manuel a été écrite par Nicolas HOUDELOT
+<nicolas@demosdebs.org> avec Claude Opus 5.5, pour le paquet Debian.
+.SH COPYRIGHT
+.PP
+Copyright 2014 Google Inc.\ elfling is distributed under the Apache
+License, Version 2.0.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org), Minas et Calodox.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Minas \[ha]
+Calodox.

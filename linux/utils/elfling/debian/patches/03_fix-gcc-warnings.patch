@@ -1,0 +1,184 @@
+Description: fix compiler warnings and a missing return value
+ Linker::Link() is declared bool but falls off its end: this is undefined
+ behaviour in C++, which recent GCC releases exploit at -O2 (the code after
+ the call may be treated as unreachable). Return true, remove unused
+ variables, fix signed/unsigned comparisons and value-initialise
+ CompressionParameters instead of memset() on a non-trivial type.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/elfling.cpp
++++ b/elfling.cpp
+@@ -257,14 +257,12 @@
+     Section<bits>* symtab = obj.GetSection(".symtab");
+     Sym* symbols = (Sym*)symtab->Data();
+     char* symbolNames = (char*)obj.GetSection(symtab->Hdr().sh_link)->Data();
+-    u32 startSection = 0;
+     u32 startOffset = 0;
+     {
+       u32 sc = symtab->Size() / sizeof(Sym);
+       for (u32 i = 0; i < sc; ++i) {
+         // The ELF32_ST_XXX macros are identical to ELF64_ST_XXX.
+         if (!strcmp(&symbolNames[symbols[i].st_name], "_start")) {
+-          startSection = symbols[i].st_shndx;
+           startOffset = symbols[i].st_value;
+         }
+       }
+@@ -287,7 +285,6 @@
+         Rel* tr = (Rel*)rel->Data();
+         for (u32 j = 0; j < rel->Size() / sizeof(Rel); ++j) {
+           u32 sym = ELF32_R_SYM(tr[j].r_info);
+-          u32 type = ELF32_R_TYPE(tr[j].r_info);
+           if (symbols[sym].st_shndx && symbols[sym].st_shndx < obj.SectionCount()) {
+             if (obj.GetSection(symbols[sym].st_shndx)->Name() != ".bss") {
+               sections[obj.GetSection(symbols[sym].st_shndx)->Name()] = 0;
+@@ -307,7 +304,6 @@
+         Rela* tr = (Rela*)rel->Data();
+         for (u32 j = 0; j < rel->Size() / sizeof(Rela); ++j) {
+           u32 sym = ELF64_R_SYM(tr[j].r_info);
+-          u32 type = ELF64_R_TYPE(tr[j].r_info);
+           if (symbols[sym].st_shndx && symbols[sym].st_shndx < obj.SectionCount()) {
+             if (obj.GetSection(symbols[sym].st_shndx)->Name() != ".bss") {
+               sections[obj.GetSection(symbols[sym].st_shndx)->Name()] = 0;
+@@ -370,12 +366,10 @@
+ 
+     // We now have a list of all referenced sections, locate them in the final
+     // binary.
+-    u32 textoff = 0;
+     for (auto& sec : sections) {
+       // Take all sections starting with ".text"
+       if (!strncmp(sec.first.c_str(), ".text", 5)) {
+         sec.second = finalsize;
+-        textoff = finalsize;
+         printf("Section %-15s @ 0x%8.8x\n", sec.first.c_str(), finalsize);
+         finalsize += obj.GetSection(sec.first.c_str())->Size();
+       }
+@@ -411,7 +405,6 @@
+         Rel* tr = (Rel*)rel->Data();
+         u32 trc = rel->Size() / sizeof(Rel);
+         Sym* st = (Sym*)obj.GetSection(rel->Hdr().sh_link)->Data();
+-        char* sn = (char*)obj.GetSection(obj.GetSection(rel->Hdr().sh_link)->Hdr().sh_link)->Data();
+         u32 secoff = sections[secName];
+         for (u32 j = 0; j < trc; ++j) {
+           u32 sym, type;
+@@ -471,7 +464,6 @@
+         Rela* tr = (Rela*)rel->Data();
+         u32 trc = rel->Size() / sizeof(Rela);
+         Sym* st = (Sym*)obj.GetSection(rel->Hdr().sh_link)->Data();
+-        char* sn = (char*)obj.GetSection(obj.GetSection(rel->Hdr().sh_link)->Hdr().sh_link)->Data();
+         u32 secoff = sections[secName];
+         for (u32 j = 0; j < trc; ++j) {
+           u32 sym, type;
+@@ -547,7 +539,7 @@
+     if (memcmp(finalout, bin + 8, finalsize)) {
+       printf("Decompression failed, first 10 different bytes\n");
+       int c = 0;
+-      for (int i = 0; i < finalsize; ++i) {
++      for (u32 i = 0; i < finalsize; ++i) {
+         if (finalout[i] != bin[i + 8]) {
+           printf("%6x: %2.2x != %2.2x\n", i, finalout[i], bin[i + 8]);
+           c++;
+@@ -582,6 +574,7 @@
+     fwrite(bin, sz, 1, fptr);
+     fclose(fptr);
+     printf("Wrote %d bytes\n", sz);
++    return true;
+   }
+ private:
+   inline const u8* Header();
+--- a/pack.cpp
++++ b/pack.cpp
+@@ -105,7 +105,6 @@
+   // likely to produce good results for seeding our initial set.
+   Context pats[128];
+   u32 pc = 0;
+-  int orgOutLen = *outLen;
+   for (u32 i = 3; i < 256; i += 2) {
+     u32 bc = 0;
+     for (u8 b = 0; b < 8; ++b) {
+@@ -126,7 +125,7 @@
+   }
+   qsort(pats, pc, sizeof(Context), (__compar_fn_t)CompareContext);
+   if (verbose_) {
+-    for (int i = 0; i < pc; ++i) {
++    for (u32 i = 0; i < pc; ++i) {
+       printf("Pattern %2d [%2.2x] = %d bytes @ %d\n", i, pats[i].ctx, pats[i].bs, pats[i].bw);
+     }  
+   }
+@@ -174,7 +173,6 @@
+       int m2 = rand() % keep;
+       while (m2 == m1) { m2 = rand() % keep; }
+       int cb = rand() % (CONTEXT_COUNT * 2);
+-      bool equals = true;
+       for (int k = 0; k < 2 * CONTEXT_COUNT; ++k) {
+         u8* trg1 = (k & 1) ? g[j].params.contexts : g[j].params.weights;
+         u8* trg2 = (k & 1) ? g[j + 1].params.contexts : g[j + 1].params.weights;
+@@ -202,9 +200,6 @@
+     }
+     for (int j = GENOME_SIZE / 2; j < GENOME_SIZE; ++j) {
+       memcpy(&g[j], &g[j % keep], sizeof(Genome));
+-      int limit = 1;
+-      if (j > 3 * GENOME_SIZE / 4)
+-        limit = 3;
+       for (int k = 0; k < 3; ++k) {
+         // Mutation.
+         int byte = rand() % (2 * CONTEXT_COUNT);
+@@ -237,7 +232,6 @@
+ 
+ bool Compressor::CompressSingle(CompressionParameters* comp, void* in, int inLen, void* out, int* outLen) {
+   u8* archive = (u8*)in;
+-  u8* output;
+   u8* counters[MAX_CONTEXT_COUNT];  // Counter base offsets
+   u8* cp[MAX_CONTEXT_COUNT];  // Current counters
+   u8 tbuf[8] = {1, 0, 0, 0, 0, 0, 0, 0};
+@@ -291,7 +285,7 @@
+           ++cp[m][y];
+         if (cp[m][1-y] > 2)
+           cp[m][1-y] = cp[m][1-y] / 2 + 1;
+-        u32 off = 0, cnt = 0;
++        u32 off = 0;
+         for (int i = 0; i < 8; ++i) {
+           if (comp->contexts[m] & (1 << i)) {
+             off = (off << 8) + tbuf[i];
+@@ -300,7 +294,7 @@
+         // Use a sort of hashtable here. Decompressor just uses c = 0.
+         u32 c = 24 * ((off & 0xffff) ^ (off >> 16));
+         while (Load32(&counters[m][c]) != 0 && Load32(&counters[m][c]) != off) c += 6;
+-        if (c > cmax) cmax = c;
++        if ((int)c > cmax) cmax = c;
+         Store32(&counters[m][c], off);
+         cp[m] = &counters[m][c + 4];
+       }
+--- a/packer.cpp
++++ b/packer.cpp
+@@ -47,8 +47,7 @@
+   u32 size = ftell(fptr);
+   fseek(fptr, 0, SEEK_SET);
+   int os = 0;
+-  CompressionParameters params;
+-  memset(&params, 0, sizeof(params));
++  CompressionParameters params = CompressionParameters();
+   if (unpack) {
+     fread(&os, 4, 1, fptr);
+     fread(&params.contextCount, 1, 1, fptr);
+--- a/unpack.cpp
++++ b/unpack.cpp
+@@ -44,7 +44,7 @@
+ 
+     u32 xmid = x1 + n0 * (u64)(x2 - x1) / (n0 + n1);
+ 
+-    char y;
++    int y;
+     cout[0] <<= 1;
+     if (Load32(archive) <= xmid) {
+       x2 = xmid;
+@@ -66,7 +66,7 @@
+         ++cp[m][y];
+       if (cp[m][1 - y] > 2)
+         cp[m][1 - y] = cp[m][1 - y] / 2 + 1;
+-      u32 off = 0, cnt = 0;
++      u32 off = 0;
+       for (int i = 0; i < 8; ++i) {
+         if (params->contexts[m] & (1 << i)) {
+           off = (off << 8) + cout[-i];

@@ -1,0 +1,257 @@
+Description: make elfling and packer fail cleanly instead of crashing
+ elfling:
+  - the uncompressed image was always written to test/tmp, relative to the
+    current directory, and the missing fopen() check crashed elfling when
+    ./test did not exist. It is now only written with -fdump, to <output>.raw;
+  - check the output fopen()/fwrite(), a missing .symtab, the 64 KiB image
+    limits and the result of the compressor (the compression buffer could
+    overflow by 8 bytes);
+  - do not write the executable when the decompression self-check fails;
+  - exit with status 1 on errors (it returned 0 when the input could not be
+    read), print errors and a usage line on stderr.
+ packer:
+  - print a usage line, validate the header of .pack files, check fread(),
+    build the output file name without a fixed 256-byte buffer and check the
+    compressor result.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/elfling.cpp
++++ b/elfling.cpp
+@@ -112,7 +112,7 @@
+     name_ = fn;
+     FILE* fptr = fopen(fn, "rb");
+     if (!fptr) {
+-      printf("Could not open %s\n", fn);
++      fprintf(stderr, "Could not open %s\n", fn);
+       return false;
+     }
+     fseek(fptr, 0, SEEK_END);
+@@ -121,7 +121,8 @@
+     data_ = new u8[size_];
+     u32 rl = fread(data_, 1, size_, fptr);
+     if (size_ != rl) {
+-      printf("Could not read %s\n", fn);
++      fprintf(stderr, "Could not read %s\n", fn);
++      fclose(fptr);
+       return false;
+     }
+     fclose(fptr);
+@@ -255,6 +256,10 @@
+ 
+     // Start off by finding the _start symbol.
+     Section<bits>* symtab = obj.GetSection(".symtab");
++    if (!symtab) {
++      fprintf(stderr, "No .symtab section in %s\n", o->Name());
++      return false;
++    }
+     Sym* symbols = (Sym*)symtab->Data();
+     char* symbolNames = (char*)obj.GetSection(symtab->Hdr().sh_link)->Data();
+     u32 startOffset = 0;
+@@ -382,6 +387,10 @@
+         finalsize += obj.GetSection(sec.first.c_str())->Size();
+       }
+     }
++    if (finalsize > 65536) {
++      fprintf(stderr, "Linked image is too large (%u bytes, 65536 max)\n", finalsize);
++      return false;
++    }
+     for (auto& sec : sections) {
+       // Copy section contents.
+       memcpy(&finalout[sec.second], obj.GetSection(sec.first.c_str())->Data(), obj.GetSection(sec.first.c_str())->Size());
+@@ -519,17 +528,30 @@
+       }
+     }
+     
+-    FILE* tmpout = fopen("test/tmp", "wb");
+-    fwrite(finalout, finalsize, 1, tmpout);
+-    fclose(tmpout);
++    // Debian: the uncompressed image used to be written unconditionally to
++    // test/tmp (crashing when ./test did not exist); it is now only written
++    // on request (-fdump) next to the output file.
++    if (HasFlag("dump")) {
++      std::string dumpName = std::string(FlagWithDefault('o', "c.out")) + ".raw";
++      FILE* tmpout = fopen(dumpName.c_str(), "wb");
++      if (!tmpout) {
++        fprintf(stderr, "Could not open %s\n", dumpName.c_str());
++        return false;
++      }
++      fwrite(finalout, finalsize, 1, tmpout);
++      fclose(tmpout);
++    }
+   
+     u8* bin = (u8*)malloc(65536);
+     u8* data = (u8*)malloc(65536);
+-    int ds = 65536;
++    int ds = 65536 - 8;
+     Compressor* c = new Compressor();
+     CompressionParameters params;
+     params.FromString(FlagWithDefault('c', ""));
+-    c->Compress(&params, finalout, finalsize, data + 8, &ds);
++    if (!c->Compress(&params, finalout, finalsize, data + 8, &ds)) {
++      fprintf(stderr, "Compression failed\n");
++      return false;
++    }
+     Invert(data + 8, ds);
+     memcpy(data, &Header()[sz - 8], 8);
+   
+@@ -546,6 +568,11 @@
+           if (c == 10) break;
+         }
+       }
++      return false;
++    }
++    if (sz + ds + 4 + 2 * params.contextCount > 65536) {
++      fprintf(stderr, "Compressed image is too large\n");
++      return false;
+     }
+     memcpy(bin, Header(), sz);
+     memcpy(&bin[sz], data + 8, ds);
+@@ -570,9 +597,16 @@
+       Store64(&bin[0xc8], sz);
+     }
+   
+-    FILE* fptr = fopen(FlagWithDefault('o', "c.out"), "wb");
+-    fwrite(bin, sz, 1, fptr);
+-    fclose(fptr);
++    const char* outName = FlagWithDefault('o', "c.out");
++    FILE* fptr = fopen(outName, "wb");
++    if (!fptr) {
++      fprintf(stderr, "Could not open %s\n", outName);
++      return false;
++    }
++    if (fwrite(bin, sz, 1, fptr) != 1 || fclose(fptr) != 0) {
++      fprintf(stderr, "Could not write %s\n", outName);
++      return false;
++    }
+     printf("Wrote %d bytes\n", sz);
+     return true;
+   }
+@@ -598,22 +632,31 @@
+   }
+   verbose = HasFlag("verbose");
+ 
+-  if (args['i'].size() == 0) { printf("No obj specified\n"); return 1; }
++  if (args['i'].size() == 0) {
++    fprintf(stderr, "No obj specified\n"
++            "Usage: %s [-o<output>] [-c<params>] [-l<library>]... [-f<flag>]... <file.o>\n",
++            argv[0]);
++    return 1;
++  }
+   const char* fn = args['i'].begin()->c_str();
+   MemFile o;
+   if (!o.Load(fn)) {
+-    return 0;
++    return 1;
++  }
++  if (o.Size() < sizeof(Elf32_Ehdr)) {
++    fprintf(stderr, "%s is too small to be an ELF object\n", fn);
++    return 1;
+   }
+   // e_machine, little-endian (EM_386 or EM_X86_64).
+   u16 arch = o.Data()[18] | (o.Data()[19] << 8);
+   if (arch == 3) {
+     printf("Arch: i386\n");
+     Linker<32> l;
+-    l.Link(&o);
++    return l.Link(&o) ? 0 : 1;
+   } else if (arch == 62) {    
+     printf("Arch: x86_64\n");
+     Linker<64> l;
+-    l.Link(&o);
++    return l.Link(&o) ? 0 : 1;
+   } else {
+     printf("Cannot handle architecture in %s (arch = %2.2x)\n", fn, arch);
+     return 1;
+--- a/packer.cpp
++++ b/packer.cpp
+@@ -20,6 +20,7 @@
+ #include <string.h>
+ #include <time.h>
+ 
++#include <string>
+ #include <vector>
+ 
+ #include "pack.h"
+@@ -39,7 +40,10 @@
+ }
+ 
+ int main(int argc, char*argv[]) {
+-  if (argc < 2) { return 1; }
++  if (argc < 2) {
++    fprintf(stderr, "Usage: %s <file> | <file.pack>\n", argv[0]);
++    return 1;
++  }
+   bool unpack = strstr(argv[1], ".pack") != nullptr;
+   FILE* fptr = fopen(argv[1], "rb");
+   if (!fptr) { printf("Could not open %s\n", argv[1]); return 1; }
+@@ -49,32 +53,41 @@
+   int os = 0;
+   CompressionParameters params = CompressionParameters();
+   if (unpack) {
+-    fread(&os, 4, 1, fptr);
+-    fread(&params.contextCount, 1, 1, fptr);
+-    fread(params.weights, params.contextCount, 1, fptr);
+-    fread(params.contexts, params.contextCount, 1, fptr);
++    u8 cc = 0;
++    if (fread(&os, 4, 1, fptr) != 1 || fread(&cc, 1, 1, fptr) != 1 ||
++        cc < 1 || cc > MAX_CONTEXT_COUNT || os < 0 || os > 65526 ||
++        fread(params.weights, cc, 1, fptr) != 1 ||
++        fread(params.contexts, cc, 1, fptr) != 1) {
++      fprintf(stderr, "%s is not a valid packed file\n", argv[1]);
++      fclose(fptr);
++      return 1;
++    }
++    params.contextCount = cc;
+     size -= ftell(fptr);
+   }
+   u8* data = (u8*)malloc(size + 10);
+   memset(data, 0, size + 10);
+   data += 10;  // Ugly, but we can ensure we have a few zero bytes at the beginning of the input.
+-  fread(data, 1, size, fptr);
++  if (fread(data, 1, size, fptr) != size) {
++    fprintf(stderr, "Could not read %s\n", argv[1]);
++    fclose(fptr);
++    return 1;
++  }
+   fclose(fptr);
+ 
+-  char ofn[256];
+-  strcpy(ofn, argv[1]);
++  std::string ofn = argv[1];
+   if (unpack) {
+-    *strrchr(ofn, '.') = 0;
+-    strcat(ofn, ".unpack");
++    ofn.erase(ofn.rfind(".pack"));
++    ofn += ".unpack";
+   } else {
+-    strcat(ofn, ".pack");
++    ofn += ".pack";
+   }
+   
+   u8* out = (u8*)malloc(65536);
+   memset(out, 0, 65536);
+   out += 10;  // Ugly, but we can ensure we have a few zero bytes at the beginning of the output.
+-  FILE* ofptr = fopen(ofn, "wb");
+-  if (!ofptr) { printf("Could not open %s\n", argv[1]); return 1; }
++  FILE* ofptr = fopen(ofn.c_str(), "wb");
++  if (!ofptr) { fprintf(stderr, "Could not open %s\n", ofn.c_str()); return 1; }
+ 
+   if (unpack) {
+     Compressor* comp = new Compressor();
+@@ -82,8 +95,12 @@
+     fwrite(out, os, 1, ofptr);
+   } else {
+     Compressor* comp = new Compressor();
+-    os = 65528;
+-    comp->Compress(&params, data, size, out, &os);
++    os = 65526;
++    if (!comp->Compress(&params, data, size, out, &os)) {
++      fprintf(stderr, "Compression failed (output larger than %d bytes)\n", 65526);
++      fclose(ofptr);
++      return 1;
++    }
+     Invert(out, os);
+ 
+     fwrite(&size, 4, 1, ofptr);

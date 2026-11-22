@@ -1,10 +1,10 @@
-% elfling(1) elfling User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org), Minas and Calodox
-% 2026-06-09
+% elfling(1) Version 1.0 | User Commands
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Minas ^ Calodox
+% 2026-11-22
 
 # NAME
 
-elfling - a linking compressor for ELF files
+elfling - compressing linker for Linux 4k and 64k intros
 
 # SYNOPSIS
 
@@ -12,103 +12,149 @@ elfling - a linking compressor for ELF files
 
 # DESCRIPTION
 
-**elfling** is a context-modeling compressing linker that transforms an ELF
-relocatable object file (*.o*) into a minimal self-decompressing ELF executable.
-It is inspired by **Crinkler**, a compressing linker for the Windows demoscene,
-and targets the Linux demoscene where executable size is critical.
+**elfling** is a context-modeling compressing linker in the spirit of
+**Crinkler**, the compressing linker of the Windows demoscene. It transforms a
+single relocatable ELF object file (*.o*) into a minimal self-decompressing ELF
+executable, for intros where every byte counts.
 
-**elfling** reads a single ELF object file (i386 or x86\_64), resolves symbol
-relocations, builds an import jump table using a hash-based dynamic linker stub,
-compresses the resulting code and data with an adaptive arithmetic context model,
-and writes a self-decompressing ELF binary embedding the decompression stub.
+**elfling** reads an i386 or x86-64 object file, lays out its sections, applies
+the relocations, builds an import jump table whose entries are resolved by
+hash at run time, then compresses the result with an adaptive arithmetic
+coder. The context models used by the coder are chosen by a genetic search,
+whose progress is printed on standard output. The output file is made of a
+small uncompressed loader stub followed by the compressed code and data.
 
-The following limitations apply in the current version:
+**elfling** runs on any architecture, but always generates i386 or x86-64
+executables, depending on the architecture of the input object file.
 
-- Only a single input object file is supported.
-- Only SDL 1.2 and OpenGL library imports are resolved at run time; the **-l**
-  option is parsed but ignored for library resolution.
-- Some ELF section types and relocation types may not be handled and may cause
-  a crash.
-- Running i386 output on a 64-bit system requires the matching 32-bit runtime
-  libraries.
+## Input object file
+
+- The entry point is the **\_start** symbol. There is no C runtime: **\_start**
+  must never return and has to end the program itself, for example with the
+  **exit** system call.
+- Only one object file is linked. Build the whole intro as a single
+  compilation unit.
+- Position-independent code is not supported for i386 objects: compile them
+  with **-fno-pic** (most distributions enable PIE by default).
+- The uncompressed linked image must not exceed 64 KiB.
+
+## Generated executable
+
+The executable is loaded at address 0x08000000 and always requests
+**libGL.so.1** and **libSDL-1.2.so.0** (which also pulls in the C library);
+all imported functions are looked up in these libraries and their
+dependencies. Running it requires these libraries for the architecture of
+the executable, for example the **:i386** packages on an amd64 system. The
+output file is not made executable: use **chmod**(1).
 
 # OPTIONS
+
+Option values are attached to the option letter, without any space:
+**-o***output*, not **-o** *output*. When an option is given several
+times, only the first value in alphabetical order is used. Unknown options
+are silently ignored.
 
 **-o***output*
 :   Write the compressed executable to *output*. Default: **c.out**.
 
 **-c***params*
-:   Set the compression context configuration. *params* is a hexadecimal string
-    encoding the weight and size of each arithmetic context (up to 16 contexts).
-    When omitted, default parameters are used automatically.
+:   Seed the genetic search with the context model configuration *params*,
+    a hexadecimal string: the number of contexts on two digits, then for
+    each context its weight and its context mask, on two digits each. The
+    loader stub uses 8 contexts, so *params* must start with **08** and be
+    34 digits long. The best configuration found is printed at the end of
+    each run on the **Params:** line, and can be given back to **-c** to
+    start the next run from it.
     Example: **-c0801010205070b0b0734273ac30403158d**
 
 **-l***library*
-:   Declare a shared library dependency (e.g., **-llibc.so.6**,
-    **-llibSDL-1.2.so.0**, **-llibGL.so.1**). This option is parsed but currently
-    ignored; SDL 1.2 and OpenGL are the only libraries resolved at run time.
+:   Shared library to link with (for example **-llibc.so.6**). This option is
+    accepted for compatibility but currently ignored: the generated
+    executable always loads **libGL.so.1** and **libSDL-1.2.so.0**.
 
 **-f***flag*
-:   Enable a boolean flag. *flag* is appended directly to **-f** with no
-    separator. Recognized flags:
+:   Enable a flag. Recognized flags:
 
-    **verbose**
-    :   Print detailed information about sections, imports, and relocations
-        during linking. Enabled with **-fverbose**.
+    **-fverbose**
+    :   Print details about the loaded sections, the imports and the
+        relocations.
+
+    **-fdump**
+    :   Also write the uncompressed linked image to *output***.raw**
+        (Debian addition: this image used to be written unconditionally to
+        **test/tmp**).
 
 # OUTPUT
 
-**elfling** prints progress to standard output during linking:
+**elfling** prints its progress on standard output:
 
 **Arch: i386** or **Arch: x86\_64**
-:   Detected architecture of the input object file.
+:   Architecture of the input object file.
 
-**Section** *name* **@** *address*
-:   Virtual address assigned to each section in the output image.
+**Section** *name* **@** *offset*
+:   Offset of each section in the linked image.
+
+**I[***iteration***,***rank***]:** *size* *weight***\****mask*...
+:   Best compressed sizes found by the genetic search.
+
+**Params:** *params*
+:   Best context model configuration, to be reused with **-c**.
 
 **Wrote** *N* **bytes**
-:   Size of the final compressed executable in bytes.
+:   Size of the final executable.
+
+# EXIT STATUS
+
+**0**
+:   The executable was written.
+
+**1**
+:   No input file, unreadable or unsupported input, compression error or
+    output file that could not be written.
 
 # EXAMPLES
 
-Compress a 32-bit C program:
+Build and compress a 32-bit SDL/OpenGL intro:
 
-    gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o -m32
-    elfling prog.o -oprog.out -llibc.so.6
-    chmod 755 prog.out
+    gcc -m32 -fno-pic -Os -fomit-frame-pointer -fno-exceptions \
+        -ffast-math -fsingle-precision-constant -c intro.c -o intro.o
+    elfling intro.o -ointro
+    chmod 755 intro
 
-Compress a 64-bit program with explicit compression parameters:
+Build a 64-bit intro, starting the search from known parameters, and keep
+the uncompressed image in **intro.raw**:
 
-    gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o
-    elfling prog.o -oprog.out -c0801010205070b0b0734273ac30403158d -llibc.so.6
-    chmod 755 prog.out
-
-Compress an SDL/OpenGL demo with verbose output:
-
-    gcc -Os -c demo.c -fomit-frame-pointer -fno-exceptions -ffast-math \
-        -fsingle-precision-constant -o demo.o -m32
-    elfling demo.o -odemo.out -llibSDL-1.2.so.0 -llibGL.so.1 -fverbose
+    gcc -Os -fomit-frame-pointer -fno-exceptions -c intro.c -o intro.o
+    elfling intro.o -ointro -c080101020503070bc303c9361704030a2b -fdump
+    chmod 755 intro
 
 # FILES
 
-**test/tmp**
-:   Temporary file created during linking. Contains the uncompressed linked
-    binary before compression. Overwritten on each run.
+*output***.raw**
+:   Uncompressed linked image, written only with **-fdump**.
 
 # BUGS
 
-- Only one input object file can be linked at a time.
-- Library flags (**-l**) are ignored; SDL 1.2 and OpenGL are always assumed.
-- Some ELF relocation types or unusual section layouts may cause a crash.
-- 32-bit output on a 64-bit system requires 32-bit compatibility libraries.
+- Only one input object file can be linked.
+- The **-l** options are ignored; SDL 1.2 and OpenGL are always loaded.
+- Some relocation types or unusual section layouts are not supported and are
+  reported as **Unknown type** or **Unknown section**.
+- An import that cannot be found in the loaded libraries makes the generated
+  executable crash at start-up.
 
-Report bugs at **https://github.com/google/elfling**.
-
-# AUTHORS
-
-Written by Minas and Calodox. Packaged for Debian by Nicolas HOUDELOT
-<nicolas@demosdebs.org>.
+Report upstream bugs at **https://github.com/google/elfling/issues**.
 
 # SEE ALSO
 
-**ld**(1), **gcc**(1), **nasm**(1), **objdump**(1), **readelf**(1)
+**elfling-packer**(1), **gcc**(1), **ld**(1), **nasm**(1), **readelf**(1)
+
+# AUTHORS
+
+elfling was written by Minas ^ Calodox. This manual page was written by
+Nicolas HOUDELOT <nicolas@demosdebs.org> with Claude Opus 5.5, for the
+Debian packaging.
+
+# COPYRIGHT
+
+Copyright 2014 Google Inc. elfling is distributed under the Apache License,
+Version 2.0.

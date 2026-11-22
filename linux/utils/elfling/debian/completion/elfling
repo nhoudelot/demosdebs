@@ -1,0 +1,52 @@
+# bash completion for elfling(1)
+#
+# Option values are attached to the option letter (-ofile, -fverbose), so
+# they are completed as part of the current word.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_elfling()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    local i
+    case $cur in
+        -o*)
+            local IFS=$'\n'
+            COMPREPLY=($(compgen -f -- "${cur#-o}"))
+            for i in "${!COMPREPLY[@]}"; do
+                [[ -d ${COMPREPLY[i]} ]] && COMPREPLY[i]+=/
+                COMPREPLY[i]=-o${COMPREPLY[i]}
+            done
+            compopt -o nospace -o filenames 2>/dev/null
+            return
+            ;;
+        -f*)
+            COMPREPLY=($(compgen -W '-fverbose -fdump' -- "$cur"))
+            return
+            ;;
+        -l*)
+            COMPREPLY=($(compgen -W '-llibc.so.6 -llibSDL-1.2.so.0 -llibGL.so.1' -- "$cur"))
+            return
+            ;;
+        -c*)
+            return
+            ;;
+        -*)
+            COMPREPLY=($(compgen -W '-o -c -l -fverbose -fdump' -- "$cur"))
+            [[ ${#COMPREPLY[@]} -eq 1 && ${COMPREPLY[0]} != -f* ]] &&
+                compopt -o nospace 2>/dev/null
+            return
+            ;;
+    esac
+
+    _filedir o
+} &&
+    complete -F _elfling elfling
+
+# ex: filetype=sh

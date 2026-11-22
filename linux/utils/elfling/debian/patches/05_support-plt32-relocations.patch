@@ -1,0 +1,30 @@
+Description: handle PLT32 relocations as PC-relative relocations
+ Since binutils 2.31, GCC/gas emit R_X86_64_PLT32 instead of R_X86_64_PC32
+ for calls to external functions, and R_386_PLT32 may also appear in i386
+ objects. elfling printed "Unknown type 4" and left these calls unrelocated,
+ so the generated executable crashed. The jump table built by elfling plays
+ the role of the PLT: these relocations are resolved exactly like PC32 ones.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/elfling.cpp
++++ b/elfling.cpp
+@@ -458,7 +458,7 @@
+           }
+           if (type == R_386_32) {
+             Store32(off, Load32(off) + b + 0x10000);
+-          } else if (type == R_386_PC32) {
++          } else if (type == R_386_PC32 || type == R_386_PLT32) {
+             Store32(off, Load32(off) + b - tr[j].r_offset - secoff - base);
+           } else {
+             printf("Unknown type %d\n", type);
+@@ -519,7 +519,7 @@
+             Store64(off, Load64(off) + (b + 0x10000 + tr[j].r_addend));
+           } else if (type == R_X86_64_32) {
+             Store32(off, Load32(off) + (b + 0x10000 + tr[j].r_addend));
+-          } else if (type == R_X86_64_PC32) {
++          } else if (type == R_X86_64_PC32 || type == R_X86_64_PLT32) {
+             Store32(off, Load32(off) + (b - tr[j].r_offset - secoff - base + tr[j].r_addend));
+           } else {
+             printf("Unknown type %d\n", type);

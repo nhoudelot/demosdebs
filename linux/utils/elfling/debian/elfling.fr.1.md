@@ -1,10 +1,10 @@
-% elfling(1) Manuel de l'utilisateur elfling
-% Nicolas HOUDELOT (nicolas@demosdebs.org), Minas et Calodox
-% 2026-06-09
+% elfling(1) Version 1.0 | Commandes utilisateur
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Minas ^ Calodox
+% 2026-11-22
 
 # NOM
 
-elfling - éditeur de liens compresseur pour fichiers ELF
+elfling - éditeur de liens compresseur pour les intros 4k et 64k Linux
 
 # SYNOPSIS
 
@@ -12,113 +12,154 @@ elfling - éditeur de liens compresseur pour fichiers ELF
 
 # DESCRIPTION
 
-**elfling** est un éditeur de liens compresseur à modélisation de contexte qui
-transforme un fichier objet ELF relocalisable (*.o*) en un exécutable ELF minimal
-auto-décompresseur. Il s'inspire de **Crinkler**, un éditeur de liens compresseur
-pour la scène demo Windows, et cible la scène demo Linux où la taille des
-exécutables est critique.
+**elfling** est un éditeur de liens compresseur à modélisation de contexte,
+dans l'esprit de **Crinkler**, l'éditeur de liens compresseur de la scène
+démo Windows. Il transforme un unique fichier objet ELF relocalisable (*.o*)
+en un exécutable ELF minimal qui se décompresse lui-même, pour les intros où
+chaque octet compte.
 
-**elfling** lit un unique fichier objet ELF (i386 ou x86\_64), résout les
-relocalisations de symboles, construit une table de sauts pour les importations
-via un stub de liaison dynamique par hachage, compresse le code et les données
-résultants à l'aide d'un modèle de contexte arithmétique adaptatif, et produit
-un binaire ELF auto-décompresseur intégrant le stub de décompression.
+**elfling** lit un fichier objet i386 ou x86-64, place ses sections, applique
+les relocalisations, construit une table de sauts dont les entrées sont
+résolues par hachage à l'exécution, puis compresse le résultat avec un codeur
+arithmétique adaptatif. Les modèles de contexte du codeur sont choisis par
+une recherche génétique, dont la progression est affichée sur la sortie
+standard. Le fichier produit contient un petit chargeur non compressé, suivi
+du code et des données compressés.
 
-Les limitations suivantes s'appliquent dans la version actuelle :
+**elfling** fonctionne sur toutes les architectures, mais produit toujours un
+exécutable i386 ou x86-64, selon l'architecture du fichier objet d'entrée.
 
-- Un seul fichier objet d'entrée est supporté.
-- Seules les importations des bibliothèques SDL 1.2 et OpenGL sont résolues à
-  l'exécution ; l'option **-l** est analysée mais ignorée pour la résolution des
-  bibliothèques.
-- Certains types de sections ou de relocalisations ELF peuvent ne pas être gérés
-  et provoquer un plantage.
-- L'exécution d'une sortie i386 sur un système 64 bits nécessite les
-  bibliothèques d'exécution 32 bits correspondantes.
+## Fichier objet d'entrée
+
+- Le point d'entrée est le symbole **\_start**. Il n'y a pas de runtime C :
+  **\_start** ne doit jamais rendre la main et doit terminer lui-même le
+  programme, par exemple avec l'appel système **exit**.
+- Un seul fichier objet est lié. Compilez toute l'intro en une seule unité
+  de compilation.
+- Le code indépendant de la position n'est pas géré pour les objets i386 :
+  compilez-les avec **-fno-pic** (la plupart des distributions activent PIE
+  par défaut).
+- L'image liée non compressée ne doit pas dépasser 64 Kio.
+
+## Exécutable produit
+
+L'exécutable est chargé à l'adresse 0x08000000 et demande toujours
+**libGL.so.1** et **libSDL-1.2.so.0** (qui charge aussi la bibliothèque C) ;
+toutes les fonctions importées sont cherchées dans ces bibliothèques et leurs
+dépendances. Pour le lancer, ces bibliothèques doivent être installées pour
+l'architecture de l'exécutable, par exemple les paquets **:i386** sur un
+système amd64. Le fichier produit n'est pas rendu exécutable : utilisez
+**chmod**(1).
 
 # OPTIONS
+
+La valeur d'une option est accolée à la lettre de l'option, sans espace :
+**-o***sortie*, et non **-o** *sortie*. Si une option est donnée plusieurs
+fois, seule la première valeur dans l'ordre alphabétique est prise en compte.
+Les options inconnues sont ignorées sans message.
 
 **-o***sortie*
 :   Écrit l'exécutable compressé dans *sortie*. Par défaut : **c.out**.
 
 **-c***paramètres*
-:   Définit la configuration des contextes de compression. *paramètres* est une
-    chaîne hexadécimale encodant le poids et la taille de chaque contexte
-    arithmétique (jusqu'à 16 contextes). Lorsqu'elle est omise, des paramètres
-    par défaut sont déterminés automatiquement.
+:   Initialise la recherche génétique avec la configuration de modèles de
+    contexte *paramètres*, une chaîne hexadécimale : le nombre de contextes
+    sur deux chiffres, puis pour chaque contexte son poids et son masque de
+    contexte, sur deux chiffres chacun. Le chargeur utilise 8 contextes :
+    *paramètres* doit donc commencer par **08** et compter 34 chiffres. La
+    meilleure configuration trouvée est affichée à la fin de chaque exécution
+    sur la ligne **Params:**, et peut être redonnée à **-c** pour repartir de
+    celle-ci.
     Exemple : **-c0801010205070b0b0734273ac30403158d**
 
 **-l***bibliothèque*
-:   Déclare une dépendance vers une bibliothèque partagée (ex. :
-    **-llibc.so.6**, **-llibSDL-1.2.so.0**, **-llibGL.so.1**). Cette option est
-    analysée mais actuellement ignorée ; seules SDL 1.2 et OpenGL sont résolues
-    à l'exécution.
+:   Bibliothèque partagée à lier (par exemple **-llibc.so.6**). Cette option
+    est acceptée par compatibilité mais actuellement ignorée : l'exécutable
+    produit charge toujours **libGL.so.1** et **libSDL-1.2.so.0**.
 
 **-f***option*
-:   Active une option booléenne. *option* est accolée directement à **-f** sans
-    séparateur. Options reconnues :
+:   Active une option. Options reconnues :
 
-    **verbose**
-    :   Affiche des informations détaillées sur les sections, les importations
-        et les relocalisations durant l'édition de liens. S'active avec
-        **-fverbose**.
+    **-fverbose**
+    :   Affiche le détail des sections chargées, des importations et des
+        relocalisations.
+
+    **-fdump**
+    :   Écrit aussi l'image liée non compressée dans *sortie***.raw**
+        (ajout Debian : cette image était auparavant toujours écrite dans
+        **test/tmp**).
 
 # SORTIE
 
-**elfling** affiche sur la sortie standard les informations de progression
-suivantes :
+**elfling** affiche sa progression sur la sortie standard :
 
 **Arch: i386** ou **Arch: x86\_64**
-:   Architecture détectée dans le fichier objet d'entrée.
+:   Architecture du fichier objet d'entrée.
 
-**Section** *nom* **@** *adresse*
-:   Adresse virtuelle assignée à chaque section dans l'image de sortie.
+**Section** *nom* **@** *position*
+:   Position de chaque section dans l'image liée.
+
+**I[***itération***,***rang***]:** *taille* *poids***\****masque*...
+:   Meilleures tailles compressées trouvées par la recherche génétique.
+
+**Params:** *paramètres*
+:   Meilleure configuration de modèles de contexte, à réutiliser avec **-c**.
 
 **Wrote** *N* **bytes**
-:   Taille finale de l'exécutable compressé en octets.
+:   Taille de l'exécutable final.
+
+# CODE DE RETOUR
+
+**0**
+:   L'exécutable a été écrit.
+
+**1**
+:   Pas de fichier d'entrée, entrée illisible ou non gérée, erreur de
+    compression, ou fichier de sortie impossible à écrire.
 
 # EXEMPLES
 
-Compresser un programme C 32 bits :
+Compiler et compresser une intro SDL/OpenGL 32 bits :
 
-    gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o -m32
-    elfling prog.o -oprog.out -llibc.so.6
-    chmod 755 prog.out
+    gcc -m32 -fno-pic -Os -fomit-frame-pointer -fno-exceptions \
+        -ffast-math -fsingle-precision-constant -c intro.c -o intro.o
+    elfling intro.o -ointro
+    chmod 755 intro
 
-Compresser un programme 64 bits avec des paramètres de compression explicites :
+Compiler une intro 64 bits, en partant de paramètres connus, et garder
+l'image non compressée dans **intro.raw** :
 
-    gcc -Os -c prog.c -fomit-frame-pointer -fno-exceptions -o prog.o
-    elfling prog.o -oprog.out -c0801010205070b0b0734273ac30403158d -llibc.so.6
-    chmod 755 prog.out
-
-Compresser une demo SDL/OpenGL avec sortie verbeuse :
-
-    gcc -Os -c demo.c -fomit-frame-pointer -fno-exceptions -ffast-math \
-        -fsingle-precision-constant -o demo.o -m32
-    elfling demo.o -odemo.out -llibSDL-1.2.so.0 -llibGL.so.1 -fverbose
+    gcc -Os -fomit-frame-pointer -fno-exceptions -c intro.c -o intro.o
+    elfling intro.o -ointro -c080101020503070bc303c9361704030a2b -fdump
+    chmod 755 intro
 
 # FICHIERS
 
-**test/tmp**
-:   Fichier temporaire créé durant l'édition de liens. Contient le binaire
-    lié non compressé avant compression. Écrasé à chaque exécution.
+*sortie***.raw**
+:   Image liée non compressée, écrite seulement avec **-fdump**.
 
 # BOGUES
 
-- Un seul fichier objet d'entrée peut être lié à la fois.
-- Les options de bibliothèques (**-l**) sont ignorées ; SDL 1.2 et OpenGL sont
-  toujours supposées disponibles.
-- Certains types de relocalisations ELF ou agencements de sections inhabituels
-  peuvent provoquer un plantage.
-- La sortie 32 bits sur un système 64 bits nécessite les bibliothèques de
-  compatibilité 32 bits.
+- Un seul fichier objet peut être lié.
+- Les options **-l** sont ignorées ; SDL 1.2 et OpenGL sont toujours chargées.
+- Certains types de relocalisations ou agencements de sections inhabituels ne
+  sont pas gérés et sont signalés par **Unknown type** ou **Unknown section**.
+- Une importation introuvable dans les bibliothèques chargées fait planter
+  l'exécutable produit dès son lancement.
 
-Signalez les bogues sur **https://github.com/google/elfling**.
-
-# AUTEURS
-
-Écrit par Minas et Calodox. Paqueté pour Debian par Nicolas HOUDELOT
-<nicolas@demosdebs.org>.
+Signalez les bogues amont sur **https://github.com/google/elfling/issues**.
 
 # VOIR AUSSI
 
-**ld**(1), **gcc**(1), **nasm**(1), **objdump**(1), **readelf**(1)
+**elfling-packer**(1), **gcc**(1), **ld**(1), **nasm**(1), **readelf**(1)
+
+# AUTEURS
+
+elfling a été écrit par Minas ^ Calodox. Cette page de manuel a été écrite
+par Nicolas HOUDELOT <nicolas@demosdebs.org> avec Claude Opus 5.5, pour le
+paquet Debian.
+
+# COPYRIGHT
+
+Copyright 2014 Google Inc. elfling is distributed under the Apache License,
+Version 2.0.

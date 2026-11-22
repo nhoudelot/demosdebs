@@ -1,6 +1,37 @@
 elfling for Debian
-----------------
+------------------
 
-repacked, with only a few executables
+Installed programs
+ - elfling: the compressing linker.
+ - elfling-packer: the upstream "packer" test tool, renamed because the
+   name is too generic for /usr/bin.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 10 Mar 2024 23:14:37 +0100
+Up to 1.0-0ddebs8, the package also installed /usr/bin/bin2h and /usr/bin/prt.
+bin2h is only a build helper that embeds the nasm loader stubs, and prt is
+the upstream test program: both are dropped, and their names clashed with the
+a56 and prt packages.
+
+Changes to the upstream sources (debian/patches)
+ - The loader stub of the generated executables is fixed for current glibc
+   releases: it wrote into the read-only link_map names and walked the
+   unrelocated dynamic section of the vDSO, so every generated executable
+   crashed at start-up.
+ - R_X86_64_PLT32 and R_386_PLT32 relocations, emitted by current GCC/binutils
+   for every call to an external function, are now handled.
+ - elfling no longer writes its uncompressed image to test/tmp (it crashed
+   when ./test did not exist): use -fdump to get it in <output>.raw.
+ - Errors are reported on stderr with a non-zero exit status, and the 64 KiB
+   buffers are checked.
+ - The sources no longer rely on unaligned or type-punned memory accesses, so
+   elfling also runs on non-x86 architectures (armhf, arm64...), where it
+   still produces i386 and x86-64 executables.
+
+Running the generated executables
+ They load libGL.so.1 and libSDL-1.2.so.0 for their own architecture, so an
+ i386 intro needs the :i386 libraries on an amd64 system, for example:
+   dpkg --add-architecture i386 && apt install libgl1:i386 libsdl1.2debian:i386
+ Compile i386 objects with -fno-pic: see elfling(1).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 03:05:00 +0100

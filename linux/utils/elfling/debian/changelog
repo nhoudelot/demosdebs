@@ -1,3 +1,34 @@
+elfling (1.0-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches : 01_adapt_crossbuild.patch updated to build bin2h
+    with the build compiler and to use the hardening flags
+  * debian/patches : added 02_portable-memory-access.patch, no more
+    unaligned or type-punned accesses (64-bit and non-x86 hosts)
+  * debian/patches : added 03_fix-gcc-warnings.patch, Linker::Link()
+    fell off its end (SIGILL with current GCC)
+  * debian/patches : added 04_robustness.patch, no more crash when
+    ./test does not exist (uncompressed image now written with -fdump),
+    error checks and exit codes
+  * debian/patches : added 05_support-plt32-relocations.patch, calls to
+    external functions were not relocated
+  * debian/patches : added 06_loader-no-write-to-link-map.patch,
+    generated executables crashed at start-up with current glibc
+  * debian/control : Architecture any, Multi-Arch foreign, removed
+    unneeded build dependencies, rewrote the description
+  * debian/install : no longer installs bin2h and prt (file conflicts
+    with a56 and prt), packer renamed elfling-packer
+  * debian/rules : use dh_auto_build, cross-build support with
+    CC_FOR_BUILD
+  * debian/copyright : fixed upstream copyright holder and Apache-2.0
+    license text
+  * debian/elfling.1.md, debian/elfling.fr.1.md : updated, added
+    elfling-packer manuals
+  * debian/completion : added bash completion
+  * debian/README.Debian : rewritten
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 03:02:38 +0100
+
 elfling (1.0-0ddebs8) unstable; urgency=medium
 
   * Updated manual and added French version

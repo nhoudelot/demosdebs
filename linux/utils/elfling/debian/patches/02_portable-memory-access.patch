@@ -1,0 +1,236 @@
+Description: portable memory accesses for 64-bit and non-x86 hosts
+ The linker and the context-model coder read and write 32/64-bit values at
+ arbitrary (unaligned) offsets of byte buffers through casted pointers. This
+ is undefined behaviour (strict aliasing) and can fault on strict-alignment
+ CPUs such as armhf. Use memcpy-based Load32/Store32/Load64/Store64 helpers
+ instead, read e_machine byte by byte, use %zu for size_t in printf, and use
+ int loop counters instead of plain char (unsigned on ARM).
+ .
+ elfling still generates i386/x86_64 executables whatever the host CPU is.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/elfling.cpp
++++ b/elfling.cpp
+@@ -158,13 +158,13 @@
+     }
+     if (ehdr_.e_phnum) {
+       if (ehdr_.e_phentsize != sizeof(typename E::Phdr)) { 
+-        printf("Object %s has unexpected e_phentsize (%d != %lu)\n", f->Name(), ehdr_.e_phentsize, sizeof(typename E::Phdr));
++        printf("Object %s has unexpected e_phentsize (%d != %zu)\n", f->Name(), ehdr_.e_phentsize, sizeof(typename E::Phdr));
+         return false;
+       }
+       memcpy(phdr_, &obj[ehdr_.e_phoff], ehdr_.e_phnum * ehdr_.e_phentsize);
+     }
+     if (ehdr_.e_shentsize != sizeof(typename E::Shdr)) { 
+-      printf("Object %s has unexpected e_shentsize (%d != %lu)\n", f->Name(), ehdr_.e_shentsize, sizeof(typename E::Shdr));
++      printf("Object %s has unexpected e_shentsize (%d != %zu)\n", f->Name(), ehdr_.e_shentsize, sizeof(typename E::Shdr));
+       return false;
+     }
+     memcpy(shdr_, &obj[ehdr_.e_shoff], ehdr_.e_shnum * ehdr_.e_shentsize);
+@@ -346,7 +346,7 @@
+         // 5 byte jump table entries:
+         //  e9 xx xx xx xx jmp dword relative
+         finalout[finalsize++] = 0xe9;    
+-        *(u32*)&finalout[finalsize] = hash(imp.c_str());
++        Store32(&finalout[finalsize], hash(imp.c_str()));
+         finalsize += 4;
+       } else {
+         // 14 byte jump table entries:
+@@ -354,9 +354,9 @@
+         //  xx xx xx xx xx xx xx xx absolute destination of jump
+         finalout[finalsize++] = 0xff;
+         finalout[finalsize++] = 0x25;
+-        *(u32*)&finalout[finalsize] = 0;
++        Store32(&finalout[finalsize], 0);
+         finalsize += 4;
+-        *(u64*)&finalout[finalsize] = hash(imp.c_str());
++        Store64(&finalout[finalsize], hash(imp.c_str()));
+         finalsize += 8;
+       }
+     }
+@@ -366,7 +366,7 @@
+     }
+     // Put in entry point as relative 32-bit address. The assembly header ends
+     // with a relative jump.
+-    *(u32*)&finalout[tailoff - 4] = finalsize + startOffset - tailoff;  
++    Store32(&finalout[tailoff - 4], finalsize + startOffset - tailoff);  
+ 
+     // We now have a list of all referenced sections, locate them in the final
+     // binary.
+@@ -417,7 +417,7 @@
+           u32 sym, type;
+           sym = ELF32_R_SYM(tr[j].r_info);
+           type = ELF32_R_TYPE(tr[j].r_info);
+-          u32* off = (u32*)&finalout[secoff + tr[j].r_offset];
++          u8* off = &finalout[secoff + tr[j].r_offset];
+           u32 b = 0;
+           const char* bind = "*";
+           switch (ELF32_ST_BIND(symbols[sym].st_info)) {
+@@ -455,9 +455,9 @@
+             printf("Unknown section %x\n", sec);
+           }
+           if (type == R_386_32) {
+-            *off += b + 0x10000;
++            Store32(off, Load32(off) + b + 0x10000);
+           } else if (type == R_386_PC32) {
+-            *off += b - tr[j].r_offset - secoff - base;
++            Store32(off, Load32(off) + b - tr[j].r_offset - secoff - base);
+           } else {
+             printf("Unknown type %d\n", type);
+           }
+@@ -477,7 +477,7 @@
+           u32 sym, type;
+           sym = ELF64_R_SYM(tr[j].r_info);
+           type = ELF64_R_TYPE(tr[j].r_info);
+-          u32* off = (u32*)&finalout[secoff + tr[j].r_offset];
++          u8* off = &finalout[secoff + tr[j].r_offset];
+           u32 b = 0;
+           const char* bind = "*";
+           switch (ELF32_ST_BIND(symbols[sym].st_info)) {
+@@ -515,11 +515,11 @@
+             printf("Unknown section %x\n", sec);
+           }
+           if (type == R_X86_64_64) {
+-            *(u64*)off += b + 0x10000 + tr[j].r_addend;
++            Store64(off, Load64(off) + (b + 0x10000 + tr[j].r_addend));
+           } else if (type == R_X86_64_32) {
+-            *off += b + 0x10000 + tr[j].r_addend;
++            Store32(off, Load32(off) + (b + 0x10000 + tr[j].r_addend));
+           } else if (type == R_X86_64_PC32) {
+-            *off += b - tr[j].r_offset - secoff - base + tr[j].r_addend;
++            Store32(off, Load32(off) + (b - tr[j].r_offset - secoff - base + tr[j].r_addend));
+           } else {
+             printf("Unknown type %d\n", type);
+           }
+@@ -561,21 +561,21 @@
+     // Set pointer to last 4 bytes of compressed data in code. The address may
+     // need adjusting if the header assembly changes.
+     if (bits == 32) {
+-      *(u32*)&bin[0xd8] = 0x08000000 + sz - 4;
++      Store32(&bin[0xd8], 0x08000000 + sz - 4);
+     } else {
+-      *(u32*)&bin[0x169] = 0x08000000 + sz - 4;
++      Store32(&bin[0x169], 0x08000000 + sz - 4);
+     }
+     // Place size of decompressed data in bits at end of image.
+-    *(u32*)&bin[sz] = finalsize * 8;
++    Store32(&bin[sz], finalsize * 8);
+     // Add compression parameters to end of image.
+     memcpy(&bin[sz + 4], params.weights, params.contextCount);
+     memcpy(&bin[sz + 4 + params.contextCount], params.contexts, params.contextCount);
+     sz += 4 + 2 * params.contextCount;
+     // Place file size in ELF header.
+     if (bits == 32) {
+-      *(u32*)&bin[0x7c] = sz;
++      Store32(&bin[0x7c], sz);
+     } else {
+-      *(u64*)&bin[0xc8] = sz;
++      Store64(&bin[0xc8], sz);
+     }
+   
+     FILE* fptr = fopen(FlagWithDefault('o', "c.out"), "wb");
+@@ -611,7 +611,8 @@
+   if (!o.Load(fn)) {
+     return 0;
+   }
+-  u16 arch = *(u16*)&o.Data()[18];
++  // e_machine, little-endian (EM_386 or EM_X86_64).
++  u16 arch = o.Data()[18] | (o.Data()[19] << 8);
+   if (arch == 3) {
+     printf("Arch: i386\n");
+     Linker<32> l;
+--- a/pack.cpp
++++ b/pack.cpp
+@@ -292,16 +292,16 @@
+         if (cp[m][1-y] > 2)
+           cp[m][1-y] = cp[m][1-y] / 2 + 1;
+         u32 off = 0, cnt = 0;
+-        for (char i = 0; i < 8; ++i) {
++        for (int i = 0; i < 8; ++i) {
+           if (comp->contexts[m] & (1 << i)) {
+             off = (off << 8) + tbuf[i];
+           }
+         }
+         // Use a sort of hashtable here. Decompressor just uses c = 0.
+         u32 c = 24 * ((off & 0xffff) ^ (off >> 16));
+-        while (*(u32*)&counters[m][c] != 0 && *(u32*)&counters[m][c] != off) c += 6;
++        while (Load32(&counters[m][c]) != 0 && Load32(&counters[m][c]) != off) c += 6;
+         if (c > cmax) cmax = c;
+-        *(u32*)&counters[m][c] = off;
++        Store32(&counters[m][c], off);
+         cp[m] = &counters[m][c + 4];
+       }
+ 
+--- a/pack.h
++++ b/pack.h
+@@ -17,6 +17,8 @@
+ #ifndef INCLUDED_PACK_H
+ #define INCLUDED_PACK_H
+ 
++#include <string.h>
++
+ #define MAX_CONTEXT_COUNT 16
+ #define MAX_CONTEXT_SIZE (4 << 20)
+ 
+@@ -25,6 +27,14 @@
+ typedef unsigned int u32;
+ typedef unsigned long long u64;
+ 
++// Unaligned, aliasing-safe little-endian accessors. The packed data and the
++// generated x86 images are byte buffers: dereferencing them through u32/u64
++// pointers is undefined behaviour and faults on strict-alignment CPUs.
++static inline u32 Load32(const void* p) { u32 v; memcpy(&v, p, sizeof(v)); return v; }
++static inline u64 Load64(const void* p) { u64 v; memcpy(&v, p, sizeof(v)); return v; }
++static inline void Store32(void* p, u32 v) { memcpy(p, &v, sizeof(v)); }
++static inline void Store64(void* p, u64 v) { memcpy(p, &v, sizeof(v)); }
++
+ struct CompressionParameters {
+   int contextCount = 0;
+   u8 weights[MAX_CONTEXT_COUNT];
+--- a/unpack.cpp
++++ b/unpack.cpp
+@@ -37,7 +37,7 @@
+   u32 x1 = 0, x2 = 0xffffffff;                              
+   for (u32 j = outLen * 8; j > 0; --j) {
+     u32 n0 = 1, n1 = 1;
+-    for (char m = 0; m < params->contextCount; ++m) {
++    for (int m = 0; m < params->contextCount; ++m) {
+       n0 += cp[m][0] * params->weights[m];
+       n1 += cp[m][1] * params->weights[m];
+     }
+@@ -46,7 +46,7 @@
+ 
+     char y;
+     cout[0] <<= 1;
+-    if (*(u32*)archive <= xmid) {
++    if (Load32(archive) <= xmid) {
+       x2 = xmid;
+       y = 0;
+     } else {
+@@ -61,20 +61,20 @@
+     }
+     
+     // Count y by context
+-    for (char m = 0; m < params->contextCount; ++m) {
++    for (int m = 0; m < params->contextCount; ++m) {
+       if (cp[m][y] < 255)
+         ++cp[m][y];
+       if (cp[m][1 - y] > 2)
+         cp[m][1 - y] = cp[m][1 - y] / 2 + 1;
+       u32 off = 0, cnt = 0;
+-      for (char i = 0; i < 8; ++i) {
++      for (int i = 0; i < 8; ++i) {
+         if (params->contexts[m] & (1 << i)) {
+           off = (off << 8) + cout[-i];
+         }
+       }
+       u32 c = 0;
+-      while (*(u32*)&counters[m][c] != 0 && *(u32*)&counters[m][c] != off) c += 6;
+-      *(u32*)&counters[m][c] = off;
++      while (Load32(&counters[m][c]) != 0 && Load32(&counters[m][c]) != off) c += 6;
++      Store32(&counters[m][c], off);
+       cp[m] = &counters[m][c + 4];
+     }
+ 

@@ -1,0 +1,18 @@
+# bash completion for elfling-packer(1)
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_elfling_packer()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -- "$@" || return
+    else
+        _init_completion || return
+    fi
+
+    [[ $cword -eq 1 ]] && _filedir
+} &&
+    complete -F _elfling_packer elfling-packer
+
+# ex: filetype=sh
