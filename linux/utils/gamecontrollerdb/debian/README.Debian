@@ -1,0 +1,26 @@
+gamecontrollerdb for Debian
+---------------------------
+
+The database is installed as:
+
+  /usr/share/gamecontrollerdb/gamecontrollerdb.txt
+
+Packages that need it (dynablasterrevenge, shipwright...) depend on
+gamecontrollerdb and link this file into their own data directory, so they
+always use the latest mappings without being rebuilt.
+
+Any SDL2 (2.0.10 or newer) or SDL3 program can also use it without
+modification, through the SDL_GAMECONTROLLERCONFIG_FILE environment variable:
+
+  SDL_GAMECONTROLLERCONFIG_FILE=/usr/share/gamecontrollerdb/gamecontrollerdb.txt <program>
+
+Up to version 1.0+git20261102-0ddebs1, the file was wrongly installed as
+/usr/share/gamecontrollerdb/gamecontrollerdb.txt/gamecontrollerdb.txt, which
+broke the links of the packages above. dpkg replaces the old directory by the
+file on upgrade, no manual action is needed.
+
+Upstream has no release or tag: the version is 1.0+git<date of the commit>.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 12:30:00 +0100

@@ -1,3 +1,24 @@
+gamecontrollerdb (1.0+git20261102-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/install : fixed the destination. The database was installed as
+    usr/share/gamecontrollerdb/gamecontrollerdb.txt/gamecontrollerdb.txt,
+    which broke the links of the packages that use it
+  * debian/control : improved description
+  * debian/copyright : fixed Upstream-Name, added Upstream-Contact and
+    contributors
+  * debian/upstream/metadata : added (replaces metadata.ex)
+  * debian/README.Debian : added, documents the path and
+    SDL_GAMECONTROLLERCONFIG_FILE
+  * debian/source/lintian-overrides : override
+    older-debian-watch-file-standard
+  * debian/gamecontrollerdb.lintian-overrides : override
+    package-contains-documentation-outside-usr-share-doc (the database is
+    data, not documentation)
+  * debian/docs : cleaned up
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 12:25:04 +0100
+
 gamecontrollerdb (1.0+git20261102-0ddebs1) unstable; urgency=medium
 
   * New upstream release.

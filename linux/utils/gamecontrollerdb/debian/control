@@ -13,6 +13,13 @@ Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Database of game controller mappings to be used with SDL2 and SDL3
- Community sourced database of game controller mappings to be used with SDL2 and
- SDL3 Game Controller functionality
+Description: community database of game controller mappings for SDL2 and SDL3
+ SDL_GameControllerDB is a community sourced database of game controller
+ mappings for the Game Controller (SDL2) and Gamepad (SDL3) APIs of SDL. It
+ describes how the buttons and axes of more than 2000 joysticks and gamepads
+ match the standard Xbox layout, on Linux, Windows, Mac OS X, Android and iOS.
+ .
+ The database is installed as /usr/share/gamecontrollerdb/gamecontrollerdb.txt.
+ Programs can load it with SDL_GameControllerAddMappingsFromFile() (SDL2) or
+ SDL_AddGamepadMappingsFromFile() (SDL3), or users can point the
+ SDL_GAMECONTROLLERCONFIG_FILE environment variable to it.
