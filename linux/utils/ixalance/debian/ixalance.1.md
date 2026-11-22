@@ -1,101 +1,103 @@
 % IXALANCE(1) ixalance 1.0.6 | User Commands
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% June 2026
+% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5
+% November 2026
 
 # NAME
 
-ixalance — DOS32 demo loader for Linux (The Black Lotus demo system)
+ixalance - player for The Black Lotus demos (.ixa files)
 
 # SYNOPSIS
 
-**ixalance** [*OPTIONS*] *demo.ixa*
+**ixalance** [*options*] *demo.ixa* [*options*]
+
+**ixalance** **-h**
 
 # DESCRIPTION
 
-**ixalance** is a DOS32 protected-mode demo loader for Linux.
-It was originally written by Jurjen Katsman (The Black Lotus, TBL) and ported
-to Linux and SDL by Jarno Paananen.
+**ixalance** is the iXalance demo loading system written by The Black
+Lotus (TBL) demo group, and ported to Linux and SDL by Jarno Paananen.
+It loads TBL demos packed in **.ixa** archives (Stash, Astral Blur,
+Jizz…), runs their 32-bit protected mode code and lets them display
+graphics and play music.
 
-It runs TBL demo files (**.ixa** archives) by emulating the 32-bit protected-mode
-environment the demos expect, while rendering graphics through SDL2 and playing
-music through libopenmpt and SDL2 audio.
+This Debian version renders through SDL2 and plays music with
+libopenmpt instead of the MIDAS Sound System. Each part of the demo
+sets its own resolution (320×200, 640×480 or 800×600); the image is
+scaled to the window size while keeping its aspect ratio, with black
+borders when needed. The window can be resized.
 
-The program opens a resizable SDL2 window at the native resolution of each demo
-effect (typically 320×200, 640×480, or 800×600) and scales it to fill the window
-while preserving the original aspect ratio.
+Options can be given before or after the demo file.
 
 # OPTIONS
 
-**-m***x*
-:   Set the audio mixing rate to *x* Hz (e.g. **-m44100**).
-
-**-o***x*
-:   Set the output mode.
-    Valid values: **8** (8-bit), **1** (16-bit), **s** (stereo), **m** (mono).
-
-**-f***x*
-:   Set the interpolation filter.
-    Valid values: **0** (none), **1** (less), **2** (more).
-
-**-i**
-:   Enable oversampling (interpolation).
-
 **-s***W***x***H*
-:   Force the initial window size to *W*×*H* pixels (e.g. **-s800x600**).
+:   Set the initial size of the window to *W*×*H* pixels (for example
+    **-s1280x800**). The default is 640×400.
 
 **-d**
-:   Write debugging output to **debug.txt** in the current directory.
+:   Write a debug log to *$XDG_STATE_HOME/ixalance/debug.txt*. Its
+    location is printed on standard error.
 
 **-t**
-:   Print frames per second to standard output.
+:   Print the number of frames per second on standard output.
 
 **-F**
 :   Start in fullscreen mode.
 
-# KEYBOARD SHORTCUTS
+**-h**, **-\-help**
+:   Print the list of options and exit.
+
+The MIDAS options of the original program (**-m***x* mixing rate,
+**-o***x* output mode, **-f***x* filter, **-i** oversampling) are
+still accepted but ignored.
+
+# KEYS
 
 **F**
-:   Toggle fullscreen / windowed mode at any time during playback.
-    Fullscreen uses **SDL_WINDOW_FULLSCREEN_DESKTOP** so the desktop
-    resolution is preserved; the demo image is centred and letter-boxed
-    to maintain the correct aspect ratio.
+:   Switch between fullscreen and window. Fullscreen uses the desktop
+    resolution (**SDL_WINDOW_FULLSCREEN_DESKTOP**).
 
-**ESC**
-:   Quit the program cleanly.
+**Esc**
+:   Quit.
 
 # FILES
 
-*debug.txt*
-:   Debug log written in the current working directory when **-d** is used.
+*$XDG_STATE_HOME/ixalance/debug.txt*
+:   Debug log written with **-d**. When **XDG_STATE_HOME** is not set,
+    *~/.local/state/ixalance/debug.txt* is used.
 
 # EXIT STATUS
 
 **0**
-:   Normal exit (demo finished or user pressed **ESC**).
+:   The demo ended, or the user quit with **Esc**, or **-h** was given.
 
 **1**
-:   Error (missing or unreadable demo file, SDL initialisation failure, etc.).
+:   No demo file was given, or it cannot be read.
 
 # BUGS
 
-The program only runs **.ixa** archives produced by The Black Lotus demo system;
-it is not a general-purpose DOS emulator.
-
-Code compiled from **code.asm** is i386 protected-mode only; the binary must be
-built as a 32-bit ELF executable (**-m32**).
+Only **.ixa** archives made with the TBL demo system can be played;
+this is not a general DOS emulator. The demo code is native 32-bit x86
+code, so the program only exists for i386.
 
 # SEE ALSO
 
-**sdl2-config**(1)
+The iXalance page: <https://www.libsdl.org/projects/ixalance/>
 
-Upstream iXalance/Linux home page: <http://www.s2.org/iXalance/>
-
-TBL demo archive: <http://www.tbl.org/tbl32.htm>
+The original iXalance/Linux page: <http://www.s2.org/iXalance/>
 
 # AUTHORS
 
-Jurjen Katsman (The Black Lotus) — original DOS32 demo system.
-
-Jarno Paananen <jpaana@s2.org> — Linux/SDL port.
+Jurjen Katsman (The Black Lotus) wrote the original iXalance system.
+Jarno Paananen <jpaana@s2.org> ported it to Linux and SDL.
 
 Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+iXalance is distributed under the GNU General Public License, version 2
+or later.

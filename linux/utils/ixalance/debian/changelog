@@ -1,3 +1,28 @@
+ixalance (1.0.6-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control :
+    - Architecture: i386 only, the demo code and code.asm are 32-bit x86
+    - added pkgconf
+    - rewritten description
+  * debian/rules : enabled hardening=+all
+  * debian/patches :
+    - 09_makefile-buildflags.patch : honour dpkg-buildflags, use pkg-config
+    - 10_cmdline-and-xdg-debug-log.patch : added -h/--help, exit status 1
+      when the demo file is missing, -s sets the initial window size again,
+      debug log moved to $XDG_STATE_HOME/ixalance/debug.txt
+  * debian/ixalance.1.md, debian/ixalance.fr.1.md : documented the real
+    options, removed MIDAS options that have no effect anymore
+  * debian/completion : added bash completion
+  * debian/patches : DEP-3 headers of 02 to 07 completed (Author, Forwarded)
+  * debian/ixalance.lintian-overrides : groff-message from pandoc, and
+    hardening-no-pie because code.asm needs absolute addresses
+  * debian/watch : added (version 4)
+  * debian/upstream/metadata : removed wrong Bug-Database and Repository
+  * debian/README.Debian : added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 16:00:00 +0100
+
 ixalance (1.0.6-0ddebs1) unstable; urgency=low
 
   * Initial release

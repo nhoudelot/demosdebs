@@ -3,21 +3,30 @@ Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- libopenmpt-dev,
- nasm,
- libsdl2-dev,
  debhelper-compat (= 13),
+ libopenmpt-dev,
+ libsdl2-dev,
+ nasm,
+ pkgconf,
 Standards-Version: 4.7.3
 Homepage: https://www.libsdl.org/projects/ixalance/
 Rules-Requires-Root: no
 
 Package: ixalance
-Architecture: any
+Architecture: i386
 Depends:
+ ${misc:Depends},
  ${shlibs:Depends},
- ${misc:Depends}
-Description: demo loading program written by The Black Lotus
- demo loading program written by The Black Lotus demo group
- and then ported to Linux and SDL by Jarno Paananen. The
- program loads fantastic demos written by TBL and allows 
- them to display graphics and play music.
+Description: player for The Black Lotus demos (.ixa files)
+ iXalance is the demo loading system written by the Black Lotus (TBL)
+ demo group, and ported to Linux and SDL by Jarno Paananen. It loads
+ TBL demos packed in .ixa archives, such as Stash, Astral Blur or Jizz,
+ runs their 32-bit protected mode code and lets them display graphics
+ and play music.
+ .
+ This version uses SDL2 for video, in a resizable window or in
+ fullscreen (F key), keeping the aspect ratio, and libopenmpt for music
+ instead of the MIDAS Sound System.
+ .
+ The demo code is native 32-bit x86 code, so this package is only
+ available for i386.

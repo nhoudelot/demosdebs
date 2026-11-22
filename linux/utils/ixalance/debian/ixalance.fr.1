@@ -14,112 +14,110 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "IXALANCE" "1" "Juin 2026" "ixalance 1.0.6" "Commandes utilisateur"
+.TH "IXALANCE" "1" "Novembre 2026" "ixalance 1.0.6" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-ixalance \[em] chargeur de démos DOS32 pour Linux (système de démos The
-Black Lotus)
+ixalance - lecteur des démos de The Black Lotus (fichiers .ixa)
 .SH SYNOPSIS
 .PP
-\f[B]ixalance\f[R] [\f[I]OPTIONS\f[R]] \f[I]demo.ixa\f[R]
+\f[B]ixalance\f[R] [\f[I]options\f[R]] \f[I]démo.ixa\f[R]
+[\f[I]options\f[R]]
+.PP
+\f[B]ixalance\f[R] \f[B]-h\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]ixalance\f[R] est un chargeur de démos DOS32 en mode protégé pour
-Linux.
-Il a été conçu à l\[cq]origine par Jurjen Katsman (The Black Lotus, TBL)
-puis porté sous Linux et SDL par Jarno Paananen.
+\f[B]ixalance\f[R] est le système de chargement de démos iXalance, écrit
+par le groupe The Black Lotus (TBL), puis porté sous Linux et SDL par
+Jarno Paananen.
+Il charge les démos de TBL contenues dans des archives \f[B].ixa\f[R]
+(Stash, Astral Blur, Jizz\&...), exécute leur code 32 bits en mode
+protégé et leur permet d\[cq]afficher les images et de jouer la musique.
 .PP
-Il exécute les fichiers de démos TBL (archives \f[B].ixa\f[R]) en
-émulant l\[cq]environnement 32-bit en mode protégé qu\[cq]elles
-requièrent, tout en affichant la vidéo via SDL2 et en restituant
-l\[cq]audio via libopenmpt et l\[cq]audio SDL2.
+Cette version Debian affiche les images avec SDL2 et joue la musique
+avec libopenmpt au lieu du MIDAS Sound System.
+Chaque partie de la démo choisit sa résolution (320×200, 640×480 ou
+800×600) ; l\[cq]image est mise à la taille de la fenêtre en gardant ses
+proportions, avec des bandes noires si nécessaire.
+La fenêtre peut être redimensionnée.
 .PP
-Le programme ouvre une fenêtre SDL2 redimensionnable à la résolution
-native de chaque effet de la démo (généralement 320×200, 640×480 ou
-800×600) et la met à l\[cq]échelle pour remplir la fenêtre en conservant
-le ratio d\[cq]image d\[cq]origine.
+Les options peuvent être placées avant ou après le fichier de la démo.
 .SH OPTIONS
 .TP
-\f[B]-m\f[R]\f[I]x\f[R]
-Définit la fréquence de mixage audio à \f[I]x\f[R] Hz (ex.
-: \f[B]-m44100\f[R]).
-.TP
-\f[B]-o\f[R]\f[I]x\f[R]
-Définit le mode de sortie audio.
-Valeurs valides : \f[B]8\f[R] (8 bits), \f[B]1\f[R] (16 bits),
-\f[B]s\f[R] (stéréo), \f[B]m\f[R] (mono).
-.TP
-\f[B]-f\f[R]\f[I]x\f[R]
-Définit le filtre d\[cq]interpolation.
-Valeurs valides : \f[B]0\f[R] (aucun), \f[B]1\f[R] (léger), \f[B]2\f[R]
-(fort).
-.TP
-\f[B]-i\f[R]
-Active le suréchantillonnage (interpolation).
-.TP
 \f[B]-s\f[R]\f[I]L\f[R]\f[B]x\f[R]\f[I]H\f[R]
-Force la taille initiale de la fenêtre à \f[I]L\f[R]×\f[I]H\f[R] pixels
-(ex.
-: \f[B]-s800x600\f[R]).
+Fixe la taille initiale de la fenêtre à \f[I]L\f[R]×\f[I]H\f[R] pixels
+(par exemple \f[B]-s1280x800\f[R]).
+La taille par défaut est 640×400.
 .TP
 \f[B]-d\f[R]
-Écrit un journal de débogage dans \f[B]debug.txt\f[R] dans le répertoire
-courant.
+Écrit un journal de débogage dans
+\f[I]$XDG_STATE_HOME/ixalance/debug.txt\f[R].
+Son emplacement est affiché sur la sortie d\[cq]erreur.
 .TP
 \f[B]-t\f[R]
 Affiche le nombre d\[cq]images par seconde sur la sortie standard.
 .TP
 \f[B]-F\f[R]
-Démarre en mode plein écran.
-.SH RACCOURCIS CLAVIER
+Démarre en plein écran.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Affiche la liste des options et quitte.
+.PP
+Les options MIDAS du programme d\[cq]origine (\f[B]-m\f[R]\f[I]x\f[R]
+fréquence de mixage, \f[B]-o\f[R]\f[I]x\f[R] mode de sortie,
+\f[B]-f\f[R]\f[I]x\f[R] filtre, \f[B]-i\f[R] suréchantillonnage) sont
+encore acceptées, mais sans effet.
+.SH TOUCHES
 .TP
 \f[B]F\f[R]
-Bascule entre le mode plein écran et le mode fenêtré à tout moment
-pendant la lecture.
-Le plein écran utilise \f[B]SDL_WINDOW_FULLSCREEN_DESKTOP\f[R] afin de
-conserver la résolution du bureau ; l\[cq]image de la démo est centrée
-et encadrée de bandes noires (letterbox) pour maintenir le ratio
-d\[cq]image correct.
+Bascule entre le plein écran et la fenêtre.
+Le plein écran utilise la résolution du bureau
+(\f[B]SDL_WINDOW_FULLSCREEN_DESKTOP\f[R]).
 .TP
 \f[B]Échap\f[R]
-Quitte le programme proprement.
+Quitte le programme.
 .SH FICHIERS
 .TP
-\f[I]debug.txt\f[R]
-Journal de débogage écrit dans le répertoire de travail courant lorsque
-l\[cq]option \f[B]-d\f[R] est utilisée.
-.SH CODES DE RETOUR
+\f[I]$XDG_STATE_HOME/ixalance/debug.txt\f[R]
+Journal de débogage écrit avec \f[B]-d\f[R].
+Si \f[B]XDG_STATE_HOME\f[R] n\[cq]est pas défini,
+\f[I]\[ti]/.local/state/ixalance/debug.txt\f[R] est utilisé.
+.SH CODE DE RETOUR
 .TP
 \f[B]0\f[R]
-Fin normale (démo terminée ou appui sur \f[B]Échap\f[R]).
+La démo est terminée, l\[cq]utilisateur a quitté avec \f[B]Échap\f[R],
+ou \f[B]-h\f[R] a été donné.
 .TP
 \f[B]1\f[R]
-Erreur (fichier de démo absent ou illisible, échec d\[cq]initialisation
-SDL, etc.).
+Aucun fichier de démo n\[cq]a été donné, ou il est illisible.
 .SH BOGUES
 .PP
-Le programme exécute uniquement les archives \f[B].ixa\f[R] produites
-par le système de démos The Black Lotus ; il ne s\[cq]agit pas d\[cq]un
-émulateur DOS généraliste.
-.PP
-Le code compilé depuis \f[B]code.asm\f[R] est du mode protégé i386
-uniquement ; le binaire doit être compilé en tant qu\[cq]exécutable ELF
-32-bit (\f[B]-m32\f[R]).
+Seules les archives \f[B].ixa\f[R] créées avec le système de démos de
+TBL peuvent être lues : ce n\[cq]est pas un émulateur DOS.
+Le code des démos est du code x86 32 bits natif, le programme
+n\[cq]existe donc que pour i386.
 .SH VOIR AUSSI
 .PP
-\f[B]sdl2-config\f[R](1)
+La page d\[cq]iXalance : <https://www.libsdl.org/projects/ixalance/>
 .PP
-Page d\[cq]accueil iXalance/Linux (amont) :
+La page d\[cq]origine d\[cq]iXalance/Linux :
 <http://www.s2.org/iXalance/>
-.PP
-Archive de démos TBL : <http://www.tbl.org/tbl32.htm>
 .SH AUTEURS
 .PP
-Jurjen Katsman (The Black Lotus) \[em] système de démos DOS32 original.
+Jurjen Katsman (The Black Lotus) a écrit le système iXalance
+d\[cq]origine.
+Jarno Paananen <jpaana@s2.org> l\[cq]a porté sous Linux et SDL.
 .PP
-Jarno Paananen <jpaana@s2.org> \[em] portage Linux/SDL.
+Paquet Debian/Ubuntu réalisé par Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+iXalance is distributed under the GNU General Public License, version 2
+or later.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Packaged for Debian/Ubuntu by Nicolas HOUDELOT
+<nicolas@demosdebs.org>,Claude Opus 5.5.

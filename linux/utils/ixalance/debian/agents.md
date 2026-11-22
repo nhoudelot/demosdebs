@@ -120,9 +120,10 @@ dans `main.cpp` pour la conformité C++ stricte.
 | `05_fix-nopie` — désactivation PIE pour corriger le segfault dans `code.asm` | Appliqué |
 | `06_fix-exec-memory` — `mprotect(PROT_EXEC)` sur le buffer démo pour NX Linux | Appliqué |
 | `07_fix-stack-align` — `and esp, -16` dans tous les trampolines pour alignement SSE | Appliqué |
-| `08_fix-herzcount-timer` — herzcount avancé de façon idempotente dans audio_callback ET UpdateMusic (même lasttime) | Appliqué |
-| `09_fix-vsync-block` — suppression SDL_RENDERER_PRESENTVSYNC, cause du freeze par poll_schedule_timeout à la transition d'effet | Appliqué |
+| `08_update-version` — chaîne de version 0.5 → 0.6 | Appliqué |
+| `09_makefile-buildflags` — dpkg-buildflags (hardening), pkg-config | Appliqué |
+| `10_cmdline-and-xdg-debug-log` — `-h`, code de retour 1, `-s` = taille de fenêtre, debug.txt dans `$XDG_STATE_HOME` | Appliqué |
 | libmidas i386 | Supprimé — remplacé par libopenmpt |
 | Build-Depends | Mis à jour : libsdl2-dev + libopenmpt-dev |
-| gcc-multilib / g++-multilib | À ajouter dans Build-Depends |
-| libsdl1.2-dev:i386 | À ajouter dans Build-Depends |
+| Architecture | `i386` uniquement (build natif i386, `all_i386`) |
+| Complétion bash | `debian/completion/ixalance` |

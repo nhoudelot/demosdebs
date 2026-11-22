@@ -1,0 +1,29 @@
+# bash completion for ixalance                             -*- shell-script -*-
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_ixalance()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $cur in
+        -s*)
+            COMPREPLY=($(compgen -P -s -W '320x200 640x400 640x480 800x600 960x600 1280x800 1280x960 1920x1200' -- "${cur#-s}"))
+            return
+            ;;
+        -*)
+            COMPREPLY=($(compgen -W '-s -d -t -F -h --help' -- "$cur"))
+            [[ ${#COMPREPLY[@]} == 1 && ${COMPREPLY[0]} == -s ]] && compopt -o nospace
+            return
+            ;;
+    esac
+
+    _filedir '@(ixa|IXA)'
+} &&
+    complete -F _ixalance ixalance
+
+# ex: filetype=sh

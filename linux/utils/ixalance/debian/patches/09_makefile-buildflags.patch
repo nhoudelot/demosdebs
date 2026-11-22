@@ -1,0 +1,50 @@
+Description: Honour dpkg-buildflags and use pkg-config
+ Use CPPFLAGS for preprocessor flags, CXXFLAGS for C++ sources and pass
+ CFLAGS/CXXFLAGS and LDFLAGS at link time so that the hardening flags
+ exported by debhelper (relro, bindnow, fortify, stack protector) reach
+ every object. -fno-pie/-no-pie stay last since code.asm needs absolute
+ addressing. Libraries are found with $(PKG_CONFIG) instead of
+ sdl2-config, which also works when cross-building, and go to LDLIBS
+ after the objects.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/Makefile
++++ b/Makefile
+@@ -2,8 +2,13 @@
+ CC ?= gcc
+ CXX ?= g++
+ NASM ?= nasm
+-CFLAGS += -ffast-math -m32 -fno-pie $(shell sdl2-config --cflags)
+-LDFLAGS += -m32 -no-pie $(shell sdl2-config --libs) -lopenmpt -lm
++PKG_CONFIG ?= pkg-config
++PKGS = sdl2 libopenmpt
++CPPFLAGS += $(shell $(PKG_CONFIG) --cflags $(PKGS))
++CFLAGS += -ffast-math -m32 -fno-pie
++CXXFLAGS += -ffast-math -m32 -fno-pie
++LDFLAGS += -m32 -no-pie
++LDLIBS += $(shell $(PKG_CONFIG) --libs $(PKGS)) -lm
+ OBJ =  main.o  lzss.o unrle.o d32load.o code.o
+ 
+ 
+@@ -17,16 +22,16 @@
+ BINDIR          = $(EXEC_PREFIX)/bin
+ 
+ $(TARGET): $(OBJ)
+-	$(CXX) -o $@ $(OBJ) $(LDFLAGS)
++	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $(OBJ) $(LDLIBS)
+ 
+ %.o: %.asm
+ 	$(NASM) -f elf32 -D M_TARGET_ELF $< -o $@
+ 
+ %.o: %.c
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ %.o: %.cpp
+-	$(CXX) $(CFLAGS) -c $<
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $<
+ 
+ clean:
+ 	-@$(RM_F) *.o $(TARGET)

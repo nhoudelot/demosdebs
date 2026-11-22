@@ -9,12 +9,11 @@ Description: Mark demo executable buffer with PROT_EXEC to fix NX segfault
  rounded down to the nearest page boundary and the size is rounded up
  accordingly, so the call is safe for both large (mmap-backed, always
  page-aligned) and small (sbrk-backed) allocations.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-05-03
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/d32load.c
 +++ b/d32load.c
 @@ -5,6 +5,7 @@

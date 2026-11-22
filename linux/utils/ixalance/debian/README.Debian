@@ -1,0 +1,20 @@
+ixalance for Debian
+-------------------
+
+Changes from the original iXalance 1.0.5 for Linux:
+
+ * Video uses SDL2 instead of SDL 1.x. The window can be resized and the
+   F key switches to fullscreen; the image keeps its aspect ratio.
+ * Music is played with libopenmpt instead of the MIDAS Sound System.
+   The MIDAS options -m, -o, -f and -i are accepted but ignored.
+ * -sWxH now sets the initial window size.
+ * The debug log written with -d is no longer debug.txt in the current
+   directory, but $XDG_STATE_HOME/ixalance/debug.txt
+   (~/.local/state/ixalance/debug.txt by default).
+ * The demo code is native 32-bit x86 code that the program jumps into,
+   so the package is only built for i386. It runs on amd64 systems with
+   i386 enabled (dpkg --add-architecture i386).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 16:00:00 +0100

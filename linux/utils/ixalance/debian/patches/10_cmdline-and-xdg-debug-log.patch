@@ -1,0 +1,135 @@
+Description: Improve command line handling and move debug log to XDG_STATE_HOME
+ Add -h/--help, which prints the usage on stdout and exits with status 0.
+ Exit with status 1 when no demo file is given or when it cannot be
+ read, instead of silently returning 0.
+ .
+ Since the SDL2 port, -sWxH was parsed but no longer used. Use it as the
+ initial window size (640x400 by default).
+ .
+ The -d option used to write debug.txt in the current directory. Write
+ it to $XDG_STATE_HOME/ixalance/debug.txt instead (default
+ ~/.local/state/ixalance/debug.txt), creating the directory if needed,
+ and print its location on stderr.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/main.cpp
++++ b/main.cpp
+@@ -7,6 +7,9 @@
+ #include <malloc.h>
+ #include <string.h>
+ #include <stdarg.h>
++#include <errno.h>
++#include <sys/stat.h>
++#include <unistd.h>
+ #include "ixalance.h"
+ #include <SDL2/SDL.h>
+ 
+@@ -37,10 +40,11 @@
+         "Linux version by Jarno Paananen\n\n"
+         "Usage:\tixalance [options] <filename> [options]\n"
+         "Options:\n"
+-        "\t-sXxY\tForce screen mode to X x Y\n"
+-        "\t-d\tCreate a debug file called debug.txt\n"
++        "\t-sXxY\tSet the initial window size to X x Y\n"
++        "\t-d\tWrite a debug log to $XDG_STATE_HOME/ixalance/debug.txt\n"
+         "\t-t\tPrints frames per second values to stdout\n"
+-        "\t-F\tStart in full-screen mode (toggle with F key)\n";
++        "\t-F\tStart in full-screen mode (toggle with F key)\n"
++        "\t-h\tShow this help and exit\n";
+ 
+ /* ---------- helpers ---------------------------------------------------- */
+ 
+@@ -195,7 +199,8 @@
+     window = SDL_CreateWindow(
+         "iXalance/SDL2",
+         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+-        640, 400,   /* initial 2× window; demos set actual logical size */
++        /* initial 2× window unless -sWxH was given; demos set the logical size */
++        (fx > 0 && fy > 0) ? fx : 640, (fx > 0 && fy > 0) ? fy : 400,
+         SDL_WINDOW_RESIZABLE | (is_fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0));
+     if (!window) {
+         fprintf(stderr, "SDL_CreateWindow: %s\n", SDL_GetError());
+@@ -248,14 +253,61 @@
+     }
+ }
+ 
++/* ---------- debug log (XDG Base Directory) ----------------------------- */
++
++static int mkdir_p(char *path) {
++    char *p;
++    for (p = path + 1; *p; p++) {
++        if (*p == '/') {
++            *p = '\0';
++            if (mkdir(path, 0700) < 0 && errno != EEXIST) { *p = '/'; return -1; }
++            *p = '/';
++        }
++    }
++    if (mkdir(path, 0700) < 0 && errno != EEXIST) return -1;
++    return 0;
++}
++
++static FILE *open_debug_log(void) {
++    char dir[4096], file[4200];
++    const char *state = getenv("XDG_STATE_HOME");
++    const char *home  = getenv("HOME");
++
++    if (state && state[0] == '/')
++        snprintf(dir, sizeof(dir), "%s/ixalance", state);
++    else if (home && home[0])
++        snprintf(dir, sizeof(dir), "%s/.local/state/ixalance", home);
++    else
++        return NULL;
++
++    if (mkdir_p(dir) < 0) {
++        fprintf(stderr, "ixalance: cannot create %s: %s\n", dir, strerror(errno));
++        return NULL;
++    }
++    snprintf(file, sizeof(file), "%s/debug.txt", dir);
++    FILE *fp = fopen(file, "w");
++    if (!fp)
++        fprintf(stderr, "ixalance: cannot write %s: %s\n", file, strerror(errno));
++    else
++        fprintf(stderr, "ixalance: writing debug log to %s\n", file);
++    return fp;
++}
++
+ /* ---------- main ------------------------------------------------------- */
+ 
+ int main(int argc, char *argv[]) {
+     int i;
+ 
++    for (i = 1; i < argc; i++) {
++        if (!strcmp(argv[i], "-h") || !strcmp(argv[i], "--help")) {
++            printf("%s", usage);
++            return 0;
++        }
++    }
++
+     if (argc < 2) {
+         fprintf(stderr, "%s", usage);
+-        exit(0);
++        return 1;
+     }
+ 
+     Setting_Debugfile = 0;
+@@ -283,8 +335,17 @@
+         }
+     }
+ 
++    if (!IXA_Filename[0]) {
++        fprintf(stderr, "ixalance: no demo file given\n%s", usage);
++        return 1;
++    }
++    if (access(IXA_Filename, R_OK) < 0) {
++        fprintf(stderr, "ixalance: %s: %s\n", IXA_Filename, strerror(errno));
++        return 1;
++    }
++
+     if (Setting_Debugfile) {
+-        debugfp = fopen("debug.txt", "w");
++        debugfp = open_debug_log();
+         if (!debugfp) Setting_Debugfile = 0;
+     }
+ 

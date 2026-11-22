@@ -1,102 +1,106 @@
 % IXALANCE(1) ixalance 1.0.6 | Commandes utilisateur
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% Juin 2026
+% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5
+% Novembre 2026
 
 # NOM
 
-ixalance — chargeur de démos DOS32 pour Linux (système de démos The Black Lotus)
+ixalance - lecteur des démos de The Black Lotus (fichiers .ixa)
 
 # SYNOPSIS
 
-**ixalance** [*OPTIONS*] *demo.ixa*
+**ixalance** [*options*] *démo.ixa* [*options*]
+
+**ixalance** **-h**
 
 # DESCRIPTION
 
-**ixalance** est un chargeur de démos DOS32 en mode protégé pour Linux.
-Il a été conçu à l'origine par Jurjen Katsman (The Black Lotus, TBL) puis
-porté sous Linux et SDL par Jarno Paananen.
+**ixalance** est le système de chargement de démos iXalance, écrit par
+le groupe The Black Lotus (TBL), puis porté sous Linux et SDL par Jarno
+Paananen. Il charge les démos de TBL contenues dans des archives
+**.ixa** (Stash, Astral Blur, Jizz…), exécute leur code 32 bits en mode
+protégé et leur permet d'afficher les images et de jouer la musique.
 
-Il exécute les fichiers de démos TBL (archives **.ixa**) en émulant
-l'environnement 32-bit en mode protégé qu'elles requièrent, tout en affichant
-la vidéo via SDL2 et en restituant l'audio via libopenmpt et l'audio SDL2.
+Cette version Debian affiche les images avec SDL2 et joue la musique
+avec libopenmpt au lieu du MIDAS Sound System. Chaque partie de la démo
+choisit sa résolution (320×200, 640×480 ou 800×600) ; l'image est mise
+à la taille de la fenêtre en gardant ses proportions, avec des bandes
+noires si nécessaire. La fenêtre peut être redimensionnée.
 
-Le programme ouvre une fenêtre SDL2 redimensionnable à la résolution native
-de chaque effet de la démo (généralement 320×200, 640×480 ou 800×600) et la
-met à l'échelle pour remplir la fenêtre en conservant le ratio d'image d'origine.
+Les options peuvent être placées avant ou après le fichier de la démo.
 
 # OPTIONS
 
-**-m***x*
-:   Définit la fréquence de mixage audio à *x* Hz (ex. : **-m44100**).
-
-**-o***x*
-:   Définit le mode de sortie audio.
-    Valeurs valides : **8** (8 bits), **1** (16 bits), **s** (stéréo), **m** (mono).
-
-**-f***x*
-:   Définit le filtre d'interpolation.
-    Valeurs valides : **0** (aucun), **1** (léger), **2** (fort).
-
-**-i**
-:   Active le suréchantillonnage (interpolation).
-
 **-s***L***x***H*
-:   Force la taille initiale de la fenêtre à *L*×*H* pixels (ex. : **-s800x600**).
+:   Fixe la taille initiale de la fenêtre à *L*×*H* pixels (par exemple
+    **-s1280x800**). La taille par défaut est 640×400.
 
 **-d**
-:   Écrit un journal de débogage dans **debug.txt** dans le répertoire courant.
+:   Écrit un journal de débogage dans
+    *$XDG_STATE_HOME/ixalance/debug.txt*. Son emplacement est affiché
+    sur la sortie d'erreur.
 
 **-t**
 :   Affiche le nombre d'images par seconde sur la sortie standard.
 
 **-F**
-:   Démarre en mode plein écran.
+:   Démarre en plein écran.
 
-# RACCOURCIS CLAVIER
+**-h**, **-\-help**
+:   Affiche la liste des options et quitte.
+
+Les options MIDAS du programme d'origine (**-m***x* fréquence de
+mixage, **-o***x* mode de sortie, **-f***x* filtre, **-i**
+suréchantillonnage) sont encore acceptées, mais sans effet.
+
+# TOUCHES
 
 **F**
-:   Bascule entre le mode plein écran et le mode fenêtré à tout moment pendant
-    la lecture. Le plein écran utilise **SDL_WINDOW_FULLSCREEN_DESKTOP** afin
-    de conserver la résolution du bureau ; l'image de la démo est centrée et
-    encadrée de bandes noires (letterbox) pour maintenir le ratio d'image correct.
+:   Bascule entre le plein écran et la fenêtre. Le plein écran utilise
+    la résolution du bureau (**SDL_WINDOW_FULLSCREEN_DESKTOP**).
 
 **Échap**
-:   Quitte le programme proprement.
+:   Quitte le programme.
 
 # FICHIERS
 
-*debug.txt*
-:   Journal de débogage écrit dans le répertoire de travail courant lorsque
-    l'option **-d** est utilisée.
+*$XDG_STATE_HOME/ixalance/debug.txt*
+:   Journal de débogage écrit avec **-d**. Si **XDG_STATE_HOME** n'est
+    pas défini, *~/.local/state/ixalance/debug.txt* est utilisé.
 
-# CODES DE RETOUR
+# CODE DE RETOUR
 
 **0**
-:   Fin normale (démo terminée ou appui sur **Échap**).
+:   La démo est terminée, l'utilisateur a quitté avec **Échap**, ou
+    **-h** a été donné.
 
 **1**
-:   Erreur (fichier de démo absent ou illisible, échec d'initialisation SDL, etc.).
+:   Aucun fichier de démo n'a été donné, ou il est illisible.
 
 # BOGUES
 
-Le programme exécute uniquement les archives **.ixa** produites par le système
-de démos The Black Lotus ; il ne s'agit pas d'un émulateur DOS généraliste.
-
-Le code compilé depuis **code.asm** est du mode protégé i386 uniquement ; le
-binaire doit être compilé en tant qu'exécutable ELF 32-bit (**-m32**).
+Seules les archives **.ixa** créées avec le système de démos de TBL
+peuvent être lues : ce n'est pas un émulateur DOS. Le code des démos
+est du code x86 32 bits natif, le programme n'existe donc que pour
+i386.
 
 # VOIR AUSSI
 
-**sdl2-config**(1)
+La page d'iXalance : <https://www.libsdl.org/projects/ixalance/>
 
-Page d'accueil iXalance/Linux (amont) : <http://www.s2.org/iXalance/>
-
-Archive de démos TBL : <http://www.tbl.org/tbl32.htm>
+La page d'origine d'iXalance/Linux : <http://www.s2.org/iXalance/>
 
 # AUTEURS
 
-Jurjen Katsman (The Black Lotus) — système de démos DOS32 original.
+Jurjen Katsman (The Black Lotus) a écrit le système iXalance d'origine.
+Jarno Paananen <jpaana@s2.org> l'a porté sous Linux et SDL.
 
-Jarno Paananen <jpaana@s2.org> — portage Linux/SDL.
+Paquet Debian/Ubuntu réalisé par Nicolas HOUDELOT <nicolas@demosdebs.org>.
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+iXalance is distributed under the GNU General Public License, version 2
+or later.

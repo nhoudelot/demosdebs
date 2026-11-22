@@ -7,12 +7,11 @@ Description: Prepare for GCC 15 defaults (C23) and fix security issues
  Fix int<->pointer casts in PushExe/PopExe to use uintptr_t.
  Make swindow[] static in lzss.c to avoid polluting the global namespace.
  Add missing #include <unistd.h> and <stdint.h>.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-05-03
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/d32load.c
 +++ b/d32load.c
 @@ -3,6 +3,8 @@

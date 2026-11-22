@@ -15,12 +15,11 @@ Description: Align stack to 16 bytes before C callbacks from demo trampolines
  immediately before the call to the C function.  This rounds ESP down
  to a 16-byte boundary; the call instruction then subtracts 4 more
  bytes, yielding ESP % 16 == 12 at function entry as required by the ABI.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-05-03
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/code.asm
 +++ b/code.asm
 @@ -54,6 +54,7 @@
