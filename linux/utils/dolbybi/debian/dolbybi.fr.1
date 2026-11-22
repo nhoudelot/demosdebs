@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "dolbybi" "1" "2018-04-03" "dolbybi 0.0+20180403" "Décodeur logiciel Dolby B"
+.TH "dolbybi" "1" "2018-04-03" "dolbybi 0.0+20180403" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
@@ -22,8 +22,8 @@ dolbybi - Décodeur logiciel Dolby B pour fichiers audio de cassettes
 numérisés
 .SH SYNOPSIS
 .PP
-\f[B]dolbybi\f[R] \f[I]<fichier_entrée.wav>\f[R]
-\f[I]<fichier_sortie.wav>\f[R] [\f[I]options\f[R]]
+\f[B]dolbybi\f[R] [\f[I]options\f[R]] [\f[I]fichier_entrée.wav\f[R]
+[\f[I]fichier_sortie.wav\f[R]]]
 .SH DESCRIPTION
 .PP
 \f[B]dolbybi\f[R] est un programme en ligne de commande qui décode des
@@ -40,6 +40,14 @@ et des essais sont nécessaires pour trouver le bon niveau (voir
 \f[B]AJUSTEMENT DU NIVEAU\f[R]).
 .PP
 Seuls les fichiers WAV de type 1 sont supportés en entrée et en sortie.
+.PP
+Les options et les noms de fichiers peuvent être donnés dans
+n\[cq]importe quel ordre.
+Le premier argument qui n\[cq]est pas une option reconnue désigne le
+fichier d\[cq]entrée, le second le fichier de sortie.
+S\[cq]ils sont omis, le fichier d\[cq]entrée est \f[I]In.Wav\f[R] et le
+fichier de sortie \f[I]Out.Wav\f[R], dans le dossier courant.
+Les noms d\[cq]entrée et de sortie doivent être différents.
 .SH OPTIONS
 .SS Gain
 .TP
@@ -105,10 +113,10 @@ méthode plus récente qui donne généralement de meilleurs résultats que 1
 résultats en pratique.
 .SS Verbosité
 .TP
-\f[B]/S\f[R]:\f[I]n\f[R]
-Mode silencieux.
-Utilisez /S:1 pour réduire les messages affichés, /S:2 pour les
-minimiser.
+\f[B]/Q\f[R]:\f[I]n\f[R]
+Mode silencieux (défaut : 0).
+Utilisez /Q:1 pour réduire les messages affichés, /Q:2 pour les
+minimiser (le résumé des paramètres n\[cq]est pas affiché).
 .SS Format RIFF 64
 .TP
 \f[B]/NO64\f[R]
@@ -144,12 +152,14 @@ Normalement, le programme marque une pause à la fin si des
 avertissements ont été émis.
 Cette option désactive cette pause.
 .TP
-\f[B]/NR-Off\f[R]
+\f[B]/NR-OFF\f[R]
 Désactiver toute réduction de bruit.
 Principalement utile lors d\[cq]une calibration.
-.TP
---help
-Afficher l\[cq]aide de la commande.
+.PP
+Le programme n\[cq]a pas d\[cq]option \f[B]--help\f[R] : lancé sans
+argument, il tente de décoder \f[I]In.Wav\f[R].
+Consultez cette page de manuel, ou utilisez \f[B]/PE\f[R] pour voir tous
+les réglages.
 .SS Calibration
 .TP
 \f[B]/CAL\f[R]
@@ -222,12 +232,16 @@ Sous Linux :
 .IP
 .nf
 \f[C]
-dolbybi Test.wav Out00.wav /tg:0.0 &
-dolbybi Test.wav Out05.wav /tg:5.0 &
-dolbybi Test.wav Out10.wav /tg:10.0 &
+dolbybi Test.wav Out00.wav /tg:0.0 /q:2 /nowarn </dev/null &
+dolbybi Test.wav Out05.wav /tg:5.0 /q:2 /nowarn </dev/null &
+dolbybi Test.wav Out10.wav /tg:10.0 /q:2 /nowarn </dev/null &
 wait
 \f[R]
 .fi
+.PP
+Rediriger l\[cq]entrée standard depuis \f[I]/dev/null\f[R] évite que les
+tâches en arrière-plan soient suspendues par les pauses interactives
+(voir \f[B]PAUSES INTERACTIVES\f[R]).
 .SH FORMATS WAV SUPPORTÉS
 .PP
 Seul le WAV de type 1 est supporté (le type 2 multi-canaux n\[cq]est pas
@@ -256,16 +270,51 @@ Les valeurs réelles peuvent être saisies avec un point décimal ou comme
 entiers.
 Les valeurs négatives sont préfixées par un signe moins, par exemple
 \f[B]/OG:-1.1\f[R].
+.SH PAUSES INTERACTIVES
+.PP
+Le programme attend l\[cq]appui sur Entrée après une erreur, à la fin
+d\[cq]une calibration lancée sans fichier d\[cq]entrée valide, et à la
+fin du traitement si des avertissements ont été émis (sauf avec
+\f[B]/NOWARN\f[R]).
+Lorsque l\[cq]entrée standard arrive en fin de fichier, par exemple avec
+\f[I]/dev/null\f[R], ces pauses se terminent immédiatement.
+.SH CODE DE RETOUR
+.TP
+\f[B]0\f[R]
+Traitement terminé, ou seules une calibration (\f[B]/CAL\f[R]) ou la
+création d\[cq]un exemple de fichier de paramètres (\f[B]/PE\f[R]) ont
+été demandées.
+.TP
+\f[B]1\f[R]
+Une erreur s\[cq]est produite : fichier d\[cq]entrée absent ou invalide,
+noms d\[cq]entrée et de sortie identiques, paramètre inconnu, début
+situé après la fin de l\[cq]entrée\&...
+.SH FICHIERS
+.TP
+\f[I]In.Wav\f[R], \f[I]Out.Wav\f[R]
+Fichiers d\[cq]entrée et de sortie par défaut, utilisés quand aucun nom
+de fichier n\[cq]est donné.
+.TP
+\f[I]/usr/share/doc/dolbybi/DolbyB-Doc.txt.gz\f[R]
+Documentation amont (en anglais) : conseils de numérisation, ajustement
+du niveau, historique.
+.TP
+\f[I]/usr/share/doc/dolbybi/Param-i64-Doc.txt.gz\f[R]
+Description amont (en anglais) des variables du fichier de paramètres.
 .SH BOGUES
 .PP
-Aucun bogue connu.
+Ce programme est expérimental.
+Le décodage Dolby C n\[cq]est pas implémenté.
+Seuls les fichiers WAV PCM entiers 8, 16 et 24 bits sont lus.
+.PP
+Le paquet Debian renvoie un code de retour non nul en cas d\[cq]erreur
+et permet \f[B]/CAL\f[R] sans fichier d\[cq]entrée, ce que ne faisait
+pas le programme d\[cq]origine.
 .SH VOIR AUSSI
 .PP
 \f[B]sox\f[R](1), \f[B]ffmpeg\f[R](1)
-.SH AUTEURS
 .PP
-Richard Evans (programme original).
-.PP
-Nicolas HOUDELOT <nicolas\[at]demosdebs.org> (empaquetage Debian).
+Page du projet : <https://dolbybcsoftwaredecode.sourceforge.io/>
 .SH AUTHORS
-Richard Evans; Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude Opus 5.5; Richard
+Evans.

@@ -1,3 +1,28 @@
+dolbybi (1:0.0+20180403-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/03_exit_status_on_error.patch : return exit status 1
+    on errors
+  * debian/patches/04_fix_calibration_without_input.patch : fixed
+    division by zero with /CAL and no input file
+  * debian/completion : added bash completion
+  * debian/dolbybi*.1.md : fixed quiet option (/Q, not /S), removed non-
+    existent --help, documented default file names, exit status,
+    interactive pauses and files, removed duplicate AUTHORS section
+  * debian/control : improved description, added Multi-Arch: foreign
+  * debian/copyright : upstream states no license, only permission to use
+    the program at own risk : quoted it instead of GPL-3.0+
+  * debian/watch : fixed to track the SourceForge release folders (was
+    pointing to audacity)
+  * debian/upstream/metadata : added
+  * debian/source/lintian-overrides : added (the SourceForge redirector
+    does not give the release folder names used as versions)
+  * debian/dolbybi.lintian-overrides : added (statically linked Free
+    Pascal binary, pandoc groff messages)
+  * debian/README.Debian : updated
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 02:11:27 +0100
+
 dolbybi (1:0.0+20180403-0ddebs8) unstable; urgency=medium
 
   * Updated manual (and added french translation)

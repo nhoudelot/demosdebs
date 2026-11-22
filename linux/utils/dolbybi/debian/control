@@ -11,16 +11,19 @@ Rules-Requires-Root: no
 
 Package: dolbybi
 Architecture: any
+Multi-Arch: foreign
 Depends:
  ${misc:Depends},
  ${shlibs:Depends}
-Description: Dolby B software decoder
- Many people may have old recordings made in Dolby B or C.
- However if your expensive Dolby deck breaks down, it may be hard to justify the
- expense of buying a new Dolby deck.
+Description: Dolby B software decoder for digitised cassette recordings
+ Many people have old cassette recordings made with Dolby B or C noise
+ reduction. When the Dolby tape deck breaks down, it may be hard to justify
+ the expense of buying a new one.
  .
- Why recordings can't be digitised using a cheaper deck, and then
- decoded in software ?
+ dolbybi lets such recordings be digitised with a cheaper deck without Dolby,
+ and then decoded in software. It reads and writes WAV files (8, 16 or 24 bit
+ PCM, including RIFF 64), can also encode, and offers adjustable threshold,
+ gains, accuracy and upsampling.
  .
- So far it's a program to decode recordings made in Dolby B. It was
- intend to implement Dolby C decoding, but still working on that.
+ Only Dolby B decoding is implemented: Dolby C was planned by the author but
+ never completed.

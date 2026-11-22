@@ -1,0 +1,21 @@
+Description: fix division by zero when calibrating without an input file
+ The manual allows /CAL without a valid input wave file, the sample rate then
+ coming from /CF. In that case the input bit depth stays at 0 and
+ FindOutSmpInit divided by a zero sample multiplier (EDivByZero, exit status
+ 217). Fall back to the 16 bit multiplier when no bit depth is known.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/LibI64/FindOutSmp.Lib
++++ b/LibI64/FindOutSmp.Lib
+@@ -26,6 +26,9 @@
+     16 : SmpMux := ParamSMux16;
+     24 : SmpMux := ParamSMux24;
+   End; { of Case }
++  { No valid input wave (calibration only): use the 16 bit value }
++  If ( SmpMux = 0 ) Then
++    SmpMux := ParamSMux16;
+   FindOutSmpMaxDif := Round ( ParamDecAMx * ( ParamVltMux Div SmpMux ));
+   If ( FindOutSmpMaxDif < 10 ) Then
+     FindOutSmpMaxDif := 10;

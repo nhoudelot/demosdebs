@@ -1,0 +1,20 @@
+Description: return a non-zero exit status when an error occurred
+ The program always ended with exit status 0, even when the input file could
+ not be opened or a parameter was invalid. Scripts running several decodes
+ (see the manual page) could not detect failures. Exit with status 1 when an
+ error was flagged, except for /CAL and /PE, which are allowed to run
+ without a valid input wave file.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/DolbyBi64.PP
++++ b/DolbyBi64.PP
+@@ -467,4 +467,7 @@
+   If Not ParamNoWarn Then
+     ErrMsgWarningSummery; 
+   If ( ParamQuiet < 2 ) Then WriteLn  ( 'Processing complete.' );
++  { Calibration and example parameter file need no input wave }
++  If ( ErrMsgFlg And Not ( ParamCal Or ParamExm )) Then
++    Halt ( 1 );
+ End.

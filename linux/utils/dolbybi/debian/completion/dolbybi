@@ -1,0 +1,57 @@
+# bash completion for dolbybi(1)
+#
+# Options are DOS-style (/IG:1.5, /NO64...) and case-insensitive.
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_dolbybi()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    local valopts='/OB: /US: /ST: /LN: /IB: /FM: /CF: /Q: /IG: /OG: /TG: /DA: /PF: /PE:'
+    local flagopts='/ENC /NO64 /USE64 /ALL-HIGH /RETRY /NOWARN /NR-OFF /CAL'
+
+    # Value of an option: /XX:value
+    if [[ $cur == /*:* ]]; then
+        local pre=${cur%%:*}: val=${cur#*:}
+        case ${pre^^} in
+            /PF:|/PE:)
+                cur=$val
+                _filedir
+                [[ $COMP_WORDBREAKS == *:* ]] || COMPREPLY=("${COMPREPLY[@]/#/$pre}")
+                return
+                ;;
+            /OB:) COMPREPLY=($(compgen -W '8 16 24' -- "$val")) ;;
+            /FM:) COMPREPLY=($(compgen -W '1 2 3 4' -- "$val")) ;;
+            /Q:)  COMPREPLY=($(compgen -W '0 1 2' -- "$val")) ;;
+            /CF:) COMPREPLY=($(compgen -W '44100 48000 88200 96000' -- "$val")) ;;
+            *)    return ;;   # free numerical value
+        esac
+        [[ $COMP_WORDBREAKS == *:* ]] || COMPREPLY=("${COMPREPLY[@]/#/$pre}")
+        return
+    fi
+
+    # Option names (an absolute path also starts with /, so files are added)
+    if [[ $cur == /* ]]; then
+        COMPREPLY=($(compgen -W "$valopts $flagopts" -- "${cur^^}"))
+        if ((${#COMPREPLY[@]} == 1)) && [[ ${COMPREPLY[0]} == *: ]]; then
+            compopt -o nospace
+            return
+        fi
+        local opts=("${COMPREPLY[@]}")
+        COMPREPLY=()
+        _filedir '@(wav|WAV|Wav)'
+        COMPREPLY+=("${opts[@]}")
+        return
+    fi
+
+    # Input and output wave files
+    _filedir '@(wav|WAV|Wav)'
+} &&
+    complete -F _dolbybi dolbybi
+
+# ex: filetype=sh

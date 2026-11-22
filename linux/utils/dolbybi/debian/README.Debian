@@ -1,7 +1,26 @@
 dolbybi for Debian
------------------
+------------------
 
-had to create a Makefile
-added docs folder from the binary package
+Upstream only distributes the Pascal sources (SourceCode.zip) and prebuilt
+binaries. The Debian package:
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 10 Mar 2024 15:16:18 +0100
+ * adds a Makefile to build DolbyBi64.PP with the Free Pascal compiler
+   (01_add_makefile.patch); the executable is installed as /usr/bin/dolbybi.
+   Like most Free Pascal programs, it is statically linked and does not use
+   the C library, hence the lintian override;
+ * ships the upstream documentation (docs/ folder, taken from the upstream
+   binary archive) in /usr/share/doc/dolbybi/;
+ * fixes some spelling errors (02_spelling_errors.patch);
+ * returns exit status 1 when an error occurred, instead of always 0, so that
+   scripts can detect failures (03_exit_status_on_error.patch);
+ * fixes a division by zero when /CAL is used without a valid input file
+   (04_fix_calibration_without_input.patch);
+ * provides a manual page in English and French, and a bash completion for
+   the DOS-style options (/IG:, /TG:, /NO64...).
+
+The program only writes the files given on its command line (default
+In.Wav/Out.Wav and the /PE: parameter file): it keeps no configuration file.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 02:30:00 +0100

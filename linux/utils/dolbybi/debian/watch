@@ -1,5 +1,8 @@
 version=4
-# qa.debian.org runs a redirector which allows a simpler form of URL
-# for SourceForge based projects. The format below will automatically
-# be rewritten to use the redirector.
-https://sf.net/dolbybcsoftwaredecode/audacity-src-@ANY_VERSION@@ARCHIVE_EXT@
+opts="searchmode=plain,repack,compression=xz,\
+filenamemangle=s%.*/files/([^/]+)/SourceCode\.zip/download%dolbybi-$1.zip%,\
+uversionmangle=s/January/01/;s/February/02/;s/March/03/;s/April/04/;s/May/05/;s/June/06/;\
+s/July/07/;s/August/08/;s/September/09/;s/October/10/;s/November/11/;s/December/12/;\
+s/^(\d\d)-(\d\d)-(\d\d)$/20${3}${2}${1}/;s/^(\d\d)-(\d{4})$/${2}${1}00/;s/^/0.0+/" \
+https://sourceforge.net/projects/dolbybcsoftwaredecode/rss?path=/ \
+https://sourceforge.net/projects/dolbybcsoftwaredecode/files/([A-Za-z0-9-]+)/SourceCode\.zip/download

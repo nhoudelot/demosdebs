@@ -1,5 +1,5 @@
-% dolbybi(1) dolbybi 0.0+20180403 | Dolby B software decoder
-% Richard Evans; Nicolas HOUDELOT <nicolas@demosdebs.org>
+% dolbybi(1) dolbybi 0.0+20180403 | User Commands
+% Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude Opus 5.5; Richard Evans
 % 2018-04-03
 
 # NAME
@@ -8,7 +8,7 @@ dolbybi - Dolby B software decoder for digitised cassette tape recordings
 
 # SYNOPSIS
 
-**dolbybi** *\<infile.wav\>* *\<outfile.wav\>* [*options*]
+**dolbybi** [*options*] [*infile.wav* [*outfile.wav*]]
 
 # DESCRIPTION
 
@@ -22,6 +22,11 @@ program, the audio must have already been extracted and digitised, so some
 trial and error is needed to find the correct level (see **LEVEL ADJUSTMENT**).
 
 Only WAV type 1 files are supported as input and output.
+
+Options and file names may be given in any order. The first argument that is
+not a recognised option is the input file, the second one the output file.
+When they are omitted, the input file is *In.Wav* and the output file
+*Out.Wav*, in the current directory. Input and output names must differ.
 
 # OPTIONS
 
@@ -82,8 +87,9 @@ Only WAV type 1 files are supported as input and output.
 
 ## Verbosity
 
-**\/S**:*n*
-:   Silent mode. Use /S:1 for reduced output, /S:2 for minimal output.
+**\/Q**:*n*
+:   Quiet mode (default: 0). Use /Q:1 for reduced output, /Q:2 for minimal
+    output (the parameter summary is not displayed).
 
 ## RIFF 64 format
 
@@ -116,11 +122,11 @@ the standard WAV size limit. Not all media players support RIFF 64.
 :   Normally the program pauses at the end if warnings were issued. This
     option disables that pause.
 
-**\/NR-Off**
+**\/NR-OFF**
 :   Turn off all noise reduction. Mostly useful for calibration.
 
-\--help
-:   Display help for the command.
+The program has no **\--help** option: running it without arguments tries to
+decode *In.Wav*. Use this manual page or **/PE** to see all settings.
 
 ## Calibration
 
@@ -182,11 +188,14 @@ run in parallel (one per CPU core) to process several threshold values at the
 same time. On Linux:
 
 ```
-dolbybi Test.wav Out00.wav /tg:0.0 &
-dolbybi Test.wav Out05.wav /tg:5.0 &
-dolbybi Test.wav Out10.wav /tg:10.0 &
+dolbybi Test.wav Out00.wav /tg:0.0 /q:2 /nowarn </dev/null &
+dolbybi Test.wav Out05.wav /tg:5.0 /q:2 /nowarn </dev/null &
+dolbybi Test.wav Out10.wav /tg:10.0 /q:2 /nowarn </dev/null &
 wait
 ```
+
+Redirecting the standard input from */dev/null* avoids background jobs being
+stopped by the interactive pauses (see **INTERACTIVE PAUSES**).
 
 # SUPPORTED WAVE FORMATS
 
@@ -207,16 +216,44 @@ Command-line parameters are case-insensitive: **/IG:1.1** and **/Ig:1.1** are
 equivalent. Real values may include a decimal point or be entered as integers.
 Negative values are prefixed with a minus sign, e.g. **/OG:-1.1**.
 
+# INTERACTIVE PAUSES
+
+The program waits for the Enter key after an error, at the end of a
+calibration that had no valid input file, and at the end of the run when
+warnings were issued (unless **/NOWARN** is given). When the standard input
+reaches its end, for example with */dev/null*, these pauses end immediately.
+
+# EXIT STATUS
+
+**0**
+:   Processing completed, or only a calibration (**/CAL**) or an example
+    parameter file (**/PE**) was requested.
+
+**1**
+:   An error occurred: input file missing or invalid, identical input and
+    output names, unknown parameter, start past the end of the input...
+
+# FILES
+
+*In.Wav*, *Out.Wav*
+:   Default input and output files, used when no file name is given.
+
+*/usr/share/doc/dolbybi/DolbyB-Doc.txt.gz*
+:   Upstream documentation: digitising advice, level adjustment, history.
+
+*/usr/share/doc/dolbybi/Param-i64-Doc.txt.gz*
+:   Upstream description of the variables of the parameter file.
+
 # BUGS
 
-No known bugs.
+This is an experimental program. Dolby C decoding is not implemented.
+Only the 8, 16 and 24 bit integer PCM WAV formats are read.
+
+The Debian package returns a non-zero exit status on errors and allows
+**/CAL** without an input file; the original program did not.
 
 # SEE ALSO
 
 **sox**(1), **ffmpeg**(1)
 
-# AUTHORS
-
-Richard Evans (original program).
-
-Nicolas HOUDELOT \<nicolas@demosdebs.org\> (Debian packaging).
+Project page: <https://dolbybcsoftwaredecode.sourceforge.io/>

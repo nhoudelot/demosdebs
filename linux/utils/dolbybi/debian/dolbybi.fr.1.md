@@ -1,5 +1,5 @@
-% dolbybi(1) dolbybi 0.0+20180403 | Décodeur logiciel Dolby B
-% Richard Evans; Nicolas HOUDELOT <nicolas@demosdebs.org>
+% dolbybi(1) dolbybi 0.0+20180403 | Commandes utilisateur
+% Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude Opus 5.5; Richard Evans
 % 2018-04-03
 
 # NOM
@@ -8,7 +8,7 @@ dolbybi - Décodeur logiciel Dolby B pour fichiers audio de cassettes numérisé
 
 # SYNOPSIS
 
-**dolbybi** *\<fichier_entrée.wav\>* *\<fichier_sortie.wav\>* [*options*]
+**dolbybi** [*options*] [*fichier_entrée.wav* [*fichier_sortie.wav*]]
 
 # DESCRIPTION
 
@@ -24,6 +24,12 @@ extrait et numérisé, et des essais sont nécessaires pour trouver le bon nivea
 (voir **AJUSTEMENT DU NIVEAU**).
 
 Seuls les fichiers WAV de type 1 sont supportés en entrée et en sortie.
+
+Les options et les noms de fichiers peuvent être donnés dans n'importe quel
+ordre. Le premier argument qui n'est pas une option reconnue désigne le fichier
+d'entrée, le second le fichier de sortie. S'ils sont omis, le fichier d'entrée
+est *In.Wav* et le fichier de sortie *Out.Wav*, dans le dossier courant. Les
+noms d'entrée et de sortie doivent être différents.
 
 # OPTIONS
 
@@ -88,9 +94,10 @@ Seuls les fichiers WAV de type 1 sont supportés en entrée et en sortie.
 
 ## Verbosité
 
-**\/S**:*n*
-:   Mode silencieux. Utilisez /S:1 pour réduire les messages affichés,
-    /S:2 pour les minimiser.
+**\/Q**:*n*
+:   Mode silencieux (défaut : 0). Utilisez /Q:1 pour réduire les messages
+    affichés, /Q:2 pour les minimiser (le résumé des paramètres n'est pas
+    affiché).
 
 ## Format RIFF 64
 
@@ -126,12 +133,13 @@ multimédias ne supportent pas le format RIFF 64.
 :   Normalement, le programme marque une pause à la fin si des avertissements
     ont été émis. Cette option désactive cette pause.
 
-**\/NR-Off**
+**\/NR-OFF**
 :   Désactiver toute réduction de bruit. Principalement utile lors d'une
     calibration.
 
-\--help
-:   Afficher l'aide de la commande.
+Le programme n'a pas d'option **\--help** : lancé sans argument, il tente de
+décoder *In.Wav*. Consultez cette page de manuel, ou utilisez **/PE** pour voir
+tous les réglages.
 
 ## Calibration
 
@@ -197,11 +205,15 @@ instances peuvent être lancées en parallèle (une par cœur CPU) pour traiter
 différentes valeurs de seuil simultanément. Sous Linux :
 
 ```
-dolbybi Test.wav Out00.wav /tg:0.0 &
-dolbybi Test.wav Out05.wav /tg:5.0 &
-dolbybi Test.wav Out10.wav /tg:10.0 &
+dolbybi Test.wav Out00.wav /tg:0.0 /q:2 /nowarn </dev/null &
+dolbybi Test.wav Out05.wav /tg:5.0 /q:2 /nowarn </dev/null &
+dolbybi Test.wav Out10.wav /tg:10.0 /q:2 /nowarn </dev/null &
 wait
 ```
+
+Rediriger l'entrée standard depuis */dev/null* évite que les tâches en
+arrière-plan soient suspendues par les pauses interactives (voir **PAUSES
+INTERACTIVES**).
 
 # FORMATS WAV SUPPORTÉS
 
@@ -223,16 +235,48 @@ et **/Ig:1.1** sont équivalents. Les valeurs réelles peuvent être saisies ave
 un point décimal ou comme entiers. Les valeurs négatives sont préfixées par un
 signe moins, par exemple **/OG:-1.1**.
 
+# PAUSES INTERACTIVES
+
+Le programme attend l'appui sur Entrée après une erreur, à la fin d'une
+calibration lancée sans fichier d'entrée valide, et à la fin du traitement si
+des avertissements ont été émis (sauf avec **/NOWARN**). Lorsque l'entrée
+standard arrive en fin de fichier, par exemple avec */dev/null*, ces pauses se
+terminent immédiatement.
+
+# CODE DE RETOUR
+
+**0**
+:   Traitement terminé, ou seules une calibration (**/CAL**) ou la création
+    d'un exemple de fichier de paramètres (**/PE**) ont été demandées.
+
+**1**
+:   Une erreur s'est produite : fichier d'entrée absent ou invalide, noms
+    d'entrée et de sortie identiques, paramètre inconnu, début situé après la
+    fin de l'entrée...
+
+# FICHIERS
+
+*In.Wav*, *Out.Wav*
+:   Fichiers d'entrée et de sortie par défaut, utilisés quand aucun nom de
+    fichier n'est donné.
+
+*/usr/share/doc/dolbybi/DolbyB-Doc.txt.gz*
+:   Documentation amont (en anglais) : conseils de numérisation, ajustement
+    du niveau, historique.
+
+*/usr/share/doc/dolbybi/Param-i64-Doc.txt.gz*
+:   Description amont (en anglais) des variables du fichier de paramètres.
+
 # BOGUES
 
-Aucun bogue connu.
+Ce programme est expérimental. Le décodage Dolby C n'est pas implémenté.
+Seuls les fichiers WAV PCM entiers 8, 16 et 24 bits sont lus.
+
+Le paquet Debian renvoie un code de retour non nul en cas d'erreur et permet
+**/CAL** sans fichier d'entrée, ce que ne faisait pas le programme d'origine.
 
 # VOIR AUSSI
 
 **sox**(1), **ffmpeg**(1)
 
-# AUTEURS
-
-Richard Evans (programme original).
-
-Nicolas HOUDELOT \<nicolas@demosdebs.org\> (empaquetage Debian).
+Page du projet : <https://dolbybcsoftwaredecode.sourceforge.io/>
