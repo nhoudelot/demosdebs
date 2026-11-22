@@ -1,13 +1,13 @@
-Patch to make it work on 64 bit. See news from 11 April 2011 on
-http://lclevy.free.fr/adflib/.
-
-Source:
-
-http://bugs.debian.org/cgi-bin/bugreport.cgi?msg=15;filename=adflib_stdint_diff.txt;att=1;bug=458129
-http://grimnorth.se/~noname/tmp/adflib_stdint_diff.txt
-
-Slightly modified (and removed the .depend files from the patches)
-
+Description: Make the bundled ADFlib work on 64-bit architectures
+ Use fixed-size integer types (stdint.h) instead of long/short in the ADF
+ structures. See the news from 11 April 2011 on http://lclevy.free.fr/adflib/.
+ Slightly modified (the .depend files were removed from the patch).
+Origin: http://bugs.debian.org/cgi-bin/bugreport.cgi?msg=15;filename=adflib_stdint_diff.txt;att=1;bug=458129
+Bug-Debian: https://bugs.debian.org/458129
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
 --- a/libhxcfe/sources/thirdpartylibs/adflib/Lib/Makefile
 +++ b/libhxcfe/sources/thirdpartylibs/adflib/Lib/Makefile
 @@ -15,7 +15,7 @@

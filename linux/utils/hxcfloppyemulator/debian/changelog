@@ -1,3 +1,38 @@
+hxcfloppyemulator (2.17.1.1-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/libhxcfe-dev.links : fixed the libhxcfe.so development link, which
+    still pointed to libhxcfe.so.2.12.1.6 (dangling since 2.14)
+  * debian/libusbhxcfe* : the library file is named after the package
+    version, like libhxcfe, instead of a fixed 2.0.1.0
+  * debian/patches :
+    - 01 : also use the system zlib in the MFI and PRI loaders added in 2.17,
+      and do not put the bundled zlib and expat include directories before the
+      system ones (imz_loader.c, xml_disk.c)
+    - added DEP-3 headers to the patches that had none
+    - 14 : the GUI saves laststate.script in $XDG_STATE_HOME/hxcfloppyemulator
+      and reads $XDG_CONFIG_HOME/hxcfloppyemulator/config.script, instead of
+      writing in the current directory
+    - 15 : removed the relative RUNPATH "." of hxcfe and hxcfloppyemulator,
+      which made them load libraries from the current directory
+  * debian/copyright : upstream is GPL-2.0+, not GPL-3.0+ ; added the bundled
+    third-party libraries ; removed the outdated per-package copyright files
+  * debian/completion : added bash completion for hxcfe
+  * debian/*.md : manuals updated (missing -hfedoublestep option, -usb, -infos
+    and -getfile descriptions fixed, exit status, files, optional image
+    argument of the GUI) and their French versions
+  * debian/README.Debian : added
+  * debian/*lintian-overrides : added (prebuilt .chm in the bundled zlib,
+    watch file v4, groff-message of the pandoc manuals)
+  * debian/resources/hxcfloppyemulator.desktop : Utility category, French
+    translation, keywords, image argument
+  * debian/rules : use optimize=+lto instead of adding -flto by hand
+  * debian/control : removed the unused rename build dependency
+  * debian/clean : removed paths of the old trunk/ layout and a file of the
+    upstream archive
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 13:10:00 +0100
+
 hxcfloppyemulator (2.17.1.1-0ddebs1) unstable; urgency=medium
 
   * New Upstream Release

@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "hxcfloppyemulator" "1" "2026-06-09" "Manuel utilisateur HxC Floppy Emulator" ""
+.TH "hxcfloppyemulator" "1" "2026-11-22" "Version 2.17.1.1" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
@@ -22,54 +22,72 @@ hxcfloppyemulator - convertisseur graphique d\[cq]images de disquettes
 et serveur USB HxC Floppy Emulator
 .SH SYNOPSIS
 .PP
-\f[B]hxcfloppyemulator\f[R]
+\f[B]hxcfloppyemulator\f[R] [\f[I]image\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]HxCFloppyEmulator\f[R] est une application graphique (construite
-avec FLTK) publiée par Jean-François DEL NERO en 2006.
-Il s\[cq]agit du logiciel compagnon des matériels HxC Floppy Emulator
-(versions USB et SDCard).
+\f[B]HxCFloppyEmulator\f[R] est le logiciel graphique (construit avec
+FLTK) qui accompagne le matériel HxC Floppy Emulator (versions USB et
+carte SD).
 .PP
-Le logiciel permet d\[cq]importer, d\[cq]analyser et de convertir des
-images de disquettes dans de nombreux formats, de parcourir des images
-de disquettes DOS/FAT et AmigaDOS, d\[cq]inspecter les pistes au niveau
-bas, de lire des disquettes physiques, et de piloter un périphérique USB
-HxC Floppy Emulator directement comme serveur d\[cq]images de
-disquettes.
+Il charge, analyse et convertit des images de disquettes dans de
+nombreux formats (HFE, ADF, IMG, DSK, IPF, SCP, flux KryoFlux et bien
+d\[cq]autres), affiche les pistes et les secteurs d\[cq]un disque,
+parcourt et construit des disques DOS/FAT et AmigaDOS, convertit des
+dossiers entiers par lot, crée le fichier de configuration du SD HxC
+Floppy Emulator, et pilote un USB HxC Floppy Emulator comme serveur
+d\[cq]images de disquettes.
 .PP
-Les formats d\[cq]images pris en charge comprennent (sans exhaustivité)
-: HFE, ADF, IMG, DSK, MFM, fichiers de flux Kryoflux, SCP, IPF, et bien
-d\[cq]autres.
-Utilisez l\[cq]outil en ligne de commande \f[B]hxcfe\f[R](1) pour
-obtenir la liste complète des formats supportés.
+Les images peuvent aussi être chargées par glisser-déposer sur la
+fenêtre principale.
+Utilisez l\[cq]outil en ligne de commande \f[B]hxcfe\f[R](1) pour lister
+tous les formats pris en charge.
 .SH OPTIONS
+.TP
+\f[I]image\f[R]
+Image de disquette ou fichier de flux à charger au démarrage.
 .PP
-\f[B]hxcfloppyemulator\f[R] n\[cq]accepte aucune option en ligne de
-commande.
-Toutes les opérations s\[cq]effectuent via son interface graphique.
+\f[B]hxcfloppyemulator\f[R] n\[cq]a pas d\[cq]autre option en ligne de
+commande : tout se fait dans son interface graphique.
 .SH FICHIERS
 .TP
-\f[I]$HOME/.hxcfe/\f[R]
-Répertoire de configuration et de paramètres de l\[cq]utilisateur.
+\f[I]$XDG_STATE_HOME/hxcfloppyemulator/laststate.script\f[R]
+État de l\[cq]interface (dossiers source et destination et format cible
+du convertisseur par lot), enregistré par le programme.
+Par défaut :
+\f[I]\[ti]/.local/state/hxcfloppyemulator/laststate.script\f[R].
+Un \f[I]laststate.script\f[R] dans le dossier courant, l\[cq]emplacement
+utilisé avant que le paquet Debian suive la spécification XDG, est
+encore lu en premier.
+.TP
+\f[I]$XDG_CONFIG_HOME/hxcfloppyemulator/config.script\f[R]
+Script libhxcfe facultatif exécuté au démarrage, après le fichier
+d\[cq]état du dossier courant (par défaut :
+\f[I]\[ti]/.config/hxcfloppyemulator/\f[R]).
+Il contient des commandes \f[B]set\f[R] \f[I]VARIABLE\f[R]
+\f[I]valeur\f[R].
+Un \f[I]config.script\f[R] dans le dossier courant est aussi lu.
+.SH BOGUES
+.PP
+Signalez les bogues sur
+<https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH VOIR AUSSI
 .PP
 \f[B]hxcfe\f[R](1)
 .PP
 Site du projet : <https://hxc2001.com>
-.SH BOGUES
-.PP
-Signaler les bogues sur
-<https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH AUTEURS
 .PP
-Jean-François DEL NERO <hxc2001@hxc2001.com>
+HxCFloppyEmulator est écrit par Jean-François DEL NERO
+<hxc2001@hxc2001.com>.
 .PP
-Empaqueté pour Debian/Ubuntu par Nicolas HOUDELOT
-<nicolas@demosdebs.org>
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
 .SH COPYRIGHT
 .PP
 Copyright (C) 2006-2026 Jean-François DEL NERO / HxC2001.
-Licence GPLv2+ : GNU GPL version 2 ou ultérieure
+License GPLv2+: GNU GPL version 2 or later
 <https://www.gnu.org/licenses/gpl-2.0.html>.
 .SH AUTHORS
-Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude
+Opus 5.5.

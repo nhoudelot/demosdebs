@@ -1,0 +1,78 @@
+# bash completion for hxcfe(1)                             -*- shell-script -*-
+#
+# Options are written -name or -name:value. Formats, disk layouts and
+# interface modes are asked to hxcfe itself, so the lists follow libhxcfe.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_hxcfe_list()
+{
+    local cmd=$1
+    case $2 in
+        modulelist)    "$cmd" -modulelist 2>/dev/null | awk -F';' 'NF >= 4 && $1 ~ /^[A-Za-z0-9_]+$/ { print $1 }' ;;
+        rawlist)       "$cmd" -rawlist 2>/dev/null | awk '$2 == ":" && $1 ~ /^[A-Za-z0-9_]+$/ { print $1 }' ;;
+        interfacelist) "$cmd" -interfacelist 2>/dev/null | awk '$2 ~ /^\(0x/ { print $1 }' ;;
+    esac
+}
+
+_hxcfe_files()
+{
+    local val=$1 pre=$2 f
+    local IFS=$'\n'
+    for f in $(compgen -f -- "$val"); do
+        [[ -d $f ]] && f+=/
+        COMPREPLY+=("$pre$f")
+    done
+    compopt -o nospace 2>/dev/null
+}
+
+_hxcfe()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    local flags='-help -license -verbose -modulelist -rawlist -interfacelist
+        -infos -singlestep -doublestep -hfedoublestep -list'
+    local valopts='-script: -finput: -foutput: -conv: -reffile: -uselayout:
+        -usb: -ifmode: -getfile: -putfile:'
+
+    COMPREPLY=()
+
+    if [[ $cur == -*:* ]]; then
+        local opt=${cur%%:*} val=${cur#*:} pre=${cur%%:*}:
+        local IFS=$'\n'
+        case $opt in
+            -script|-finput|-foutput|-reffile|-usb|-putfile)
+                _hxcfe_files "$val" "$pre"
+                ;;
+            -conv)
+                COMPREPLY=($(compgen -P "$pre" -W "$(_hxcfe_list "$1" modulelist)" -- "$val"))
+                ;;
+            -uselayout)
+                COMPREPLY=($(compgen -P "$pre" -W "$(_hxcfe_list "$1" rawlist)" -- "$val"))
+                ;;
+            -ifmode)
+                COMPREPLY=($(compgen -P "$pre" -W "$(_hxcfe_list "$1" interfacelist)" -- "$val"))
+                ;;
+            -getfile)
+                # Path inside the floppy image: nothing to propose.
+                ;;
+        esac
+    else
+        COMPREPLY=($(compgen -W "$flags $valopts" -- "$cur"))
+        if [[ ${#COMPREPLY[@]} -eq 1 && ${COMPREPLY[0]} == *: ]]; then
+            compopt -o nospace 2>/dev/null
+        fi
+    fi
+
+    local trim=${cur%"${cur##*[:=]}"}
+    [[ -n $trim ]] && COMPREPLY=("${COMPREPLY[@]#"$trim"}")
+    return 0
+} &&
+    complete -F _hxcfe hxcfe
+
+# ex: filetype=sh

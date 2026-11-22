@@ -1,0 +1,46 @@
+hxcfloppyemulator for Debian
+============================
+
+Binary packages
+---------------
+
+ * hxcfloppyemulator : graphical tool (FLTK).
+ * hxcfe             : command-line tool, with bash completion (options,
+                       formats, disk layouts and interface modes).
+ * libhxcfe2, libusbhxcfe2 and their -dev packages, libhxcadaptor-dev
+   (static library and header used by the other two).
+
+System libraries
+----------------
+
+libhxcfe is linked against the system zlib, minizip, lz4, expat and
+libspng, and the GUI against the system FLTK 1.3. The copies shipped in
+the upstream archive are not built. ADFlib, FATIOlib, libsap and xDMS are
+still built from the upstream copies: they are modified by upstream and
+the Debian packages of ADFlib have a different API.
+
+IPF images need the optional CAPS/SPS library (libcapsimage.so.5), which is
+not in Debian. libhxcfe opens it at run time if it is installed.
+
+User files (XDG Base Directory)
+-------------------------------
+
+Upstream, the GUI saves its state (batch converter directories and target
+format) in "laststate.script" in the current directory, and libhxcfe reads
+"config.script" from the current directory. Started from the desktop menu,
+the current directory is often not writable.
+
+The Debian GUI saves its state in
+  $XDG_STATE_HOME/hxcfloppyemulator/laststate.script
+  (default ~/.local/state/hxcfloppyemulator/laststate.script)
+and also executes, if it exists,
+  $XDG_CONFIG_HOME/hxcfloppyemulator/config.script
+  (default ~/.config/hxcfloppyemulator/config.script).
+
+Both files in the current directory are still read first, so an old
+laststate.script keeps working; it can be moved to the new place.
+The command-line tool hxcfe is unchanged.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 13:10:00 +0100

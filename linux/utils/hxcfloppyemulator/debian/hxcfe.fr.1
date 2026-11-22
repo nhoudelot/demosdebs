@@ -14,113 +14,164 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "hxcfe" "1" "2026-06-09" "Manuel utilisateur HxC Floppy Emulator" ""
+.TH "hxcfe" "1" "2026-11-22" "Version 2.17.1.1" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-hxcfe - convertisseur en ligne de commande d\[cq]images de disquettes et
+hxcfe - convertisseur d\[cq]images de disquettes en ligne de commande et
 serveur USB HxC Floppy Emulator
 .SH SYNOPSIS
 .PP
-\f[B]hxcfe\f[R] [\f[I]OPTIONS\f[R]]
+\f[B]hxcfe\f[R] [\f[B]-verbose\f[R]] \f[B]-finput:\f[R]\f[I]fichier\f[R]
+[\f[B]-ifmode:\f[R]\f[I]INTERFACE_MODE\f[R]]
+[\f[B]-uselayout:\f[R]\f[I]DISKLAYOUT\f[R]]
+\f[B]-conv:\f[R]\f[I]FORMAT\f[R] \f[B]-foutput:\f[R]\f[I]fichier\f[R]
+[\f[B]-reffile:\f[R]\f[I]fichier\f[R]] [\f[B]-conv:\f[R]\f[I]FORMAT\f[R]
+\f[B]-foutput:\f[R]\f[I]fichier\f[R] \&...]
+.PP
+\f[B]hxcfe\f[R] \f[B]-finput:\f[R]\f[I]fichier\f[R] {\f[B]-infos\f[R] |
+\f[B]-list\f[R] | \f[B]-getfile:\f[R]\f[I]chemin\f[R] |
+\f[B]-putfile:\f[R]\f[I]fichier\f[R]}
+.PP
+\f[B]hxcfe\f[R] \f[B]-finput:\f[R]\f[I]fichier\f[R]
+[\f[B]-uselayout:\f[R]\f[I]DISKLAYOUT\f[R]]
+[\f[B]-ifmode:\f[R]\f[I]INTERFACE_MODE\f[R]] [\f[B]-singlestep\f[R] |
+\f[B]-doublestep\f[R]] \f[B]-usb:\f[R]\f[I]LECTEUR\f[R]
+.PP
+\f[B]hxcfe\f[R] {\f[B]-modulelist\f[R] | \f[B]-rawlist\f[R] |
+\f[B]-interfacelist\f[R] | \f[B]-script:\f[R]\f[I]fichier\f[R] |
+\f[B]-help\f[R] | \f[B]-license\f[R]}
 .SH DESCRIPTION
 .PP
-\f[B]hxcfe\f[R] est l\[cq]outil en ligne de commande compagnon des
-matériels HxC Floppy Emulator.
-Il expose toutes les fonctionnalités de la bibliothèque
-\f[B]libhxcfe\f[R] via une interface en ligne de commande simple, et
-permet de convertir des images de disquettes entre de nombreux formats,
-d\[cq]appliquer des mises en page de disque brutes, de lister ou
-d\[cq]extraire des fichiers depuis des images de disquettes, et de
-piloter un périphérique USB HxC Floppy Emulator comme serveur
-d\[cq]images.
+\f[B]hxcfe\f[R] est l\[cq]outil en ligne de commande qui accompagne le
+matériel HxC Floppy Emulator.
+Il donne accès à la bibliothèque \f[B]libhxcfe\f[R] : il convertit des
+images de disquettes entre de nombreux formats (HFE, ADF, IMG, DSK, IPF,
+SCP, flux KryoFlux, et plus de 190 modules de lecture et
+d\[cq]écriture), crée des images à partir de géométries de disque
+brutes, liste, extrait ou ajoute des fichiers dans des images DOS/FAT et
+AmigaDOS, et pilote un USB HxC Floppy Emulator comme serveur
+d\[cq]images de disquettes.
 .PP
-Plusieurs paires \f[B]-conv\f[R] / \f[B]-foutput\f[R] peuvent être
-fournies en une seule invocation afin de produire simultanément
-plusieurs formats de sortie.
+Les options commencent par un seul tiret.
+Une option qui prend une valeur s\[cq]écrit
+\f[B]-option:\f[R]\f[I]valeur\f[R], sans espace autour des deux-points.
+Mettez la valeur entre guillemets si elle contient des espaces.
+.PP
+Plusieurs paires \f[B]-conv\f[R]/\f[B]-foutput\f[R] peuvent être données
+dans une même commande pour écrire plusieurs formats de sortie à la
+fois.
+Chaque \f[B]-foutput\f[R] (et \f[B]-reffile\f[R]) s\[cq]applique au
+\f[B]-conv\f[R] qui le précède.
 .SH OPTIONS
+.SS Informations
 .TP
 \f[B]-help\f[R]
-Afficher un résumé des options disponibles et des exemples
-d\[cq]utilisation.
+Afficher un résumé des options et des exemples d\[cq]utilisation.
 .TP
 \f[B]-license\f[R]
 Afficher le texte complet de la licence.
 .TP
 \f[B]-verbose\f[R]
-Activer la sortie verbeuse.
-.TP
-\f[B]-script\f[R]:\f[I]fichier\f[R]
-Exécuter le fichier script \f[I]fichier\f[R].
+Afficher les messages de la bibliothèque pendant le traitement.
 .TP
 \f[B]-modulelist\f[R]
-Lister tous les formats d\[cq]images de disquettes pris en charge
-(identifiants FORMAT), leur mode d\[cq]accès (R = lecture, W = écriture)
-et leurs extensions de fichier.
+Lister les formats d\[cq]images pris en charge (identifiants
+\f[I]FORMAT\f[R]), avec leur mode d\[cq]accès (R = lecture, W =
+écriture), leur description et leur extension de fichier.
 .TP
 \f[B]-rawlist\f[R]
-Lister toutes les mises en page de disque brutes disponibles
-(identifiants DISKLAYOUT).
+Lister les géométries de disque brutes (identifiants
+\f[I]DISKLAYOUT\f[R]).
 .TP
 \f[B]-interfacelist\f[R]
-Lister tous les modes d\[cq]interface disquette disponibles
-(identifiants INTERFACE_MODE).
-.TP
-\f[B]-finput\f[R]:\f[I]fichier\f[R]
-Spécifier le fichier image d\[cq]entrée.
-.TP
-\f[B]-foutput\f[R]:\f[I]fichier\f[R]
-Spécifier le fichier image de sortie.
-.TP
-\f[B]-conv\f[R]:\f[I]FORMAT\f[R]
-Convertir l\[cq]image d\[cq]entrée dans le format indiqué.
-Utiliser \f[B]-modulelist\f[R] pour obtenir la liste des valeurs FORMAT
-valides.
-.TP
-\f[B]-reffile\f[R]:\f[I]fichier\f[R]
-Mode de copie secteur par secteur.
-Utiliser \f[I]fichier\f[R] comme image de référence fournissant la mise
-en page du disque ; chaque secteur est ensuite mis à jour depuis
-l\[cq]image d\[cq]entrée.
-Doit être combiné avec \f[B]-conv\f[R].
-.TP
-\f[B]-uselayout\f[R]:\f[I]DISKLAYOUT\f[R]
-Appliquer la mise en page de disque brute \f[I]DISKLAYOUT\f[R] à
-l\[cq]image.
-Utiliser \f[B]-rawlist\f[R] pour obtenir la liste des valeurs DISKLAYOUT
-valides.
-.TP
-\f[B]-usb\f[R]:\f[I]LECTEUR\f[R]
-Démarrer le serveur USB HxC Floppy Emulator en utilisant
-\f[I]LECTEUR\f[R] comme image de disquette.
+Lister les modes d\[cq]interface de lecteur (identifiants
+\f[I]INTERFACE_MODE\f[R]).
 .TP
 \f[B]-infos\f[R]
-Afficher des informations détaillées sur l\[cq]image d\[cq]entrée.
+Afficher des informations sur l\[cq]image d\[cq]entrée : format détecté,
+mode d\[cq]interface, nombre de pistes et de faces.
+.SS Conversion
 .TP
-\f[B]-ifmode\f[R]:\f[I]INTERFACE_MODE\f[R]
-Sélectionner le mode d\[cq]interface disquette.
-Utiliser \f[B]-interfacelist\f[R] pour les valeurs valides.
+\f[B]-finput:\f[R]\f[I]fichier\f[R]
+Image de disquette ou fichier de flux en entrée.
+.TP
+\f[B]-conv:\f[R]\f[I]FORMAT\f[R]
+Convertir l\[cq]image d\[cq]entrée au format \f[I]FORMAT\f[R].
+Voir \f[B]-modulelist\f[R] pour les valeurs possibles (par exemple
+HXC_HFE, AMIGA_ADF, ATARIST_ST, RAW_LOADER, BMP_DISK_IMAGE).
+.TP
+\f[B]-foutput:\f[R]\f[I]fichier\f[R]
+Fichier de sortie du \f[B]-conv\f[R] qui précède.
+.TP
+\f[B]-reffile:\f[R]\f[I]fichier\f[R]
+Mode de copie secteur par secteur, avec \f[B]-conv\f[R] :
+\f[I]fichier\f[R] est une image de référence qui donne la structure des
+pistes, et ses secteurs sont remplacés par ceux de l\[cq]image
+d\[cq]entrée.
+.TP
+\f[B]-uselayout:\f[R]\f[I]DISKLAYOUT\f[R]
+Lire le fichier d\[cq]entrée comme une copie brute de secteurs avec la
+géométrie \f[I]DISKLAYOUT\f[R] (voir \f[B]-rawlist\f[R]).
+Sans \f[B]-finput\f[R], un disque vide formaté est créé avec cette
+géométrie.
+.TP
+\f[B]-ifmode:\f[R]\f[I]INTERFACE_MODE\f[R]
+Mode d\[cq]interface enregistré dans l\[cq]image de sortie ou utilisé
+par l\[cq]émulateur USB (voir \f[B]-interfacelist\f[R]).
 .TP
 \f[B]-singlestep\f[R]
-Forcer le mode pas simple lors de l\[cq]écriture de l\[cq]image de
-sortie.
+Émulateur USB : forcer le mode pas simple.
+Flux : charger toutes les pistes de la copie.
 .TP
 \f[B]-doublestep\f[R]
-Forcer le mode double pas lors de l\[cq]écriture de l\[cq]image de
-sortie.
+Émulateur USB : forcer le mode double pas.
+Flux : ne charger que les pistes paires de la copie (disque 40 pistes lu
+avec un lecteur 80 pistes).
+.TP
+\f[B]-hfedoublestep\f[R]
+Activer l\[cq]indicateur de double pas dans les fichiers HFE exportés.
+.SS Fichiers dans une image
 .TP
 \f[B]-list\f[R]
-Lister les fichiers contenus dans l\[cq]image de disquette.
+Lister le contenu du système de fichiers (DOS/FAT, AmigaDOS\&...)
+de l\[cq]image d\[cq]entrée.
 .TP
-\f[B]-getfile\f[R]:\f[I]FICHIER\f[R]
-Extraire \f[I]FICHIER\f[R] de l\[cq]image de disquette dans le
-répertoire courant.
+\f[B]-getfile:\f[R]\f[I]chemin\f[R]
+Extraire le fichier \f[I]chemin\f[R] de l\[cq]image d\[cq]entrée.
+Le fichier est écrit dans le dossier courant, sous son nom de base.
 .TP
-\f[B]-putfile\f[R]:\f[I]FICHIER\f[R]
-Injecter \f[I]FICHIER\f[R] dans l\[cq]image de disquette.
+\f[B]-putfile:\f[R]\f[I]fichier\f[R]
+Copier le fichier local \f[I]fichier\f[R] dans l\[cq]image d\[cq]entrée.
+.SS USB HxC Floppy Emulator
+.TP
+\f[B]-usb:\f[R]\f[I]LECTEUR\f[R]
+Démarrer l\[cq]USB HxC Floppy Emulator avec l\[cq]image d\[cq]entrée (ou
+le disque \f[B]-uselayout\f[R]).
+\f[I]LECTEUR\f[R] est la ligne de sélection du lecteur, un seul chiffre
+(0 à 3 pour DS0 à DS3).
+Le programme sert ensuite l\[cq]image jusqu\[cq]à son interruption.
+.SS Scripts
+.TP
+\f[B]-script:\f[R]\f[I]fichier\f[R]
+Exécuter le script libhxcfe \f[I]fichier\f[R] (une commande par ligne,
+par exemple \f[B]set\f[R] \f[I]VARIABLE\f[R] \f[I]valeur\f[R]).
+.SH FICHIERS
+.TP
+\f[I]config.script\f[R], \f[I]laststate.script\f[R]
+Scripts exécutés par libhxcfe au démarrage s\[cq]ils sont présents dans
+le dossier courant.
+Ils peuvent définir les variables de la bibliothèque (voir
+\f[B]-script\f[R]).
+.SH CODE DE RETOUR
+.PP
+\f[B]hxcfe\f[R] renvoie 255 quand la valeur de \f[B]-ifmode\f[R] est
+inconnue ou quand l\[cq]image source ou la géométrie d\[cq]un
+\f[B]-conv\f[R] ne peut pas être chargée, et 0 dans les autres cas, y
+compris la plupart des erreurs : lisez sa sortie.
 .SH EXEMPLES
 .PP
-Convertir une image de disquette au format HFE :
+Convertir une image de disquette en HFE :
 .IP
 .nf
 \f[C]
@@ -128,7 +179,8 @@ hxcfe -finput:\[dq]entree.img\[dq] -conv:HXC_HFE -foutput:\[dq]sortie.hfe\[dq]
 \f[R]
 .fi
 .PP
-Convertir une image de disquette en HFE et en BMP en une seule passe :
+Convertir une image en HFE et en image BMP des pistes en une seule passe
+:
 .IP
 .nf
 \f[C]
@@ -137,8 +189,7 @@ hxcfe -finput:\[dq]entree.img\[dq] -conv:HXC_HFE -foutput:\[dq]sortie.hfe\[dq] \
 \f[R]
 .fi
 .PP
-Convertir une image brute en HFE en appliquant une mise en page
-spécifique :
+Convertir une copie brute en HFE avec une géométrie précise :
 .IP
 .nf
 \f[C]
@@ -147,8 +198,7 @@ hxcfe -finput:\[dq]entree.img\[dq] -uselayout:PUMA_ROBOT_DD_640KB \[rs]
 \f[R]
 .fi
 .PP
-Générer une image HFE vide à partir d\[cq]une mise en page (sans image
-d\[cq]entrée) :
+Créer une image HFE vide à partir d\[cq]une géométrie :
 .IP
 .nf
 \f[C]
@@ -156,8 +206,7 @@ hxcfe -uselayout:PUMA_ROBOT_DD_640KB -conv:HXC_HFE -foutput:\[dq]sortie.hfe\[dq]
 \f[R]
 .fi
 .PP
-Copie secteur par secteur en utilisant une image de référence pour la
-mise en page :
+Copie secteur par secteur dans une image de référence :
 .IP
 .nf
 \f[C]
@@ -165,25 +214,45 @@ hxcfe -finput:\[dq]entree.hfe\[dq] -conv:HXC_HFE -foutput:\[dq]sortie.hfe\[dq] \
       -reffile:\[dq]reference.hfe\[dq]
 \f[R]
 .fi
+.PP
+Lister une disquette Amiga et en extraire un fichier :
+.IP
+.nf
+\f[C]
+hxcfe -finput:\[dq]workbench.adf\[dq] -list
+hxcfe -finput:\[dq]workbench.adf\[dq] -getfile:\[dq]/s/startup-sequence\[dq]
+\f[R]
+.fi
+.PP
+Servir une image à l\[cq]USB HxC Floppy Emulator sur le lecteur 0 :
+.IP
+.nf
+\f[C]
+hxcfe -finput:\[dq]jeu.hfe\[dq] -usb:0
+\f[R]
+.fi
+.SH BOGUES
+.PP
+Signalez les bogues sur
+<https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH VOIR AUSSI
 .PP
 \f[B]hxcfloppyemulator\f[R](1)
 .PP
 Site du projet : <https://hxc2001.com>
-.SH BOGUES
-.PP
-Signaler les bogues sur
-<https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH AUTEURS
 .PP
-Jean-François DEL NERO <hxc2001@hxc2001.com>
+HxCFloppyEmulator est écrit par Jean-François DEL NERO
+<hxc2001@hxc2001.com>.
 .PP
-Empaqueté pour Debian/Ubuntu par Nicolas HOUDELOT
-<nicolas@demosdebs.org>
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
 .SH COPYRIGHT
 .PP
 Copyright (C) 2006-2026 Jean-François DEL NERO / HxC2001.
-Licence GPLv2+ : GNU GPL version 2 ou ultérieure
+License GPLv2+: GNU GPL version 2 or later
 <https://www.gnu.org/licenses/gpl-2.0.html>.
 .SH AUTHORS
-Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude
+Opus 5.5.

@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "hxcfe" "1" "2026-06-09" "HxC Floppy Emulator User Manual" ""
+.TH "hxcfe" "1" "2026-11-22" "Version 2.17.1.1" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -22,91 +22,150 @@ hxcfe - command-line floppy disk image converter and USB HxC floppy
 server
 .SH SYNOPSIS
 .PP
-\f[B]hxcfe\f[R] [\f[I]OPTIONS\f[R]]
+\f[B]hxcfe\f[R] [\f[B]-verbose\f[R]] \f[B]-finput:\f[R]\f[I]file\f[R]
+[\f[B]-ifmode:\f[R]\f[I]INTERFACE_MODE\f[R]]
+[\f[B]-uselayout:\f[R]\f[I]DISKLAYOUT\f[R]]
+\f[B]-conv:\f[R]\f[I]FORMAT\f[R] \f[B]-foutput:\f[R]\f[I]file\f[R]
+[\f[B]-reffile:\f[R]\f[I]file\f[R]] [\f[B]-conv:\f[R]\f[I]FORMAT\f[R]
+\f[B]-foutput:\f[R]\f[I]file\f[R] \&...]
+.PP
+\f[B]hxcfe\f[R] \f[B]-finput:\f[R]\f[I]file\f[R] {\f[B]-infos\f[R] |
+\f[B]-list\f[R] | \f[B]-getfile:\f[R]\f[I]path\f[R] |
+\f[B]-putfile:\f[R]\f[I]file\f[R]}
+.PP
+\f[B]hxcfe\f[R] \f[B]-finput:\f[R]\f[I]file\f[R]
+[\f[B]-uselayout:\f[R]\f[I]DISKLAYOUT\f[R]]
+[\f[B]-ifmode:\f[R]\f[I]INTERFACE_MODE\f[R]] [\f[B]-singlestep\f[R] |
+\f[B]-doublestep\f[R]] \f[B]-usb:\f[R]\f[I]DRIVE\f[R]
+.PP
+\f[B]hxcfe\f[R] {\f[B]-modulelist\f[R] | \f[B]-rawlist\f[R] |
+\f[B]-interfacelist\f[R] | \f[B]-script:\f[R]\f[I]file\f[R] |
+\f[B]-help\f[R] | \f[B]-license\f[R]}
 .SH DESCRIPTION
 .PP
-\f[B]hxcfe\f[R] is the command-line companion to the HxC Floppy Emulator
-hardware devices.
-It exposes the full power of the \f[B]libhxcfe\f[R] library through a
-simple command-line interface and allows users to convert floppy disk
-images between many formats, apply raw disk layouts, list or extract
-files from floppy images, and drive a USB HxC Floppy Emulator device as
-a floppy image server.
+\f[B]hxcfe\f[R] is the command-line companion of the HxC Floppy Emulator
+hardware.
+It gives access to the \f[B]libhxcfe\f[R] library: it converts floppy
+disk images between many formats (HFE, ADF, IMG, DSK, IPF, SCP, KryoFlux
+streams, and more than 190 loaders and writers), creates images from raw
+disk layouts, lists, extracts or adds files in DOS/FAT and AmigaDOS
+images, and drives a USB HxC Floppy Emulator as a floppy image server.
 .PP
-Multiple \f[B]-conv\f[R] / \f[B]-foutput\f[R] pairs may be given in a
-single invocation to produce several output formats at once.
+Options start with a single dash.
+An option that takes a value is written
+\f[B]-option:\f[R]\f[I]value\f[R], without spaces around the colon.
+Quote the value if it contains spaces.
+.PP
+Several \f[B]-conv\f[R]/\f[B]-foutput\f[R] pairs may be given in one
+command to write several output formats at once.
+Each \f[B]-foutput\f[R] (and \f[B]-reffile\f[R]) applies to the
+\f[B]-conv\f[R] that precedes it.
 .SH OPTIONS
+.SS Information
 .TP
 \f[B]-help\f[R]
-Display a summary of available options and usage examples.
+Display a summary of the options and usage examples.
 .TP
 \f[B]-license\f[R]
 Print the full license text.
 .TP
 \f[B]-verbose\f[R]
-Enable verbose output.
-.TP
-\f[B]-script\f[R]:\f[I]filename\f[R]
-Execute the batch script \f[I]filename\f[R].
+Print the messages of the library while working.
 .TP
 \f[B]-modulelist\f[R]
-List all supported floppy image formats (FORMAT identifiers) with their
-access mode (R = read, W = write) and file extensions.
+List the supported image formats (the \f[I]FORMAT\f[R] identifiers),
+with their access mode (R = read, W = write), description and file
+extension.
 .TP
 \f[B]-rawlist\f[R]
-List all available raw disk layouts (DISKLAYOUT identifiers).
+List the raw disk layouts (the \f[I]DISKLAYOUT\f[R] identifiers).
 .TP
 \f[B]-interfacelist\f[R]
-List all available floppy interface modes (INTERFACE_MODE identifiers).
-.TP
-\f[B]-finput\f[R]:\f[I]filename\f[R]
-Specify the input floppy image file.
-.TP
-\f[B]-foutput\f[R]:\f[I]filename\f[R]
-Specify the output floppy image file.
-.TP
-\f[B]-conv\f[R]:\f[I]FORMAT\f[R]
-Convert the input image to the given format.
-Use \f[B]-modulelist\f[R] for the list of valid FORMAT values.
-.TP
-\f[B]-reffile\f[R]:\f[I]filename\f[R]
-Sector-to-sector copy mode.
-Use \f[I]filename\f[R] as the reference image that provides the disk
-layout; each sector is then updated from the input image.
-Must be combined with \f[B]-conv\f[R].
-.TP
-\f[B]-uselayout\f[R]:\f[I]DISKLAYOUT\f[R]
-Apply the raw disk layout \f[I]DISKLAYOUT\f[R] to the image.
-Use \f[B]-rawlist\f[R] for the list of valid DISKLAYOUT values.
-.TP
-\f[B]-usb\f[R]:\f[I]DRIVE\f[R]
-Start the USB HxC Floppy Emulator server using \f[I]DRIVE\f[R] as the
-floppy image.
+List the floppy interface modes (the \f[I]INTERFACE_MODE\f[R]
+identifiers).
 .TP
 \f[B]-infos\f[R]
-Print detailed information about the input image.
+Print information about the input image: detected format, interface
+mode, number of tracks and sides.
+.SS Conversion
 .TP
-\f[B]-ifmode\f[R]:\f[I]INTERFACE_MODE\f[R]
-Select the floppy interface mode.
-Use \f[B]-interfacelist\f[R] for valid values.
+\f[B]-finput:\f[R]\f[I]file\f[R]
+Input floppy image or flux stream file.
+.TP
+\f[B]-conv:\f[R]\f[I]FORMAT\f[R]
+Convert the input image to \f[I]FORMAT\f[R].
+See \f[B]-modulelist\f[R] for the valid values (for example HXC_HFE,
+AMIGA_ADF, ATARIST_ST, RAW_LOADER, BMP_DISK_IMAGE).
+.TP
+\f[B]-foutput:\f[R]\f[I]file\f[R]
+Output file of the preceding \f[B]-conv\f[R].
+.TP
+\f[B]-reffile:\f[R]\f[I]file\f[R]
+Sector-to-sector copy mode, used with \f[B]-conv\f[R]: \f[I]file\f[R] is
+a reference image that gives the track layout, and its sectors are
+replaced by the sectors of the input image.
+.TP
+\f[B]-uselayout:\f[R]\f[I]DISKLAYOUT\f[R]
+Read the input file as a raw sector dump with the layout
+\f[I]DISKLAYOUT\f[R] (see \f[B]-rawlist\f[R]).
+Without \f[B]-finput\f[R], an empty formatted disk is created with this
+layout.
+.TP
+\f[B]-ifmode:\f[R]\f[I]INTERFACE_MODE\f[R]
+Floppy interface mode stored in the output image or used by the USB
+emulator (see \f[B]-interfacelist\f[R]).
 .TP
 \f[B]-singlestep\f[R]
-Force single-step mode when writing the output image.
+USB emulator: force the single step mode.
+Flux streams: load all the tracks of the dump.
 .TP
 \f[B]-doublestep\f[R]
-Force double-step mode when writing the output image.
+USB emulator: force the double step mode.
+Flux streams: load only the even tracks of the dump (40-track disk
+dumped with an 80-track drive).
+.TP
+\f[B]-hfedoublestep\f[R]
+Set the double step flag in the exported HFE files.
+.SS Files inside an image
 .TP
 \f[B]-list\f[R]
-List the files contained in the floppy image.
+List the content of the file system (DOS/FAT, AmigaDOS\&...)
+of the input image.
 .TP
-\f[B]-getfile\f[R]:\f[I]FILE\f[R]
-Extract \f[I]FILE\f[R] from the floppy image to the current directory.
+\f[B]-getfile:\f[R]\f[I]path\f[R]
+Extract the file \f[I]path\f[R] from the input image.
+The file is written in the current directory, under its base name.
 .TP
-\f[B]-putfile\f[R]:\f[I]FILE\f[R]
-Inject \f[I]FILE\f[R] into the floppy image.
+\f[B]-putfile:\f[R]\f[I]file\f[R]
+Copy the local \f[I]file\f[R] into the input image.
+.SS USB HxC Floppy Emulator
+.TP
+\f[B]-usb:\f[R]\f[I]DRIVE\f[R]
+Start the USB HxC Floppy Emulator with the input image (or the
+\f[B]-uselayout\f[R] disk).
+\f[I]DRIVE\f[R] is the drive select line, a single digit (0 to 3 for DS0
+to DS3).
+The program then serves the image until it is interrupted.
+.SS Scripts
+.TP
+\f[B]-script:\f[R]\f[I]file\f[R]
+Execute the libhxcfe script \f[I]file\f[R] (one command per line, for
+example \f[B]set\f[R] \f[I]VARIABLE\f[R] \f[I]value\f[R]).
+.SH FILES
+.TP
+\f[I]config.script\f[R], \f[I]laststate.script\f[R]
+Scripts executed by libhxcfe at startup when they are present in the
+current directory.
+They can set the library variables (see \f[B]-script\f[R]).
+.SH EXIT STATUS
+.PP
+\f[B]hxcfe\f[R] returns 255 when the \f[B]-ifmode\f[R] value is unknown
+or when the source image or disk layout of a \f[B]-conv\f[R] cannot be
+loaded, and 0 in the other cases, including most errors: check its
+output.
 .SH EXAMPLES
 .PP
-Convert a disk image to HFE format:
+Convert a disk image to HFE:
 .IP
 .nf
 \f[C]
@@ -114,7 +173,8 @@ hxcfe -finput:\[dq]input.img\[dq] -conv:HXC_HFE -foutput:\[dq]output.hfe\[dq]
 \f[R]
 .fi
 .PP
-Convert a disk image to both HFE and BMP in one pass:
+Convert a disk image to HFE and to a BMP picture of the tracks in one
+pass:
 .IP
 .nf
 \f[C]
@@ -123,7 +183,7 @@ hxcfe -finput:\[dq]input.img\[dq] -conv:HXC_HFE -foutput:\[dq]output.hfe\[dq] \[
 \f[R]
 .fi
 .PP
-Convert a raw image to HFE using a specific disk layout:
+Convert a raw dump to HFE with a specific disk layout:
 .IP
 .nf
 \f[C]
@@ -132,7 +192,7 @@ hxcfe -finput:\[dq]input.img\[dq] -uselayout:PUMA_ROBOT_DD_640KB \[rs]
 \f[R]
 .fi
 .PP
-Generate an empty HFE image from a disk layout (no input image needed):
+Create an empty HFE image from a disk layout:
 .IP
 .nf
 \f[C]
@@ -140,7 +200,7 @@ hxcfe -uselayout:PUMA_ROBOT_DD_640KB -conv:HXC_HFE -foutput:\[dq]output.hfe\[dq]
 \f[R]
 .fi
 .PP
-Sector-to-sector copy using a reference image for the layout:
+Sector-to-sector copy into a reference image:
 .IP
 .nf
 \f[C]
@@ -148,23 +208,44 @@ hxcfe -finput:\[dq]input.hfe\[dq] -conv:HXC_HFE -foutput:\[dq]output.hfe\[dq] \[
       -reffile:\[dq]reference.hfe\[dq]
 \f[R]
 .fi
+.PP
+List an Amiga disk and extract a file from it:
+.IP
+.nf
+\f[C]
+hxcfe -finput:\[dq]workbench.adf\[dq] -list
+hxcfe -finput:\[dq]workbench.adf\[dq] -getfile:\[dq]/s/startup-sequence\[dq]
+\f[R]
+.fi
+.PP
+Serve an image to the USB HxC Floppy Emulator on drive 0:
+.IP
+.nf
+\f[C]
+hxcfe -finput:\[dq]game.hfe\[dq] -usb:0
+\f[R]
+.fi
+.SH BUGS
+.PP
+Report bugs at <https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH SEE ALSO
 .PP
 \f[B]hxcfloppyemulator\f[R](1)
 .PP
 Project website: <https://hxc2001.com>
-.SH BUGS
-.PP
-Report bugs at <https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH AUTHORS
 .PP
-Jean-François DEL NERO <hxc2001@hxc2001.com>
+HxCFloppyEmulator is written by Jean-François DEL NERO
+<hxc2001@hxc2001.com>.
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
 .SH COPYRIGHT
 .PP
 Copyright (C) 2006-2026 Jean-François DEL NERO / HxC2001.
 License GPLv2+: GNU GPL version 2 or later
 <https://www.gnu.org/licenses/gpl-2.0.html>.
 .SH AUTHORS
-Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude
+Opus 5.5.

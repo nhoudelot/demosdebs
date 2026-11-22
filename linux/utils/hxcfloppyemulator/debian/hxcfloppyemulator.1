@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "hxcfloppyemulator" "1" "2026-06-09" "HxC Floppy Emulator User Manual" ""
+.TH "hxcfloppyemulator" "1" "2026-11-22" "Version 2.17.1.1" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -22,49 +22,68 @@ hxcfloppyemulator - graphical floppy disk image converter and USB HxC
 floppy server
 .SH SYNOPSIS
 .PP
-\f[B]hxcfloppyemulator\f[R]
+\f[B]hxcfloppyemulator\f[R] [\f[I]image\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]HxCFloppyEmulator\f[R] is a graphical application (built with FLTK)
-released by Jean-François DEL NERO in 2006.
-It is the companion software for the HxC Floppy Emulator hardware
-devices (USB and SD-card based).
+\f[B]HxCFloppyEmulator\f[R] is the graphical companion software (built
+with FLTK) of the HxC Floppy Emulator hardware (USB and SD card
+versions).
 .PP
-The software allows users to import, analyze and convert floppy disk
-images across a wide range of formats, browse DOS/FAT and AmigaDOS
-floppy images, inspect tracks at low level, read physical floppy disks,
-and drive a USB HxC Floppy Emulator device directly as a floppy image
-server.
+It loads, analyzes and converts floppy disk images in many formats (HFE,
+ADF, IMG, DSK, IPF, SCP, KryoFlux streams and many more), shows the
+tracks and sectors of a disk, browses and builds DOS/FAT and AmigaDOS
+disks, converts whole directories in batch, creates the configuration
+file of the SD HxC Floppy Emulator, and drives a USB HxC Floppy Emulator
+as a floppy image server.
 .PP
-Supported image formats include (but are not limited to): HFE, ADF, IMG,
-DSK, MFM, Kryoflux stream files, SCP, IPF, and many more.
-Use the companion command-line tool \f[B]hxcfe\f[R](1) to list all
-supported formats.
+Images can also be loaded by drag and drop on the main window.
+Use the command-line tool \f[B]hxcfe\f[R](1) to list all the supported
+formats.
 .SH OPTIONS
+.TP
+\f[I]image\f[R]
+Floppy image or flux stream file to load at startup.
 .PP
-\f[B]hxcfloppyemulator\f[R] does not accept command-line options.
-All operations are performed through its graphical user interface.
+\f[B]hxcfloppyemulator\f[R] has no other command-line option: everything
+is done in its graphical user interface.
 .SH FILES
 .TP
-\f[I]$HOME/.hxcfe/\f[R]
-User configuration and settings directory.
+\f[I]$XDG_STATE_HOME/hxcfloppyemulator/laststate.script\f[R]
+State of the user interface (source and destination directories and
+target format of the batch converter), saved by the program.
+The default is
+\f[I]\[ti]/.local/state/hxcfloppyemulator/laststate.script\f[R].
+A \f[I]laststate.script\f[R] in the current directory, the location used
+before the Debian package followed the XDG specification, is still read
+first.
+.TP
+\f[I]$XDG_CONFIG_HOME/hxcfloppyemulator/config.script\f[R]
+Optional libhxcfe script executed at startup, after the state file of
+the current directory (default:
+\f[I]\[ti]/.config/hxcfloppyemulator/\f[R]).
+It holds \f[B]set\f[R] \f[I]VARIABLE\f[R] \f[I]value\f[R] commands.
+A \f[I]config.script\f[R] in the current directory is also read.
+.SH BUGS
+.PP
+Report bugs at <https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH SEE ALSO
 .PP
 \f[B]hxcfe\f[R](1)
 .PP
 Project website: <https://hxc2001.com>
-.SH BUGS
-.PP
-Report bugs at <https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 .SH AUTHORS
 .PP
-Jean-François DEL NERO <hxc2001@hxc2001.com>
+HxCFloppyEmulator is written by Jean-François DEL NERO
+<hxc2001@hxc2001.com>.
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
 .SH COPYRIGHT
 .PP
 Copyright (C) 2006-2026 Jean-François DEL NERO / HxC2001.
 License GPLv2+: GNU GPL version 2 or later
 <https://www.gnu.org/licenses/gpl-2.0.html>.
 .SH AUTHORS
-Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude
+Opus 5.5.

@@ -1,0 +1,40 @@
+Description: Do not link the executables with RUNPATH "."
+ A relative RUNPATH makes hxcfe and hxcfloppyemulator look for their
+ libraries in the current directory, so a libhxcfe.so.2 placed there would
+ be loaded. The libraries are installed in the system library directory.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/HxCFloppyEmulator_cmdline/build/Makefile
++++ b/HxCFloppyEmulator_cmdline/build/Makefile
+@@ -48,11 +48,11 @@
+ 
+ ifeq ($(TARGET), FreeBSD)
+ 	CC = cc
+-	LDFLAGS += -lc -lm -ldl -lpthread -Wl,-rpath=. -Wl,-Map,foo.map
++	LDFLAGS += -lc -lm -ldl -lpthread -Wl,-Map,foo.map
+ endif
+ 
+ ifeq ($(TARGET), Linux)
+-	LDFLAGS += -lc -lm -ldl -lpthread -Wl,-rpath=. -Wl,-Map,foo.map
++	LDFLAGS += -lc -lm -ldl -lpthread -Wl,-Map,foo.map
+ endif
+ 
+ ifeq ($(TARGET), mingw32)
+--- a/HxCFloppyEmulator_software/build/Makefile
++++ b/HxCFloppyEmulator_software/build/Makefile
+@@ -52,11 +52,11 @@
+ 	CPP = c++
+ 	BUILD_CC = cc
+ 	CFLAGS += -I/usr/local/include
+-	LDFLAGS += -lc -lm -ldl -lpthread -Wl,-rpath=.  -Wl,-Map,foo.map
++	LDFLAGS += -lc -lm -ldl -lpthread  -Wl,-Map,foo.map
+ endif
+ 
+ ifeq ($(TARGET), Linux)
+-	LDFLAGS += -lc -lm -ldl -lpthread -Wl,-rpath=.  -Wl,-Map,foo.map
++	LDFLAGS += -lc -lm -ldl -lpthread  -Wl,-Map,foo.map
+ 
+ 	ifeq "$(shell echo '#include <pulse/pulseaudio.h>\nint main(){return 0;}' | $(CC) -xc -Wall -O -o /dev/null - 2>/dev/null && echo $$? )" "0"
+ 		CFLAGS += -DLINUX_AUDIOSUPPORT=1

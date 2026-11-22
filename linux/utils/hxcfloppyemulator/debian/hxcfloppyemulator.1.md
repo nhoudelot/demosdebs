@@ -1,6 +1,6 @@
-% hxcfloppyemulator(1) HxC Floppy Emulator User Manual
-% Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>
-% 2026-06-09
+% hxcfloppyemulator(1) Version 2.17.1.1 | User Commands
+% Jean-François DEL NERO; Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude Opus 5.5
+% 2026-11-22
 
 # NAME
 
@@ -8,32 +8,48 @@ hxcfloppyemulator - graphical floppy disk image converter and USB HxC floppy ser
 
 # SYNOPSIS
 
-**hxcfloppyemulator**
+**hxcfloppyemulator** [_image_]
 
 # DESCRIPTION
 
-**HxCFloppyEmulator** is a graphical application (built with FLTK) released by
-Jean-François DEL NERO in 2006. It is the companion software for the HxC Floppy
-Emulator hardware devices (USB and SD-card based).
+**HxCFloppyEmulator** is the graphical companion software (built with FLTK) of
+the HxC Floppy Emulator hardware (USB and SD card versions).
 
-The software allows users to import, analyze and convert floppy disk images
-across a wide range of formats, browse DOS/FAT and AmigaDOS floppy images,
-inspect tracks at low level, read physical floppy disks, and drive a USB HxC
-Floppy Emulator device directly as a floppy image server.
+It loads, analyzes and converts floppy disk images in many formats (HFE, ADF,
+IMG, DSK, IPF, SCP, KryoFlux streams and many more), shows the tracks and
+sectors of a disk, browses and builds DOS/FAT and AmigaDOS disks, converts
+whole directories in batch, creates the configuration file of the SD HxC
+Floppy Emulator, and drives a USB HxC Floppy Emulator as a floppy image server.
 
-Supported image formats include (but are not limited to): HFE, ADF, IMG, DSK,
-MFM, Kryoflux stream files, SCP, IPF, and many more. Use the companion
-command-line tool **hxcfe**(1) to list all supported formats.
+Images can also be loaded by drag and drop on the main window. Use the
+command-line tool **hxcfe**(1) to list all the supported formats.
 
 # OPTIONS
 
-**hxcfloppyemulator** does not accept command-line options. All operations are
-performed through its graphical user interface.
+_image_
+:   Floppy image or flux stream file to load at startup.
+
+**hxcfloppyemulator** has no other command-line option: everything is done
+in its graphical user interface.
 
 # FILES
 
-*$HOME/.hxcfe/*
-:   User configuration and settings directory.
+*$XDG_STATE_HOME/hxcfloppyemulator/laststate.script*
+:   State of the user interface (source and destination directories and
+    target format of the batch converter), saved by the program. The default is
+    *~/.local/state/hxcfloppyemulator/laststate.script*. A
+    *laststate.script* in the current directory, the location used before
+    the Debian package followed the XDG specification, is still read first.
+
+*$XDG_CONFIG_HOME/hxcfloppyemulator/config.script*
+:   Optional libhxcfe script executed at startup, after the state file of
+    the current directory (default: *~/.config/hxcfloppyemulator/*). It
+    holds **set** _VARIABLE_ _value_ commands. A *config.script* in the
+    current directory is also read.
+
+# BUGS
+
+Report bugs at <https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
 
 # SEE ALSO
 
@@ -41,15 +57,13 @@ performed through its graphical user interface.
 
 Project website: <https://hxc2001.com>
 
-# BUGS
-
-Report bugs at <https://github.com/jfdelnero/HxCFloppyEmulator/issues>.
-
 # AUTHORS
 
-Jean-François DEL NERO <hxc2001@hxc2001.com>
+HxCFloppyEmulator is written by Jean-François DEL NERO <hxc2001@hxc2001.com>.
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
 
 # COPYRIGHT
 

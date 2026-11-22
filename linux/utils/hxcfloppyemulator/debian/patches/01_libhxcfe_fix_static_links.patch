@@ -1,4 +1,12 @@
-took system zlib & expat, instead of local one
+Description: Use the system zlib, minizip, lz4, expat and libspng
+ Link libhxcfe against the system libraries instead of building the
+ bundled copies, and include their system headers (also in the MFI and
+ PRI loaders added in 2.17). xml_disk.c no longer gets the bundled expat
+ include directory, so <expat.h> comes from libexpat1-dev.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
 --- a/libhxcfe/build/Makefile
 +++ b/libhxcfe/build/Makefile
 @@ -45,7 +45,7 @@
@@ -21,6 +29,24 @@ took system zlib & expat, instead of local one
  
  all: SCRIPT_FILE $(BASEDIR)/licensetxt.h XML_FILES BMP_FILES $(EXEC)
  
+@@ -509,7 +509,7 @@
+ 	$(CC) -o $@ -c $< $(CFLAGS)
+ 
+ imz_loader.o : $(BASEDIR)/loaders/imz_loader/imz_loader.c $(BASEDIR)/loaders/imz_loader/imz_loader.h
+-	$(CC) -o $@ -c $< -I$(BASEDIR)/thirdpartylibs/zlib/ $(CFLAGS)
++	$(CC) -o $@ -c $< $(CFLAGS)
+ 
+ d64_loader.o : $(BASEDIR)/loaders/d64_loader/d64_loader.c $(BASEDIR)/loaders/d64_loader/d64_loader.h
+ 	$(CC) -o $@ -c $< $(CFLAGS)
+@@ -895,7 +895,7 @@
+ 	$(CC) -o $@ -c $< $(CFLAGS)
+ 
+ xml_disk.o : ../sources/xml_disk/xml_disk.c
+-	$(CC) -o $@ -c $< $(CFLAGS)  -I ../sources/thirdpartylibs/expat/lib
++	$(CC) -o $@ -c $< $(CFLAGS)
+ 
+ lzw.o : ../sources/xml_disk/packer/lzw.c
+ 	$(CC) -o $@ -c $< $(CFLAGS)
 --- a/libhxcfe/sources/loaders/adz_loader/adz_loader.c
 +++ b/libhxcfe/sources/loaders/adz_loader/adz_loader.c
 @@ -61,7 +61,7 @@
@@ -133,3 +159,36 @@ took system zlib & expat, instead of local one
  
  static int32_t progress_callback( uint32_t current, uint32_t total, void * td, void * user )
  {
+--- a/libhxcfe/sources/loaders/mfi_loader/mfi_loader.c
++++ b/libhxcfe/sources/loaders/mfi_loader/mfi_loader.c
+@@ -66,7 +66,7 @@
+ #include "libhxcadaptor.h"
+ #include "tracks/crc.h"
+ 
+-#include "thirdpartylibs/zlib/zlib.h"
++#include <zlib.h>
+ 
+ #define DEFAULT_BITS_PERIOD 1000 // ps -> 1GHz
+ 
+--- a/libhxcfe/sources/loaders/mfi_loader/mfi_writer.c
++++ b/libhxcfe/sources/loaders/mfi_loader/mfi_writer.c
+@@ -59,7 +59,7 @@
+ #include "tracks/sector_extractor.h"
+ #include "libhxcadaptor.h"
+ 
+-#include "thirdpartylibs/zlib/zlib.h"
++#include <zlib.h>
+ 
+ #include "stream_analyzer/fluxStreamAnalyzer.h"
+ 
+--- a/libhxcfe/sources/loaders/pri_loader/pri_loader.c
++++ b/libhxcfe/sources/loaders/pri_loader/pri_loader.c
+@@ -64,7 +64,7 @@
+ 
+ #include "libhxcadaptor.h"
+ 
+-#include "thirdpartylibs/zlib/zlib.h"
++#include <zlib.h>
+ 
+ #include "cache.h"
+ 
