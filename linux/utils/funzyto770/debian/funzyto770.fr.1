@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "funzyto770" "1" "2026-06-09" "" "Manuels utilisateur funzyto770"
+.TH "funzyto770" "1" "2026-11-22" "" "Manuels utilisateur funzyto770"
 .hy
 .SH NOM
 .PP
@@ -23,6 +23,8 @@ funzyto770 - émulateur de micro-ordinateurs Thomson TO7 et TO7-70
 .PP
 \f[B]funzyto770\f[R] [\f[B]-k\f[R] \f[I]fichier_clavier\f[R]]
 [\f[B]-gray\f[R]] [\f[B]-mono\f[R]]
+.PP
+\f[B]funzyto770\f[R] \f[B]-h\f[R]
 .SH DESCRIPTION
 .PP
 \f[B]funzyto770\f[R] émule les Thomson TO7 et TO7-70, micro-ordinateurs
@@ -40,11 +42,19 @@ lecteur de cassette (.k7)
 .IP \[bu] 2
 cartouches ROM memo7 amovibles (16 ko chacune)
 .PP
-Au démarrage, l\[cq]émulateur charge la ROM haute du TO7 depuis le
-fichier \f[B]romto770\f[R] et la cartouche BASIC depuis
-\f[B]memo7/basic\f[R], tous deux attendus dans le répertoire de travail
-courant.
-Il entre ensuite dans le moniteur interactif.
+Au démarrage, l\[cq]émulateur charge le fichier de configuration du
+clavier \f[B]keyto7\f[R], la ROM haute du TO7 \f[B]romto770\f[R] et, si
+elle est présente, la cartouche BASIC \f[B]memo7/basic\f[R] (voir
+\f[B]FICHIERS\f[R] pour l\[cq]ordre de recherche).
+Il entre ensuite dans le moniteur interactif, où la commande
+\f[B]go\f[R] lance l\[cq]émulation.
+.PP
+Le paquet Debian fournit une configuration de clavier par défaut, mais
+ni la ROM du TO7-70 ni la cartouche BASIC : installez-les à part (voir
+\f[B]FICHIERS\f[R]).
+Elles peuvent être extraites d\[cq]enregistrements de cassettes avec
+\f[B]funzy_wav2k7\f[R](1), \f[B]funzy_getrom\f[R](1) et
+\f[B]funzy_getmemo7\f[R](1).
 .SS Moniteur
 .PP
 Le moniteur est une interface texte permettant de contrôler
@@ -66,9 +76,12 @@ Positionner la bande cassette (valeur hexadécimale).
 \f[B]load\f[R] \f[I]fichier\f[R]
 Charger une image de cartouche memo7.
 .TP
-\f[B]speed\f[R] \f[I]hex\f[R]
-Régler le compteur de ralentissement de l\[cq]émulation.
-Utilisez 0 pour la vitesse maximale.
+\f[B]speed\f[R] [\f[I]hex\f[R]]
+Régler le compteur de la boucle de ralentissement exécutée après chaque
+instruction émulée (hexadécimal).
+0, la valeur par défaut, correspond à la vitesse maximale.
+Sans argument, affiche la valeur actuelle.
+Augmentez-la si l\[cq]émulation est trop rapide.
 .TP
 \f[B]dir\f[R]
 Lister les fichiers du répertoire courant.
@@ -95,9 +108,10 @@ Appuyer sur la pointe du stylo optique (déclencheur).
 .SH OPTIONS
 .TP
 \f[B]-k\f[R] \f[I]fichier_clavier\f[R]
-Fichier de configuration du clavier.
-Par défaut \f[B]keyto7\f[R] dans le répertoire courant.
-Ce fichier est généré par \f[B]funzy_enterkey\f[R](1).
+Fichier de configuration du clavier, généré par
+\f[B]funzy_enterkey\f[R](1).
+Sans cette option, \f[B]keyto7\f[R] est cherché comme indiqué dans
+\f[B]FICHIERS\f[R].
 .TP
 \f[B]-gray\f[R]
 Utiliser une palette de niveaux de gris (pour les écrans en niveaux de
@@ -105,25 +119,37 @@ gris).
 .TP
 \f[B]-mono\f[R]
 Utiliser un rendu strictement monochrome (pour les écrans monochromes).
+.TP
+\f[B]-h\f[R]
+Afficher une aide courte et quitter.
 .SH FICHIERS
+.PP
+Chaque fichier est d\[cq]abord cherché dans le répertoire courant, comme
+le faisait l\[cq]émulateur d\[cq]origine, puis dans le répertoire de
+l\[cq]utilisateur indiqué ci-dessous, puis dans
+\f[I]/usr/share/funzyto770/\f[R].
 .TP
-\f[I]keyto7\f[R]
-Fichier de configuration du clavier par défaut, généré par
-\f[B]funzy_enterkey\f[R](1).
+\f[I]keyto7\f[R], \f[I]$XDG_CONFIG_HOME/funzyto770/keyto7\f[R]
+Fichier de configuration du clavier (68 codes de touches X11, un par
+ligne), écrit par \f[B]funzy_enterkey\f[R](1).
+\f[I]$XDG_CONFIG_HOME\f[R] vaut \f[I]\[ti]/.config\f[R] par défaut.
 .TP
-\f[I]romto770\f[R]
-Image de la ROM haute du TO7 (6144 octets).
-Obligatoire.
-À placer dans le répertoire de travail.
-À obtenir avec \f[B]funzy_getrom\f[R](1).
+\f[I]romto770\f[R], \f[I]$XDG_DATA_HOME/funzyto770/romto770\f[R]
+Image de la ROM haute du TO7-70 (6144 octets), obligatoire.
+\f[I]$XDG_DATA_HOME\f[R] vaut \f[I]\[ti]/.local/share\f[R] par défaut.
+Peut être extraite d\[cq]une cassette avec \f[B]funzy_getrom\f[R](1).
 .TP
-\f[I]memo7/basic\f[R]
-Image de la cartouche BASIC (16384 octets).
-Chargée automatiquement au démarrage.
-À obtenir avec \f[B]funzy_getmemo7\f[R](1).
+\f[I]memo7/basic\f[R], \f[I]$XDG_DATA_HOME/funzyto770/memo7/basic\f[R]
+Image de la cartouche BASIC (16384 octets), chargée au démarrage si elle
+est trouvée.
+Peut être extraite d\[cq]une cassette avec \f[B]funzy_getmemo7\f[R](1).
 .TP
-\f[I]memo7/\f[R]
-Répertoire contenant les images de cartouches memo7 supplémentaires.
+\f[I]/usr/share/funzyto770/romto770\f[R]
+Image de la ROM du TO7-70 pour tout le système, non fournie par le
+paquet.
+.TP
+\f[I]/usr/share/funzyto770/keyto7\f[R]
+Configuration de clavier par défaut fournie par le paquet Debian.
 .SH EXEMPLES
 .PP
 Lancer l\[cq]émulateur avec la configuration clavier par défaut :
@@ -139,6 +165,18 @@ Lancer l\[cq]émulateur avec une configuration clavier personnalisée :
 .nf
 \f[C]
 funzyto770 -k monclavier
+\f[R]
+.fi
+.PP
+Utiliser la cartouche BASIC extraite d\[cq]un enregistrement de cassette
+:
+.IP
+.nf
+\f[C]
+funzy_wav2k7 basic.wav
+funzy_getmemo7 basic.k7
+mkdir -p \[ti]/.local/share/funzyto770/memo7
+mv basic.rom \[ti]/.local/share/funzyto770/memo7/basic
 \f[R]
 .fi
 .PP
@@ -167,10 +205,16 @@ ok
 \f[B]funzy_getmemo7\f[R](1), \f[B]funzy_wav2k7\f[R](1)
 .SH BOGUES
 .PP
-Aucun bogue connu.
+L\[cq]émulation n\[cq]est pas synchronisée sur le temps réel : sur un
+ordinateur récent, elle est bien plus rapide qu\[cq]un vrai TO7-70.
+Utilisez la commande \f[B]speed\f[R] du moniteur pour la ralentir.
 .SH AUTEURS
 .PP
 Écrit par Sylvain Huet en 1996.
 Empaquetage Debian par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+.PP
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>; Sylvain Huet.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Sylvain Huet.

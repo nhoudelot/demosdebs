@@ -1,0 +1,109 @@
+Description: fix the slow-down loop and remaining compiler warnings
+ The "speed" monitor command sets a busy-wait counter run after each emulated
+ instruction. The empty loop was removed by the optimiser, so the command had
+ no effect: make the loop counter volatile.
+ .
+ Also exit cleanly when the X display cannot be opened (instead of a
+ segmentation fault), make main() return int, report chdir/getcwd errors,
+ print the 64-bit program counter with %lx, fix the reset of the U register
+ (xr=yr=yr=0 instead of xr=yr=ur=0) and drop unused variables.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/src70/emup1.c
++++ b/src70/emup1.c
+@@ -189,7 +189,7 @@
+         break;	}
+     }
+   else
+-    printf("erreur 01 pc=%x\n",pc);
++    printf("erreur 01 pc=%lx\n",pc);
+ }
+ 
+ void jmpm()
+--- a/src70/emuto7.c
++++ b/src70/emuto7.c
+@@ -43,7 +43,7 @@
+ {
+   int	i;
+   
+-  xr=yr=yr=0;
++  xr=yr=ur=0;
+   pc=0xf98d;
+   sr=0x8000;
+   ar=br=0;
+--- a/src70/enterkey.c
++++ b/src70/enterkey.c
+@@ -39,8 +39,6 @@
+ 
+ void iniscreen()
+ {
+-  int	i,j,n;
+-  XGCValues xgc;
+   display=XOpenDisplay(nomstat);
+   if (display==NULL)
+     {
+--- a/src70/monitor.c
++++ b/src70/monitor.c
+@@ -919,7 +919,7 @@
+   return 0;
+ }
+ 
+-void main(int argc,char **argv)
++int main(int argc,char **argv)
+ {
+   int	q=0;
+   int	i;
+@@ -963,5 +963,6 @@
+       decoupe();
+       q=interp(0);
+     }
++  return 0;
+ }
+ 
+--- a/src70/repert.c
++++ b/src70/repert.c
+@@ -70,15 +70,15 @@
+ 
+ void changedir(char *path)
+ {
+-  chdir(path);
++  if (chdir(path)!=0) perror(path);
+ } 
+ 
+ void displaypath()
+ {
+   char name[256];
+   
+-  getcwd(name,256);
+-  printf("%s\n",name);
++  if (getcwd(name,256)) printf("%s\n",name);
++  else perror("getcwd");
+ }
+ 
+ 
+--- a/src70/video.c
++++ b/src70/video.c
+@@ -159,6 +159,11 @@
+   int	i,j,k,l,n;
+   XGCValues xgc;
+   display=XOpenDisplay(nomstat);
++  if (display==NULL)
++    {
++      fprintf(stderr,"funzyto770: cannot open X display\n");
++      exit(1);
++    }
+   screen=DefaultScreen(display);
+   visual=DefaultVisual(display,screen);
+   cmap=DefaultColormap(display,screen);
+@@ -490,7 +495,8 @@
+ int bouclex()
+ {
+   XEvent	ev;
+-  int	i,j,k;
++  int	i,j;
++  volatile int	k;
+   int	key;
+   int   ninst;
+ 

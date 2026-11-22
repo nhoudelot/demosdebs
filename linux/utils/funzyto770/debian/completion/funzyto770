@@ -1,0 +1,61 @@
+# bash completion for funzyto770 and its companion tools
+# (funzy_enterkey, funzy_wav2k7, funzy_getrom, funzy_getmemo7).
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_funzyto770_init()
+{
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@"
+    else
+        _init_completion -n :=
+    fi
+}
+
+_funzyto770()
+{
+    local cur prev words cword
+    _funzyto770_init "$@" || return
+
+    case $prev in
+        -k)
+            _filedir
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-k -gray -mono -h' -- "$cur"))
+    fi
+}
+complete -F _funzyto770 funzyto770
+
+_funzy_enterkey()
+{
+    local cur prev words cword
+    _funzyto770_init "$@" || return
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-h --help' -- "$cur"))
+    elif ((cword == 1)); then
+        _filedir
+    fi
+}
+complete -F _funzy_enterkey funzy_enterkey
+
+_funzy_wav2k7()
+{
+    local cur prev words cword
+    _funzyto770_init "$@" || return
+
+    ((cword == 1)) && _filedir '@(wav|WAV)'
+}
+complete -F _funzy_wav2k7 funzy_wav2k7
+
+_funzy_k7tool()
+{
+    local cur prev words cword
+    _funzyto770_init "$@" || return
+
+    ((cword == 1)) && _filedir '@(k7|K7)'
+}
+complete -F _funzy_k7tool funzy_getrom funzy_getmemo7

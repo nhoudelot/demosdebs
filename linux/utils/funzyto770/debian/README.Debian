@@ -1,0 +1,30 @@
+funzyto770 for Debian
+---------------------
+
+The original emulator expects all its files in the current directory. The
+Debian package searches each file in the current directory first, then in
+the user directories defined by the XDG Base Directory specification, then
+in /usr/share/funzyto770:
+
+ * keyboard layout: ./keyto7, $XDG_CONFIG_HOME/funzyto770/keyto7
+   (~/.config/funzyto770/keyto7), /usr/share/funzyto770/keyto7
+ * TO7-70 ROM: ./romto770, $XDG_DATA_HOME/funzyto770/romto770
+   (~/.local/share/funzyto770/romto770), /usr/share/funzyto770/romto770
+ * BASIC cartridge: ./memo7/basic, $XDG_DATA_HOME/funzyto770/memo7/basic,
+   /usr/share/funzyto770/memo7/basic
+
+funzy_enterkey writes ~/.config/funzyto770/keyto7 (or the file given as
+argument) instead of ./keyto7.
+
+The TO7-70 ROM (6144 bytes) is not shipped in the binary package: install
+it separately as /usr/share/funzyto770/romto770, or in your home directory
+as ~/.local/share/funzyto770/romto770. A default keyboard layout is shipped
+in /usr/share/funzyto770/keyto7.
+
+The "speed" command of the monitor now really slows down the emulation:
+with the optimised build, the empty slow-down loop was removed by the
+compiler.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 12:00:00 +0100

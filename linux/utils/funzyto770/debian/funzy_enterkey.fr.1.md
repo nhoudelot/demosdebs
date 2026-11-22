@@ -1,6 +1,6 @@
 % funzy_enterkey(1) | Manuels utilisateur funzyto770
-% Nicolas HOUDELOT <nicolas@demosdebs.org> ; Sylvain Huet
-% 2026-06-09
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Sylvain Huet
+% 2026-11-22
 
 # NOM
 
@@ -8,53 +8,59 @@ funzy_enterkey - définir interactivement la configuration clavier de funzyto770
 
 # SYNOPSIS
 
-**funzy_enterkey**
+**funzy_enterkey** [*fichier*]
+
+**funzy_enterkey** **-h** | **\-\-help**
 
 # DESCRIPTION
 
 **funzy_enterkey** est un utilitaire X11 interactif qui crée le fichier de
-configuration clavier **keyto7** requis par **funzyto770**(1). Il invite
+configuration clavier **keyto7** utilisé par **funzyto770**(1). Il invite
 l'utilisateur à appuyer sur chacune des 68 touches une par une : 58 touches
 du clavier TO7 et 10 directions et boutons de manettes de jeu (5 par
 manette).
 
-Le programme ouvre une fenêtre X11 vide. L'utilisateur doit maintenir le
-pointeur de la souris à l'intérieur de cette fenêtre pendant toute la
-procédure. Les instructions pour chaque touche sont affichées dans le
-terminal.
+Le programme ouvre une fenêtre X11 vide. Gardez le pointeur de la souris
+dans cette fenêtre pendant toute la procédure. Le nom de chaque touche à
+presser est affiché dans le terminal.
 
-Le fichier **keyto7** résultant est écrit dans le répertoire de travail
-courant et doit être présent dans ce répertoire au lancement de
-**funzyto770**(1) (sauf si un autre fichier est spécifié avec l'option
-**-k**).
+Sans argument, le fichier est écrit dans
+*$XDG_CONFIG_HOME/funzyto770/keyto7* (*~/.config/funzyto770/keyto7* par
+défaut) ; le répertoire est créé si nécessaire. **funzyto770**(1) lit ce
+fichier automatiquement. Le chemin du fichier écrit est affiché à la fin.
 
-Ce programme ne doit être exécuté qu'une seule fois, ou à nouveau si la
-correspondance des touches doit être redéfinie.
+Le paquet fournit déjà une configuration par défaut : ce programme n'est
+utile que si les touches ne correspondent pas à votre clavier.
 
 # OPTIONS
 
-Ce programme n'accepte aucune option.
+*fichier*
+:   Écrire la configuration dans *fichier* au lieu de l'emplacement par
+    défaut. Utilisez-la ensuite avec **funzyto770 -k** *fichier*.
+
+**-h**, **\-\-help**
+:   Afficher une aide courte et quitter.
 
 # FICHIERS
 
-*keyto7*
-:   Fichier de configuration clavier produit, écrit dans le répertoire
-    courant. Contient 68 codes de touches X11, un par ligne.
+*$XDG_CONFIG_HOME/funzyto770/keyto7*
+:   Configuration clavier écrite par défaut : 68 codes de touches X11, un
+    par ligne.
+
+*/usr/share/funzyto770/keyto7*
+:   Configuration par défaut fournie par le paquet Debian, utilisée par
+    **funzyto770**(1) quand il n'existe pas de configuration personnelle.
 
 # EXEMPLES
 
-Définir la configuration clavier avant de lancer l'émulateur pour la
-première fois :
+Définir sa propre configuration clavier :
 
     funzy_enterkey
 
-Suivre les instructions dans le terminal en appuyant sur la touche physique
-correspondant à chaque nom de touche TO7 affiché. Une fois les 68 touches
-saisies, le fichier **keyto7** est créé automatiquement.
+Écrire une deuxième configuration et l'utiliser :
 
-Puis lancer l'émulateur :
-
-    funzyto770
+    funzy_enterkey ~/qwerty.keyto7
+    funzyto770 -k ~/qwerty.keyto7
 
 # VOIR AUSSI
 
@@ -62,9 +68,14 @@ Puis lancer l'émulateur :
 
 # BOGUES
 
-Aucun bogue connu.
+Les codes de touches dépendent du serveur X : une configuration créée sur
+un système peut ne pas fonctionner sur un autre.
 
 # AUTEURS
 
 Écrit par Sylvain Huet en 1994. Empaquetage Debian par Nicolas HOUDELOT
 <nicolas@demosdebs.org>.
+
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.

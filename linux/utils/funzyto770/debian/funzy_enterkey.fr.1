@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "funzy_enterkey" "1" "2026-06-09" "" "Manuels utilisateur funzyto770"
+.TH "funzy_enterkey" "1" "2026-11-22" "" "Manuels utilisateur funzyto770"
 .hy
 .SH NOM
 .PP
@@ -22,41 +22,54 @@ funzy_enterkey - définir interactivement la configuration clavier de
 funzyto770
 .SH SYNOPSIS
 .PP
-\f[B]funzy_enterkey\f[R]
+\f[B]funzy_enterkey\f[R] [\f[I]fichier\f[R]]
+.PP
+\f[B]funzy_enterkey\f[R] \f[B]-h\f[R] | \f[B]--help\f[R]
 .SH DESCRIPTION
 .PP
 \f[B]funzy_enterkey\f[R] est un utilitaire X11 interactif qui crée le
-fichier de configuration clavier \f[B]keyto7\f[R] requis par
+fichier de configuration clavier \f[B]keyto7\f[R] utilisé par
 \f[B]funzyto770\f[R](1).
 Il invite l\[cq]utilisateur à appuyer sur chacune des 68 touches une par
 une : 58 touches du clavier TO7 et 10 directions et boutons de manettes
 de jeu (5 par manette).
 .PP
 Le programme ouvre une fenêtre X11 vide.
-L\[cq]utilisateur doit maintenir le pointeur de la souris à
-l\[cq]intérieur de cette fenêtre pendant toute la procédure.
-Les instructions pour chaque touche sont affichées dans le terminal.
+Gardez le pointeur de la souris dans cette fenêtre pendant toute la
+procédure.
+Le nom de chaque touche à presser est affiché dans le terminal.
 .PP
-Le fichier \f[B]keyto7\f[R] résultant est écrit dans le répertoire de
-travail courant et doit être présent dans ce répertoire au lancement de
-\f[B]funzyto770\f[R](1) (sauf si un autre fichier est spécifié avec
-l\[cq]option \f[B]-k\f[R]).
+Sans argument, le fichier est écrit dans
+\f[I]$XDG_CONFIG_HOME/funzyto770/keyto7\f[R]
+(\f[I]\[ti]/.config/funzyto770/keyto7\f[R] par défaut) ; le répertoire
+est créé si nécessaire.
+\f[B]funzyto770\f[R](1) lit ce fichier automatiquement.
+Le chemin du fichier écrit est affiché à la fin.
 .PP
-Ce programme ne doit être exécuté qu\[cq]une seule fois, ou à nouveau si
-la correspondance des touches doit être redéfinie.
+Le paquet fournit déjà une configuration par défaut : ce programme
+n\[cq]est utile que si les touches ne correspondent pas à votre clavier.
 .SH OPTIONS
-.PP
-Ce programme n\[cq]accepte aucune option.
+.TP
+\f[I]fichier\f[R]
+Écrire la configuration dans \f[I]fichier\f[R] au lieu de
+l\[cq]emplacement par défaut.
+Utilisez-la ensuite avec \f[B]funzyto770 -k\f[R] \f[I]fichier\f[R].
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Afficher une aide courte et quitter.
 .SH FICHIERS
 .TP
-\f[I]keyto7\f[R]
-Fichier de configuration clavier produit, écrit dans le répertoire
-courant.
-Contient 68 codes de touches X11, un par ligne.
+\f[I]$XDG_CONFIG_HOME/funzyto770/keyto7\f[R]
+Configuration clavier écrite par défaut : 68 codes de touches X11, un
+par ligne.
+.TP
+\f[I]/usr/share/funzyto770/keyto7\f[R]
+Configuration par défaut fournie par le paquet Debian, utilisée par
+\f[B]funzyto770\f[R](1) quand il n\[cq]existe pas de configuration
+personnelle.
 .SH EXEMPLES
 .PP
-Définir la configuration clavier avant de lancer l\[cq]émulateur pour la
-première fois :
+Définir sa propre configuration clavier :
 .IP
 .nf
 \f[C]
@@ -64,16 +77,12 @@ funzy_enterkey
 \f[R]
 .fi
 .PP
-Suivre les instructions dans le terminal en appuyant sur la touche
-physique correspondant à chaque nom de touche TO7 affiché.
-Une fois les 68 touches saisies, le fichier \f[B]keyto7\f[R] est créé
-automatiquement.
-.PP
-Puis lancer l\[cq]émulateur :
+Écrire une deuxième configuration et l\[cq]utiliser :
 .IP
 .nf
 \f[C]
-funzyto770
+funzy_enterkey \[ti]/qwerty.keyto7
+funzyto770 -k \[ti]/qwerty.keyto7
 \f[R]
 .fi
 .SH VOIR AUSSI
@@ -81,10 +90,15 @@ funzyto770
 \f[B]funzyto770\f[R](1)
 .SH BOGUES
 .PP
-Aucun bogue connu.
+Les codes de touches dépendent du serveur X : une configuration créée
+sur un système peut ne pas fonctionner sur un autre.
 .SH AUTEURS
 .PP
 Écrit par Sylvain Huet en 1994.
 Empaquetage Debian par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+.PP
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>; Sylvain Huet.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Sylvain Huet.

@@ -1,3 +1,30 @@
+funzyto770 (1.5-0ddebs12) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/06_use_buildflags.patch : pass CPPFLAGS and LDFLAGS
+    everywhere (tools were not hardened), use the optimisation level of
+    dpkg-buildflags
+  * debian/patches/07_data_paths_and_xdg.patch : search keyto7, the ROM
+    and the BASIC cartridge in the current directory, the XDG
+    directories and /usr/share/funzyto770; funzy_enterkey writes
+    ~/.config/funzyto770/keyto7
+  * debian/patches/08_fix_warnings_and_slowdown.patch : make the speed
+    command work, exit cleanly without X display, fix compiler warnings
+  * debian/rules : use optimize=+lto instead of -flto in CFLAGS
+  * debian/install : install the default keyboard layout in
+    /usr/share/funzyto770 (the ROM must be installed separately)
+  * debian/docs : renamed from funzyto770-docs.docs, README70 is now
+    installed
+  * debian/completion : added bash completion (debian/funzyto770.links for
+    the companion tools)
+  * debian/funzyto770.lintian-overrides : override pandoc groff-message
+    false positives
+  * debian/README.Debian : added, describes the file locations
+  * debian/copyright : added romto770 and keyto7
+  * updated funzyto770 and funzy_enterkey manuals (English and French)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 11:25:10 +0100
+
 funzyto770 (1.5-0ddebs11) unstable; urgency=medium
 
   * updated manuals, added French versions

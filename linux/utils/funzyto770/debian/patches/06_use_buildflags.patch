@@ -1,0 +1,98 @@
+Description: honour dpkg-buildflags and pkg-config in the makefile
+ Pass CPPFLAGS and LDFLAGS to every compilation and link step, so the
+ hardening flags (fortify, relro, bindnow, PIE) also reach the companion tools,
+ which were linked without LDFLAGS. Drop the hard-coded -O/-O3 so that the
+ optimisation level comes from dpkg-buildflags (and DEB_BUILD_OPTIONS=noopt
+ works), keep the X11 flags out of the tools, use $(PKG_CONFIG) for both the
+ cflags and the libs (cross-building), and let make rebuild only what changed.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/src70/makefile
++++ b/src70/makefile
+@@ -1,9 +1,10 @@
+ #variables de compilation
+ SHELL := /bin/sh
+ CC    := gcc
+-PKG_CONFIG:=pkg-config
+-CFLAGS   += -O3 -Wall -ffast-math $(shell pkg-config x11 --cflags) -std=gnu90
+-LDFLAGS += $(shell $(PKG_CONFIG) x11 --libs)
++PKG_CONFIG ?= pkg-config
++CFLAGS   += -Wall -ffast-math -std=gnu90
++X11_CFLAGS := $(shell $(PKG_CONFIG) x11 --cflags)
++X11_LIBS   := $(shell $(PKG_CONFIG) x11 --libs)
+ TARGET   := funzyto770
+ TARGET_ENTK   := funzy_enterkey
+ TARGET_wav2k7:= funzy_wav2k7
+@@ -30,51 +31,53 @@
+ 
+ obj=monitor.o d6809.o emuto7.o video.o emup1.o emup2.o emup3.o copyto7.o repert.o
+ 
++.PHONY: all tools clean install
++
+ all: $(TARGET) $(TARGET_ENTK) tools
+ 
+ $(TARGET):$(obj)
+-	$(CC) $(CFLAGS) -o $(TARGET) -O $(obj) $(LDFLAGS)
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $(TARGET) $(obj) $(X11_LIBS)
++
++$(TARGET_ENTK): enterkey.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(X11_CFLAGS) $(LDFLAGS) -o $(TARGET_ENTK) enterkey.c $(X11_LIBS)
+ 
+-$(TARGET_ENTK):
+-	$(CC) $(CFLAGS) -o $(TARGET_ENTK) enterkey.c $(LDFLAGS)
++tools: $(TARGET_wav2k7) $(TARGET_getrom) $(TARGET_getmemo7)
+ 
+-tools:
+-	$(CC) $(CFLAGS) -o $(TARGET_wav2k7) ../tools/wav2k7.c
+-	$(CC) $(CFLAGS) -o $(TARGET_getrom) ../tools/getrom.c
+-	$(CC) $(CFLAGS) -o $(TARGET_getmemo7) ../tools/getmemo7.c
++funzy_%: ../tools/%.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $<
+ 
+ monitor.o: monitor.c monitor.h repert.h
+-	$(CC) $(CFLAGS) -c -O monitor.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c monitor.c
+ 
+ d6809.o: d6809.c monitor.h
+-	$(CC) $(CFLAGS) -c -O d6809.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c d6809.c
+ 
+ emuto7.o: emuto7.c monitor.h emuto7.h video.h
+-	$(CC) $(CFLAGS) -c -O emuto7.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c emuto7.c
+ 
+ video.o: video.c monitor.h emuto7.h video.h
+-	$(CC) $(CFLAGS) -c -O video.c $(LDFLAGS)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(X11_CFLAGS) -c video.c
+ 
+ emup1.o: emup1.c monitor.h emuto7.h video.h
+-	$(CC) $(CFLAGS) -c -O emup1.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c emup1.c
+ 
+ emup2.o: emup2.c monitor.h emuto7.h
+-	$(CC) $(CFLAGS) -c -O emup2.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c emup2.c
+ 
+ emup3.o: emup3.c monitor.h emuto7.h
+-	$(CC) $(CFLAGS) -c -O emup3.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c emup3.c
+ 
+ copyto7.o: copyto7.c monitor.h
+-	$(CC) $(CFLAGS) -c -O copyto7.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c copyto7.c
+ 
+ repert.o: repert.c config.h
+-	$(CC) $(CFLAGS) -c -O repert.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c repert.c
+ 
+ clean:
+ 	-@$(RM_F) $(TARGET) $(TARGET_ENTK)  *.o
+ 	-@$(RM_F) $(TARGET_wav2k7) $(TARGET_getrom) $(TARGET_getmemo7)
+ 
+-install: $(TARGET)
++install: all
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)
+ 	-@$(RM_F) $(DESTDIR)$(bindir)/$(TARGET)
+ 	$(INSTALL_PROGRAM) $(TARGET) $(DESTDIR)$(bindir)

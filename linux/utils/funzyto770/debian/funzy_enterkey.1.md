@@ -1,6 +1,6 @@
 % funzy_enterkey(1) | funzyto770 User Manuals
-% Nicolas HOUDELOT <nicolas@demosdebs.org>; Sylvain Huet
-% 2026-06-09
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Sylvain Huet
+% 2026-11-22
 
 # NAME
 
@@ -8,49 +8,57 @@ funzy_enterkey - interactively define the keyboard layout for funzyto770
 
 # SYNOPSIS
 
-**funzy_enterkey**
+**funzy_enterkey** [*file*]
+
+**funzy_enterkey** **-h** | **\-\-help**
 
 # DESCRIPTION
 
 **funzy_enterkey** is an interactive X11 utility that creates the keyboard
-layout file **keyto7** required by **funzyto770**(1). It prompts the user to
+layout file **keyto7** used by **funzyto770**(1). It prompts the user to
 press each of the 68 keys one by one: 58 TO7 keyboard keys and 10 joystick
 directions and buttons (5 per joystick).
 
-The program opens an empty X11 window. The user must keep the mouse pointer
-inside that window during the entire procedure. Instructions for each key are
-printed to the terminal.
+The program opens an empty X11 window. Keep the mouse pointer inside that
+window during the entire procedure. The name of each key to press is
+printed in the terminal.
 
-The resulting **keyto7** file is written in the current working directory and
-must be present in that directory when **funzyto770**(1) is launched (unless
-a different file is specified with the **-k** option).
+Without argument, the file is written to
+*$XDG_CONFIG_HOME/funzyto770/keyto7* (*~/.config/funzyto770/keyto7* by
+default); the directory is created if needed. **funzyto770**(1) reads this
+file automatically. The path of the written file is printed at the end.
 
-This program only needs to be run once, or again whenever the keyboard mapping
-needs to be redefined.
+The package already ships a default layout, so this program is only needed
+when the keys do not match your keyboard.
 
 # OPTIONS
 
-This program accepts no options.
+*file*
+:   Write the layout to *file* instead of the default location. Use it
+    later with **funzyto770 -k** *file*.
+
+**-h**, **\-\-help**
+:   Print a short help and exit.
 
 # FILES
 
-*keyto7*
-:   Output keyboard layout file, written in the current directory.
-    Contains 68 X11 key codes, one per line.
+*$XDG_CONFIG_HOME/funzyto770/keyto7*
+:   Keyboard layout written by default: 68 X11 key codes, one per line.
+
+*/usr/share/funzyto770/keyto7*
+:   Default layout shipped by the Debian package, used by
+    **funzyto770**(1) when no user layout exists.
 
 # EXAMPLES
 
-Define the keyboard layout before running the emulator for the first time:
+Define your own keyboard layout:
 
     funzy_enterkey
 
-Follow the prompts in the terminal, pressing the corresponding key on the
-physical keyboard for each TO7 key name displayed. Once all 68 keys have been
-entered, the file **keyto7** is created automatically.
+Write a second layout and use it:
 
-Then launch the emulator:
-
-    funzyto770
+    funzy_enterkey ~/qwerty.keyto7
+    funzyto770 -k ~/qwerty.keyto7
 
 # SEE ALSO
 
@@ -58,9 +66,14 @@ Then launch the emulator:
 
 # BUGS
 
-No known bugs.
+Key codes depend on the X server: a layout created on one system may not
+work on another.
 
 # AUTHORS
 
 Written by Sylvain Huet in 1994. Packaged for Debian by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
 <nicolas@demosdebs.org>.

@@ -1,0 +1,282 @@
+Description: find data files in system and XDG directories
+ Upstream expects the TO7 ROM (romto770), the keyboard file (keyto7) and the
+ BASIC cartridge (memo7/basic) in the current directory, and funzy_enterkey
+ writes keyto7 there. Once installed, the emulator only worked when launched
+ from a directory holding these files.
+ .
+ Each file is now searched in the current directory first (upstream
+ behaviour), then in $XDG_CONFIG_HOME/funzyto770 for keyto7 or
+ $XDG_DATA_HOME/funzyto770 for the ROM and cartridges, and finally in
+ /usr/share/funzyto770. funzy_enterkey writes
+ $XDG_CONFIG_HOME/funzyto770/keyto7 (default ~/.config/funzyto770/keyto7),
+ creating the directory, or the file given as argument. Also fix a crash when
+ -k is the last argument and an X display that cannot be opened in
+ funzy_enterkey.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/src70/enterkey.c
++++ b/src70/enterkey.c
+@@ -17,6 +17,10 @@
+ */
+ 
+ #include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <errno.h>
++#include <sys/stat.h>
+ #include <X11/Xlib.h>
+ #include <X11/Xutil.h>
+ #include <X11/Xos.h>
+@@ -38,6 +42,11 @@
+   int	i,j,n;
+   XGCValues xgc;
+   display=XOpenDisplay(nomstat);
++  if (display==NULL)
++    {
++      fprintf(stderr,"funzy_enterkey: cannot open X display\n");
++      exit(1);
++    }
+   screen=DefaultScreen(display);
+   visual=DefaultVisual(display,screen);
+   cmap=DefaultColormap(display,screen);
+@@ -79,12 +88,62 @@
+   fflush(stdout);
+ }
+ 
+-void main()
++/* Debian: create every missing directory of path (like mkdir -p) */
++static int mkdirs(char *path)
++{
++  char *p;
++
++  for(p=path+1;*p;p++)
++    if (*p=='/')
++      {
++        *p=0;
++        if ((mkdir(path,0755)!=0)&&(errno!=EEXIST)) return -1;
++        *p='/';
++      }
++  if ((mkdir(path,0755)!=0)&&(errno!=EEXIST)) return -1;
++  return 0;
++}
++
++/* Debian: the keyboard file is written to $XDG_CONFIG_HOME/funzyto770/keyto7
++   (default ~/.config/funzyto770/keyto7) unless a file name is given */
++static const char *keyfile(void)
++{
++  static char path[1024];
++  const char *base=getenv("XDG_CONFIG_HOME");
++  const char *home=getenv("HOME");
++  int n;
++
++  if (base&&*base)
++    n=snprintf(path,sizeof(path),"%s/funzyto770",base);
++  else if (home&&*home)
++    n=snprintf(path,sizeof(path),"%s/.config/funzyto770",home);
++  else
++    return "keyto7";
++  if ((n<0)||(n+7>=(int)sizeof(path))) return "keyto7";
++  if (mkdirs(path)!=0)
++    {
++      perror(path);
++      return "keyto7";
++    }
++  strcat(path,"/keyto7");
++  return path;
++}
++
++int main(int argc,char **argv)
+ {
+   XEvent	ev;
+-  int	i,j;
++  int	j;
+   int	key[256];
+   FILE	*fl;
++  const char *out;
++
++  if ((argc>1)&&((!strcmp(argv[1],"-h"))||(!strcmp(argv[1],"--help"))))
++    {
++      printf("usage: funzy_enterkey [file]\n");
++      printf("default file: $XDG_CONFIG_HOME/funzyto770/keyto7\n");
++      return 0;
++    }
++  out=(argc>1)?argv[1]:keyfile();
+   iniscreen();
+   pnt=cods;
+   for(j=0;j<nbkey;j++)
+@@ -101,10 +160,17 @@
+     }
+   printf("\n");
+   
+-  if (fl=fopen("keyto7","w"))
++  if ((fl=fopen(out,"w")))
+     {
+       for(j=0;j<nbkey;j++)	fprintf(fl,"%d\n",key[j]);
+       fclose(fl);
++      printf("%s\n",out);
++    }
++  else
++    {
++      perror(out);
++      return 1;
+     }
++  return 0;
+ }
+ 
+--- a/src70/makefile
++++ b/src70/makefile
+@@ -70,7 +70,7 @@
+ copyto7.o: copyto7.c monitor.h
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -c copyto7.c
+ 
+-repert.o: repert.c config.h
++repert.o: repert.c config.h repert.h
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -c repert.c
+ 
+ clean:
+--- a/src70/monitor.c
++++ b/src70/monitor.c
+@@ -889,22 +889,28 @@
+ 
+ int importrom()
+ {
+-  int i;
++  int i,l;
+ 
+   for(i=0xe000;i<0xe7c0;i++) buf[i]=0x39;
+   for(i=0xe7c0;i<0xe800;i++) buf[i]=0;
+   buf[0xe7c3]=0x81;
+   
+-  strcpy(saisie,"merge romto770 e800");
+-  saisie[5]=saisie[5+9]=0;
+-  mot[0]=0; mot[1]=6; mot[2]=15;
++  /* Debian: the ROM is searched in the current directory, then in
++     $XDG_DATA_HOME/funzyto770 and /usr/share/funzyto770 */
++  l=snprintf(saisie,sizeof(saisie),"merge %s e800",findrom());
++  if ((l<0)||(l>=(int)sizeof(saisie))) return -1;
++  l-=4;
++  saisie[5]=saisie[l-1]=0;
++  mot[0]=0; mot[1]=6; mot[2]=l;
+   nbmot=3;
+   interp(0);
+ 
+   buf[0xfbd3]=0x02; buf[0xfbd4]=0x39;
+   buf[0xf07c]=0x02; buf[0xf07d]=0x39;
+ 
+-  strcpy(saisie,"load memo7/basic");
++  l=snprintf(saisie,sizeof(saisie),"load %s",
++             findfile("memo7/basic","XDG_DATA_HOME",".local/share"));
++  if ((l<0)||(l>=(int)sizeof(saisie))) return -1;
+   saisie[4]=0;
+   mot[0]=0; mot[1]=5;
+   nbmot=2;
+@@ -922,21 +928,27 @@
+   modegraph=1;
+   flto7=0;
+   endmem=0xdfff;
+-  name="keyto7";
+-  for(i=0;i<argc;i++)
++  name=NULL;
++  for(i=1;i<argc;i++)
+     {
+-      if(!strcmp(argv[i],"-k")) name=argv[i+1];
++      if((!strcmp(argv[i],"-k"))&&(i+1<argc)) name=argv[++i];
+       if(!strcmp(argv[i],"-gray")) modegraph=2;
+       if(!strcmp(argv[i],"-mono")) modegraph=0;
+       if(!strcmp(argv[i],"-h"))
+         {
+           printf("options :\n");
+-          printf(" -k [nom] : clavier (keyto7 par defaut)\n");
++          printf(" -k [nom] : clavier (keyto7 par defaut, cherche dans le\n");
++          printf("            repertoire courant, $XDG_CONFIG_HOME/funzyto770\n");
++          printf("            puis /usr/share/funzyto770)\n");
++          printf("ROM : romto770 (repertoire courant, $XDG_DATA_HOME/funzyto770)\n");
++          printf("      ou /usr/share/funzyto770/romto770\n");
+           printf(" -mono : ecran mono\n");
+           printf(" -gray : palette grise\n");
+           exit(1);	
+         };
+     }
++  if (name==NULL)
++    name=(char *)findfile("keyto7","XDG_CONFIG_HOME",".config");
+   inimonitor(name);
+   
+   importrom();
+--- a/src70/repert.c
++++ b/src70/repert.c
+@@ -11,6 +11,7 @@
+ #include <sys/dir.h>
+ 
+ #include "config.h"
++#include "repert.h"
+ 
+ #if DECALPHA
+ #include <dirent.h>
+@@ -81,3 +82,50 @@
+ }
+ 
+ 
++
++/* Debian: data files are installed in FUNZY_DATADIR, user files follow
++   the XDG Base Directory specification */
++#ifndef FUNZY_DATADIR
++#define FUNZY_DATADIR "/usr/share/funzyto770"
++#endif
++
++static int xdgpath(char *out, size_t size, const char *xdgvar,
++                   const char *xdgdefault, const char *name)
++{
++  const char *base=getenv(xdgvar);
++  const char *home=getenv("HOME");
++  int n;
++
++  if (base&&*base)
++    n=snprintf(out,size,"%s/funzyto770/%s",base,name);
++  else if (home&&*home)
++    n=snprintf(out,size,"%s/%s/funzyto770/%s",home,xdgdefault,name);
++  else
++    return 0;
++  return n>0&&(size_t)n<size;
++}
++
++const char *findfile(const char *name, const char *xdgvar, const char *xdgdefault)
++{
++  static char path[4][1024];
++  static int next=0;
++  char *p=path[next];
++
++  next=(next+1)&3;
++  if (access(name,R_OK)==0) return name;
++  if (xdgpath(p,sizeof(path[0]),xdgvar,xdgdefault,name)&&(access(p,R_OK)==0))
++    return p;
++  snprintf(p,sizeof(path[0]),"%s/%s",FUNZY_DATADIR,name);
++  return p;
++}
++
++const char *findrom(void)
++{
++  const char *p=findfile("romto770","XDG_DATA_HOME",".local/share");
++
++  if (access(p,R_OK)!=0)
++    fprintf(stderr,"funzyto770: TO7-70 ROM not found, put it in "
++            "$XDG_DATA_HOME/funzyto770/romto770 or %s/romto770\n",
++            FUNZY_DATADIR);
++  return p;
++}
+--- a/src70/repert.h
++++ b/src70/repert.h
+@@ -6,3 +6,12 @@
+ 
+ void displaypath();
+ 
++
++/* Debian: look for a file in the current directory, then in the XDG
++   directory given by xdgvar (default $HOME/xdgdefault), then in the
++   system data directory */
++const char *findfile(const char *name, const char *xdgvar, const char *xdgdefault);
++
++/* Debian: TO7-70 ROM, not shipped in the package: current directory,
++   $XDG_DATA_HOME/funzyto770/romto770, then /usr/share/funzyto770/romto770 */
++const char *findrom(void);
