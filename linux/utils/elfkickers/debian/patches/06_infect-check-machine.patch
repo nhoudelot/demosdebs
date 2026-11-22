@@ -1,0 +1,31 @@
+Description: infect: refuse executables that are not x86-64
+ The inserted code is x86-64 machine code, but infect only checked that
+ the file was a 64-bit ELF executable. On arm64 or riscv64, it would
+ silently break the target program.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/infect/infect.1
++++ b/infect/infect.1
+@@ -11,7 +11,8 @@
+ program.
+ .P
+ .B infect
+-only operates on 64-bit ELF executable files.
++only operates on 64-bit ELF executable files for the x86-64
++architecture, since the inserted code is x86-64 machine code.
+ .SH OPTIONS
+ None.
+ .SH NOTES
+--- a/infect/infect.c
++++ b/infect/infect.c
+@@ -130,6 +130,8 @@
+     if (image[EI_CLASS] != ELFCLASS64)
+ 	bail(filename, "not a 64-bit ELF file.");
+     ehdr = (Elf64_Ehdr*)image;
++    if (ehdr->e_machine != EM_X86_64)
++	bail(filename, "not an x86-64 ELF file.");
+     if (ehdr->e_entry == 0)
+ 	bail(filename, "not an executable file.");
+ 

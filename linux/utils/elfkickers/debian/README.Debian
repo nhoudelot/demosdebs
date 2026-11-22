@@ -1,0 +1,36 @@
+elfkickers for Debian
+---------------------
+
+Changes made by this package (see debian/patches/):
+
+ * objres: the ELF header of the created object files had the type
+   ET_NONE instead of ET_REL, and the e_flags of the --reference file were
+   dropped. An empty .note.GNU-stack section is now added, so that the
+   linker no longer warns about an executable stack. On non-x86 systems
+   (arm64, armhf, riscv64...), objres uses its own ELF header as reference
+   when neither --machine nor --reference is given, so that the objects
+   can be linked on the system it runs on.
+ * ebfc: the --compressed long option is now accepted (only -z worked).
+ * infect: refuses executables that are not x86-64, since the inserted
+   code is x86-64 machine code; upstream fix "Explicitly call
+   msync()/munmap() before utime()" backported from sourcehut.
+ * elftoc: --force-hex is documented in the manual page.
+
+Architecture notes:
+
+ * ebfc always produces x86-64 ELF files, whatever the architecture it
+   runs on.
+ * infect only works on x86-64 executables.
+ * sstrip, elfls, elftoc, rebind and objres handle the ELF files of every
+   architecture.
+
+French manual pages and bash completion for every command are provided by
+the package.
+
+Upstream development has stopped. The project moved from GitHub to
+https://git.sr.ht/~breadbox/ELFkickers ; its last commit (2022-03-29) is
+backported as a patch.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 02:39:40 +0100

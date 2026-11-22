@@ -1,0 +1,17 @@
+Description: ebfc: accept the --compressed long option
+ The help text and the manual page document --compressed, but the long
+ option was missing from the getopt_long() table: only -z worked.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/ebfc/ebfc.c
++++ b/ebfc/ebfc.c
+@@ -328,6 +328,7 @@
+         { "input", required_argument, NULL, 'i' },
+         { "function", required_argument, NULL, 'f' },
+         { "arg", no_argument, NULL, 'a' },
++        { "compressed", no_argument, NULL, 'z' },
+         { "strip", no_argument, NULL, 's' },
+         { "help", no_argument, NULL, 'H' },
+         { "version", no_argument, NULL, 'V' },

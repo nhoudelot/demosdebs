@@ -1,9 +1,10 @@
-Description: fix man pages
+Description: fix the manual pages
+ Remove the unknown .LO request, and document the --force-hex option of
+ elftoc, which was missing from its manual page.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Last-Update: 2024-03-10
-Applied-Upstream: no
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
 --- a/ebfc/ebfc.1
 +++ b/ebfc/ebfc.1
 @@ -1,5 +1,4 @@
@@ -28,6 +29,18 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  .SH NAME
  elftoc \- translate an ELF file into a C struct
  .SH SYNOPSIS
+@@ -24,6 +23,11 @@
+ Do not include a final _end field, even if padding is present at the
+ end of the C struct.
+ .TP
++.BR \-X ", " \--force\-hex
++Always output the contents of data sections as arrays of hexadecimal
++bytes. By default, data that consists mostly of printable characters
++is output as a string literal or as an array of characters.
++.TP
+ \fB\-w\fR, \fB\--width=\fR\fIN\fR
+ Set the maximum line width in the output to
+ .IR N .
 --- a/infect/infect.1
 +++ b/infect/infect.1
 @@ -1,5 +1,4 @@

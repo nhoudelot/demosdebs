@@ -1,0 +1,234 @@
+# bash completion for the ELF kickers: ebfc(1), elfls(1), elftoc(1),
+# infect(1), objres(1), rebind(1) and sstrip(1)
+#
+# This file is installed as "elfkickers"; one symbolic link per command
+# lets bash-completion load it on demand.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_comp_elfkickers_init()
+{
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -s -- "$@" || return
+    else
+        _init_completion -s || return
+    fi
+}
+
+# true when the current word was an "--option=value" split by the init
+# function (bash-completion 2.11 sets split=true, 2.12+ sets was_split)
+_comp_elfkickers_was_split()
+{
+    [[ ${was_split-} == set || ${split-} == true ]]
+}
+
+_elfls()
+{
+    local cur prev words cword split
+    _comp_elfkickers_init "$@" || return
+
+    case $prev in
+        -w | --width)
+            return
+            ;;
+        --help | --version)
+            return
+            ;;
+    esac
+    _comp_elfkickers_was_split && return
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-c --sources -d --dependencies -P --nophdr
+            -S --noshdr -i --nostr -p --nopos -w --width= --help --version' \
+            -- "$cur"))
+        [[ ${COMPREPLY-} == *= ]] && compopt -o nospace
+        return
+    fi
+    _filedir
+} &&
+    complete -F _elfls elfls
+
+_sstrip()
+{
+    local cur prev words cword split
+    _comp_elfkickers_init "$@" || return
+
+    case $prev in
+        --help | --version)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-z --zeroes --zeros --help --version' \
+            -- "$cur"))
+        return
+    fi
+    _filedir
+} &&
+    complete -F _sstrip sstrip
+
+_elftoc()
+{
+    local cur prev words cword split
+    _comp_elfkickers_init "$@" || return
+
+    case $prev in
+        -o | --output)
+            _filedir
+            return
+            ;;
+        -w | --width | -i | --indent | -s | --structname | -v | --varname)
+            return
+            ;;
+        --help | --version)
+            return
+            ;;
+    esac
+    _comp_elfkickers_was_split && return
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-e --force-end -E --exclude-end -X
+            --force-hex -m --allow-misaligned -q --quiet -o --output= -w
+            --width= -i --indent= -s --structname= -v --varname= --help
+            --version' -- "$cur"))
+        [[ ${COMPREPLY-} == *= ]] && compopt -o nospace
+        return
+    fi
+    _filedir
+} &&
+    complete -F _elftoc elftoc
+
+_rebind()
+{
+    local cur prev words cword split
+    _comp_elfkickers_init "$@" || return
+
+    case $prev in
+        -b | --binding)
+            COMPREPLY=($(compgen -W 'global weak' -- "$cur"))
+            return
+            ;;
+        -v | --visibility)
+            COMPREPLY=($(compgen -W 'default hidden internal protected' \
+                -- "$cur"))
+            return
+            ;;
+        --help | --version)
+            return
+            ;;
+    esac
+    _comp_elfkickers_was_split && return
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-b --binding= -v --visibility= -w --weaken
+            -h --hide -i --verbose --help --version' -- "$cur"))
+        [[ ${COMPREPLY-} == *= ]] && compopt -o nospace
+        return
+    fi
+
+    # the first argument is the object file, the next ones are symbols
+    # taken from its symbol table
+    local i file="" skip=""
+    for ((i = 1; i < cword; i++)); do
+        if [[ $skip ]]; then
+            [[ ${words[i]} == = ]] || skip=""
+            continue
+        fi
+        case ${words[i]} in
+            -b | -v | --binding | --visibility | =) skip=1 ;;
+            -*) ;;
+            *)
+                file=${words[i]}
+                break
+                ;;
+        esac
+    done
+    if [[ -z $file ]]; then
+        _filedir
+        return
+    fi
+    file=$(eval printf '%s' "$file" 2>/dev/null)
+    [[ -r $file ]] || return
+    COMPREPLY=($(compgen -W "$(LC_ALL=C nm --defined-only --extern-only \
+        -- "$file" 2>/dev/null | awk 'NF == 3 {print $3}')" -- "$cur"))
+} &&
+    complete -F _rebind rebind
+
+_objres()
+{
+    local cur prev words cword split
+    _comp_elfkickers_init "$@" || return
+
+    case $prev in
+        -o | --output | -h | --header)
+            _filedir
+            return
+            ;;
+        -R | --reference)
+            _filedir
+            return
+            ;;
+        -m | --machine)
+            COMPREPLY=($(compgen -W '32 64' -- "$cur"))
+            return
+            ;;
+        --help | --version)
+            return
+            ;;
+    esac
+    _comp_elfkickers_was_split && return
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-o --output= -h --header= -m --machine= -R
+            --reference= -r --read-only --help --version' -- "$cur"))
+        [[ ${COMPREPLY-} == *= ]] && compopt -o nospace
+        return
+    fi
+
+    # [SYMBOL=]FILE: readline only replaces the part after the '='
+    [[ $cur == *=* ]] && cur=${cur#*=}
+    _filedir
+} &&
+    complete -F _objres objres
+
+_ebfc()
+{
+    local cur prev words cword split
+    _comp_elfkickers_init "$@" || return
+
+    case $prev in
+        -o | --output | -i | --input)
+            _filedir
+            return
+            ;;
+        -f | --function)
+            return
+            ;;
+        --help | --version)
+            return
+            ;;
+    esac
+    _comp_elfkickers_was_split && return
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-x -l -c -xc -lc -a --arg -z --compressed
+            -o --output= -f --function= -i --input= -s --strip --help
+            --version' -- "$cur"))
+        [[ ${COMPREPLY-} == *= ]] && compopt -o nospace
+        return
+    fi
+    _filedir
+} &&
+    complete -F _ebfc ebfc
+
+_infect()
+{
+    local cur prev words cword
+    _comp_elfkickers_init "$@" || return
+
+    [[ $cword -eq 1 ]] && _filedir
+} &&
+    complete -F _infect infect
+
+# ex: filetype=sh

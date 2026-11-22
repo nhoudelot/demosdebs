@@ -1,12 +1,14 @@
 #!/usr/bin/make -f
-# -*- makefile -*-
 
-# Uncomment this to turn on verbose mode.
-#export DH_VERBOSE=1
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-DPKG_EXPORT_BUILDFLAGS = 1
-include /usr/share/dpkg/buildflags.mk
+
+include /usr/share/dpkg/buildtools.mk
 
 %:
 	dh $@
 
+override_dh_auto_build:
+	dh_auto_build -- AR=$(AR) CC_FOR_BUILD=$(CC_FOR_BUILD)
+
+override_dh_installchangelogs:
+	dh_installchangelogs Changelog

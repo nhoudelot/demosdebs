@@ -1,27 +1,25 @@
-Description: updating makefile
- updated makefile to make it more compatible with packaging
-Author: Nicolas HOUDELOT (nicolas@demosdebs.org)
-Last-Update: 2020-04-18
-Applied-Upstream: no
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Description: adapt the makefiles to Debian packaging
+ Install into DESTDIR with install(1), let the sub-makefiles use CC, AR,
+ CFLAGS, CPPFLAGS and LDFLAGS from the environment (hardening flags), and
+ build the elftoc helper mknames with CC_FOR_BUILD, since it runs during
+ the build (needed for cross-compilation).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
 --- a/Makefile
 +++ b/Makefile
-@@ -1,9 +1,20 @@
+@@ -1,9 +1,16 @@
  #  The top-level makefile simply invokes all the other makefiles
 -
 -prefix = /usr/local
 +SHELL = /bin/sh
-+MAKE = make
-+CC = gcc
-+AR = ar
 +prefix = /usr
-+#variable de nettoyage
 +RM_F = rm -f
  
  PROGRAMS = elfls objres rebind sstrip elftoc ebfc infect
  
-+#variables d'instalation
++# installation commands
 +INSTALL = install
 +INSTALL_DIR     = $(INSTALL) -p -d -m  755
 +INSTALL_PROGRAM = $(INSTALL) -p    -m  755
@@ -30,7 +28,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  all: $(PROGRAMS)
  
  bin/%:
-@@ -24,11 +35,11 @@
+@@ -24,11 +31,11 @@
  infect: bin/infect doc/infect.1
  
  install: $(PROGRAMS)
@@ -131,16 +129,23 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 -CFLAGS = -Wall -Wextra
 -LDFLAGS = -Wall -Wextra
 +CFLAGS += -O3 -Wall -Wextra -pipe
-+LDFLAGS += -Wall -Wextra
++CC_FOR_BUILD ?= $(CC)
  
  OBJS = gen.o names.o address.o readelf.o shdrtab.o phdrtab.o dynamic.o \
         pieces.o outbase.o outitems.o outelf64.o outelf32.o out.o elftoc.o
-@@ -40,4 +39,4 @@
- mknames.o: mknames.c
+@@ -36,8 +35,9 @@
+ 	$(CPP) -dM ./~elftmp.c | ./$^ $@
+ 	rm -f ./~elftmp.c
+ 
+-mknames: mknames.o
+-mknames.o: mknames.c
++# mknames runs during the build: compile it for the build machine
++mknames: mknames.c
++	$(CC_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) -o $@ $<
  
  clean:
 -	rm -f $(OBJS) elftoc elfnames.c mknames mknames.o
-+	-@$(RM_F) $(OBJS) elftoc elfnames.c mknames mknames.o
++	-@$(RM_F) $(OBJS) elftoc elfnames.c mknames
 --- a/infect/Makefile
 +++ b/infect/Makefile
 @@ -1,9 +1,8 @@
@@ -157,16 +162,17 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +	-@$(RM_F) infect
 --- a/objres/Makefile
 +++ b/objres/Makefile
-@@ -1,7 +1,7 @@
+@@ -1,8 +1,6 @@
  #  Makefile for objres
  
- CC = gcc
+-CC = gcc
 -CFLAGS = -Wall -Wextra -I../elfrw
+-LDFLAGS = -Wall -Wextra
 +CFLAGS += -O3 -Wall -Wextra -pipe -I../elfrw
- LDFLAGS = -Wall -Wextra
  
  objres: objres.o ../elfrw/libelfrw.a
-@@ -12,4 +12,4 @@
+ 
+@@ -12,4 +10,4 @@
  	$(MAKE) -C ../elfrw libelfrw.a
  
  clean:

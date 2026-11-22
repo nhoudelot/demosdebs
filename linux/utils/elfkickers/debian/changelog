@@ -1,3 +1,34 @@
+elfkickers (3.1+git20241107-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/01_adapt_makefile.patch : objres now uses the hardening
+    LDFLAGS, mknames is built with CC_FOR_BUILD (fixes cross-compilation),
+    English comments
+  * debian/patches/02_fix_manpages.patch : documented elftoc --force-hex
+  * debian/patches/04_objres-elf-header.patch : objres creates ET_REL
+    objects with a .note.GNU-stack section, keeps the e_flags of the
+    reference file, and targets the host platform on non-x86 systems
+  * debian/patches/05_ebfc-compressed-long-option.patch : ebfc accepts
+    --compressed
+  * debian/patches/06_infect-check-machine.patch : infect refuses non x86-64
+    executables
+  * debian/patches/07_infect-msync-before-utime.patch : backported the last
+    upstream commit from sourcehut
+  * debian/rules : pass AR and CC_FOR_BUILD from buildtools.mk, removed the
+    redundant buildflags.mk include
+  * debian/control : fixed synopsis (synopsis-is-a-sentence), described each
+    program, Vcs-* fields now point to sourcehut
+  * debian/watch : upstream moved to sourcehut, removed pgpmode
+    (debian-watch-file-pubkey-file-is-missing)
+  * debian/copyright : full GPL-2+ license text, upstream years 1999-2021
+  * debian/upstream/metadata : added
+  * debian/completion : added bash completion
+  * debian/*.fr.1.md : added French manual pages
+  * debian/rules : install the upstream Changelog
+  * debian/README.Debian : added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 02:39:40 +0100
+
 elfkickers (3.1+git20241107-0ddebs1) unstable; urgency=medium
 
   * New upstream release.

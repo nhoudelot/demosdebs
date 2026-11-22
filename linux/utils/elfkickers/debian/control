@@ -6,8 +6,8 @@ Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://www.muppetlabs.com/~breadbox/software/elfkickers.html
-Vcs-Git: https://github.com/BR903/ELFkickers.git
-Vcs-Browser: https://github.com/BR903/ELFkickers
+Vcs-Git: https://git.sr.ht/~breadbox/ELFkickers
+Vcs-Browser: https://git.sr.ht/~breadbox/ELFkickers
 Rules-Requires-Root: no
 
 Package: elfkickers
@@ -15,8 +15,21 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends}
-Description: collection of programs that deal with the ELF file format.
- the main purpose of these programs is to be illustrative and
+Description: collection of programs that deal with the ELF file format
+ The main purpose of these programs is to be illustrative and
  educational -- to help fellow programmers understand the ELF file
  format and something of how it works under the Linux platform. For the
  most part, these programs have limited real-world utility.
+ .
+ This package contains:
+  * sstrip: removes everything that is not loaded into memory from an
+    ELF executable;
+  * elfls: displays the program and section header tables of ELF files;
+  * elftoc: translates an ELF file into a C struct definition;
+  * rebind: changes the binding or visibility of symbols in an object
+    file;
+  * objres: turns binary data files into an object file and a C header;
+  * ebfc: Brainfuck compiler producing x86-64 executables, shared
+    libraries or object files;
+  * infect: inserts code into an x86-64 executable that creates a
+    set-user-ID shell (an example of how a virus works).

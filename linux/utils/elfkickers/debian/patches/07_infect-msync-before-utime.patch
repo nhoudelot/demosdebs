@@ -1,0 +1,42 @@
+Description: infect: call msync() and munmap() before utime()
+ Backported from the upstream repository, which moved to sourcehut after
+ the snapshot packaged here.
+Author: Brian Raiter <breadbox@muppetlabs.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Origin: upstream, https://git.sr.ht/~breadbox/ELFkickers/commit/0aa73da875fbf14d94063c03c76a327d92369f16
+Applied-Upstream: 0aa73da875fbf14d94063c03c76a327d92369f16
+Last-Update: 2026-11-22
+--- a/infect/infect.c
++++ b/infect/infect.c
+@@ -45,10 +45,10 @@
+     exit(EXIT_FAILURE);
+ }
+ 
+-/* Map a file into read-write memory. The return value is a pointer to
+- * the beginning of the file image. If plen is not NULL, it receives
+- * the file's length. If utimbuf is not NULL, it receives the file's
+- * current access and modification times.
++/* Map a file into read-write memory. The main return value is a
++ * pointer to the beginning of the file image. If psize is not NULL,
++ * it receives the file's length. If utimbuf is not NULL, it receives
++ * the file's current access and modification times.
+  */
+ static void *mapfile(char const *filename, size_t *psize,
+ 		     struct utimbuf *utimbuf)
+@@ -67,6 +67,7 @@
+     ptr = mmap(NULL, stat.st_size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+     if (ptr == MAP_FAILED)
+ 	bail(filename, strerror(errno));
++    close(fd);
+     if (psize)
+ 	*psize = (size_t)stat.st_size;
+     if (utimbuf) {
+@@ -168,6 +169,8 @@
+ 	   infection, sizeof infection);
+     phdr[n].p_filesz += sizeof infection;
+     phdr[n].p_memsz += sizeof infection;
++    msync(image, filesize, MS_ASYNC);
++    munmap(image, filesize);
+ 
+     /* Attempt to restore the file's original mtime. (This will fail
+      * in most situations, but there's no harm in trying.)
