@@ -1,3 +1,31 @@
+mp3gain (1.6.2-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/18_fix-security-bugs.patch : added the security fix
+    of the official Debian package (CVE-2018-10777, CVE-2019-18359, CVE-
+    2023-49356 : crashes and buffer overflows with invalid APE tags)
+  * debian/patches/17_new_makefile.patch : CC taken from the
+    environment, libraries linked after the objects (LDLIBS), CPPFLAGS
+    used explicitly
+  * debian/mp3gain.1.md, debian/mp3gain.fr.1.md : new manual pages
+    (english and french) generated with pandoc, replacing the obsolete
+    docbook mp3gain.sgml ; added the undocumented -s u option, EXAMPLES
+    and EXIT STATUS
+  * debian/completion : added bash completion
+  * debian/control : removed docbook-to-man build dependency and the
+    Vcs-Browser field (pointing to upstream), added Rules-Requires-Root:
+    no
+  * debian/rules : removed the docbook-to-man call
+  * debian/copyright : updated to copyright-format 1.0, license is LGPL-
+    2.1+ with its text, added missing copyright holders
+  * debian/README.Debian : removed, -t is now the upstream default
+  * debian/watch : fixed, direct SourceForge URL, as the sf.net
+    redirector is rejected by SourceForge (HTTP 429)
+  * debian/source/lintian-overrides, debian/mp3gain.lintian-overrides :
+    added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 23:01:25 +0100
+
 mp3gain (1.6.2-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

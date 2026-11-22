@@ -1,0 +1,49 @@
+# bash completion for mp3gain(1)
+#
+# Each option is a separate argument; -s, -l, -g, -m, -d take values.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_mp3gain()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    # second argument of "-l <channel> <gain>": free integer
+    if ((cword >= 2)) && [[ ${words[cword-2]} == -[lL] ]]; then
+        return
+    fi
+
+    case $prev in
+        -[sS])
+            COMPREPLY=($(compgen -W 'c d s r u i a' -- "$cur"))
+            return
+            ;;
+        -[lL])
+            COMPREPLY=($(compgen -W '0 1' -- "$cur"))
+            return
+            ;;
+        -[gGmMdD])
+            return
+            ;;
+        -[hH]|'-?')
+            COMPREPLY=($(compgen -W 'wrap' -- "$cur"))
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-a -c -d -e -f -g -h -k -l -m -o -p -q -r
+            -s -t -T -u -v -w -x' -- "$cur"))
+        return
+    fi
+
+    _filedir '@(mp3|MP3|Mp3)'
+} &&
+    complete -F _mp3gain mp3gain
+
+# ex: filetype=sh

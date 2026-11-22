@@ -1,12 +1,15 @@
-Description: updating makefile
- updating makefile to make it more compatible with packaging and crossbuilding
+Description: Replace the upstream Makefile
+ Simplified Makefile, easier to use for packaging and cross-building.
+ It honours CPPFLAGS (needed for _FORTIFY_SOURCE), CFLAGS and LDFLAGS
+ from dpkg-buildflags, takes CC from the environment, and links the
+ libraries through LDLIBS, after the objects.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Last-Update: 2024-03-11
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
 --- a/Makefile
 +++ b/Makefile
-@@ -1,87 +1,31 @@
+@@ -1,87 +1,33 @@
 -#
 -# Quick 'n dirty unix Makefile
 -#
@@ -96,9 +99,8 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 -endif
 +#variables de compilation
 +SHELL := /bin/sh
-+CC    := cc
 +CFLAGS   += -O3 -flto -Wall -ffast-math -pipe -DHAVE_MEMCPY
-+LDFLAGS  +=  -lm -lmpg123
++LDLIBS   += -lmpg123 -lm
 +TARGET   := mp3gain
 +#variable de nettoyage
 +RM_F := rm -f
@@ -115,8 +117,11 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +
 +all: $(TARGET)
 +
++%.o: %.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
++
 +$(TARGET): $(OBJS)
-+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDFLAGS)
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $(TARGET) $(OBJS) $(LDLIBS)
 +
 +clean:
 +	-@$(RM_F) *.o $(TARGET)
