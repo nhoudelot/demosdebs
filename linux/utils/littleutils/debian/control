@@ -21,16 +21,15 @@ Build-Depends:
  gifsicle,
  lzop,
  pngquant,
- rename,
  dh-python,
- python3-all-dev (>= 3.6),
+ python3,
+ perl,
+ libcryptx-perl,
+ img2pdf,
  pngtools,
  netpbm,
  bzip3,
  optipng
-Build-Depends-Indep:
- libcryptx-perl,
- img2pdf
 Standards-Version: 4.7.3
 Homepage: https://sourceforge.net/projects/littleutils/
 Rules-Requires-Root: no
@@ -41,11 +40,14 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  ${python3:Depends},
- perl
+ perl,
+ libcryptx-perl
+Suggests:
+ git
 Description: various little utilities for script-writers and developers
  The basic littleutils include the following utilities:
  filedate - print the modification times of the specified files
- filehash - print MD5 and SHA1 digests and filesizes for the specified files
+ filehash - print MD5, SHA and BLAKE2b digests of the specified files
  filemode - print the file access permissions of the specified files
  filenode - print the inode number of the specified files
  fileown - print the uid/gid/username/groupname of the specified files
@@ -54,11 +56,13 @@ Description: various little utilities for script-writers and developers
  notabs - convert all tab characters to spaces in text files
  notrail - remove all trailing spaces characters from text files
  lreplace - perform string substitutions on text files
+ preplace - perform plain string substitutions on text files (Python)
+ lsysinfo - print information from the sysinfo(2) and sysconf(3) calls
  lowercase - rename files to all-lowercase filenames
  uppercase - rename files to all-uppercase filenames
  frenum - rename/renumber files using a variety of renaming schemes
  pren - rename files using Perl regular expressions
- repeats - searches for duplicate files in the specified directories
+ repeats - search for duplicate files (repeats.py, repeats.pl)
  wipe-free - overwrite all free space in a partition with zeros
 
 Package: littleutils-imageutils
@@ -67,17 +71,20 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  ${python3:Depends},
- zlib1g,
  gifsicle,
  ghostscript,
  img2pdf,
  libjpeg-turbo-progs | libjpeg-progs,
+ netpbm,
  pngcrush,
+ pngquant,
+ pngtools,
  optipng,
  poppler-utils,
  littleutils-base
 Description: littleutils dedicated to recompressing image files
  These littleutils are dedicated to image processing and recompression:
+ imagdiff - highlight the differences between two images
  imagsize - figure out the image size of various image formats
  jpgcom - print any comments present in the specified JPEG image files
  pngrecolor - rewrite a PNG file with a minimal palette
@@ -86,7 +93,11 @@ Description: littleutils dedicated to recompressing image files
  opt-jpg - losslessly optimize JPEG image files
  opt-pdf - optimize PDF files using Ghostscript
  opt-png - losslessly optimize PNG image files
+ pdfbw4 - convert images embedded in scanned PDF files to black and white
+ pdfidiff - highlight the differences between two PDF files
+ pdfquant - reduce the colors of images embedded in scanned PDF files
  recomp-jpg - recompress JPEG image files to a lower quality level
+ rot-jpg - losslessly rotate JPEG image files
 
 Package: littleutils-recompressors
 Architecture: all
@@ -98,11 +109,12 @@ Depends:
  lzip,
  lzop,
  zstd,
- p7zip-full,
+ p7zip,
  lbzip2,
+ lzma-alone,
  pigz,
  plzip,
- python-rarfile,
+ python3-rarfile,
  wget,
  xz-utils,
  littleutils-base,
@@ -110,27 +122,44 @@ Depends:
 Description: littleutils dedicated to recompressing compressed files
  These littleutils are dedicated to compressed file recompression:
  rar2tarcat - converts .rar (or .RAR) to .tar via stdout
- to-gzip - converts .Z (compress) and .lzo (lzop) to .gz (gzip)
- to-bzip - converts .Z, .lzo, and .gz files to .bz2 (bzip2)
- to-7zip - converts .Z, .gz, .lzo, and .bz2 files to .7z (p7zip)
- to-lzip - converts .Z, .gz, .lzo, and .bz2 files to .lz (lzip)
- to-xz - converts .Z, .gz, .lzo, and .bz2 files to .xz (xz)
  zip2tarcat - converts .zip (or .ZIP) to .tar via stdout
+ to-gzip - converts .Z, .zip, .rar and .lzo files to .gz (gzip)
+ to-bzip2 - converts .Z, .zip, .rar, .gz and .lzo files to .bz2 (bzip2)
+ to-bzip3 - converts .Z, .lzo, .zip, .rar, .gz, .bz2, .zst and .lzma to .bz3
+ to-7zip - converts .Z, .zip, .rar, .gz, .lzo, .bz2, .bz3 and .zst to .7z
+ to-lzip - converts .Z, .lzo, .zip, .rar, .gz, .bz2, .bz3, .zst and .lzma to .lz
+ to-xz - converts .Z, .lzo, .zip, .rar, .gz, .bz2, .bz3, .zst and .lzma to .xz
+ to-zst - converts .Z, .lzo, .zip, .rar, .gz, .bz2 and .bz3 files to .zst
+ .
+ All of them also accept http/ftp URLs (downloaded with wget).
 
 Package: littleutils-legacy
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, file, bzip2, lzop, lzma-alone, wget, littleutils-base
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ file,
+ bzip2,
+ bzip3,
+ lzop,
+ lzma-alone,
+ zstd,
+ wget,
+ littleutils-base
+Recommends:
+ littleutils-recompressors
 Description: legacy littleutils that have been superseded by coreutils
  These littleutils have been superseded by utilities in coreutils:
  lrealpath - superseded by GNU realpath
  randomize - superseded by GNU shuf and sort -R
  And this littleutil has been deprecated:
- to-lzma - converts .Z, .gz, .lzo, and .bz2 files to .lzma (lzma/lzma_alone)
+ to-lzma - converts .Z, .lzo, .zip, .rar, .gz, .bz2, .bz3 and .zst files to
+           .lzma (lzma_alone)
 
 Package: littleutils-docs
 Architecture: all
 Depends: ${misc:Depends}
 Description: documentation for littleutils
  The littleutils are a collection of small and simple utilities that users (and
- script-writers in particular) will find useful.  This package include README,
+ script-writers in particular) will find useful.  This package includes README,
  NEWS, and other generic documentation for the littleutils.

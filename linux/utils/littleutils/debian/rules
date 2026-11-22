@@ -1,12 +1,11 @@
 #!/usr/bin/make -f
 # -*- makefile -*-
 
-# This has to be exported to make some magic below work.
-export DH_OPTIONS
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 export PROGBASH=/bin/bash
-export PROGDASH=/bin/dash
-export CC = $(DEB_HOST_GNU_TYPE)-gcc
+
+include /usr/share/dpkg/buildtools.mk
+export CC
 
 %:
 	dh $@ --with python3

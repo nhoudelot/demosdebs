@@ -1,0 +1,166 @@
+# bash completion for the littleutils commands
+# One shared file: each command name in usr/share/bash-completion/completions
+# is a symlink to it.
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+# getopt-style option string of each command (a ':' marks an option argument)
+_littleutils_optstring()
+{
+    case $1 in
+        filedate) echo 'af:hlpqtUv' ;;
+        filemode | filenode) echo 'f:hpqv' ;;
+        fileown) echo 'bf:ghnpqv' ;;
+        filesize) echo 'f:hpqtv' ;;
+        lrealpath) echo 'f:hpv' ;;
+        randomize) echo '0hz' ;;
+        tempname) echo 'cd:hnqs:vwD' ;;
+        filehash) echo '12345678bBcCf:hn:o:psT:v' ;;
+        lowercase | uppercase) echo 'ghqvxX' ;;
+        lreplace) echo 'd:hi:o:qvzZ' ;;
+        preplace) echo 'e:f:hi:m:o:pqvzZ' ;;
+        notabs) echo 'f:hm:pqt:v' ;;
+        notrail) echo 'af:hm:pqv' ;;
+        pren) echo 'e:ghnqv' ;;
+        repeats | repeats.py | repeats.pl) echo '1a:hi:lm:r:vz' ;;
+        wipe-free) echo 'b:c:hm:' ;;
+        imagdiff) echo 'f:hm:' ;;
+        imagsize) echo 'f:hnpvwx' ;;
+        jpgcom) echo 'f:hpr' ;;
+        pngrecolor) echo 'hnq' ;;
+        pngstrip) echo '8aeghr:' ;;
+        opt-gif) echo 'af:hpqtT:' ;;
+        opt-jpg) echo 'ad:f:ghm:M:pqr:tT:' ;;
+        opt-png) echo 'f:ghm:pqrtT:' ;;
+        opt-pdf) echo 'bc:f:Fg:hm:opqtT:vX' ;;
+        recomp-jpg) echo 'ad:f:hpqt:T:' ;;
+        rot-jpg) echo 'f:FhlpqrtT:u' ;;
+        pdfbw4) echo 'hqr:st:' ;;
+        pdfidiff) echo 'f:ghm:oqr:sv' ;;
+        pdfquant) echo 'fhn:oqs' ;;
+        to-gzip | to-bzip2) echo '46dhknp:t' ;;
+        to-bzip3 | to-lzip | to-lzma | to-xz | to-zst) echo '46dhkmnp:t' ;;
+        to-7zip) echo '46dhkmnt' ;;
+        rar2tarcat | zip2tarcat) echo 'hV' ;;
+    esac
+}
+
+_littleutils_frenum()
+{
+    local cur=$1 prev=$2
+    case $prev in
+        -c | --[Cc]ase)
+            COMPREPLY=($(compgen -W 'lower Upper initial-caps' -- "$cur"))
+            return
+            ;;
+        -/ | --[Tt]ranslate | -p | --[Pp]refix | -s | --[Ss]uffix | \
+            -b | --[Bb]egin | -n | --[Nn]umber | -t | --[Tt]runcate | \
+            -u | --[Vv]erbose | -w | --[Ww]idth | -x | --[Ss]kip)
+            return
+            ;;
+    esac
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-b -c -d -h -k -l -n -o -p -q -s -t -u -v -w
+            -x -z -/ --Begin --Case --Dirs-Also --Extension --Help
+            --Keep-Going --List-Only --Number --Optimal --Prefix --Quiet
+            --Silent --Suffix --Translate --Truncate --Verbose --Version
+            --Width --Skip --Zap-Numerics --Standard-input' -- "$cur"))
+        return
+    fi
+    _filedir
+}
+
+_littleutils()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -- "$@" || return
+    else
+        _init_completion || return
+    fi
+
+    local cmd=${1##*/}
+
+    if [[ $cmd == frenum ]]; then
+        _littleutils_frenum "$cur" "$prev"
+        return
+    fi
+
+    local optstring
+    optstring=$(_littleutils_optstring "$cmd")
+
+    # argument of the previous option
+    if [[ $prev == -? && $optstring == *"${prev#-}:"* ]]; then
+        case $cmd:$prev in
+            tempname:-d)
+                _filedir -d
+                ;;
+            imagdiff:-m | pdfidiff:-m)
+                COMPREPLY=($(compgen -W '1 2 3 4 5' -- "$cur"))
+                ;;
+            repeats*:-a)
+                COMPREPLY=($(compgen -W '1 2 3 4 5 6 7 8' -- "$cur"))
+                ;;
+            opt-jpg:-r)
+                COMPREPLY=($(compgen -W '90 180 270' -- "$cur"))
+                ;;
+            opt-jpg:-d | recomp-jpg:-d)
+                COMPREPLY=($(compgen -W 'float int fast' -- "$cur"))
+                ;;
+            opt-jpg:-m)
+                COMPREPLY=($(compgen -W 'none comments icc all' -- "$cur"))
+                ;;
+            imagdiff:-f | pdfidiff:-f)
+                ;;
+            *:-f)
+                _filedir
+                ;;
+        esac
+        return
+    fi
+
+    if [[ $cur == -* ]]; then
+        local opts=() i c
+        for ((i = 0; i < ${#optstring}; i++)); do
+            c=${optstring:i:1}
+            [[ $c == : ]] || opts+=("-$c")
+        done
+        [[ $cmd == @(rar2tarcat|zip2tarcat) ]] && opts+=(--help --version)
+        COMPREPLY=($(compgen -W '${opts[*]}' -- "$cur"))
+        return
+    fi
+
+    case $cmd in
+        lsysinfo | wipe-free)
+            ;;
+        opt-gif)
+            _filedir '@(gif|GIF)'
+            ;;
+        opt-png | pngrecolor | pngstrip)
+            _filedir '@(png|PNG)'
+            ;;
+        opt-jpg | recomp-jpg | rot-jpg | jpgcom)
+            _filedir '@(jpg|jpeg|JPG|JPEG)'
+            ;;
+        opt-pdf | pdfbw4 | pdfquant)
+            _filedir '@(pdf|PDF)'
+            ;;
+        rar2tarcat)
+            _filedir '@(rar|RAR)'
+            ;;
+        zip2tarcat)
+            _filedir '@(zip|ZIP)'
+            ;;
+        *)
+            _filedir
+            ;;
+    esac
+} &&
+    complete -F _littleutils filedate filemode filenode fileown filesize \
+        lrealpath randomize tempname filehash lowercase uppercase lreplace \
+        preplace notabs notrail pren repeats repeats.py repeats.pl wipe-free \
+        lsysinfo frenum imagdiff imagsize jpgcom pngrecolor pngstrip opt-gif \
+        opt-jpg opt-png opt-pdf recomp-jpg rot-jpg pdfbw4 pdfidiff pdfquant \
+        to-gzip to-bzip2 to-bzip3 to-lzip to-lzma to-xz to-zst to-7zip \
+        rar2tarcat zip2tarcat
+
+# ex: filetype=sh

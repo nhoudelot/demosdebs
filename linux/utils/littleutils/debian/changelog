@@ -1,3 +1,34 @@
+littleutils (1.4.0-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : littleutils-recompressors depends on python3-rarfile
+    instead of python-rarfile, which no longer exists (the package was not
+    installable), on p7zip instead of p7zip-full (to-7zip uses 7zr) and on
+    lzma-alone (used by to-xz, to-lzip and to-bzip3)
+  * debian/control : littleutils-base depends on libcryptx-perl (repeats.pl)
+    and suggests git (-g option of pren, lowercase and uppercase)
+  * debian/control : littleutils-imageutils depends on netpbm, pngquant and
+    pngtools (pdfbw4, pdfquant), removed the redundant zlib1g dependency
+  * debian/control : littleutils-legacy depends on bzip3 and zstd, and
+    recommends littleutils-recompressors (zip2tarcat, rar2tarcat)
+  * debian/control : moved libcryptx-perl and img2pdf from
+    Build-Depends-Indep to Build-Depends, they decide which architecture
+    dependent tools are built; python3-all-dev replaced by python3, removed
+    the unused rename
+  * debian/control : descriptions list all the shipped utilities
+  * debian/littleutils-base.links : added the repeats -> repeats.py symlink
+    and the repeats.py.1/repeats.pl.1 manual page links, as upstream does
+  * debian/completion : added bash completion
+  * debian/rules : CC from /usr/share/dpkg/buildtools.mk, removed the
+    obsolete DH_OPTIONS and the unused PROGDASH
+  * debian/watch : fixed (the URL line was not read) and switched to the
+    SourceForge RSS feed
+  * debian/source/lintian-overrides : older-debian-watch-file-standard
+  * debian/copyright : updated years, separate debian/* paragraph
+  * debian/README.Debian : documented the links and the bash completion
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 16:17:34 +0100
+
 littleutils (1.4.0-0ddebs1) unstable; urgency=medium
 
   * New upstream release.

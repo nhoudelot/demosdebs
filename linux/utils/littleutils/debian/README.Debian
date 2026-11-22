@@ -1,6 +1,24 @@
 littleutils for Debian
----------------------
+----------------------
 
-on update, look at the original debian/*.install package, to get the new utilities to install
+On update, look at the original debian/*.install files of the upstream
+tarball to get the new utilities to install.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Mar 2026 13:24:15 +0100
+The upstream "make install" target is not used: debian/*.install lists every
+utility. The symlinks it creates are reproduced in debian/*.links:
+ - /usr/bin/repeats points to repeats.py, as upstream does since 1.4.0;
+ - repeats.py.1 and repeats.pl.1 point to the repeats.1 manual page.
+
+Bash completion is provided for all the commands by a single file,
+/usr/share/bash-completion/completions/littleutils, installed in
+littleutils-base. Each command name in that directory is a symlink to it.
+
+Some utilities are only built when configure finds the external tools they
+need (img2pdf, pamthreshold, pnginfo, pngquant, CryptX for repeats.pl, 7zr,
+lzma_alone...). These tools are listed in Build-Depends, not
+Build-Depends-Indep, so that the architecture-dependent packages are complete
+in "binary-arch" only builds.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 16:30:00 +0100
