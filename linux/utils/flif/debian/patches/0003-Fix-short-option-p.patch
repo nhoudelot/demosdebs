@@ -1,0 +1,22 @@
+Description: Accept the short option -p (--no-color-profile)
+ The option table and the manual page document -p, but the letter was
+ missing from the getopt short option strings, so only the long form
+ --no-color-profile worked and -p printed the help instead.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-22
+--- a/src/flif.cpp
++++ b/src/flif.cpp
+@@ -528,9 +528,9 @@
+     };
+     int i,c;
+ #ifdef HAS_ENCODER
+-    while ((c = getopt_long (argc, argv, "hdvcmiVq:s:r:f:obketINnF:KP:ABYWCL:SR:D:M:T:X:Z:Q:UG:H:E:J", optlist, &i)) != -1) {
++    while ((c = getopt_long (argc, argv, "hdvcmpiVq:s:r:f:obketINnF:KP:ABYWCL:SR:D:M:T:X:Z:Q:UG:H:E:J", optlist, &i)) != -1) {
+ #else
+-    while ((c = getopt_long (argc, argv, "hdvcmiVq:s:r:f:obk", optlist, &i)) != -1) {
++    while ((c = getopt_long (argc, argv, "hdvcmpiVq:s:r:f:obk", optlist, &i)) != -1) {
+ #endif
+         switch (c) {
+         case 'd': mode=1; break;

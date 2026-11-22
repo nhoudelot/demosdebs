@@ -1,0 +1,48 @@
+Description: Makefile: use $(PKG_CONFIG) and pkg-config for SDL2
+ Call $(PKG_CONFIG), which debhelper sets to the host triplet tool when
+ cross-compiling, instead of pkg-config and sdl2-config. This removes the
+ need for a PKG_CONFIG_PATH workaround in debian/rules. viewflif is a C
+ program, so it is now compiled with CFLAGS instead of CXXFLAGS.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -1,7 +1,8 @@
+ PREFIX := $(DESTDIR)/usr
+-CXXFLAGS := $(CXXFLAGS) $(shell pkg-config --cflags zlib libpng) -DLODEPNG_NO_COMPILE_PNG -DLODEPNG_NO_COMPILE_DISK
+-CFLAGS := $(CFLAGS) $(shell pkg-config --cflags zlib libpng) -DLODEPNG_NO_COMPILE_PNG -DLODEPNG_NO_COMPILE_DISK
+-LDFLAGS := $(LDFLAGS) $(shell pkg-config --libs libpng)
++PKG_CONFIG ?= pkg-config
++CXXFLAGS := $(CXXFLAGS) $(shell $(PKG_CONFIG) --cflags zlib libpng) -DLODEPNG_NO_COMPILE_PNG -DLODEPNG_NO_COMPILE_DISK
++CFLAGS := $(CFLAGS) $(shell $(PKG_CONFIG) --cflags zlib libpng) -DLODEPNG_NO_COMPILE_PNG -DLODEPNG_NO_COMPILE_DISK
++LDFLAGS := $(LDFLAGS) $(shell $(PKG_CONFIG) --libs libpng)
+ 
+ OSNAME := $(shell uname -s)
+ SONAME = -soname
+@@ -65,13 +66,13 @@
+ 
+ # Example application: simple FLIF viewer - public domain
+ viewflif: libflif$(LIBEXT) viewflif.c
+-	$(CC) -std=gnu11 $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) -O3 $(shell sdl2-config --cflags) -Wall -Ilibrary/ viewflif.c -L. -lflif $(shell sdl2-config --libs) -o viewflif
++	$(CC) -std=gnu11 $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -O3 $(shell $(PKG_CONFIG) --cflags sdl2) -Wall -Ilibrary/ viewflif.c -L. -lflif $(shell $(PKG_CONFIG) --libs sdl2) -o viewflif
+ 
+ # gdk-pixbuf loader, enabling FLIF-viewing in pixbuf applications like Eye of Gnome
+ # The loader is LGPLed so there's no reason to use libflif_dec here
+ # -Werror=implicit-function-declaration is useful here to check for preprocessor dependency errors
+ libpixbufloader-flif$(LIBEXT): libflif$(LIBEXT) flif-pixbuf-loader.c
+-	$(CC) -shared $(CFLAGS) -Ilibrary/ -fPIC -Wall -Werror=implicit-function-declaration $(shell pkg-config --cflags gdk-pixbuf-2.0) -o libpixbufloader-flif$(LIBEXT) flif-pixbuf-loader.c $(LDFLAGS) $(shell pkg-config --libs gdk-pixbuf-2.0) -L. -lflif
++	$(CC) -shared $(CFLAGS) -Ilibrary/ -fPIC -Wall -Werror=implicit-function-declaration $(shell $(PKG_CONFIG) --cflags gdk-pixbuf-2.0) -o libpixbufloader-flif$(LIBEXT) flif-pixbuf-loader.c $(LDFLAGS) $(shell $(PKG_CONFIG) --libs gdk-pixbuf-2.0) -L. -lflif
+ 
+ pixbufloader: libpixbufloader-flif$(LIBEXT)
+ 
+@@ -169,7 +170,7 @@
+ 	$(CXX) -std=gnu++11 $(CXXFLAGS) $(OPTIMIZATIONS) -DDEBUG -fsanitize=address,undefined -fno-omit-frame-pointer -g3 -Wall $(FILES_CPP) flif.cpp $(LDFLAGS) -o flif.asan
+ 
+ viewflif.asan: libflif$(LIBEXT) viewflif.c
+-	$(CC) -std=gnu11 -O0 -ggdb3 -fsanitize=address,undefined $(shell sdl2-config --cflags) -Wall -Ilibrary/ viewflif.c -L. -lflif $(shell sdl2-config --libs) -o viewflif.asan
++	$(CC) -std=gnu11 -O0 -ggdb3 -fsanitize=address,undefined $(shell $(PKG_CONFIG) --cflags sdl2) -Wall -Ilibrary/ viewflif.c -L. -lflif $(shell $(PKG_CONFIG) --libs sdl2) -o viewflif.asan
+ 
+ # make UBSAN print stacktrace
+ test.asan: export UBSAN_OPTIONS = print_stacktrace=1

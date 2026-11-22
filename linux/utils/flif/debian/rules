@@ -3,9 +3,8 @@
 # https://wiki.debian.org/HardeningWalkthrough
 export DEB_BUILD_MAINT_OPTIONS  = hardening=+all
 export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
-export PKG_CONFIG_PATH=/usr/lib/$(DEB_HOST_MULTIARCH)/pkgconfig/
 
-TMP = $(CURDIR)/debian/tmp
+include /usr/share/dpkg/architecture.mk
 
 %:
 	dh $@ --sourcedirectory=src
@@ -14,10 +13,17 @@ override_dh_auto_build:
 	dh_auto_build -- all viewflif
 
 override_dh_auto_install:
-	make -C src DESTDIR=$(TMP) install install-viewflif install-dev
+	dh_auto_install --no-parallel -- install-viewflif install-dev
 
 override_dh_auto_clean:
 	dh_auto_clean
 	rm -rf tmp-test
 
+# The upstream test suite needs to run the built binaries: skip it when
+# cross-compiling.
 override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+ifeq ($(DEB_BUILD_ARCH),$(DEB_HOST_ARCH))
+	$(MAKE) -C src test
+endif
+endif

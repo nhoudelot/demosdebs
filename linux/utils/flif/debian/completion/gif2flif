@@ -1,0 +1,43 @@
+# gif2flif(1) and apng2flif(1) completion                -*- shell-script -*-
+#
+# Usage: gif2flif input.gif [output.flif [flif-options]]
+#        apng2flif input.png [output.flif [flif-options]]
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_gif2flif()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    local cmd=${words[0]##*/}
+
+    case $cword in
+        1)
+            if [[ $cmd == apng2flif ]]; then
+                _filedir '@(png|apng)'
+            else
+                _filedir gif
+            fi
+            return
+            ;;
+        2)
+            _filedir '@(flif|flf)'
+            return
+            ;;
+    esac
+
+    # Remaining arguments are passed to flif: encode options only.
+    if [[ $cur == -* ]] && type -P flif >/dev/null; then
+        COMPREPLY=($(compgen -W '$(flif -vvveh 2>/dev/null |
+            sed -nE "s/^ +(-[A-Za-z]), (--[a-z-]+=?).*/\1 \2/p")' -- "$cur"))
+        [[ ${COMPREPLY-} == *= ]] && compopt -o nospace
+    fi
+} &&
+    complete -F _gif2flif gif2flif apng2flif
+
+# ex: filetype=sh

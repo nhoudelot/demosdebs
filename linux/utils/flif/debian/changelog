@@ -1,3 +1,39 @@
+flif (0.4-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : Maintainer set to myself, Uploaders removed, Vcs-*
+    fields point to the upstream repository
+  * debian/control : libflif0 contains the encoder too, fixed the
+    descriptions; mention that FLIF is superseded by JPEG XL, suggest
+    libjxl-tools
+  * debian/control : added pkgconf and zlib1g-dev, removed unused bash-
+    completion, imagemagick and libimage-exiftool-perl are now
+    <!nocheck>
+  * debian/rules : removed the PKG_CONFIG_PATH workaround, run the
+    upstream test suite (not when cross-compiling), install with dh_auto_install
+  * debian/patches : added 0002-Makefile-use-PKG_CONFIG-for-cross-
+    builds.patch (use $(PKG_CONFIG), pkg-config for SDL2, CFLAGS for
+    viewflif)
+  * debian/patches : added 0003-Fix-short-option-p.patch (-p was
+    ignored, only --no-color-profile worked)
+  * debian/patches : removed 0002-manpage-add-note-about-gif2flif-and-
+    apng2flif.patch, the manual page is now in debian/
+  * debian/flif.1.md, debian/flif.fr.1.md : new English and French
+    manual pages, documenting the missing options -d, -e, -t, -V, -f and
+    -b
+  * debian/viewflif.1.md, debian/viewflif.fr.1.md : added manual pages
+    for viewflif
+  * debian/completion : install the upstream bash completion for flif,
+    added a completion for gif2flif and apng2flif
+  * debian/copyright : fixed the LGPL-3 license path, updated years
+  * debian/libflif0.shlibs : depend on libflif0 (>= 0.4)
+  * debian/flif-tools.docs : install README.md
+  * debian/gbp.conf : removed (Debian team git layout, not used here)
+  * debian/source/lintian-overrides : older-debian-watch-file-standard
+    (uscan of the host only reads version 4)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 10:22:25 +0100
+
 flif (0.4-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
