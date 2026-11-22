@@ -71,13 +71,20 @@ hardware must be set up beforehand (see \f[B]dtc\f[R](1) and the full
 manual in \f[V]/usr/share/doc/dtc-doc/\f[R]).
 .SH OPTIONS
 .PP
-All options are passed directly to the underlying Java Virtual Machine
-or to \f[B]dtc\f[R].
-Refer to the KryoFlux manual for GUI-specific profile configuration.
+\f[B]kryofluxui\f[R] has no option of its own: its arguments are passed
+to the Java application.
+The disk operations are configured in the graphical interface through
+profiles; refer to the KryoFlux manual for their settings.
+.PP
+\f[B]dtc\f[R] is looked for in the current directory, then in the
+\f[B]PATH\f[R] (\f[V]/usr/bin/dtc\f[R]).
 .SH FILES
 .TP
 \f[V]/usr/share/kryoflux/kryoflux-ui.jar\f[R]
 KryoFlux GUI Java archive.
+.TP
+\f[V]\[ti]/.kryoflux\f[R]
+Image profiles saved by the interface.
 .TP
 \f[V]/usr/share/applications/kryofluxui.desktop\f[R]
 Desktop entry for application menu integration.

@@ -1,3 +1,36 @@
+kryoflux (3.50r4-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : removed unused build dependencies (libcapsimage5,
+    libfmt, rename), dtc conflicts with device-tree-compiler (/usr/bin/dtc),
+    kryofluxui depends on java-wrappers instead of jarwrapper, dropped the
+    oneperdistrib field so kryofluxui is copied to every distribution,
+    dtc-doc in section doc
+  * debian/rules : dtc and its libCAPSImage.so.5.2 moved to the private
+    directory /usr/lib/<triplet>/kryoflux with a /usr/bin/dtc wrapper (the
+    library embeds libstdc++ and cannot be replaced by libcapsimage5),
+    removed the deletion of LICENCE.txt and the no-op PDF renaming
+  * debian/dtc.kryoflux.udev : uaccess tag for the logged-in user, rule
+    number 70 so that uaccess is applied
+  * debian/dtc.postinst : udevadm calls no longer fail without udev,
+    removed debian/dtc.postrm (udev reloads its rules through a trigger)
+  * debian/scripts/kryofluxui : no longer changes to /usr/share/kryoflux
+  * debian/resources/kryofluxui.desktop : fixed categories, added keywords
+    and French translation
+  * debian/completion : added bash completion
+  * debian/copyright : licence text updated to rev. 1.21 shipped upstream,
+    test images documented, GPL-2+ paragraph
+  * debian/watch : added
+  * debian/metainfo : added AppStream metadata with the USB modalias
+  * debian/rules : no ldconfig trigger for the private library, the jar is
+    no longer executable (lintian missing-dep-on-jarwrapper)
+  * lintian overrides : groff-message (pandoc), dh-exec DIR variable
+  * debian/upstream/metadata : removed invented reference
+  * debian/README.Debian, debian/README.source : added
+  * manuals : fixed deviceless conversion example, updated FILES, added BUGS
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 15:59:15 +0100
+
 kryoflux (3.50r4-0ddebs2) unstable; urgency=medium
 
   * added manuals and their French version

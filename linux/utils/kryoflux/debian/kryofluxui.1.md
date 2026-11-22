@@ -54,13 +54,20 @@ set up beforehand (see **dtc**(1) and the full manual in
 
 # OPTIONS
 
-All options are passed directly to the underlying Java Virtual Machine or to
-**dtc**. Refer to the KryoFlux manual for GUI-specific profile configuration.
+**kryofluxui** has no option of its own: its arguments are passed to the
+Java application. The disk operations are configured in the graphical
+interface through profiles; refer to the KryoFlux manual for their settings.
+
+**dtc** is looked for in the current directory, then in the **PATH**
+(`/usr/bin/dtc`).
 
 # FILES
 
 `/usr/share/kryoflux/kryoflux-ui.jar`
 :   KryoFlux GUI Java archive.
+
+`~/.kryoflux`
+:   Image profiles saved by the interface.
 
 `/usr/share/applications/kryofluxui.desktop`
 :   Desktop entry for application menu integration.

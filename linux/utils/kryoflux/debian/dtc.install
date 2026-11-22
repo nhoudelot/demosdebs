@@ -1,5 +1,8 @@
 #!/usr/bin/dh-exec
 
-dtc/${DIR}/bin/dtc usr/bin/
-dtc/${DIR}/lib/libCAPSImage.so.5.2 usr/lib/${DEB_HOST_MULTIARCH}/
+dtc/${DIR}/bin/dtc usr/lib/${DEB_HOST_MULTIARCH}/kryoflux/
+dtc/${DIR}/lib/libCAPSImage.so.5.2 usr/lib/${DEB_HOST_MULTIARCH}/kryoflux/
 dtc/${DIR}/share/dtc/firmware_kf_usb_rosalie.bin usr/share/dtc/
+debian/dtc.wrapper => usr/bin/dtc
+debian/completion/dtc usr/share/bash-completion/completions/
+debian/metainfo/com.kryoflux.dtc.metainfo.xml usr/share/metainfo/

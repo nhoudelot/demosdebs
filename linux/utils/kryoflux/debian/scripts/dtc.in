@@ -1,0 +1,15 @@
+#!/bin/sh
+# Wrapper for the KryoFlux DiskTool Console.
+#
+# The upstream dtc binary needs its own libCAPSImage.so.5.2, which also
+# exports parts of libstdc++ and is therefore not compatible with the
+# libCAPSImage.so.5 of the libcapsimage5 package. Both files live in a
+# private directory, out of the default library search path.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+KFLIBDIR=@KFLIBDIR@
+
+LD_LIBRARY_PATH="$KFLIBDIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+exec "$KFLIBDIR/dtc" "$@"

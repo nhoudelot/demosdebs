@@ -1,0 +1,49 @@
+kryoflux for Debian/Ubuntu
+==========================
+
+Packages
+--------
+
+ * dtc: the KryoFlux DiskTool Console (command line), the board firmware
+   and the udev rule.
+ * kryofluxui: the Java graphical interface, which runs dtc.
+ * dtc-doc: the KryoFlux manuals (PDF) and the board schematics.
+
+Access to the KryoFlux board
+----------------------------
+
+The udev rule /usr/lib/udev/rules.d/70-kryoflux.rules gives access to the
+board (USB ID 03eb:6124) to the user logged in on the local seat (uaccess
+tag), and to the members of the "floppy" group, for example for a remote
+session:
+
+    sudo adduser $USER floppy
+
+dtc does not need to be run as root.
+
+dtc binary and libCAPSImage
+---------------------------
+
+Upstream only provides prebuilt binaries for amd64 and arm64. dtc needs the
+libCAPSImage.so.5.2 shipped with it: this copy also exports parts of
+libstdc++, which dtc uses, so the libCAPSImage.so.5 of the libcapsimage5
+package cannot replace it. Both files are installed in the private directory
+/usr/lib/<triplet>/kryoflux/, and /usr/bin/dtc is a small script that sets
+LD_LIBRARY_PATH before starting the real binary.
+
+Conflict with device-tree-compiler
+----------------------------------
+
+The Device Tree Compiler also installs /usr/bin/dtc. The command keeps the
+upstream name, because kryofluxui runs "dtc" from the PATH, so the dtc
+package conflicts with device-tree-compiler.
+
+Settings of the graphical interface
+-----------------------------------
+
+kryofluxui saves its image profiles in ~/.kryoflux. The interface is a
+prebuilt Java archive, so this location cannot be moved to ~/.config.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 15:59:03 +0100

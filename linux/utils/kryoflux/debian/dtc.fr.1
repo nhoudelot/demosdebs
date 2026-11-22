@@ -581,7 +581,7 @@ périphérique) :
 .IP
 .nf
 \f[C]
-dtc -m1 -f/tmp/amiga/track -famiga.adf -i5
+dtc -m1 -f/tmp/amiga/track -i0 -f/tmp/amiga.adf -i5
 \f[R]
 .fi
 .PP
@@ -614,8 +614,28 @@ dtc -f/tmp/disk/track -v360 -k2 -i4
 Image du micrologiciel KryoFlux, chargée sur la carte au démarrage de
 chaque session.
 .TP
-\f[V]/usr/lib/udev/rules.d/80-kryoflux.rules\f[R]
-Règles udev accordant l\[cq]accès non-root au périphérique USB KryoFlux.
+\f[V]/usr/lib/udev/rules.d/70-kryoflux.rules\f[R]
+Règle udev donnant l\[cq]accès au périphérique USB KryoFlux à
+l\[cq]utilisateur connecté sur le poste local (étiquette
+\f[B]uaccess\f[R]) et aux membres du groupe \f[B]floppy\f[R].
+.TP
+\f[V]/usr/lib/<triplet>/kryoflux/dtc\f[R]
+Binaire amont, lancé par le script \f[V]/usr/bin/dtc\f[R].
+.TP
+\f[V]/usr/lib/<triplet>/kryoflux/libCAPSImage.so.5.2\f[R]
+Copie privée de la bibliothèque d\[cq]images CAPS fournie par KryoFlux,
+nécessaire à \f[B]dtc\f[R] et différente de celle du paquet
+\f[B]libcapsimage5\f[R].
+.TP
+\f[V]/usr/share/bash-completion/completions/dtc\f[R]
+Complétion bash : options, types d\[cq]image et noms de fichiers collés
+à \f[B]-f\f[R].
+.SH BOGUES
+.PP
+Le nom de la commande entre en conflit avec le compilateur Device Tree
+(paquet \f[B]device-tree-compiler\f[R]), qui installe aussi
+\f[V]/usr/bin/dtc\f[R] : les deux paquets ne peuvent pas être installés
+ensemble.
 .SH VOIR AUSSI
 .PP
 \f[B]kryofluxui\f[R](1)

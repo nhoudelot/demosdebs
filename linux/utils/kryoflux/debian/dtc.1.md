@@ -332,7 +332,7 @@ Dump an IBM PC 3.5" HD disk to an MFM sector image:
 
 Convert STREAM files to AmigaDOS ADF without hardware (deviceless mode):
 
-    dtc -m1 -f/tmp/amiga/track -fadiga.adf -i5
+    dtc -m1 -f/tmp/amiga/track -i0 -f/tmp/amiga.adf -i5
 
 Write an ADF image back to a physical Amiga disk:
 
@@ -351,8 +351,26 @@ Dump a 5.25-inch 40-track DD disk (360 RPM):
 `/usr/share/dtc/firmware_kf_usb_rosalie.bin`
 :   KryoFlux firmware image, loaded to the board at each session start.
 
-`/usr/lib/udev/rules.d/80-kryoflux.rules`
-:   udev rules granting non-root access to the KryoFlux USB device.
+`/usr/lib/udev/rules.d/70-kryoflux.rules`
+:   udev rule granting access to the KryoFlux USB device to the user logged
+    in on the local seat (**uaccess** tag) and to the members of the
+    **floppy** group.
+
+`/usr/lib/<triplet>/kryoflux/dtc`
+:   Upstream binary, started by the `/usr/bin/dtc` wrapper.
+
+`/usr/lib/<triplet>/kryoflux/libCAPSImage.so.5.2`
+:   Private copy of the CAPS image library shipped by KryoFlux, required by
+    **dtc** and different from the one of the **libcapsimage5** package.
+
+`/usr/share/bash-completion/completions/dtc`
+:   Bash completion: options, image types and file names glued to **-f**.
+
+# BUGS
+
+The command name conflicts with the Device Tree Compiler (package
+**device-tree-compiler**), which also installs `/usr/bin/dtc`: both
+packages cannot be installed together.
 
 # SEE ALSO
 

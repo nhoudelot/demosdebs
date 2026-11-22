@@ -58,14 +58,21 @@ KryoFlux configuré au préalable (voir **dtc**(1) et le manuel complet dans
 
 # OPTIONS
 
-Toutes les options sont transmises directement à la machine virtuelle Java
-ou à **dtc**. Consultez le manuel KryoFlux pour la configuration des profils
-de l'interface graphique.
+**kryofluxui** n'a pas d'option propre : ses arguments sont transmis à
+l'application Java. Les opérations sur les disques se règlent dans
+l'interface graphique, à l'aide des profils ; consultez le manuel KryoFlux
+pour leurs paramètres.
+
+**dtc** est cherché dans le dossier courant, puis dans le **PATH**
+(`/usr/bin/dtc`).
 
 # FICHIERS
 
 `/usr/share/kryoflux/kryoflux-ui.jar`
 :   Archive Java de l'interface graphique KryoFlux.
+
+`~/.kryoflux`
+:   Profils d'image enregistrés par l'interface.
 
 `/usr/share/applications/kryofluxui.desktop`
 :   Entrée bureau pour l'intégration dans le menu des applications.

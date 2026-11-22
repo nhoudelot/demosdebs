@@ -4,8 +4,9 @@ set -e
 # Include the wrappers utility script
 . /usr/lib/java-wrappers/java-wrappers.sh
 
-# Chatty requires at least Java8 to run
+# The KryoFlux UI requires at least Java 8
 find_java_runtime java8
 
-cd /usr/share/kryoflux/
-run_java -jar kryoflux-ui.jar "$@"
+# No cd here: the UI finds dtc in PATH (/usr/bin/dtc), and the current
+# directory stays the user's one for the dumped images.
+run_java -jar /usr/share/kryoflux/kryoflux-ui.jar "$@"

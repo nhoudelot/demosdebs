@@ -1,0 +1,26 @@
+kryoflux for Debian/Ubuntu
+==========================
+
+The orig tarball is the content of kryoflux_3.50_linux_r4.tar.gz from
+https://www.kryoflux.com/?page=download (see debian/watch), without root
+directory. Nothing is compiled: dtc, libCAPSImage.so.5.2 and kryoflux-ui.jar
+are installed as provided by upstream (dtc/x86_64 for amd64, dtc/aarch64 for
+arm64).
+
+The testimages/ directory (commercial games provided by the Software
+Preservation Society) is not installed in any binary package.
+
+executable seems to be compiled for Ubuntu 22.04 (jammy) or newer: no GCC
+version string (no .comment section, xxHash build-id); the highest symbol
+version required by dtc is GLIBC_2.35. libCAPSImage.so.5.2 requires
+GLIBC_2.36 (Debian 12 bookworm or newer).
+
+.gcc_except_table
+
+Source files:
+-------------
+(none listed: the binary has no symbol table)
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 15:59:03 +0100

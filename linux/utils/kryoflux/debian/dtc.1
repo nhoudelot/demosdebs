@@ -558,7 +558,7 @@ Convert STREAM files to AmigaDOS ADF without hardware (deviceless mode):
 .IP
 .nf
 \f[C]
-dtc -m1 -f/tmp/amiga/track -fadiga.adf -i5
+dtc -m1 -f/tmp/amiga/track -i0 -f/tmp/amiga.adf -i5
 \f[R]
 .fi
 .PP
@@ -590,8 +590,27 @@ dtc -f/tmp/disk/track -v360 -k2 -i4
 \f[V]/usr/share/dtc/firmware_kf_usb_rosalie.bin\f[R]
 KryoFlux firmware image, loaded to the board at each session start.
 .TP
-\f[V]/usr/lib/udev/rules.d/80-kryoflux.rules\f[R]
-udev rules granting non-root access to the KryoFlux USB device.
+\f[V]/usr/lib/udev/rules.d/70-kryoflux.rules\f[R]
+udev rule granting access to the KryoFlux USB device to the user logged
+in on the local seat (\f[B]uaccess\f[R] tag) and to the members of the
+\f[B]floppy\f[R] group.
+.TP
+\f[V]/usr/lib/<triplet>/kryoflux/dtc\f[R]
+Upstream binary, started by the \f[V]/usr/bin/dtc\f[R] wrapper.
+.TP
+\f[V]/usr/lib/<triplet>/kryoflux/libCAPSImage.so.5.2\f[R]
+Private copy of the CAPS image library shipped by KryoFlux, required by
+\f[B]dtc\f[R] and different from the one of the \f[B]libcapsimage5\f[R]
+package.
+.TP
+\f[V]/usr/share/bash-completion/completions/dtc\f[R]
+Bash completion: options, image types and file names glued to
+\f[B]-f\f[R].
+.SH BUGS
+.PP
+The command name conflicts with the Device Tree Compiler (package
+\f[B]device-tree-compiler\f[R]), which also installs
+\f[V]/usr/bin/dtc\f[R]: both packages cannot be installed together.
 .SH SEE ALSO
 .PP
 \f[B]kryofluxui\f[R](1)

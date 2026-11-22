@@ -1,0 +1,93 @@
+# bash completion for dtc, the KryoFlux DiskTool Console
+#
+# dtc takes its values glued to the option (-i5, -f/path/track, -m1), so
+# the values are completed together with their option.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+# Print the image types listed by "dtc -h" in the section starting with $1.
+_dtc_types()
+{
+    local section=$1 fallback=$2 list
+    list=$(command "${COMP_WORDS[0]}" -h 2>/dev/null | awk -v s="$section" '
+        index($0, s) == 1 { on = 1; next }
+        on && /^[[:space:]]*$/ { exit }
+        on && match($0, /^[[:space:]]*[0-9]+[a-z]?[[:space:]]*:/) {
+            t = substr($0, RSTART, RLENGTH); gsub(/[[:space:]:]/, "", t); print t
+        }')
+    printf '%s\n' "${list:-$fallback}"
+}
+
+# Complete a file name glued to the option $1.
+_dtc_files()
+{
+    local prefix=$1 f
+    local -a files
+    mapfile -t files < <(compgen -f -- "${cur#"$prefix"}")
+    COMPREPLY=()
+    for f in "${files[@]}"; do
+        if [[ -d $f ]]; then
+            COMPREPLY+=("$prefix$(printf '%q' "$f")/")
+        else
+            COMPREPLY+=("$prefix$(printf '%q' "$f")")
+        fi
+    done
+    [[ ${#COMPREPLY[@]} -eq 1 && ${COMPREPLY[0]} == */ ]] && compopt -o nospace
+}
+
+# Complete the values $2... glued to the option $1.
+_dtc_values()
+{
+    local prefix=$1 v
+    shift
+    COMPREPLY=($(compgen -W "$(for v in "$@"; do printf '%s%s ' "$prefix" "$v"; done)" -- "$cur"))
+}
+
+_dtc()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $cur in
+        -f*)        _dtc_files -f; return ;;
+        -ec*)       _dtc_files -ec; return ;;
+        -ek*)       _dtc_files -ek; return ;;
+        -ep*)       _dtc_files -ep; return ;;
+        -i*)
+            _dtc_values -i $(_dtc_types "Image types supported:" \
+                "0 0a 2 3 3a 4 4a 5 6 6a 7 8 8a 9 10 11 12 13 14 15 16 17 18 19 20 21 22 22a 23 24 25")
+            return ;;
+        -wi*)
+            _dtc_values -wi $(_dtc_types "Write source image types supported:" "0 1 2 3 4")
+            return ;;
+        -m*)        _dtc_values -m 1 2; return ;;
+        -dd*)       _dtc_values -dd 0 1; return ;;
+        -tm*)       _dtc_values -tm 0 1; return ;;
+        -g*)        _dtc_values -g 0 1 2; return ;;
+        -z*)        _dtc_values -z 0 1 2 3; return ;;
+        -k*)        _dtc_values -k 1 2 s; return ;;
+        -x*)        _dtc_values -x 0 1 2; return ;;
+        -c*)        _dtc_values -c 1 2 3; return ;;
+        -pg*)       _dtc_values -pg 0 1 2 3; return ;;
+        -pf*)       _dtc_values -pf 0 1 2; return ;;
+        -wv*)       _dtc_values -wv 0 1; return ;;
+        -wb*)       _dtc_values -wb 0 1 2; return ;;
+        -we*)       _dtc_values -we 0 1 2; return ;;
+        -wo*)       _dtc_values -wo 0 1; return ;;
+        -wg*)       _dtc_values -wg 0 1 2 3; return ;;
+        -wk*)       _dtc_values -wk 0 1 2 3; return ;;
+        -*)
+            COMPREPLY=($(compgen -W '-f -i -m -d -dd -l -r -t -tc -tm -a -b
+                -s -e -g -z -n -k -ks -v -x -y -oo -os -oe -ot -p -c -ec -ep
+                -ek -er -ed -edc -pg -pf -pw -ph -px -py -pd -pr -pv -w -wi
+                -wp -wm -wy -wg -wk -wv -ww -wt -wb -we -wo -h' -- "$cur"))
+            return ;;
+    esac
+} &&
+    complete -F _dtc dtc
+
+# ex: filetype=sh

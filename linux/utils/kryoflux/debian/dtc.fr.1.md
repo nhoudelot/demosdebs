@@ -353,7 +353,7 @@ Capturer une disquette IBM PC 3,5" HD vers une image secteur MFM :
 Convertir des fichiers STREAM en ADF AmigaDOS sans matériel (mode sans
 périphérique) :
 
-    dtc -m1 -f/tmp/amiga/track -famiga.adf -i5
+    dtc -m1 -f/tmp/amiga/track -i0 -f/tmp/amiga.adf -i5
 
 Écrire une image ADF sur une disquette Amiga physique :
 
@@ -373,8 +373,27 @@ Capturer une disquette 5,25 pouces 40 pistes DD (360 tr/min) :
 :   Image du micrologiciel KryoFlux, chargée sur la carte au démarrage de
     chaque session.
 
-`/usr/lib/udev/rules.d/80-kryoflux.rules`
-:   Règles udev accordant l'accès non-root au périphérique USB KryoFlux.
+`/usr/lib/udev/rules.d/70-kryoflux.rules`
+:   Règle udev donnant l'accès au périphérique USB KryoFlux à l'utilisateur
+    connecté sur le poste local (étiquette **uaccess**) et aux membres du
+    groupe **floppy**.
+
+`/usr/lib/<triplet>/kryoflux/dtc`
+:   Binaire amont, lancé par le script `/usr/bin/dtc`.
+
+`/usr/lib/<triplet>/kryoflux/libCAPSImage.so.5.2`
+:   Copie privée de la bibliothèque d'images CAPS fournie par KryoFlux,
+    nécessaire à **dtc** et différente de celle du paquet **libcapsimage5**.
+
+`/usr/share/bash-completion/completions/dtc`
+:   Complétion bash : options, types d'image et noms de fichiers collés à
+    **-f**.
+
+# BOGUES
+
+Le nom de la commande entre en conflit avec le compilateur Device Tree
+(paquet **device-tree-compiler**), qui installe aussi `/usr/bin/dtc` : les
+deux paquets ne peuvent pas être installés ensemble.
 
 # VOIR AUSSI
 

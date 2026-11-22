@@ -1,30 +1,37 @@
 #!/usr/bin/make -f
 # -*- makefile -*-
 
-# Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
-export DIR
 
-ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),x86_64-linux-gnu)
-	DIR=x86_64
+include /usr/share/dpkg/architecture.mk
+
+# Directory of the upstream prebuilt binaries for the host architecture
+# (only amd64 and arm64 are provided by upstream).
+ifeq ($(DEB_HOST_ARCH),amd64)
+export DIR = x86_64
 endif
-ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),aarch64-linux-gnu)
-	DIR=aarch64
+ifeq ($(DEB_HOST_ARCH),arm64)
+export DIR = aarch64
 endif
+
+# Private directory holding the real dtc binary and its own libCAPSImage.so.5.2.
+KFLIBDIR = usr/lib/$(DEB_HOST_MULTIARCH)/kryoflux
 
 %:
-	dh $@ 
+	dh $@
 
-override_dh_auto_install:
-	find . -name "LICENCE.txt" -delete
-	dh_auto_install
+execute_before_dh_install-arch:
+	sed 's#@KFLIBDIR@#/$(KFLIBDIR)#g' debian/scripts/dtc.in > debian/dtc.wrapper
+	chmod 755 debian/dtc.wrapper
 
 override_dh_shlibdeps:
-	dh_shlibdeps -- --ignore-missing-info
+	dh_shlibdeps -l$(CURDIR)/debian/dtc/$(KFLIBDIR)
 
 override_dh_installudev:
-	dh_installudev --name=kryoflux --priority=80
-	
-override_dh_installdocs:
-	dh_installdocs
-	(find debian -type f -name 'docs/*.pdf' -execdir rename 's/_/ /g' {}  \;)
+	dh_installudev --name=kryoflux --priority=70
+
+override_dh_makeshlibs:
+	dh_makeshlibs -X/kryoflux/
+
+execute_after_dh_fixperms-indep:
+	chmod 644 debian/kryofluxui/usr/share/kryoflux/kryoflux-ui.jar

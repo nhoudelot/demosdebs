@@ -4,15 +4,8 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- dh-exec (>=0.3),
- libcapsimage5-dev,libcapsimage5,
- libusb-1.0-0-dev,
- libfmt-dev,
- libfmt7 <bullseye>,
- libfmt8 <jammy>,
- libfmt9 <bookworm> <noble> ,
- libfmt10 <trixie> <resolute>,
- rename
+ dh-exec (>= 0.3),
+ libusb-1.0-0-dev
 Standards-Version: 4.7.3
 Homepage: https://www.kryoflux.com/?page=download
 Rules-Requires-Root: no
@@ -22,6 +15,8 @@ Architecture: amd64 arm64
 Depends:
  ${shlibs:Depends},
  ${misc:Depends}
+Conflicts:
+ device-tree-compiler
 Description: KryoFlux Disk Tool Console for floppy disk acquisition
  dtc (Disk Tool Console) controls the KryoFlux USB floppy controller board.
  It reads raw magnetic flux streams from legacy floppy disks and converts
@@ -40,7 +35,9 @@ Description: KryoFlux Disk Tool Console for floppy disk acquisition
   - Non-root access via udev rules
 
 Package: dtc-doc
+Section: doc
 Architecture: all
+Multi-Arch: foreign
 Depends:
  ${misc:Depends}
 Description: Documentation for the KryoFlux Disk Tool Console
@@ -53,10 +50,9 @@ Description: Documentation for the KryoFlux Disk Tool Console
 
 Package: kryofluxui
 Architecture: all
-XB-ddebs: oneperdistrib
 Depends:
  dtc,
- jarwrapper,
+ java-wrappers,
  default-jre (>= 2:1.8) | java8-runtime,
  ${misc:Depends}
 Description: KryoFlux graphical user interface for floppy disk acquisition
