@@ -1,14 +1,11 @@
-Description: updating makefile
- updating makefile to make it more compatible with packaging and crossbuilding
- * rename ARCH to ARCHE, so it get unused for packaging, and doesn't collide 
- with the other ARCH  environnement variable
- * clean was deleting .pc folder, which break quilt after every debuild -sa
- * install was rewritten to a more modern way
+Description: Adapt the makefile for Debian packaging and cross-building
+ * rename ARCH to ARCHE, so the platform selector does not collide with
+   the ARCH environment variable set by the build tools
+ * do not delete the .pc folder in the clean target, it breaks quilt
+ * install target rewritten with install(1) and standard directory variables
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Forwarded: not-needed
 Last-Update: 2026-06-06
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/makefile
 +++ b/makefile
 @@ -19,7 +19,7 @@

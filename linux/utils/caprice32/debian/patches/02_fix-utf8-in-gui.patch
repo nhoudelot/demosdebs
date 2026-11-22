@@ -20,11 +20,9 @@ Description: Fix display and input of UTF-8 accented characters in GUI file brow
     UTF-8 text is now inserted directly.  BACKSPACE and DELETE were also
     fixed to erase complete UTF-8 sequences instead of single bytes.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Assisted-by : Claude Sonnet 4.6
-Applied-Upstream: no
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: no
 Last-Update: 2026-06-06
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/src/gui/includes/wg_fontengine.h
 +++ b/src/gui/includes/wg_fontengine.h
 @@ -56,20 +56,20 @@

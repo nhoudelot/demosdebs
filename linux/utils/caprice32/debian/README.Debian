@@ -1,0 +1,35 @@
+caprice32 for Debian
+--------------------
+
+The emulator is started with the cap32 command.
+
+Files written by the emulator
+-----------------------------
+
+The Debian package follows the XDG Base Directory specification:
+
+ * Configuration: $XDG_CONFIG_HOME/caprice32/cap32.cfg
+   (~/.config/caprice32/cap32.cfg by default). At the first launch it is
+   copied from ~/.config/cap32.cfg or ~/.cap32.cfg if one of them exists
+   (configuration of previous versions), otherwise from /etc/cap32.cfg.
+   The old files are left untouched and are no longer read afterwards.
+   A configuration copied from an old version may still point the
+   snap/cart/dsk/tape paths to /usr/share/caprice32/..., which is read-only:
+   empty these entries to use the default directories below.
+ * Snapshots, cartridges, disks and tapes opened by the file selector:
+   $XDG_DATA_HOME/caprice32/{snap,cart,dsk,tape}
+   (~/.local/share/caprice32/... by default), created at startup.
+ * Screenshots: $XDG_PICTURES_DIR (~/Pictures by default).
+ * Printer output: $XDG_DOCUMENTS_DIR/printer.dat (~/Documents/printer.dat).
+
+The --cfg_file option and explicit values in cap32.cfg still take precedence.
+
+Fonts
+-----
+
+The Bitstream Vera fonts of the upstream archive are not installed: the files
+in /usr/share/caprice32/resources are links to the ttf-bitstream-vera package.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 23:38:37 +0100

@@ -1,12 +1,24 @@
 #!/usr/bin/make -f
 
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 export APP_PATH=/usr/bin/
-export PKG_CONFIG_PATH=/usr/lib/$(DEB_HOST_MULTIARCH)/pkgconfig/
+# do not call git to get a commit hash
+export RELEASE=1
+
+DATADIR = debian/caprice32/usr/share/caprice32
 
 %:
 	dh $@
 
+# build only the emulator, not the upstream "distrib" source tarball
+override_dh_auto_build:
+	dh_auto_build -- cap32
+
+# the man page is replaced by debian/cap32.6, the fonts by links to
+# ttf-bitstream-vera, and the macOS/freedesktop files are not needed at runtime
 override_dh_auto_install:
-	find . -name "vera_mono.ttf" -delete
-	find . -name "vera_sans.ttf" -delete
 	dh_auto_install
+	rm -f debian/caprice32/usr/share/man/man6/cap32.6
+	rm -f $(DATADIR)/resources/vera_mono.ttf $(DATADIR)/resources/vera_sans.ttf
+	rm -f $(DATADIR)/resources/Info.plist
+	rm -rf $(DATADIR)/resources/freedesktop

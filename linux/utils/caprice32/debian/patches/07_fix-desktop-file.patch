@@ -1,0 +1,33 @@
+Description: Fix the desktop entry
+ * remove the deprecated Encoding key;
+ * replace the invalid categories 'Application' and
+   'X-Debian-Applications-Emulators' with 'Game;Emulator;';
+ * add Keywords, accept a file argument (%f) and fix French accents.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
+--- a/resources/freedesktop/caprice32.desktop
++++ b/resources/freedesktop/caprice32.desktop
+@@ -1,14 +1,16 @@
+ [Desktop Entry]
+ Type=Application
+-Encoding=UTF-8
+ Name=Caprice 32 (Amstrad CPC)
+ GenericName=Caprice 32 CPC Emulator
+ GenericName[es]=Caprice 32 Emulador CPC
+-GenericName[fr]=Caprice 32 Emulateur CPC
++GenericName[fr]=Caprice 32 Émulateur CPC
+ Comment=Amstrad CPC/CPC+ Emulator
+ Comment[es]=Emulador de Amstrad CPC/CPC+
+-Comment[fr]=Emulateur Amstrad CPC/CPC+
++Comment[fr]=Émulateur Amstrad CPC/CPC+
+ Icon=caprice32
+-Exec=cap32
++Exec=cap32 %f
+ Terminal=false
+-Categories=Application;X-Debian-Applications-Emulators;
++Categories=Game;Emulator;
++Keywords=Amstrad;CPC;CPC464;CPC6128;GX4000;emulator;
++Keywords[fr]=Amstrad;CPC;CPC464;CPC6128;GX4000;émulateur;
++Keywords[es]=Amstrad;CPC;CPC464;CPC6128;GX4000;emulador;

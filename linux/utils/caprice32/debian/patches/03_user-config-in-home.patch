@@ -1,22 +1,24 @@
-Description: Store user configuration in $HOME/.config/caprice32/cap32.cfg
- On first launch, copy the system default /etc/cap32.cfg into
- $HOME/.config/caprice32/cap32.cfg (creating the directory as needed).
+Description: Store user configuration in $XDG_CONFIG_HOME/caprice32/cap32.cfg
+ On first launch, copy a configuration into $XDG_CONFIG_HOME/caprice32/cap32.cfg
+ ($HOME/.config/caprice32/cap32.cfg when XDG_CONFIG_HOME is unset or empty),
+ creating the directory as needed. The first readable file is copied:
+  * $XDG_CONFIG_HOME/cap32.cfg or $HOME/.cap32.cfg, used by previous versions;
+  * the system default /etc/cap32.cfg.
  Subsequent launches read from and write to that user file, following
- the XDG Base Directory convention.  The system file in /etc is never
+ the XDG Base Directory specification. The system file in /etc is never
  modified.
  .
- The command-line --config option still overrides this path.
- Portable / development fallbacks (executable directory, XDG_CONFIG_HOME,
- /etc, macOS bundle) are kept for non-installed use.
+ The command-line --cfg_file option still overrides this path.
+ Portable / development fallbacks (executable directory, /etc, macOS
+ bundle) are kept for non-installed use.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Assisted-by : Claude Sonnet 4.6
-Applied-Upstream: no
-Last-Update: 2026-06-06
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-21
 --- a/src/cap32.cpp
 +++ b/src/cap32.cpp
-@@ -1754,30 +1754,66 @@
+@@ -1754,30 +1754,81 @@
  
  std::string getConfigurationFilename(bool forWrite)
  {
@@ -30,32 +32,47 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +    }
 +  }
 +
-+  // Standard user config: $HOME/.config/caprice32/cap32.cfg
++  // Standard user config: $XDG_CONFIG_HOME/caprice32/cap32.cfg
++  // ($HOME/.config/caprice32/cap32.cfg when XDG_CONFIG_HOME is unset or empty).
 +  const char* homeDir = getenv("HOME");
-+  if (homeDir) {
-+    std::string userConfigDir  = std::string(homeDir) + "/.config/caprice32";
++  const char* xdgConfigHome = getenv("XDG_CONFIG_HOME");
++  std::string configHome;
++  if (xdgConfigHome && xdgConfigHome[0]) {
++    configHome = xdgConfigHome;
++  } else if (homeDir && homeDir[0]) {
++    configHome = std::string(homeDir) + "/.config";
++  }
++  if (!configHome.empty()) {
++    std::string userConfigDir  = configHome + "/caprice32";
 +    std::string userConfigFile = userConfigDir + "/cap32.cfg";
-+
+ 
+-  const char* PATH_OK = "";
 +    if (access(userConfigFile.c_str(), R_OK) == 0) {
 +      // File already exists — use it directly.
 +      std::cout << "Using configuration file" << (forWrite ? " to save" : "") << ": " << userConfigFile << std::endl;
 +      return userConfigFile;
 +    }
- 
--  const char* PATH_OK = "";
-+    // First run: copy system default into the user directory.
-+    std::string systemConfig = std::string(DESTDIR) + "/etc/cap32.cfg";
-+    if (access(systemConfig.c_str(), R_OK) == 0) {
++
++    // First run: copy the configuration used by previous versions if there
++    // is one, otherwise the system default, into the user directory.
++    std::vector<std::string> initialConfigs = { configHome + "/cap32.cfg" };
++    if (homeDir && homeDir[0]) {
++      initialConfigs.push_back(std::string(homeDir) + "/.cap32.cfg");
++    }
++    initialConfigs.push_back(std::string(DESTDIR) + "/etc/cap32.cfg");
++    for (const auto& initialConfig : initialConfigs) {
++      if (access(initialConfig.c_str(), R_OK) != 0) continue;
 +      try {
 +        std::filesystem::create_directories(userConfigDir);
-+        std::filesystem::copy_file(systemConfig, userConfigFile);
-+        std::cout << "First run: initialized user configuration from " << systemConfig
++        std::filesystem::copy_file(initialConfig, userConfigFile);
++        std::cout << "First run: initialized user configuration from " << initialConfig
 +                  << " to " << userConfigFile << std::endl;
 +        std::cout << "Using configuration file" << (forWrite ? " to save" : "") << ": " << userConfigFile << std::endl;
 +        return userConfigFile;
 +      } catch (const std::filesystem::filesystem_error& e) {
 +        std::cerr << "Could not initialize user configuration: " << e.what() << std::endl;
 +      }
++      break;
 +    }
 +
 +    // If we need to write (save), return the user path anyway so the

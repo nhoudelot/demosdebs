@@ -1,0 +1,43 @@
+Description: Use the Debian build flags and pkg-config, skip dependencies on clean
+ * Pass CPPFLAGS and CXXFLAGS to the C++ compiler instead of CFLAGS: the
+   C-only flags (-Werror=implicit-function-declaration) produced a warning
+   for every file, and _FORTIFY_SOURCE from CPPFLAGS was never used.
+ * Query SDL2 through pkg-config, and call pkg-config through PKG_CONFIG,
+   so that a cross-build uses the host architecture pkg-config set by
+   debhelper instead of the build architecture sdl2-config.
+ * Do not compute the dependency files on 'make clean': it compiled the
+   preprocessor output of every source file before deleting it.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
+--- a/makefile
++++ b/makefile
+@@ -46,8 +46,9 @@
+ 
+ CAPS_INCLUDES=-Isrc/capsimg/LibIPF -Isrc/capsimg/Device -Isrc/capsimg/CAPSImg -Isrc/capsimg/Codec -Isrc/capsimg/Core
+ 
+-IPATHS = -Isrc/ $(CAPS_INCLUDES) -Isrc/gui/includes `pkg-config --cflags freetype2` `sdl2-config --cflags` `pkg-config --cflags libpng` `pkg-config --cflags zlib`
+-LIBS = `sdl2-config --libs` `pkg-config --libs freetype2` `pkg-config --libs libpng` `pkg-config --libs zlib`
++PKG_CONFIG ?= pkg-config
++IPATHS = -Isrc/ $(CAPS_INCLUDES) -Isrc/gui/includes `$(PKG_CONFIG) --cflags freetype2 sdl2 libpng zlib`
++LIBS = `$(PKG_CONFIG) --libs freetype2 sdl2 libpng zlib`
+ CXX ?= g++
+ COMMON_CFLAGS += -fPIC
+ 
+@@ -111,7 +112,7 @@
+ .PHONY: all check_deps clean deb_pkg debug debug_flag distrib doc tags unit_test install doxygen
+ 
+ WARNINGS = -Wall -Wextra -Wzero-as-null-pointer-constant -Wformat=2 -Wold-style-cast -Wmissing-include-dirs -Woverloaded-virtual -Wpointer-arith -Wredundant-decls
+-COMMON_CFLAGS += $(CFLAGS) -std=c++17 $(IPATHS)
++COMMON_CFLAGS += $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(IPATHS)
+ DEBUG_FLAGS = -Werror -g -O0 -DDEBUG
+ RELEASE_FLAGS = -O2 -funroll-loops -ffast-math -fomit-frame-pointer -finline-functions -s
+ 
+@@ -353,4 +354,6 @@
+ 	rm -rf obj/ release/ doxygen/
+ 	rm -f test_runner test_runner.exe cap32 cap32.exe .debug tags
+ 
++ifeq (,$(filter clean,$(MAKECMDGOALS)))
+ -include $(DEPENDS) $(TEST_DEPENDS)
++endif

@@ -1,0 +1,24 @@
+Description: Declare membank_config with its real type in asic.cpp
+ membank_config is defined in cap32.cpp as a t_MemBankConfig
+ (std::array<std::array<byte*, 4>, 8>), but asic.cpp declared it as a C
+ array 'byte *membank_config[8][4]'. Both have the same layout, but the
+ mismatch is undefined behaviour, and GCC warns with LTO:
+   warning: type of 'membank_config' does not match original declaration
+   [-Wlto-type-mismatch] ... code may be misoptimized unless
+   '-fno-strict-aliasing' is used
+ Use the type alias from cap32.h, which asic.cpp already includes.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-21
+--- a/src/asic.cpp
++++ b/src/asic.cpp
+@@ -12,7 +12,7 @@
+ extern t_PSG PSG;
+ extern SDL_Surface *back_surface;
+ extern dword dwXScale;
+-extern byte *membank_config[8][4];
++extern t_MemBankConfig membank_config;
+ extern byte *membank_write[4];
+ 
+ asic_t asic;

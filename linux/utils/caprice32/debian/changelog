@@ -1,10 +1,38 @@
+caprice32 (4.6.0+git20260604-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches: fixed DEP-3 headers (Assisted-By, Forwarded)
+  * 03_user-config-in-home.patch: use XDG_CONFIG_HOME, and copy the
+    configuration of previous versions (~/.config/cap32.cfg,
+    ~/.cap32.cfg) at the first launch
+  * 05_build-flags-and-cross-build.patch: use CPPFLAGS/CXXFLAGS
+    (fortify, no more C-only flag warnings), pkg-config through
+    PKG_CONFIG for cross-building, no dependency computation on make
+    clean
+  * 06_fix-membank-config-declaration.patch: fix the -Wlto-type-mismatch
+    on membank_config
+  * 07_fix-desktop-file.patch: valid categories (Game;Emulator;),
+    Keywords, no Encoding key
+  * debian/rules: hardening=+all, build only the cap32 target, no git
+    call, fonts removed from the package instead of the source tree,
+    macOS and freedesktop files not installed
+  * debian/control: added pkgconf, dropped the obsolete libfreetype6-dev
+    alternative
+  * debian/docs: dropped INSTALL.md and RELEASING.md
+  * debian/install, debian/links renamed to caprice32.install and
+    caprice32.links
+  * added English and French man pages and README.Debian
+  * added lintian overrides
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Nov 2026 23:38:37 +0100
+
 caprice32 (4.6.0+git20260604-0ddebs2) unstable; urgency=medium
 
   * added a description to debian/control
   * fixed makefile clean that breaks debuild -sa and quilt
   * fixed lintian warnings
   ** manual in wrong place
-  ** libfreetype6-dev was an obsolete package dependencie
+  ** libfreetype6-dev was an obsolete package dependency
   ** package now depend of ttf-bitstream-vera, and fonts are now not included
      and replaced by a link, so caprice32 can still found them
 
