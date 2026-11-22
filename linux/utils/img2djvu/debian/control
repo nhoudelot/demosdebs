@@ -9,14 +9,24 @@ Standards-Version: 4.7.3
 Homepage: https://github.com/ashipunov/img2djvu
 
 Package: img2djvu
-Architecture: any
+Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
- graphicsmagick,
  djvulibre-bin,
+ imagemagick | graphicsmagick-imagemagick-compat,
+Recommends:
  minidjvu,
- netpbm
-Description: Single-pass DjVu Encoder Based on DjVu Libre and ImageMagick
- Single-pass DjVu encoder based on DjVu Libre and ImageMagick,
- optionally also minidjvu and ocrodjvu plus Cuneiform or Tesseract.
+ netpbm,
+Description: single-pass DjVu encoder for a folder of scanned pages
+ img2djvu turns a folder of images (typically the output of Scan Tailor)
+ into one bundled DjVu document. Each page is sent to the most suitable
+ DjVuLibre encoder: cjb2 (or minidjvu with a shared dictionary) for black
+ and white pages, cpaldjvu for pages with few colours and c44 for the
+ other colour pages. An optional forced segmentation separates text from
+ the colour background of Scan Tailor mixed pages, for a very compact
+ output.
+ .
+ TIFF pages are read faster with tifftopnm (netpbm). An OCR text layer can
+ be added with ocrodjvu and Cuneiform or Tesseract, when ocrodjvu is
+ installed.

@@ -1,0 +1,96 @@
+Description: Use current tools and fix two shell bugs
+ * egrep is obsolescent: grep 3.8 and later print a warning on every call,
+   use grep -E instead.
+ * Use the POSIX "command -v" builtin instead of the external which(1).
+ * Quote $tifftopnm_cmd: when tifftopnm is not installed the variable is
+   unset and the test failed with "unary operator expected".
+ * Accept a 0 in the DjVuLibre version number: with DjVuLibre 3.5.30.1 the
+   version could not be parsed and the numeric test printed
+   "integer expression expected".
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/img2djvu
++++ b/img2djvu
+@@ -97,15 +97,15 @@
+    exit 1
+ fi
+ 
+-if ! which cpaldjvu >/dev/null ; then
++if ! command -v cpaldjvu >/dev/null ; then
+    printf "\nDjVu Libre should be installed.\n\n"
+    usage
+    exit 1
+ else
+-   dv=`cpaldjvu 2>&1| sed -e '2,$d' -e 's/^.*-\([1-9.]*\)$/\1/' -e 's/\.//g'`
++   dv=`cpaldjvu 2>&1| sed -e '2,$d' -e 's/^.*-\([0-9.]*\)$/\1/' -e 's/\.//g'`
+ fi
+ 
+-if ! which identify >/dev/null ; then
++if ! command -v identify >/dev/null ; then
+    printf "\nImageMagick should be installed.\n\n"
+    usage
+    exit 1
+@@ -119,7 +119,7 @@
+       exit 1
+    fi
+ else
+-   if ! which ocrodjvu >/dev/null ; then
++   if ! command -v ocrodjvu >/dev/null ; then
+       printf "\nFor OCR, ocrodjvu should be installed.\n\n"
+       usage
+       exit 1
+@@ -249,14 +249,14 @@
+   ( # for every page
+     SAVEIFS=$IFS
+     IFS=$(echo -en "\n\b")
+-    for f in `ls -1p | egrep -v '/$'` ; do
++    for f in `ls -1p | grep -Ev '/$'` ; do
+     IFS=$SAVEIFS
+       of="$tmpdir/${f%.*}.pnm"
+-      if which tifftopnm >/dev/null ; then
++      if command -v tifftopnm >/dev/null ; then
+        tifftopnm_cmd=1
+       fi
+       if [[ "$fld/$f" =~ .*\.(tif|tiff) ]] ; then # Use `tifftopnm` for TIFFs, if installed (it is faster / uses less memory).
+-       if [ $tifftopnm_cmd = 1 ] ; then
++       if [ "$tifftopnm_cmd" = 1 ] ; then
+         tifftopnm "$fld/$f" > "$of" 2>/dev/null
+        else
+         convert "$fld/$f" "$of" 2>/dev/null
+@@ -316,15 +316,15 @@
+     bwpages="" && \
+     SAVEIFS=$IFS
+     IFS=$(echo -en "\n\b")
+-    for f in `ls -1p | egrep -v '/$'` ; do
++    for f in `ls -1p | grep -Ev '/$'` ; do
+     IFS=$SAVEIFS
+       pgcount=$((pgcount-1))
+       of="$tmpdir/${f%.*}.pnm"
+-      if which tifftopnm >/dev/null ; then
++      if command -v tifftopnm >/dev/null ; then
+        tifftopnm_cmd=1
+       fi
+       if [[ "$fld/$f" =~ .*\.(tif|tiff) ]] ; then # Use `tifftopnm` for TIFFs, if installed (it is faster / uses less memory).
+-       if [ $tifftopnm_cmd = 1 ] ; then
++       if [ "$tifftopnm_cmd" = 1 ] ; then
+         tifftopnm "$fld/$f" > "$of" 2>/dev/null
+        else
+         convert "$fld/$f" "$of" 2>/dev/null
+@@ -396,13 +396,13 @@
+ fi
+ 
+ ### START!
+-pgcount=`ls -1p "$fld" | egrep -v '/$' | wc -l`
++pgcount=`ls -1p "$fld" | grep -Ev '/$' | wc -l`
+ printf "$pgcount files:\n"
+ if [ "$usemini" -lt 1 ] ; then
+    tmpdir=`mktemp -d "$tmpdirprefix"/pagesXXXXXX`
+    nomini
+ else
+-   if ! which minidjvu >/dev/null ; then
++   if ! command -v minidjvu >/dev/null ; then
+       printf "\nFor -m option, minidjvu is required.\n\n"
+       usage
+       exit 1

@@ -14,25 +14,159 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "img2djvu" "1" "2025-04-04" "img2djvu User Manuals" ""
+.TH "img2djvu" "1" "2026-11-22" "Version 20191007" "User Commands"
 .hy
 .SH NAME
 .PP
-img2djvu - the command to run img2djvu.
+\f[B]img2djvu\f[R] - single-pass DjVu encoder for a folder of images
 .SH SYNOPSIS
 .PP
-img2djvu [\f[I]options\f[R]]
+\f[B]img2djvu\f[R] [\f[I]options\f[R]] \f[I]folder\f[R]
+.PP
+\f[B]img2djvu\f[R] \f[B]-h\f[R]|\f[B]--help\f[R]
+.PP
+\f[B]img2djvu\f[R] \f[B]-V\f[R]
 .SH DESCRIPTION
 .PP
-img2djvu is a program released by Alexey Shipunov in 2019.
-.SH OPTIONS
+\f[B]img2djvu\f[R] converts every image of \f[I]folder\f[R] into a DjVu
+page and bundles the pages into one document, \f[I]folder\f[R].djvu,
+written in the current directory.
+\f[I]folder\f[R] must be a relative path; subfolders and files that are
+not images are skipped.
+Pages are sorted by file name.
 .PP
-there is no options to this program
+Each page is first converted to PNM (with \f[B]tifftopnm\f[R](1) for
+TIFF files when it is installed, otherwise with ImageMagick
+\f[B]convert\f[R](1)), then encoded according to its content:
+.IP \[bu] 2
+black and white pages with \f[B]cjb2\f[R](1), or \f[B]minidjvu\f[R](1)
+with option \f[B]-m\f[R];
+.IP \[bu] 2
+pages with fewer colours than the \f[B]-t\f[R] threshold with
+\f[B]cpaldjvu\f[R](1);
+.IP \[bu] 2
+other colour pages with \f[B]c44\f[R](1), or with layer separation and
+forced segmentation with option \f[B]-l\f[R].
+.PP
+Progress is shown for every file: a dot (\f[B].\f[R]) for a skipped
+file, and angle brackets around the page type for an image: \f[B]B\f[R]
+(cjb2) or \f[B]M\f[R] (minidjvu) for black and white, \f[B]C\f[R] (c44),
+\f[B]F\f[R] (cpaldjvu) or \f[B]L\f[R] (layer separation) for colour.
+The number of brackets shows the aggressivity.
+.SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]-a\f[R] \f[I]0\f[R]|\f[I]1\f[R]|\f[I]2\f[R]
+Aggressivity of the encoders: 0 is not aggressive, 1 is aggressive
+(cleaning), 2 is very aggressive (lossy).
+Check the result carefully with 2: artifacts can appear.
+Default: 0.
+.TP
+\f[B]-c\f[R] \f[I]0\f[R]|\f[I]1\f[R]
+Directory for the temporary files: 0 for \f[I]/tmp\f[R], 1 for the
+current directory.
+Default: 0.
+.TP
+\f[B]-d\f[R] \f[I]dpi\f[R]
+Resolution of the pages, in dots per inch.
+All images should have the same resolution.
+Default: 300.
+.TP
+\f[B]-e\f[R] \f[I]engine\f[R]
+OCR engine used by \f[B]ocrodjvu\f[R](1), for example
+\f[I]cuneiform\f[R] or \f[I]tesseract\f[R].
+OCR is only done when both \f[B]-e\f[R] and \f[B]-r\f[R] are given.
+Default: empty (no OCR).
+.TP
+\f[B]-j\f[R] \f[I]jobs\f[R]
+Number of parallel OCR jobs.
+Default: 1.
+.TP
+\f[B]-l\f[R] \f[I]factor\f[R]
+If not 0, colour pages go through layer separation and forced
+segmentation: pure black becomes the text layer, the other colours
+become a background downsampled by \f[I]factor\f[R] (an integer from 1
+to 12; 2, 3 or 4 are the best choices).
+Meant for Scan Tailor mixed mode output.
+Default: 0.
+.TP
+\f[B]-m\f[R] \f[I]pages\f[R]
+If not 0, encode black and white pages with \f[B]minidjvu\f[R](1), with
+a shared dictionary for \f[I]pages\f[R] pages, instead of
+\f[B]cjb2\f[R](1).
+File and directory names must not contain spaces.
+Default: 0.
+.TP
+\f[B]-p\f[R] \f[I]\[lq]options\[rq]\f[R]
+ImageMagick options used to process the colour layer with \f[B]-l\f[R].
+An empty string disables the processing.
+Default: \f[I]\[lq]-contrast -blur 0x1\[rq]\f[R].
+.TP
+\f[B]-r\f[R] \f[I]language\f[R]
+OCR language passed to \f[B]ocrodjvu\f[R](1), for example \f[I]rus\f[R]
+or \f[I]eng\f[R].
+Default: empty (no OCR).
+.TP
+\f[B]-t\f[R] \f[I]colours\f[R]
+If not 0, colour pages with fewer than \f[I]colours\f[R] colours are
+encoded with \f[B]cpaldjvu\f[R](1).
+0 skips the colour count (much faster) and sends every colour page to
+\f[B]c44\f[R](1).
+Default: 129.
+.TP
+\f[B]-v\f[R] \f[I]0\f[R]|\f[I]1\f[R]
+If not 0, \f[B]minidjvu\f[R](1) is verbose.
+Default: 0.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Print a usage message and exit.
+.TP
+\f[B]-V\f[R]
+Print the version and exit.
+.SH EXIT STATUS
+.PP
+\f[B]0\f[R] on success, \f[B]1\f[R] for a usage error or a missing
+program, \f[B]2\f[R] when the encoding failed (the temporary directory
+is then kept and its name is printed).
+.SH EXAMPLES
+.TP
+\f[B]img2djvu -d 600 out\f[R]
+Create \f[I]out.djvu\f[R] from the images of \f[I]out/\f[R] at 600 dpi.
+.TP
+\f[B]img2djvu -a 2 -m 20 out\f[R]
+Very compact output with minidjvu dictionaries of 20 pages.
+.TP
+\f[B]img2djvu -l 1 -r rus -e cuneiform -j 2 -a 1 out\f[R]
+Layer separation, then two OCR jobs with Cuneiform in Russian.
+.SH NOTES
+.PP
+Absolute folder names are not allowed.
+File names set the page order: rename the files sequentially and use
+only \f[I][0-9a-z_-]\f[R] in names.
+Option \f[B]-l\f[R] is only recommended for pages produced by Scan
+Tailor.
 .SH BUGS
 .PP
-No known bugs.
+OCR needs \f[B]ocrodjvu\f[R], which is no longer packaged by Debian or
+Ubuntu.
+Report upstream bugs at <https://github.com/ashipunov/img2djvu/issues>.
+.SH SEE ALSO
+.PP
+\f[B]cjb2\f[R](1), \f[B]c44\f[R](1), \f[B]cpaldjvu\f[R](1),
+\f[B]djvm\f[R](1), \f[B]djvumake\f[R](1), \f[B]minidjvu\f[R](1),
+\f[B]tifftopnm\f[R](1), \f[B]convert\f[R](1), \f[B]ocrodjvu\f[R](1)
+.PP
+/usr/share/doc/img2djvu/README
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Alexey Shipunov.
+.PP
+img2djvu was written by Alexey Shipunov, with contributions from members
+of forum.ru-board.com.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+img2djvu is in the public domain.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Alexey
+Shipunov.

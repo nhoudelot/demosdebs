@@ -1,6 +1,29 @@
 img2djvu for Debian
-------------------
+-------------------
 
-<Possible notes regarding this package - if none, delete this file.>
+Dependencies
+ img2djvu calls the ImageMagick commands "convert" and "identify". They
+ come from the imagemagick package (ImageMagick 6 or 7), or from
+ graphicsmagick-imagemagick-compat where it still exists. The graphicsmagick
+ package alone does not provide them.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Apr 2025 00:47:45 +0200
+ minidjvu (option -m) and tifftopnm from netpbm (faster reading of TIFF
+ pages) are only recommended. minidjvu is not available on every
+ distribution (for example Debian forky).
+
+ OCR (options -e and -r) needs ocrodjvu, which is no longer packaged by
+ Debian or Ubuntu. Without it, img2djvu stops with a message when these
+ options are used.
+
+Debian changes
+ * -V prints the real version, 20191007.
+ * egrep and which are replaced by grep -E and "command -v", and two shell
+   errors are fixed (missing tifftopnm, DjVuLibre 3.5.30 version number).
+ * Black and white pages that ImageMagick writes as PPM or PGM files are
+   converted to PBM before cjb2 or minidjvu. Before this change, such pages
+   (black and white PNG or JPEG files, for example) were silently missing
+   from the DjVu document.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 16:00:00 +0100

@@ -1,3 +1,32 @@
+img2djvu (1:0.0+git20191007-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : Architecture all (shell script)
+  * debian/control : depend on imagemagick | graphicsmagick-imagemagick-
+    compat, graphicsmagick does not provide the convert and identify
+    commands
+  * debian/control : minidjvu and netpbm moved to Recommends (optional
+    upstream, minidjvu missing on forky)
+  * debian/control : new description
+  * debian/copyright : upstream code is public domain, fixed Upstream-
+    Contact
+  * debian/patches/01_fixversion.patch : added DEP-3 header
+  * debian/patches/02_modern-tools.patch : grep -E instead of egrep,
+    command -v instead of which, fixed tifftopnm test and DjVuLibre
+    3.5.30 version parsing
+  * debian/patches/03_bitonal-pages-as-pbm.patch : black and white
+    PNG/JPEG pages were missing from the DjVu output
+  * debian/img2djvu.1.md : rewritten with all options, added French
+    manual page
+  * debian/completion : added bash completion
+  * debian/docs : install README, NEWS and TODO
+  * debian/README.Debian : written
+  * debian/upstream/metadata : added
+  * debian/source/lintian-overrides : older-debian-watch-file-standard
+  * debian/img2djvu.lintian-overrides : groff-message from pandoc
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 15:38:55 +0100
+
 img2djvu (1:0.0+git20191007-0ddebs1) unstable; urgency=medium
 
   * Version package to git version

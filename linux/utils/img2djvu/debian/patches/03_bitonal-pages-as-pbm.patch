@@ -1,0 +1,44 @@
+Description: Convert bitonal pages to PBM before cjb2 or minidjvu
+ The script converts every image to PNM with ImageMagick, then sends the
+ one-bit pages to cjb2 (or minidjvu). ImageMagick keeps the colour type of
+ the source, so a black and white PNG or JPEG becomes a PPM or PGM file
+ with a depth of 1. cjb2 refuses it ("unknown PBM, PGM or RLE format") and
+ the page was silently missing from the final DjVu document. Only TIFF
+ pages read by tifftopnm were real PBM files.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/img2djvu
++++ b/img2djvu
+@@ -177,6 +177,14 @@
+    # This function does not print because it is called also from inside codjvucoder
+ }
+ 
++### ImageMagick may write a one-bit page as PPM or PGM, which cjb2 and
++### minidjvu refuse: convert such a page to PBM
++function topbm {
++   if [ "`head -c 2 "$1"`" != "P4" ] ; then
++      convert "$1" pbm:"$1.pbm" && mv "$1.pbm" "$1"
++   fi
++}
++
+ function minidjvucoder {
+    if [ "$verbmini" -gt 0 ] ; then
+       minidjvu -d "$DPI" -p "$usemini" $minidjvuopt -v $@
+@@ -283,6 +291,7 @@
+               colorcoder "$of" "${of%pnm}djvu"
+           fi
+         else
++        topbm "$of"
+         cjb2coder "$of" "${of%pnm}djvu"
+         printf "B"
+         fi
+@@ -359,6 +368,7 @@
+          rm "$of" && \
+          printf "$age"
+       else
++         topbm "$of"
+          bwpages="$bwpages $of"
+          bwcount=$((bwcount+1))
+       fi

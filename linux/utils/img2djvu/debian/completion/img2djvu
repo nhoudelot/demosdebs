@@ -1,0 +1,52 @@
+# bash completion for img2djvu(1)
+#
+# The options come from the getopt call of the img2djvu script.
+# The only non-option argument is a relative folder of images.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_img2djvu()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $prev in
+        -a)
+            COMPREPLY=($(compgen -W '0 1 2' -- "$cur"))
+            return
+            ;;
+        -c | -v)
+            COMPREPLY=($(compgen -W '0 1' -- "$cur"))
+            return
+            ;;
+        -d)
+            COMPREPLY=($(compgen -W '150 200 300 400 600' -- "$cur"))
+            return
+            ;;
+        -e)
+            COMPREPLY=($(compgen -W 'cuneiform tesseract gocr ocrad' -- "$cur"))
+            return
+            ;;
+        -l)
+            COMPREPLY=($(compgen -W '0 1 2 3 4 5 6 7 8 9 10 11 12' -- "$cur"))
+            return
+            ;;
+        -j | -m | -t | -r | -p)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-a -c -d -e -j -l -m -p -r -t -v -h --help -V' -- "$cur"))
+        return
+    fi
+
+    _filedir -d
+} &&
+    complete -F _img2djvu img2djvu
+
+# ex: filetype=sh
