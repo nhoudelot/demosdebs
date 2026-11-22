@@ -14,90 +14,121 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "exe2adf" "1" "2019-12-21" "exe2adf \[lq]User Manual\[rq]" ""
+.TH "exe2adf" "1" "2026-11-22" "Version 0.3e" "User Commands"
 .hy
 .SH NAME
 .PP
-exe2adf - convert Amiga executables to ADF disk images
+exe2adf - create a bootable Amiga ADF floppy image from an executable
 .SH SYNOPSIS
 .PP
-\f[B]exe2adf\f[R] \f[B]-i\f[R] \f[I]filename.exe\f[R]
-[\f[I]options\f[R]]
+\f[B]exe2adf\f[R] \f[I]program\f[R]
+.PP
+\f[B]exe2adf\f[R] \f[B]-i\f[R] \f[I]program\f[R] [\f[B]-a\f[R]
+\f[I]image.adf\f[R]] [\f[B]-l\f[R] \f[I]label\f[R]] [\f[B]-t\f[R]
+\f[I]readme.txt\f[R] [\f[B]-c\f[R]]] [\f[B]-k\f[R]] [\f[B]-w\f[R]]
+[\f[B]-p\f[R] \f[I]colors\f[R]] [\f[B]-d\f[R] \f[I]directory\f[R]]
+[\f[B]-b\f[R] \f[I]bootblock\f[R]] [\f[B]-0\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]exe2adf\f[R] converts Amiga executable (\f[B].exe\f[R]) files into
-bootable ADF (Amiga Disk File) disk images, suitable for use with Amiga
-emulators or real hardware.
+\f[B]exe2adf\f[R] writes an AmigaDOS executable (hunk format, usually
+named \f[I].exe\f[R] in the demoscene) to a new ADF (Amiga Disk File)
+image.
+The image is a bootable double density floppy (880 KB, OFS file system).
+Its \f[I]S/startup-sequence\f[R] starts the program at boot time, so the
+image can be used directly in an Amiga emulator such as
+\f[B]fs-uae\f[R](1), written to a real floppy disk, or copied to a Gotek
+floppy emulator.
 .PP
-Created by Bonefish of the demo group Reality and released in 2015, the
-tool places the executable onto a bootable floppy image with optional
-support for boot-time text display, custom disk labels, directory
-inclusion, custom bootblocks, and palette configuration.
+Optional features add a text file displayed before the program starts,
+an 80 column console, a custom console and pointer palette, a whole
+directory tree, or a custom bootblock.
+.PP
+In the first form (quick mode), the image is named after the program
+with the \f[I].adf\f[R] extension: \f[B]exe2adf Demo.exe\f[R] creates
+\f[I]Demo.adf\f[R].
+.PP
+When run without any argument, \f[B]exe2adf\f[R] prints its usage and
+examples.
+.PP
+\f[B]exe2adf\f[R] was written by Bonefish of the demo group Reality.
+This package ships the upstream Linux binary, version 0.3e.
 .SH OPTIONS
-.SS Mandatory
 .TP
-\f[B]-i\f[R] \f[I]file\f[R], \f[B]\[en]input\f[R] \f[I]file\f[R]
-Amiga executable file to convert to ADF.
-.SS Optional
+\f[B]-i\f[R] \f[I]program\f[R], \f[B]--input\f[R] \f[I]program\f[R]
+AmigaDOS executable to put on the floppy.
+Mandatory, except in quick mode.
 .TP
-\f[B]-a\f[R] \f[I]file\f[R], \f[B]\[en]adf\f[R] \f[I]file\f[R]
-Output ADF filename.
+\f[B]-a\f[R] \f[I]image.adf\f[R], \f[B]--adf\f[R] \f[I]image.adf\f[R]
+Name of the ADF image to create.
+An existing file is overwritten without warning.
+Default: \f[I]exe2adf_floppy.adf\f[R].
 .TP
-\f[B]-t\f[R] \f[I]file\f[R], \f[B]\[en]txt\f[R] \f[I]file\f[R]
-Text file to display at boot time.
+\f[B]-l\f[R] \f[I]label\f[R], \f[B]--label\f[R] \f[I]label\f[R]
+Volume name of the floppy.
+Quote it if it contains spaces.
+Default: \f[I]exe2adf\f[R].
 .TP
-\f[B]-l\f[R] \f[I]label\f[R], \f[B]\[en]label\f[R] \f[I]label\f[R]
-Label of the ADF disk.
+\f[B]-t\f[R] \f[I]readme.txt\f[R], \f[B]--txt\f[R] \f[I]readme.txt\f[R]
+Text file displayed in the AmigaDOS console (with the \f[B]type\f[R]
+command, copied to \f[I]C/\f[R]) before the program starts.
 .TP
-\f[B]-k\f[R], \f[B]\[en]add21k\f[R]
-Free 21 KB before loading the rest of the floppy.
-.TP
-\f[B]-c\f[R], \f[B]\[en]cls\f[R]
+\f[B]-c\f[R], \f[B]--cls\f[R]
 Clear the screen before displaying the text file.
-Only usable with \f[B]\[en]txt\f[R].
+Only useful with \f[B]--txt\f[R]; it copies a small \f[B]cls\f[R]
+command to \f[I]C/\f[R].
 .TP
-\f[B]-w\f[R], \f[B]\[en]wide\f[R]
-Set AmigaDOS/CLI to 80 columns instead of the default 60 columns.
+\f[B]-k\f[R], \f[B]--add21k\f[R]
+Free 21 KB of memory before loading the rest of the floppy, by running
+an \f[B]add21k\f[R] command (copied to \f[I]C/\f[R]) at boot time.
 .TP
-\f[B]-p\f[R] \f[I]colors\f[R], \f[B]\[en]palette\f[R] \f[I]colors\f[R]
-Set AmigaDOS/CLI palette.
-Accepts 3 or 7 comma-separated RGB hex triplets:
+\f[B]-w\f[R], \f[B]--wide\f[R]
+Use an 80 column AmigaDOS console instead of the default 60 columns.
+A \f[I]devs/system-configuration\f[R] file is written to the floppy.
+.TP
+\f[B]-p\f[R] \f[I]colors\f[R], \f[B]--palette\f[R] \f[I]colors\f[R]
+Set the AmigaDOS console palette, written to
+\f[I]devs/system-configuration\f[R].
+\f[I]colors\f[R] is a comma separated list of up to seven 12-bit RGB
+values in hexadecimal (\f[B]000\f[R] to \f[B]fff\f[R]), in this order:
 .RS
-.IP \[bu] 2
-color 1: background (mandatory)
-.IP \[bu] 2
-color 2: foreground (mandatory)
-.IP \[bu] 2
-color 3: minimise icon
-.IP \[bu] 2
-color 4: cursor
-.IP \[bu] 2
-color 5: pointer main
-.IP \[bu] 2
-color 6: pointer shadow
-.IP \[bu] 2
-color 7: pointer highlight
+.IP "1." 3
+background (mandatory)
+.IP "2." 3
+foreground (mandatory)
+.IP "3." 3
+minimise icon
+.IP "4." 3
+cursor
+.IP "5." 3
+mouse pointer main color
+.IP "6." 3
+mouse pointer shadow
+.IP "7." 3
+mouse pointer highlight
 .RE
 .TP
-\f[B]-d\f[R] \f[I]directory\f[R], \f[B]\[en]directory\f[R] \f[I]directory\f[R]
-Directory to include on the floppy.
+\f[B]-d\f[R] \f[I]directory\f[R], \f[B]--directory\f[R] \f[I]directory\f[R]
+Copy the contents of \f[I]directory\f[R], recursively, to the root of
+the floppy, next to the program.
+Useful for data files loaded by the program.
 .TP
-\f[B]-b\f[R] \f[I]file\f[R], \f[B]\[en]bootblock\f[R] \f[I]file\f[R]
-Install a custom bootblock.
+\f[B]-b\f[R] \f[I]bootblock\f[R], \f[B]--bootblock\f[R] \f[I]bootblock\f[R]
+Install the given file as the bootblock of the floppy, instead of the
+standard AmigaDOS bootblock.
 .TP
 \f[B]-0\f[R]
-Show the sector allocation map.
+After creating the image, print the sector allocation map of the floppy.
 .SH EXAMPLES
 .PP
-Fast usage:
+Quick mode, creates \f[I]intro.adf\f[R]:
 .IP
 .nf
 \f[C]
-exe2adf -i intro.exe
+exe2adf intro.exe
 \f[R]
 .fi
 .PP
-Simple usage:
+Name the image and the volume:
 .IP
 .nf
 \f[C]
@@ -106,7 +137,7 @@ exe2adf --input intro.exe --label myfloppy --adf floppy.adf
 \f[R]
 .fi
 .PP
-Advanced usage:
+Display a text file on a cleared screen, and free 21 KB before loading:
 .IP
 .nf
 \f[C]
@@ -114,7 +145,7 @@ exe2adf -i intro.exe -l myfloppy -t readme.txt -a floppy.adf -k -c
 \f[R]
 .fi
 .PP
-Palette usage (CLI colors only):
+Console colors only:
 .IP
 .nf
 \f[C]
@@ -122,7 +153,7 @@ exe2adf -i intro.exe -t readme.txt -a floppy.adf -p 000,fff,00f,f0f
 \f[R]
 .fi
 .PP
-Palette usage (CLI and pointer colors):
+Console and mouse pointer colors:
 .IP
 .nf
 \f[C]
@@ -130,12 +161,49 @@ exe2adf -i intro.exe -t readme.txt -a floppy.adf \[rs]
         -p 000,fff,00f,f0f,888,444,fff
 \f[R]
 .fi
+.PP
+Add the data files of a demo:
+.IP
+.nf
+\f[C]
+exe2adf -i demo.exe -d data -a demo.adf
+\f[R]
+.fi
+.SH EXIT STATUS
+.PP
+\f[B]exe2adf\f[R] returns 0, even when it reports an error (see
+\f[B]BUGS\f[R]).
 .SH BUGS
 .PP
-No known bugs.
+There is no \f[B]--help\f[R] nor \f[B]--version\f[R] option: run
+\f[B]exe2adf\f[R] without any argument to read its usage.
+The version is printed in the first line of every run.
+.PP
+The exit status is always 0, even when the input file does not exist.
+A missing \f[B]--txt\f[R] file is silently ignored.
+.PP
+\f[B]exe2adf\f[R] crashes (segmentation fault) when the ADF image cannot
+be written, for instance in a missing or read-only directory.
+.PP
+The source code is not available, so these bugs cannot be fixed in the
+Debian package.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+<https://www.exe2adf.com/>
 .SH AUTHORS
 .PP
-Bonefish/Reality (upstream author).
-Packaged for Debian by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+exe2adf was written by Bonefish/Reality.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+exe2adf is Copyright 2015-2017 Bonefish/Reality.
+It is a free download from the upstream web site, which states no
+license.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org); Bonefish/Reality.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus
+5.5,Bonefish/Reality.

@@ -14,91 +14,130 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "exe2adf" "1" "2019-12-21" "exe2adf \[lq]Manuel utilisateur\[rq]" ""
+.TH "exe2adf" "1" "2026-11-22" "Version 0.3e" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-exe2adf - convertir des exécutables Amiga en images disque ADF
+exe2adf - créer une image de disquette Amiga ADF amorçable à partir
+d\[cq]un exécutable
 .SH SYNOPSIS
 .PP
-\f[B]exe2adf\f[R] \f[B]-i\f[R] \f[I]fichier.exe\f[R] [\f[I]options\f[R]]
+\f[B]exe2adf\f[R] \f[I]programme\f[R]
+.PP
+\f[B]exe2adf\f[R] \f[B]-i\f[R] \f[I]programme\f[R] [\f[B]-a\f[R]
+\f[I]image.adf\f[R]] [\f[B]-l\f[R] \f[I]étiquette\f[R]] [\f[B]-t\f[R]
+\f[I]lisezmoi.txt\f[R] [\f[B]-c\f[R]]] [\f[B]-k\f[R]] [\f[B]-w\f[R]]
+[\f[B]-p\f[R] \f[I]couleurs\f[R]] [\f[B]-d\f[R] \f[I]dossier\f[R]]
+[\f[B]-b\f[R] \f[I]bootblock\f[R]] [\f[B]-0\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]exe2adf\f[R] convertit des exécutables Amiga (\f[B].exe\f[R]) en
-images disque ADF (Amiga Disk File) amorçables, utilisables avec des
-émulateurs Amiga ou du matériel réel.
+\f[B]exe2adf\f[R] écrit un exécutable AmigaDOS (format hunk, en général
+nommé \f[I].exe\f[R] dans la demoscene) dans une nouvelle image ADF
+(Amiga Disk File).
+L\[cq]image est une disquette double densité amorçable (880 Ko, système
+de fichiers OFS).
+Sa \f[I]S/startup-sequence\f[R] lance le programme au démarrage :
+l\[cq]image peut donc servir directement dans un émulateur Amiga comme
+\f[B]fs-uae\f[R](1), être écrite sur une vraie disquette, ou être copiée
+sur un émulateur de lecteur Gotek.
 .PP
-Créé par Bonefish du groupe de démo Reality et publié en 2015,
-l\[cq]outil place l\[cq]exécutable sur une image de disquette amorçable,
-avec prise en charge optionnelle de l\[cq]affichage d\[cq]un texte au
-démarrage, d\[cq]étiquettes de disque personnalisées, de l\[cq]inclusion
-de répertoires, de bootblocks personnalisés et de la configuration de la
-palette.
+Des options permettent d\[cq]afficher un fichier texte avant le
+lancement du programme, d\[cq]avoir une console de 80 colonnes, de
+choisir la palette de la console et du pointeur, d\[cq]ajouter toute une
+arborescence de fichiers ou d\[cq]installer un bootblock personnalisé.
+.PP
+Dans la première forme (mode rapide), l\[cq]image porte le nom du
+programme avec l\[cq]extension \f[I].adf\f[R] : \f[B]exe2adf
+Demo.exe\f[R] crée \f[I]Demo.adf\f[R].
+.PP
+Lancé sans argument, \f[B]exe2adf\f[R] affiche son mode d\[cq]emploi et
+des exemples.
+.PP
+\f[B]exe2adf\f[R] a été écrit par Bonefish du groupe de démo Reality.
+Ce paquet fournit le binaire Linux amont, en version 0.3e.
 .SH OPTIONS
-.SS Obligatoires
 .TP
-\f[B]-i\f[R] \f[I]fichier\f[R], \f[B]\[en]input\f[R] \f[I]fichier\f[R]
-Exécutable Amiga à convertir en ADF.
-.SS Optionnelles
+\f[B]-i\f[R] \f[I]programme\f[R], \f[B]--input\f[R] \f[I]programme\f[R]
+Exécutable AmigaDOS à placer sur la disquette.
+Obligatoire, sauf en mode rapide.
 .TP
-\f[B]-a\f[R] \f[I]fichier\f[R], \f[B]\[en]adf\f[R] \f[I]fichier\f[R]
-Nom du fichier ADF de sortie.
+\f[B]-a\f[R] \f[I]image.adf\f[R], \f[B]--adf\f[R] \f[I]image.adf\f[R]
+Nom de l\[cq]image ADF à créer.
+Un fichier existant est écrasé sans avertissement.
+Par défaut : \f[I]exe2adf_floppy.adf\f[R].
 .TP
-\f[B]-t\f[R] \f[I]fichier\f[R], \f[B]\[en]txt\f[R] \f[I]fichier\f[R]
-Fichier texte à afficher au démarrage.
+\f[B]-l\f[R] \f[I]étiquette\f[R], \f[B]--label\f[R] \f[I]étiquette\f[R]
+Nom de volume de la disquette.
+Mettez-le entre guillemets s\[cq]il contient des espaces.
+Par défaut : \f[I]exe2adf\f[R].
 .TP
-\f[B]-l\f[R] \f[I]étiquette\f[R], \f[B]\[en]label\f[R] \f[I]étiquette\f[R]
-Étiquette du disque ADF.
+\f[B]-t\f[R] \f[I]lisezmoi.txt\f[R], \f[B]--txt\f[R] \f[I]lisezmoi.txt\f[R]
+Fichier texte affiché dans la console AmigaDOS (avec la commande
+\f[B]type\f[R], copiée dans \f[I]C/\f[R]) avant le lancement du
+programme.
 .TP
-\f[B]-k\f[R], \f[B]\[en]add21k\f[R]
-Libérer 21 Ko avant de charger le reste de la disquette.
-.TP
-\f[B]-c\f[R], \f[B]\[en]cls\f[R]
+\f[B]-c\f[R], \f[B]--cls\f[R]
 Effacer l\[cq]écran avant d\[cq]afficher le fichier texte.
-Utilisable uniquement avec \f[B]\[en]txt\f[R].
+Utile seulement avec \f[B]--txt\f[R] ; une petite commande \f[B]cls\f[R]
+est copiée dans \f[I]C/\f[R].
 .TP
-\f[B]-w\f[R], \f[B]\[en]wide\f[R]
-Régler AmigaDOS/CLI à 80 colonnes au lieu des 60 colonnes par défaut.
+\f[B]-k\f[R], \f[B]--add21k\f[R]
+Libérer 21 Ko de mémoire avant de charger le reste de la disquette, en
+lançant au démarrage une commande \f[B]add21k\f[R] (copiée dans
+\f[I]C/\f[R]).
 .TP
-\f[B]-p\f[R] \f[I]couleurs\f[R], \f[B]\[en]palette\f[R] \f[I]couleurs\f[R]
-Définir la palette AmigaDOS/CLI.
-Accepte 3 ou 7 triplets hexadécimaux RVB séparés par des virgules :
+\f[B]-w\f[R], \f[B]--wide\f[R]
+Utiliser une console AmigaDOS de 80 colonnes au lieu des 60 colonnes par
+défaut.
+Un fichier \f[I]devs/system-configuration\f[R] est écrit sur la
+disquette.
+.TP
+\f[B]-p\f[R] \f[I]couleurs\f[R], \f[B]--palette\f[R] \f[I]couleurs\f[R]
+Définir la palette de la console AmigaDOS, écrite dans
+\f[I]devs/system-configuration\f[R].
+\f[I]couleurs\f[R] est une liste d\[cq]au plus sept valeurs RVB 12 bits
+en hexadécimal (\f[B]000\f[R] à \f[B]fff\f[R]), séparées par des
+virgules, dans cet ordre :
 .RS
-.IP \[bu] 2
-couleur 1 : arrière-plan (obligatoire)
-.IP \[bu] 2
-couleur 2 : premier plan (obligatoire)
-.IP \[bu] 2
-couleur 3 : icône de réduction
-.IP \[bu] 2
-couleur 4 : curseur
-.IP \[bu] 2
-couleur 5 : couleur principale du pointeur
-.IP \[bu] 2
-couleur 6 : ombre du pointeur
-.IP \[bu] 2
-couleur 7 : reflet du pointeur
+.IP "1." 3
+arrière-plan (obligatoire)
+.IP "2." 3
+premier plan (obligatoire)
+.IP "3." 3
+icône de réduction
+.IP "4." 3
+curseur
+.IP "5." 3
+couleur principale du pointeur de la souris
+.IP "6." 3
+ombre du pointeur
+.IP "7." 3
+reflet du pointeur
 .RE
 .TP
-\f[B]-d\f[R] \f[I]répertoire\f[R], \f[B]\[en]directory\f[R] \f[I]répertoire\f[R]
-Répertoire à inclure sur la disquette.
+\f[B]-d\f[R] \f[I]dossier\f[R], \f[B]--directory\f[R] \f[I]dossier\f[R]
+Copier le contenu de \f[I]dossier\f[R], récursivement, à la racine de la
+disquette, à côté du programme.
+Utile pour les fichiers de données chargés par le programme.
 .TP
-\f[B]-b\f[R] \f[I]fichier\f[R], \f[B]\[en]bootblock\f[R] \f[I]fichier\f[R]
-Installer un bootblock personnalisé.
+\f[B]-b\f[R] \f[I]bootblock\f[R], \f[B]--bootblock\f[R] \f[I]bootblock\f[R]
+Installer le fichier indiqué comme bootblock de la disquette, à la place
+du bootblock AmigaDOS standard.
 .TP
 \f[B]-0\f[R]
-Afficher la carte d\[cq]allocation des secteurs.
+Après la création de l\[cq]image, afficher la carte d\[cq]allocation des
+secteurs de la disquette.
 .SH EXEMPLES
 .PP
-Utilisation rapide :
+Mode rapide, crée \f[I]intro.adf\f[R] :
 .IP
 .nf
 \f[C]
-exe2adf -i intro.exe
+exe2adf intro.exe
 \f[R]
 .fi
 .PP
-Utilisation simple :
+Choisir le nom de l\[cq]image et du volume :
 .IP
 .nf
 \f[C]
@@ -107,36 +146,76 @@ exe2adf --input intro.exe --label madisquette --adf disquette.adf
 \f[R]
 .fi
 .PP
-Utilisation avancée :
+Afficher un fichier texte sur un écran effacé, et libérer 21 Ko avant le
+chargement :
 .IP
 .nf
 \f[C]
-exe2adf -i intro.exe -l madisquette -t lisez-moi.txt -a disquette.adf -k -c
+exe2adf -i intro.exe -l madisquette -t lisezmoi.txt -a disquette.adf -k -c
 \f[R]
 .fi
 .PP
-Utilisation avec palette (couleurs CLI uniquement) :
+Couleurs de la console seulement :
 .IP
 .nf
 \f[C]
-exe2adf -i intro.exe -t lisez-moi.txt -a disquette.adf -p 000,fff,00f,f0f
+exe2adf -i intro.exe -t lisezmoi.txt -a disquette.adf -p 000,fff,00f,f0f
 \f[R]
 .fi
 .PP
-Utilisation avec palette (couleurs CLI et pointeur) :
+Couleurs de la console et du pointeur de la souris :
 .IP
 .nf
 \f[C]
-exe2adf -i intro.exe -t lisez-moi.txt -a disquette.adf \[rs]
+exe2adf -i intro.exe -t lisezmoi.txt -a disquette.adf \[rs]
         -p 000,fff,00f,f0f,888,444,fff
 \f[R]
 .fi
+.PP
+Ajouter les fichiers de données d\[cq]une démo :
+.IP
+.nf
+\f[C]
+exe2adf -i demo.exe -d data -a demo.adf
+\f[R]
+.fi
+.SH CODE DE RETOUR
+.PP
+\f[B]exe2adf\f[R] renvoie 0, même quand il signale une erreur (voir
+\f[B]BOGUES\f[R]).
 .SH BOGUES
 .PP
-Aucun bogue connu.
+Il n\[cq]y a pas d\[cq]option \f[B]--help\f[R] ni \f[B]--version\f[R] :
+lancez \f[B]exe2adf\f[R] sans argument pour lire son mode d\[cq]emploi.
+La version est affichée sur la première ligne de chaque exécution.
+.PP
+Le code de retour vaut toujours 0, même quand le fichier d\[cq]entrée
+n\[cq]existe pas.
+Un fichier \f[B]--txt\f[R] absent est ignoré sans message.
+.PP
+\f[B]exe2adf\f[R] plante (erreur de segmentation) quand l\[cq]image ADF
+ne peut pas être écrite, par exemple dans un dossier absent ou en
+lecture seule.
+.PP
+Le code source n\[cq]est pas disponible : ces bogues ne peuvent pas être
+corrigés dans le paquet Debian.
+.SH VOIR AUSSI
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+<https://www.exe2adf.com/>
 .SH AUTEURS
 .PP
-Bonefish/Reality (auteur amont).
-Paquet Debian par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+exe2adf a été écrit par Bonefish/Reality.
+.PP
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+exe2adf is Copyright 2015-2017 Bonefish/Reality.
+It is a free download from the upstream web site, which states no
+license.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org); Bonefish/Reality.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus
+5.5,Bonefish/Reality.

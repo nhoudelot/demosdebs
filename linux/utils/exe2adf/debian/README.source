@@ -1,12 +1,21 @@
 exe2adf for Debian
 ------------------
 
-sources have been repackaged, avoiding windows and osx binary
-binary have also been unpacked
+The upstream archive (exe2adf-v03e-linux.tar.gz, from
+https://www.exe2adf.com/) has been repackaged: the Windows and OS X
+binaries are not included, and the Linux binaries have been unpacked
+(they were compressed with UPX, which is not available in bookworm).
 
-executable seems to be compiled for Red Hat 6.2.1
+debian/rules installs exe2adf-linux64bit on amd64, and exe2adf-linux32bit
+on i386, as /usr/bin/exe2adf.
+
+executable seems to be compiled for Fedora 25
 
 GCC: (GNU) 6.2.1 20160916 (Red Hat 6.2.1-2)
+GCC: (GNU) 6.3.1 20161221 (Red Hat 6.3.1-1)
+
+Source files:
+-------------
+none (the executables are stripped)
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Dec 2019 11:18:03 +0100
-

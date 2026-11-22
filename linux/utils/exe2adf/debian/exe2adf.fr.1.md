@@ -1,100 +1,163 @@
-% exe2adf(1) exe2adf "Manuel utilisateur"
-% Nicolas HOUDELOT (nicolas@demosdebs.org); Bonefish/Reality
-% 2019-12-21
+% exe2adf(1) Version 0.3e | Commandes utilisateur
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Bonefish/Reality
+% 2026-11-22
 
 # NOM
-exe2adf - convertir des exécutables Amiga en images disque ADF
+
+exe2adf - créer une image de disquette Amiga ADF amorçable à partir d'un exécutable
 
 # SYNOPSIS
-**exe2adf** **-i** *fichier.exe* [*options*]
+
+**exe2adf** *programme*
+
+**exe2adf** **-i** *programme* [**-a** *image.adf*] [**-l** *étiquette*]
+[**-t** *lisezmoi.txt* [**-c**]] [**-k**] [**-w**] [**-p** *couleurs*]
+[**-d** *dossier*] [**-b** *bootblock*] [**-0**]
 
 # DESCRIPTION
-**exe2adf** convertit des exécutables Amiga (**.exe**) en images disque
-ADF (Amiga Disk File) amorçables, utilisables avec des émulateurs Amiga
-ou du matériel réel.
 
-Créé par Bonefish du groupe de démo Reality et publié en 2015, l'outil
-place l'exécutable sur une image de disquette amorçable, avec prise en
-charge optionnelle de l'affichage d'un texte au démarrage, d'étiquettes
-de disque personnalisées, de l'inclusion de répertoires, de bootblocks
-personnalisés et de la configuration de la palette.
+**exe2adf** écrit un exécutable AmigaDOS (format hunk, en général nommé
+*.exe* dans la demoscene) dans une nouvelle image ADF (Amiga Disk File).
+L'image est une disquette double densité amorçable (880 Ko, système de
+fichiers OFS). Sa *S/startup-sequence* lance le programme au démarrage :
+l'image peut donc servir directement dans un émulateur Amiga comme
+**fs-uae**(1), être écrite sur une vraie disquette, ou être copiée sur un
+émulateur de lecteur Gotek.
+
+Des options permettent d'afficher un fichier texte avant le lancement du
+programme, d'avoir une console de 80 colonnes, de choisir la palette de la
+console et du pointeur, d'ajouter toute une arborescence de fichiers ou
+d'installer un bootblock personnalisé.
+
+Dans la première forme (mode rapide), l'image porte le nom du programme
+avec l'extension *.adf* : **exe2adf Demo.exe** crée *Demo.adf*.
+
+Lancé sans argument, **exe2adf** affiche son mode d'emploi et des exemples.
+
+**exe2adf** a été écrit par Bonefish du groupe de démo Reality. Ce paquet
+fournit le binaire Linux amont, en version 0.3e.
 
 # OPTIONS
 
-## Obligatoires
+**-i** *programme*, **\-\-input** *programme*
+:   Exécutable AmigaDOS à placer sur la disquette. Obligatoire, sauf en
+    mode rapide.
 
-**-i** *fichier*, **--input** *fichier*
-:   Exécutable Amiga à convertir en ADF.
+**-a** *image.adf*, **\-\-adf** *image.adf*
+:   Nom de l'image ADF à créer. Un fichier existant est écrasé sans
+    avertissement. Par défaut : *exe2adf_floppy.adf*.
 
-## Optionnelles
+**-l** *étiquette*, **\-\-label** *étiquette*
+:   Nom de volume de la disquette. Mettez-le entre guillemets s'il contient
+    des espaces. Par défaut : *exe2adf*.
 
-**-a** *fichier*, **--adf** *fichier*
-:   Nom du fichier ADF de sortie.
+**-t** *lisezmoi.txt*, **\-\-txt** *lisezmoi.txt*
+:   Fichier texte affiché dans la console AmigaDOS (avec la commande
+    **type**, copiée dans *C/*) avant le lancement du programme.
 
-**-t** *fichier*, **--txt** *fichier*
-:   Fichier texte à afficher au démarrage.
+**-c**, **\-\-cls**
+:   Effacer l'écran avant d'afficher le fichier texte. Utile seulement avec
+    **\-\-txt** ; une petite commande **cls** est copiée dans *C/*.
 
-**-l** *étiquette*, **--label** *étiquette*
-:   Étiquette du disque ADF.
+**-k**, **\-\-add21k**
+:   Libérer 21 Ko de mémoire avant de charger le reste de la disquette, en
+    lançant au démarrage une commande **add21k** (copiée dans *C/*).
 
-**-k**, **--add21k**
-:   Libérer 21 Ko avant de charger le reste de la disquette.
+**-w**, **\-\-wide**
+:   Utiliser une console AmigaDOS de 80 colonnes au lieu des 60 colonnes
+    par défaut. Un fichier *devs/system-configuration* est écrit sur la
+    disquette.
 
-**-c**, **--cls**
-:   Effacer l'écran avant d'afficher le fichier texte.
-    Utilisable uniquement avec **--txt**.
+**-p** *couleurs*, **\-\-palette** *couleurs*
+:   Définir la palette de la console AmigaDOS, écrite dans
+    *devs/system-configuration*. *couleurs* est une liste d'au plus sept
+    valeurs RVB 12 bits en hexadécimal (**000** à **fff**), séparées par des
+    virgules, dans cet ordre :
 
-**-w**, **--wide**
-:   Régler AmigaDOS/CLI à 80 colonnes au lieu des 60 colonnes par défaut.
+    1. arrière-plan (obligatoire)
+    2. premier plan (obligatoire)
+    3. icône de réduction
+    4. curseur
+    5. couleur principale du pointeur de la souris
+    6. ombre du pointeur
+    7. reflet du pointeur
 
-**-p** *couleurs*, **--palette** *couleurs*
-:   Définir la palette AmigaDOS/CLI. Accepte 3 ou 7 triplets hexadécimaux
-    RVB séparés par des virgules :
+**-d** *dossier*, **\-\-directory** *dossier*
+:   Copier le contenu de *dossier*, récursivement, à la racine de la
+    disquette, à côté du programme. Utile pour les fichiers de données
+    chargés par le programme.
 
-    - couleur 1 : arrière-plan (obligatoire)
-    - couleur 2 : premier plan (obligatoire)
-    - couleur 3 : icône de réduction
-    - couleur 4 : curseur
-    - couleur 5 : couleur principale du pointeur
-    - couleur 6 : ombre du pointeur
-    - couleur 7 : reflet du pointeur
-
-**-d** *répertoire*, **--directory** *répertoire*
-:   Répertoire à inclure sur la disquette.
-
-**-b** *fichier*, **--bootblock** *fichier*
-:   Installer un bootblock personnalisé.
+**-b** *bootblock*, **\-\-bootblock** *bootblock*
+:   Installer le fichier indiqué comme bootblock de la disquette, à la
+    place du bootblock AmigaDOS standard.
 
 **-0**
-:   Afficher la carte d'allocation des secteurs.
+:   Après la création de l'image, afficher la carte d'allocation des
+    secteurs de la disquette.
 
 # EXEMPLES
 
-Utilisation rapide :
+Mode rapide, crée *intro.adf* :
 
-    exe2adf -i intro.exe
+    exe2adf intro.exe
 
-Utilisation simple :
+Choisir le nom de l'image et du volume :
 
     exe2adf -i intro.exe -l madisquette -a disquette.adf
     exe2adf --input intro.exe --label madisquette --adf disquette.adf
 
-Utilisation avancée :
+Afficher un fichier texte sur un écran effacé, et libérer 21 Ko avant le
+chargement :
 
-    exe2adf -i intro.exe -l madisquette -t lisez-moi.txt -a disquette.adf -k -c
+    exe2adf -i intro.exe -l madisquette -t lisezmoi.txt -a disquette.adf -k -c
 
-Utilisation avec palette (couleurs CLI uniquement) :
+Couleurs de la console seulement :
 
-    exe2adf -i intro.exe -t lisez-moi.txt -a disquette.adf -p 000,fff,00f,f0f
+    exe2adf -i intro.exe -t lisezmoi.txt -a disquette.adf -p 000,fff,00f,f0f
 
-Utilisation avec palette (couleurs CLI et pointeur) :
+Couleurs de la console et du pointeur de la souris :
 
-    exe2adf -i intro.exe -t lisez-moi.txt -a disquette.adf \
+    exe2adf -i intro.exe -t lisezmoi.txt -a disquette.adf \
             -p 000,fff,00f,f0f,888,444,fff
 
+Ajouter les fichiers de données d'une démo :
+
+    exe2adf -i demo.exe -d data -a demo.adf
+
+# CODE DE RETOUR
+
+**exe2adf** renvoie 0, même quand il signale une erreur (voir **BOGUES**).
+
 # BOGUES
-Aucun bogue connu.
+
+Il n'y a pas d'option **\-\-help** ni **\-\-version** : lancez **exe2adf**
+sans argument pour lire son mode d'emploi. La version est affichée sur la
+première ligne de chaque exécution.
+
+Le code de retour vaut toujours 0, même quand le fichier d'entrée n'existe
+pas. Un fichier **\-\-txt** absent est ignoré sans message.
+
+**exe2adf** plante (erreur de segmentation) quand l'image ADF ne peut pas
+être écrite, par exemple dans un dossier absent ou en lecture seule.
+
+Le code source n'est pas disponible : ces bogues ne peuvent pas être
+corrigés dans le paquet Debian.
+
+# VOIR AUSSI
+
+**fs-uae**(1)
+
+<https://www.exe2adf.com/>
 
 # AUTEURS
-Bonefish/Reality (auteur amont).
-Paquet Debian par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+
+exe2adf a été écrit par Bonefish/Reality.
+
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+exe2adf is Copyright 2015-2017 Bonefish/Reality. It is a free download from
+the upstream web site, which states no license.

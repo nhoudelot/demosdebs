@@ -1,16 +1,18 @@
 #!/usr/bin/make -f
 
-ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),x86_64-linux-gnu)
+include /usr/share/dpkg/architecture.mk
+
+ifeq ($(DEB_HOST_ARCH),amd64)
     BIN=exe2adf-linux64bit
-endif
-ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),i386-linux-gnu)
+else ifeq ($(DEB_HOST_ARCH),i386)
     BIN=exe2adf-linux32bit
 endif
 
 %:
 	dh $@
 
-override_dh_install:
+override_dh_auto_build:
+ifeq ($(BIN),)
+	$(error no exe2adf binary for $(DEB_HOST_ARCH))
+endif
 	cp $(BIN) exe2adf
-	dh_install
-

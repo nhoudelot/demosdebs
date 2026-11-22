@@ -1,0 +1,41 @@
+# bash completion for exe2adf(1)
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_exe2adf()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $prev in
+        -i | --input | -t | --txt | -b | --bootblock)
+            _filedir
+            return
+            ;;
+        -a | --adf)
+            _filedir adf
+            return
+            ;;
+        -d | --directory)
+            _filedir -d
+            return
+            ;;
+        -l | --label | -p | --palette)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-i --input -a --adf -t --txt -l --label
+            -k --add21k -c --cls -w --wide -p --palette -d --directory
+            -b --bootblock -0' -- "$cur"))
+        return
+    fi
+
+    _filedir
+} &&
+    complete -F _exe2adf exe2adf

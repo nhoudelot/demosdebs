@@ -1,99 +1,159 @@
-% exe2adf(1) exe2adf "User Manual"
-% Nicolas HOUDELOT (nicolas@demosdebs.org); Bonefish/Reality
-% 2019-12-21
+% exe2adf(1) Version 0.3e | User Commands
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Bonefish/Reality
+% 2026-11-22
 
 # NAME
-exe2adf - convert Amiga executables to ADF disk images
+
+exe2adf - create a bootable Amiga ADF floppy image from an executable
 
 # SYNOPSIS
-**exe2adf** **-i** *filename.exe* [*options*]
+
+**exe2adf** *program*
+
+**exe2adf** **-i** *program* [**-a** *image.adf*] [**-l** *label*]
+[**-t** *readme.txt* [**-c**]] [**-k**] [**-w**] [**-p** *colors*]
+[**-d** *directory*] [**-b** *bootblock*] [**-0**]
 
 # DESCRIPTION
-**exe2adf** converts Amiga executable (**.exe**) files into bootable ADF
-(Amiga Disk File) disk images, suitable for use with Amiga emulators or
-real hardware.
 
-Created by Bonefish of the demo group Reality and released in 2015, the
-tool places the executable onto a bootable floppy image with optional
-support for boot-time text display, custom disk labels, directory
-inclusion, custom bootblocks, and palette configuration.
+**exe2adf** writes an AmigaDOS executable (hunk format, usually named
+*.exe* in the demoscene) to a new ADF (Amiga Disk File) image. The image
+is a bootable double density floppy (880 KB, OFS file system). Its
+*S/startup-sequence* starts the program at boot time, so the image can be
+used directly in an Amiga emulator such as **fs-uae**(1), written to a real
+floppy disk, or copied to a Gotek floppy emulator.
+
+Optional features add a text file displayed before the program starts, an
+80 column console, a custom console and pointer palette, a whole directory
+tree, or a custom bootblock.
+
+In the first form (quick mode), the image is named after the program with
+the *.adf* extension: **exe2adf Demo.exe** creates *Demo.adf*.
+
+When run without any argument, **exe2adf** prints its usage and examples.
+
+**exe2adf** was written by Bonefish of the demo group Reality. This package
+ships the upstream Linux binary, version 0.3e.
 
 # OPTIONS
 
-## Mandatory
+**-i** *program*, **\-\-input** *program*
+:   AmigaDOS executable to put on the floppy. Mandatory, except in quick
+    mode.
 
-**-i** *file*, **--input** *file*
-:   Amiga executable file to convert to ADF.
+**-a** *image.adf*, **\-\-adf** *image.adf*
+:   Name of the ADF image to create. An existing file is overwritten
+    without warning. Default: *exe2adf_floppy.adf*.
 
-## Optional
+**-l** *label*, **\-\-label** *label*
+:   Volume name of the floppy. Quote it if it contains spaces.
+    Default: *exe2adf*.
 
-**-a** *file*, **--adf** *file*
-:   Output ADF filename.
+**-t** *readme.txt*, **\-\-txt** *readme.txt*
+:   Text file displayed in the AmigaDOS console (with the **type** command,
+    copied to *C/*) before the program starts.
 
-**-t** *file*, **--txt** *file*
-:   Text file to display at boot time.
+**-c**, **\-\-cls**
+:   Clear the screen before displaying the text file. Only useful with
+    **\-\-txt**; it copies a small **cls** command to *C/*.
 
-**-l** *label*, **--label** *label*
-:   Label of the ADF disk.
+**-k**, **\-\-add21k**
+:   Free 21 KB of memory before loading the rest of the floppy, by running
+    an **add21k** command (copied to *C/*) at boot time.
 
-**-k**, **--add21k**
-:   Free 21 KB before loading the rest of the floppy.
+**-w**, **\-\-wide**
+:   Use an 80 column AmigaDOS console instead of the default 60 columns.
+    A *devs/system-configuration* file is written to the floppy.
 
-**-c**, **--cls**
-:   Clear the screen before displaying the text file.
-    Only usable with **--txt**.
+**-p** *colors*, **\-\-palette** *colors*
+:   Set the AmigaDOS console palette, written to
+    *devs/system-configuration*. *colors* is a comma separated list of up
+    to seven 12-bit RGB values in hexadecimal (**000** to **fff**), in this
+    order:
 
-**-w**, **--wide**
-:   Set AmigaDOS/CLI to 80 columns instead of the default 60 columns.
+    1. background (mandatory)
+    2. foreground (mandatory)
+    3. minimise icon
+    4. cursor
+    5. mouse pointer main color
+    6. mouse pointer shadow
+    7. mouse pointer highlight
 
-**-p** *colors*, **--palette** *colors*
-:   Set AmigaDOS/CLI palette. Accepts 3 or 7 comma-separated RGB hex
-    triplets:
+**-d** *directory*, **\-\-directory** *directory*
+:   Copy the contents of *directory*, recursively, to the root of the
+    floppy, next to the program. Useful for data files loaded by the
+    program.
 
-    - color 1: background (mandatory)
-    - color 2: foreground (mandatory)
-    - color 3: minimise icon
-    - color 4: cursor
-    - color 5: pointer main
-    - color 6: pointer shadow
-    - color 7: pointer highlight
-
-**-d** *directory*, **--directory** *directory*
-:   Directory to include on the floppy.
-
-**-b** *file*, **--bootblock** *file*
-:   Install a custom bootblock.
+**-b** *bootblock*, **\-\-bootblock** *bootblock*
+:   Install the given file as the bootblock of the floppy, instead of the
+    standard AmigaDOS bootblock.
 
 **-0**
-:   Show the sector allocation map.
+:   After creating the image, print the sector allocation map of the
+    floppy.
 
 # EXAMPLES
 
-Fast usage:
+Quick mode, creates *intro.adf*:
 
-    exe2adf -i intro.exe
+    exe2adf intro.exe
 
-Simple usage:
+Name the image and the volume:
 
     exe2adf -i intro.exe -l myfloppy -a floppy.adf
     exe2adf --input intro.exe --label myfloppy --adf floppy.adf
 
-Advanced usage:
+Display a text file on a cleared screen, and free 21 KB before loading:
 
     exe2adf -i intro.exe -l myfloppy -t readme.txt -a floppy.adf -k -c
 
-Palette usage (CLI colors only):
+Console colors only:
 
     exe2adf -i intro.exe -t readme.txt -a floppy.adf -p 000,fff,00f,f0f
 
-Palette usage (CLI and pointer colors):
+Console and mouse pointer colors:
 
     exe2adf -i intro.exe -t readme.txt -a floppy.adf \
             -p 000,fff,00f,f0f,888,444,fff
 
+Add the data files of a demo:
+
+    exe2adf -i demo.exe -d data -a demo.adf
+
+# EXIT STATUS
+
+**exe2adf** returns 0, even when it reports an error (see **BUGS**).
+
 # BUGS
-No known bugs.
+
+There is no **\-\-help** nor **\-\-version** option: run **exe2adf** without
+any argument to read its usage. The version is printed in the first line
+of every run.
+
+The exit status is always 0, even when the input file does not exist.
+A missing **\-\-txt** file is silently ignored.
+
+**exe2adf** crashes (segmentation fault) when the ADF image cannot be
+written, for instance in a missing or read-only directory.
+
+The source code is not available, so these bugs cannot be fixed in the
+Debian package.
+
+# SEE ALSO
+
+**fs-uae**(1)
+
+<https://www.exe2adf.com/>
 
 # AUTHORS
-Bonefish/Reality (upstream author).
-Packaged for Debian by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+
+exe2adf was written by Bonefish/Reality.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+exe2adf is Copyright 2015-2017 Bonefish/Reality. It is a free download from
+the upstream web site, which states no license.

@@ -1,3 +1,28 @@
+exe2adf (1:0.3e-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New version numbering : the binary is exe2adf v0.3e, the former 1.0
+    version was wrong. An epoch is added so that 0.3e upgrades 1.0+1.
+    The orig tarball is unchanged, only renamed.
+  * debian/exe2adf.1.md, debian/exe2adf.fr.1.md : rewrote the manuals
+    from the real behaviour of the binary (quick mode, default output
+    name and label, palette format, -d, EXIT STATUS, BUGS)
+  * debian/completion : added bash completion
+  * debian/exe2adf.lintian-overrides : override groff-message (pandoc
+    preamble) and hardening tags of the prebuilt binary
+  * debian/watch : added, now that the version matches upstream
+  * debian/source/lintian-overrides : override upstream-metadata-missing-*,
+    upstream has no public repository nor bug tracker
+  * debian/upstream/metadata : added
+  * debian/control : added Multi-Arch: foreign
+  * debian/rules : select the binary with DEB_HOST_ARCH, copy it in
+    dh_auto_build and fail on unsupported architectures
+  * debian/README.Debian : the binary is dynamically linked, not static;
+    documented upstream version 0.3e and known bugs
+  * debian/README.source : identified the build distribution (Fedora 25)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 09:53:49 +0100
+
 exe2adf (1.0+1-0ddebs3) unstable; urgency=medium
 
   * Updated manual, and added French version

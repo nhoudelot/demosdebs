@@ -1,6 +1,25 @@
 exe2adf for Debian
-----------------
+------------------
 
-exe2adf is statically linked.
+The source code of exe2adf is not available: this package installs the
+upstream Linux binary (x86-64 for amd64, x86 for i386), dynamically linked
+against the C library only.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 21 Dec 2019 11:18:03 +0100
+Upstream version: the binary reports itself as "exe2adf v0.3e" (files
+dated 2017-04-20). Before 1:0.3e-0ddebs1, the package was wrongly numbered
+1.0; the epoch "1:" lets version 0.3e upgrade it.
+
+Known upstream bugs, which cannot be fixed without the source code:
+ - there is no --help nor --version option, run exe2adf without argument
+   to read the usage;
+ - the exit status is always 0, even after an error;
+ - a missing --txt file is silently ignored;
+ - exe2adf crashes (segmentation fault) when the ADF image cannot be
+   written (missing or read-only directory).
+
+A bash completion is installed in
+/usr/share/bash-completion/completions/exe2adf.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 10:00:00 +0100
