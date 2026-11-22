@@ -1,11 +1,14 @@
 #!/usr/bin/make -f
 
-export DEB_CXXFLAGS_MAINT_APPEND  = -flto
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=+lto
 export QT_SELECT=qt5
 
 %:
 	dh $@ --buildsystem=qmake
 
+execute_after_dh_auto_build:
+	mkdir -p debian/translations
+	/usr/lib/qt5/bin/lrelease translations/strings_en.ts -qm debian/translations/en.qm
+
 override_dh_auto_clean:
-	[ -f Makefile ] && $(MAKE) distclean || true
+	if [ -f Makefile ] && ! grep -q '^QMAKE *= /usr/sbin/qmake' Makefile; then $(MAKE) distclean; fi

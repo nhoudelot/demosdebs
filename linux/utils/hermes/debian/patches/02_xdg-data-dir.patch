@@ -1,0 +1,51 @@
+Description: Store data in $XDG_DATA_HOME by default
+ When no storage place is configured yet, the data directory
+ deuchnord-hermes is created in $XDG_DATA_HOME (~/.local/share by default)
+ instead of directly in the home directory. An existing ~/deuchnord-hermes
+ directory is still used, so current users keep their data. The settings
+ file already lives in ~/.config/Deuchnord/Hermes.conf through QSettings.
+ The directory is created with mkpath, so missing parents are created too.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/mainwindow.cpp
++++ b/mainwindow.cpp
+@@ -23,6 +23,7 @@
+ #include <QtXml/QDomDocument>
+ #include <QJsonArray>
+ #include <QJsonDocument>
++#include <QByteArray>
+ 
+ MainWindow::MainWindow(QWidget *parent) :
+     QMainWindow(parent),
+@@ -56,7 +57,19 @@
+     QString placeSave = settings->value("placeSave").toString();
+     if(placeSave == "")
+     {
+-        settings->setValue("placeSave", QDir::homePath());
++        // Debian: follow the XDG Base Directory specification for new users
++        // ($XDG_DATA_HOME/deuchnord-hermes, ~/.local/share by default), but
++        // keep the historical ~/deuchnord-hermes when it already exists.
++        QString defaultPlace = QDir::homePath();
++        if(!QDir(QDir::homePath()+"/deuchnord-hermes").exists())
++        {
++            QString dataHome = QString::fromLocal8Bit(qgetenv("XDG_DATA_HOME"));
++            if(dataHome.isEmpty() || !QDir::isAbsolutePath(dataHome))
++                dataHome = QDir::homePath()+"/.local/share";
++            QDir().mkpath(dataHome);
++            defaultPlace = dataHome;
++        }
++        settings->setValue("placeSave", defaultPlace);
+         placeSave = settings->value("placeSave").toString();
+     }
+     settings->setValue("lastExecutedVersion", version);
+@@ -244,7 +257,7 @@
+         QString place = settings->value("placeSave").toString();
+         QDir dir(place+"/deuchnord-hermes");
+         if(!dir.exists())
+-            dir.mkdir(place+"/deuchnord-hermes");
++            dir.mkpath(place+"/deuchnord-hermes");
+         QDir v1Dir(place+"/deuchnord-hermes/json");
+         if(!v1Dir.exists())
+             dir.mkdir(place+"/deuchnord-hermes/json");

@@ -1,0 +1,128 @@
+Description: Remove calls to the dead upstream online services
+ The update check downloaded https://www.deuchnord.fr/updates/hermes at
+ every start: the page is gone (404) and updates come from the package
+ manager anyway. The help and bug tracker URLs no longer resolve; the help
+ entry now opens the archived GitHub repository, and the bug report entry
+ is hidden. The Qt network module is no longer needed. The version shown in
+ the about dialog is set to 0.7.1, the version of the upstream tag.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/deuchnord-hermes.pro
++++ b/deuchnord-hermes.pro
+@@ -7,7 +7,7 @@
+ CONFIG   += c++11
+ 
+ QT       += core gui
+-QT       += xml network
++QT       += xml
+ 
+ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+ 
+--- a/mainwindow.cpp
++++ b/mainwindow.cpp
+@@ -21,9 +21,6 @@
+ #include <QDesktopServices>
+ #include <QUrl>
+ #include <QtXml/QDomDocument>
+-#include <QNetworkAccessManager>
+-#include <QNetworkReply>
+-#include <QPushButton>
+ #include <QJsonArray>
+ #include <QJsonDocument>
+ 
+@@ -35,7 +32,7 @@
+ 
+     saveOnQuit = true;
+ 
+-    version = "0.7";
++    version = "0.7.1";
+ 
+     searchBox = new QLineEdit(this);
+     searchBox->addAction(QIcon(":/icons/icon-search.png"), QLineEdit::LeadingPosition);
+@@ -82,47 +79,9 @@
+     else
+         ui->actionSupprimerProduit->setEnabled(false);
+ 
+-    // Recherche de nouvelle version :
+-    QNetworkAccessManager *manager = new QNetworkAccessManager(this);
+-    connect(manager, SIGNAL(finished(QNetworkReply*)), this, SLOT(dlVersionFinished(QNetworkReply*)));
+-
+-    manager->get(QNetworkRequest(QUrl("https://www.deuchnord.fr/updates/hermes")));
+-}
+-
+-void MainWindow::dlVersionFinished(QNetworkReply *reply)
+-{
+-#ifdef Q_OS_LINUX
+-    QString os = "linux";
+-#endif
+-#ifdef Q_OS_WIN32
+-    QString os = "windows";
+-#endif
+-#ifdef Q_OS_DARWIN
+-    QString os = "darwin";
+-#endif
+-
+-    if(reply->error() != QNetworkReply::NoError)
+-        return;
+-
+-    QString versionsAvailable = reply->readAll();
+-    QJsonDocument versionJson = QJsonDocument::fromJson(versionsAvailable.toUtf8());
+-    QJsonObject lastVersions = versionJson.object();
+-
+-    if(lastVersions.contains("error"))
+-        return;
+-
+-    if(version != lastVersions[os].toString())
+-    {
+-        ui->statusBar->showMessage(tr("Une nouvelle version (%1) est disponible !", "%1 represents the number of the new version (for instance: 0.4.1)").arg(lastVersions[os].toString()));
+-        QPushButton* btnUpdate = new QPushButton(tr("Télécharger la nouvelle version"));
+-        connect(btnUpdate, SIGNAL(clicked()), this, SLOT(dlNewVersionBtnClicked()));
+-        ui->statusBar->addPermanentWidget(btnUpdate);
+-    }
+-}
+-
+-void MainWindow::dlNewVersionBtnClicked()
+-{
+-    QDesktopServices::openUrl(QUrl("https://www.deuchnord.fr/projets/hermes"));
++    // Debian: upstream website is gone and the menu entry to report bugs
++    // has no target anymore (upstream repository is archived).
++    ui->actionReportBug->setVisible(false);
+ }
+ 
+ void MainWindow::searchProduit(QString search)
+@@ -255,12 +214,11 @@
+ 
+ void MainWindow::on_actionReportBug_triggered()
+ {
+-    QDesktopServices::openUrl(QUrl("https://tickets.deuchnord.fr/index.php?project=2&do=index&switch=1"));
+ }
+ 
+ void MainWindow::on_actionAide_triggered()
+ {
+-    QDesktopServices::openUrl(QUrl("https://doc.deuchnord.fr/hermes/start"));
++    QDesktopServices::openUrl(QUrl("https://github.com/Deuchnord/Hermes#readme"));
+ }
+ 
+ Ui::MainWindow *MainWindow::getUI()
+--- a/mainwindow.h
++++ b/mainwindow.h
+@@ -4,7 +4,6 @@
+ #include <QMainWindow>
+ #include <QLineEdit>
+ #include <QList>
+-#include <QNetworkReply>
+ #include <QSettings>
+ 
+ #include "produititem.h"
+@@ -23,9 +22,6 @@
+     ~MainWindow();
+ 
+ public slots:
+-    void dlVersionFinished(QNetworkReply* reply);
+-    void dlNewVersionBtnClicked();
+-
+     void searchProduit(QString search);
+     void on_actionNouveauProduit_triggered();
+     void on_actionSupprimerProduit_triggered(bool dontAskConfirm = true);

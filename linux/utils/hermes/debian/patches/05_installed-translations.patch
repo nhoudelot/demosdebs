@@ -1,0 +1,43 @@
+Description: Load the translations from the installed directory
+ The interface translation was only looked for in translations/ relative
+ to the current directory, so it was never found once installed. The .qm
+ file is now loaded from /usr/share/hermes/translations first
+ (HERMES_TRANSLATIONS_DIR), then from the upstream relative path. The Qt
+ translations (qtbase_*.qm) are also loaded, so the standard buttons named
+ in the messages are translated.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/main.cpp
++++ b/main.cpp
+@@ -4,14 +4,28 @@
+ #include <QLocale>
+ #include <QLibraryInfo>
+ 
++#ifndef HERMES_TRANSLATIONS_DIR
++#define HERMES_TRANSLATIONS_DIR "/usr/share/hermes/translations"
++#endif
++
+ int main(int argc, char *argv[])
+ {
+     QApplication a(argc, argv);
+ 
+     QString locale = QLocale::system().name().section('_', 0, 0);
+ 
++    // Debian: translations of the standard Qt dialogs and buttons
++    // (Apply, Reset, Cancel... are named in the French messages).
++    QTranslator* qtTranslator = new QTranslator();
++    if(qtTranslator->load("qtbase_" + QLocale::system().name(), QLibraryInfo::location(QLibraryInfo::TranslationsPath)))
++        a.installTranslator(qtTranslator);
++
++    // Debian: the interface is written in French; other languages are looked
++    // for in the installed translations directory, then next to the program
++    // (relative path used by upstream).
+     QTranslator* translator = new QTranslator();
+-    translator->load("translations/"+locale+".qm");
++    if(!translator->load(locale + ".qm", HERMES_TRANSLATIONS_DIR))
++        translator->load("translations/"+locale+".qm");
+     a.installTranslator(translator);
+ 
+     MainWindow w;

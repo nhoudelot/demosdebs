@@ -1,3 +1,37 @@
+hermes (0.7.1-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches : added 01_remove-dead-online-services.patch (update
+    check, help and bug tracker URLs pointed to the dead upstream website ;
+    Qt network module no longer needed ; about dialog shows 0.7.1)
+  * debian/patches : added 02_xdg-data-dir.patch (data in
+    $XDG_DATA_HOME/deuchnord-hermes by default, ~/deuchnord-hermes kept
+    if it exists)
+  * debian/patches : added 03_private-temp-dir.patch (scanned documents and
+    opened attachments no longer written with fixed names in /tmp)
+  * debian/patches : added 04_scanner-pdf-with-qt.patch (PDF of scans built
+    with QPdfWriter instead of ImageMagick, which was missing and refuses to
+    write PDF with the Debian security policy)
+  * debian/patches : added 05_installed-translations.patch (translations
+    loaded from /usr/share/hermes/translations, Qt translations loaded)
+  * debian/rules : English translation built with lrelease, LTO enabled
+    with optimize=+lto instead of -flto in CXXFLAGS only, clean no longer
+    runs the stale upstream Makefile (generated for /usr/sbin/qmake)
+  * debian/hermes.lintian-overrides : groff-message of pandoc manuals
+  * debian/source/lintian-overrides : debian/watch kept in version 4
+  * debian/control : Homepage moved to GitHub (upstream website is gone),
+    added qttools5-dev-tools to Build-Depends and qttranslations5-l10n to
+    Recommends, updated the description
+  * debian/copyright : fixed upstream copyright years and Source
+  * debian/resources/hermes.desktop : fr locale keys, GenericName, Keywords,
+    Office category
+  * debian/upstream/metadata : added Archive
+  * debian/deuchnord-hermes.1.md, debian/deuchnord-hermes.fr.1.md : manual
+    named after the installed command, added OPTIONS and FILES
+  * debian/README.Debian : added, describes the Debian changes
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 12:45:00 +0100
+
 hermes (0.7.1-0ddebs2) unstable; urgency=medium
 
   * updated manual and added French version

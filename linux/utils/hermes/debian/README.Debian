@@ -1,0 +1,34 @@
+hermes for Debian
+-----------------
+
+The program is installed as /usr/bin/deuchnord-hermes, its upstream name.
+
+Changes from the upstream sources (see debian/patches):
+
+ * The update check at startup (https://www.deuchnord.fr/updates/hermes) is
+   removed: the upstream website is gone and updates come from the package
+   manager. The help menu opens the archived GitHub repository, and the bug
+   report entry is hidden, since the bug tracker no longer exists.
+
+ * Data folder: for new users, the data is stored in
+   $XDG_DATA_HOME/deuchnord-hermes (~/.local/share/deuchnord-hermes by
+   default) instead of ~/deuchnord-hermes. If ~/deuchnord-hermes already
+   exists, it is still used. Users who already ran Hermes keep the folder
+   saved in ~/.config/Deuchnord/Hermes.conf. The folder can be changed in
+   the settings dialog.
+
+ * Scanned documents and attachments opened in a viewer are written in a
+   private temporary directory (mode 0700), removed when Hermes quits,
+   instead of fixed names in /tmp readable by other users.
+
+ * The PDF of a scanned page is built with Qt (QPdfWriter). Upstream ran
+   ImageMagick's convert, which was not a dependency and whose default
+   security policy refuses to write PDF files on Debian and Ubuntu.
+
+ * The English translation is built from translations/strings_en.ts at build
+   time and installed in /usr/share/hermes/translations. The Qt translations
+   of standard buttons (package qttranslations5-l10n) are loaded as well.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 12:45:00 +0100

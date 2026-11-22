@@ -1,49 +1,94 @@
-% HERMES(1) hermes User Manuals | Version 0.7.1
-% Nicolas HOUDELOT <nicolas@demosdebs.org>; Deuchnord
-% June 2026
+% DEUCHNORD-HERMES(1) Version 0.7.1 | User Commands
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Deuchnord
+% November 2026
 
 # NAME
 
-hermes - graphical manager for product warranties
+deuchnord-hermes - graphical manager for product warranties
 
 # SYNOPSIS
 
-**hermes**
+**deuchnord-hermes** [*Qt options*]
 
 # DESCRIPTION
 
-**hermes** is a free and open-source Qt5 graphical application to manage
-your products' warranties. It allows you to:
+**deuchnord-hermes** (Hermes) is a free and open-source Qt 5 graphical
+application to manage your products' warranties. It allows you to:
 
-- add products with their purchase date and warranty end date,
-- attach invoice and warranty certificate documents to each product,
+- add products with their name, picture, shop, purchase date and warranty
+  end date (or a lifetime warranty),
+- attach invoices and warranty certificates (PDF, JPEG or PNG files) to each
+  product, or scan them directly with a SANE scanner,
 - mark products currently in after-sales service (SAV),
 - search through your product list,
-- configure the data storage location.
+- choose the folder where the data is stored.
 
-Product data is stored locally in **~/deuchnord-hermes/** in both a legacy
-binary format (*.hrms*) and individual JSON files for future compatibility.
+The interface is written in French. An English translation is used when the
+language of the session is English.
 
-Hermes checks for new upstream versions at startup and notifies the user
-in the status bar when one is available.
+Scanning uses **scanimage**(1): the scanned page is converted to a PDF file
+and attached to the product.
+
+Data is saved when the program quits.
+
+# OPTIONS
+
+**deuchnord-hermes** has no option of its own. It accepts the standard
+options of Qt applications, for example:
+
+**-platform** *name*
+:   Use the given Qt platform plugin (**xcb**, **wayland**...).
+
+**-style** *style*
+:   Use the given widget style.
+
+**-reverse**
+:   Use a right-to-left layout.
 
 # FILES
 
-*~/deuchnord-hermes/products.hrms*
-:   Main product database (legacy binary format, Qt5 QDataStream).
+*~/.config/Deuchnord/Hermes.conf*
+:   Settings, including the storage folder (*placeSave*).
 
-*~/deuchnord-hermes/json/\*.json*
-:   Per-product JSON files (format used by future versions).
+*$XDG_DATA_HOME/deuchnord-hermes/* (default *~/.local/share/deuchnord-hermes/*)
+:   Default data folder. If *~/deuchnord-hermes/* already exists (data from
+    an older version), it is used instead. Another folder can be chosen in
+    the settings.
+
+*deuchnord-hermes/products.hrms*
+:   Product database (binary format, Qt QDataStream), including the attached
+    documents.
+
+*deuchnord-hermes/json/\*.json*
+:   One JSON file per product, written for future versions of Hermes.
+
+*deuchnord-hermes/manufacturers.xml*
+:   List of shops.
+
+*/usr/share/hermes/translations/*
+:   Translations of the interface.
 
 # BUGS
 
-Report bugs at <https://tickets.deuchnord.fr/index.php?project=2&do=index&switch=1>.
+The upstream project is archived and its website no longer exists. The
+update check and the bug report menu entry were removed from the Debian
+package. Report packaging bugs to the package maintainer.
 
 # SEE ALSO
 
-Online documentation: <https://doc.deuchnord.fr/hermes/start>
+**scanimage**(1)
+
+<https://github.com/Deuchnord/Hermes>
 
 # AUTHORS
 
-Written by Deuchnord. Packaged for Debian/Ubuntu by Nicolas HOUDELOT
-\<nicolas@demosdebs.org\>.
+Hermes was written by Deuchnord.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+Hermes is released under the MIT license. The Debian packaging is released
+under the GNU General Public License, version 3 or later.

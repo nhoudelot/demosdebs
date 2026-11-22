@@ -14,57 +14,101 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "HERMES" "1" "Juin 2026" "hermes Manuels Utilisateur" "Version 0.7.1"
+.TH "DEUCHNORD-HERMES" "1" "Novembre 2026" "Version 0.7.1" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-hermes - gestionnaire graphique de garanties produits
+deuchnord-hermes - gestionnaire graphique de garanties de produits
 .SH SYNOPSIS
 .PP
-\f[B]hermes\f[R]
+\f[B]deuchnord-hermes\f[R] [\f[I]options Qt\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]hermes\f[R] est une application graphique libre et open-source
-basée sur Qt5 permettant de gérer les garanties de vos produits.
-Elle vous permet de :
+\f[B]deuchnord-hermes\f[R] (Hermès) est une application graphique libre
+basée sur Qt 5 qui gère les garanties de vos produits.
+Elle permet :
 .IP \[bu] 2
-ajouter des produits avec leur date d\[cq]achat et leur date de fin de
-garantie,
+d\[cq]ajouter des produits avec leur nom, une photo, le magasin, la date
+d\[cq]achat et la date de fin de garantie (ou une garantie à vie) ;
 .IP \[bu] 2
-joindre des factures et des certificats de garantie à chaque produit,
+de joindre à chaque produit des factures et des fiches de garantie
+(fichiers PDF, JPEG ou PNG), ou de les numériser directement avec un
+scanner pris en charge par SANE ;
 .IP \[bu] 2
-marquer les produits actuellement en service après-vente (SAV),
+de marquer les produits en service après-vente (SAV) ;
 .IP \[bu] 2
-rechercher dans votre liste de produits,
+de rechercher dans la liste des produits ;
 .IP \[bu] 2
-configurer l\[cq]emplacement de sauvegarde des données.
+de choisir le dossier où les données sont enregistrées.
 .PP
-Les données sont stockées localement dans
-\f[B]\[ti]/deuchnord-hermes/\f[R], à la fois dans un format binaire
-historique (\f[I].hrms\f[R]) et en fichiers JSON individuels pour la
-compatibilité avec les versions futures.
+L\[cq]interface est écrite en français.
+Une traduction anglaise est utilisée quand la langue de la session est
+l\[cq]anglais.
 .PP
-Au démarrage, hermes vérifie si une nouvelle version amont est
-disponible et en informe l\[cq]utilisateur dans la barre d\[cq]état.
+La numérisation passe par \f[B]scanimage\f[R](1) : la page numérisée est
+convertie en fichier PDF puis jointe au produit.
+.PP
+Les données sont enregistrées à la fermeture du programme.
+.SH OPTIONS
+.PP
+\f[B]deuchnord-hermes\f[R] n\[cq]a pas d\[cq]option propre.
+Il accepte les options standard des applications Qt, par exemple :
+.TP
+\f[B]-platform\f[R] \f[I]nom\f[R]
+Utilise le greffon de plateforme Qt indiqué (\f[B]xcb\f[R],
+\f[B]wayland\f[R]\&...).
+.TP
+\f[B]-style\f[R] \f[I]style\f[R]
+Utilise le style de widgets indiqué.
+.TP
+\f[B]-reverse\f[R]
+Dispose l\[cq]interface de droite à gauche.
 .SH FICHIERS
 .TP
-\f[I]\[ti]/deuchnord-hermes/products.hrms\f[R]
-Base de données principale des produits (format binaire historique, Qt5
-QDataStream).
+\f[I]\[ti]/.config/Deuchnord/Hermes.conf\f[R]
+Configuration, dont le dossier de sauvegarde (\f[I]placeSave\f[R]).
 .TP
-\f[I]\[ti]/deuchnord-hermes/json/*.json\f[R]
-Fichiers JSON par produit (format utilisé par les versions futures).
+\f[I]$XDG_DATA_HOME/deuchnord-hermes/\f[R] (par défaut \f[I]\[ti]/.local/share/deuchnord-hermes/\f[R])
+Dossier de données par défaut.
+Si \f[I]\[ti]/deuchnord-hermes/\f[R] existe déjà (données d\[cq]une
+ancienne version), c\[cq]est lui qui est utilisé.
+Un autre dossier peut être choisi dans les paramètres.
+.TP
+\f[I]deuchnord-hermes/products.hrms\f[R]
+Base des produits (format binaire, Qt QDataStream), avec les documents
+joints.
+.TP
+\f[I]deuchnord-hermes/json/*.json\f[R]
+Un fichier JSON par produit, écrit pour les futures versions
+d\[cq]Hermès.
+.TP
+\f[I]deuchnord-hermes/manufacturers.xml\f[R]
+Liste des magasins.
+.TP
+\f[I]/usr/share/hermes/translations/\f[R]
+Traductions de l\[cq]interface.
 .SH BOGUES
 .PP
-Signalez les bogues sur
-<https://tickets.deuchnord.fr/index.php?project=2&do=index&switch=1>.
+Le projet amont est archivé et son site web n\[cq]existe plus.
+La recherche de mises à jour et l\[cq]entrée de menu de signalement de
+bogues ont été retirées du paquet Debian.
+Signalez les bogues d\[cq]empaquetage au mainteneur du paquet.
 .SH VOIR AUSSI
 .PP
-Documentation en ligne : <https://doc.deuchnord.fr/hermes/start>
+\f[B]scanimage\f[R](1)
+.PP
+<https://github.com/Deuchnord/Hermes>
 .SH AUTEURS
 .PP
-Écrit par Deuchnord.
-Empaqueté pour Debian/Ubuntu par Nicolas HOUDELOT
-<nicolas\[at]demosdebs.org>.
+Hermès a été écrit par Deuchnord.
+.PP
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Hermès est distribué sous licence MIT.
+L\[cq]empaquetage Debian est distribué sous la licence publique générale
+GNU, version 3 ou ultérieure.
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>; Deuchnord.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Deuchnord.

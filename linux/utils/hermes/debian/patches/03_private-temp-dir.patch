@@ -1,0 +1,146 @@
+Description: Use a private temporary directory
+ Scanned documents (output.pnm, output.pdf, Facture.pdf, Garantie.pdf) and
+ the attachments opened in an external viewer were written with fixed names
+ directly in /tmp: other local users could read the invoices, or replace the
+ files by symbolic links. They now go in a QTemporaryDir (mode 0700) that is
+ removed when Hermes quits. Local file URLs are built with
+ QUrl::fromLocalFile, so names with spaces or "#" open correctly.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- /dev/null
++++ b/hermestemp.h
+@@ -0,0 +1,18 @@
++#ifndef HERMESTEMP_H
++#define HERMESTEMP_H
++
++#include <QDir>
++#include <QString>
++#include <QTemporaryDir>
++
++// Debian: private temporary directory (mode 0700) for scanned documents and
++// attachments opened in an external viewer. It is removed when Hermes quits.
++inline QString hermesTempPath()
++{
++    static QTemporaryDir dir(QDir::tempPath() + "/deuchnord-hermes-XXXXXX");
++    if(dir.isValid())
++        return dir.path();
++    return QDir::tempPath();
++}
++
++#endif // HERMESTEMP_H
+--- a/infosproduitdialog.cpp
++++ b/infosproduitdialog.cpp
+@@ -1,5 +1,6 @@
+ #include "infosproduitdialog.h"
+ #include "ui_infosproduitdialog.h"
++#include "hermestemp.h"
+ 
+ #include <QDate>
+ #include <QDir>
+@@ -138,9 +139,9 @@
+ 
+ void InfosProduitDialog::on_factureScanned()
+ {
+-    QString fileName = QDir::tempPath()+"/output.pdf";
+-    QFile::rename(fileName, QDir::tempPath()+"/Facture.pdf");
+-    fileName = QDir::tempPath()+"/Facture.pdf";
++    QString fileName = hermesTempPath()+"/output.pdf";
++    QFile::rename(fileName, hermesTempPath()+"/Facture.pdf");
++    fileName = hermesTempPath()+"/Facture.pdf";
+ 
+     QFile fichier(fileName);
+     QFileInfo infoFile(fichier.fileName());
+@@ -165,11 +166,11 @@
+ void InfosProduitDialog::on_listFactures_itemDoubleClicked(QListWidgetItem *item)
+ {
+     QByteArray contentFile = facturePDF.value(item->text());
+-    QFile tempFile(QDir::tempPath()+"/"+item->text());
++    QFile tempFile(hermesTempPath()+"/"+item->text());
+     tempFile.open(QFile::WriteOnly);
+     tempFile.write(contentFile);
+     tempFile.close();
+-    QDesktopServices::openUrl(QUrl("file:///"+tempFile.fileName()));
++    QDesktopServices::openUrl(QUrl::fromLocalFile(tempFile.fileName()));
+ }
+ 
+ void InfosProduitDialog::on_btnSupprFacture_clicked()
+@@ -218,9 +219,9 @@
+ 
+ void InfosProduitDialog::on_garantieScanned()
+ {
+-    QString fileName = QDir::tempPath()+"/output.pdf";
+-    QFile::rename(fileName, QDir::tempPath()+"/Garantie.pdf");
+-    fileName = QDir::tempPath()+"/Garantie.pdf";
++    QString fileName = hermesTempPath()+"/output.pdf";
++    QFile::rename(fileName, hermesTempPath()+"/Garantie.pdf");
++    fileName = hermesTempPath()+"/Garantie.pdf";
+ 
+     QFile fichier(fileName);
+     QFileInfo infoFile(fichier.fileName());
+@@ -245,11 +246,11 @@
+ void InfosProduitDialog::on_listGaranties_itemDoubleClicked(QListWidgetItem *item)
+ {
+     QByteArray contentFile = garantiePDF.value(item->text());
+-    QFile tempFile(QDir::tempPath()+"/"+item->text());
++    QFile tempFile(hermesTempPath()+"/"+item->text());
+     tempFile.open(QFile::WriteOnly);
+     tempFile.write(contentFile);
+     tempFile.close();
+-    QDesktopServices::openUrl(QUrl("file:///"+tempFile.fileName()));
++    QDesktopServices::openUrl(QUrl::fromLocalFile(tempFile.fileName()));
+ }
+ 
+ void InfosProduitDialog::on_btnSupprGarantie_clicked()
+--- a/scannerdialog.cpp
++++ b/scannerdialog.cpp
+@@ -1,5 +1,6 @@
+ #include "scannerdialog.h"
+ #include "ui_scannerdialog.h"
++#include "hermestemp.h"
+ 
+ #include <QDir>
+ #include <QDesktopServices>
+@@ -38,7 +39,7 @@
+     ui->btnAnnuler->setEnabled(false);
+ 
+     QProcess* process = new QProcess();
+-    process->setStandardOutputFile(QDir::tempPath() + "/test.pnm");
++    process->setStandardOutputFile(hermesTempPath() + "/test.pnm");
+     process->start("scanimage");
+ 
+     ui->progressBar->show();
+@@ -58,12 +59,12 @@
+     ui->btnScan->setEnabled(true);
+     ui->btnAnnuler->setEnabled(true);
+ 
+-    std::string s = "convert " + QDir::tempPath().toStdString() + "/test.pnm " + QDir::tempPath().toStdString() + "/test.pdf";
++    std::string s = "convert " + hermesTempPath().toStdString() + "/test.pnm " + hermesTempPath().toStdString() + "/test.pdf";
+     if(r == 0)
+     {
+         int c = system(s.c_str());
+         if(c == 0)
+-            QDesktopServices::openUrl(QUrl("file://"+QDir::tempPath()+"/test.pdf"));
++            QDesktopServices::openUrl(QUrl::fromLocalFile(hermesTempPath()+"/test.pdf"));
+         else
+             QMessageBox::critical(this, tr("Erreur"), tr("Votre document a pu être numérisé, mais un problème est survenu lors de son traitement.\nErreur %1").arg(QString::number(c)));
+     }
+@@ -80,7 +81,7 @@
+     ui->btnAnnuler->setEnabled(false);
+ 
+     QProcess* process = new QProcess();
+-    process->setStandardOutputFile(QDir::tempPath() + "/output.pnm");
++    process->setStandardOutputFile(hermesTempPath() + "/output.pnm");
+     process->start("scanimage --resolution 200");
+ 
+     ui->progressBar->show();
+@@ -92,7 +93,7 @@
+ void ScannerDialog::scanFinished(int r)
+ {
+     ui->progressBar->hide();
+-    std::string s = "convert " + QDir::tempPath().toStdString() + "/output.pnm " + QDir::tempPath().toStdString() + "/output.pdf";
++    std::string s = "convert " + hermesTempPath().toStdString() + "/output.pnm " + hermesTempPath().toStdString() + "/output.pdf";
+     if(r == 0)
+     {
+         int c = system(s.c_str());

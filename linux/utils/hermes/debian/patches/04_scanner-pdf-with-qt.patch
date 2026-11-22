@@ -1,0 +1,118 @@
+Description: Build the PDF of a scanned document with Qt
+ The scanned image was converted to PDF by running ImageMagick's convert
+ through system(). ImageMagick is not a dependency of the package, and the
+ default ImageMagick security policy of Debian and Ubuntu forbids writing
+ PDF files, so the scan always failed. The PNM image written by scanimage
+ is now loaded with QImage and drawn on a page of the same size with
+ QPdfWriter. scanimage is started with an argument list, and the test scan
+ asks for 75 dpi so that the page size of the PDF is known.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-22
+--- a/infosproduitdialog.cpp
++++ b/infosproduitdialog.cpp
+@@ -128,7 +128,7 @@
+ 
+ void InfosProduitDialog::on_btnScannerFacture_clicked()
+ {
+-    // Ne fonctionne que sous Linux pour le moment. Dépendances : sane et imagemagick
++    // Ne fonctionne que sous Linux pour le moment. Dépendances : sane-utils (scanimage)
+ 
+     ScannerDialog *dialog = new ScannerDialog(this);
+     dialog->setModal(true);
+@@ -209,7 +209,7 @@
+ 
+ void InfosProduitDialog::on_btnScannerGarantie_clicked()
+ {
+-    // Ne fonctionne que sous Linux pour le moment. Dépendances : libsane et imagemagick
++    // Ne fonctionne que sous Linux pour le moment. Dépendances : sane-utils (scanimage)
+     ScannerDialog *dialog = new ScannerDialog(this);
+     dialog->setModal(true);
+     dialog->show();
+--- a/scannerdialog.cpp
++++ b/scannerdialog.cpp
+@@ -7,6 +7,12 @@
+ #include <QUrl>
+ #include <QProcess>
+ #include <QMessageBox>
++#include <QImage>
++#include <QPainter>
++#include <QPdfWriter>
++#include <QPageSize>
++#include <QMarginsF>
++#include <QStringList>
+ #include <iostream>
+ 
+ #ifdef Q_OS_WIN32
+@@ -18,6 +24,28 @@
+ #include <wiavideo.h>
+ #endif
+ 
++// Debian: convert the scanned PNM image to a one-page PDF with Qt, instead of
++// running ImageMagick's convert (not a dependency, and its default security
++// policy refuses to write PDF files on Debian and Ubuntu).
++static bool pnmToPdf(const QString &pnmFile, const QString &pdfFile, int dpi)
++{
++    QImage image(pnmFile);
++    if(image.isNull())
++        return false;
++
++    QPdfWriter writer(pdfFile);
++    writer.setCreator("Hermes");
++    writer.setResolution(dpi);
++    writer.setPageSize(QPageSize(QSizeF(image.width() * 25.4 / dpi, image.height() * 25.4 / dpi), QPageSize::Millimeter));
++    writer.setPageMargins(QMarginsF(0, 0, 0, 0));
++
++    QPainter painter;
++    if(!painter.begin(&writer))
++        return false;
++    painter.drawImage(QRect(0, 0, image.width(), image.height()), image);
++    return painter.end();
++}
++
+ ScannerDialog::ScannerDialog(QWidget *parent) :
+     QDialog(parent),
+     ui(new Ui::ScannerDialog)
+@@ -40,7 +68,7 @@
+ 
+     QProcess* process = new QProcess();
+     process->setStandardOutputFile(hermesTempPath() + "/test.pnm");
+-    process->start("scanimage");
++    process->start("scanimage", QStringList() << "--resolution" << "75");
+ 
+     ui->progressBar->show();
+ 
+@@ -59,10 +87,9 @@
+     ui->btnScan->setEnabled(true);
+     ui->btnAnnuler->setEnabled(true);
+ 
+-    std::string s = "convert " + hermesTempPath().toStdString() + "/test.pnm " + hermesTempPath().toStdString() + "/test.pdf";
+     if(r == 0)
+     {
+-        int c = system(s.c_str());
++        int c = pnmToPdf(hermesTempPath() + "/test.pnm", hermesTempPath() + "/test.pdf", 75) ? 0 : 1;
+         if(c == 0)
+             QDesktopServices::openUrl(QUrl::fromLocalFile(hermesTempPath()+"/test.pdf"));
+         else
+@@ -82,7 +109,7 @@
+ 
+     QProcess* process = new QProcess();
+     process->setStandardOutputFile(hermesTempPath() + "/output.pnm");
+-    process->start("scanimage --resolution 200");
++    process->start("scanimage", QStringList() << "--resolution" << "200");
+ 
+     ui->progressBar->show();
+ 
+@@ -93,10 +120,9 @@
+ void ScannerDialog::scanFinished(int r)
+ {
+     ui->progressBar->hide();
+-    std::string s = "convert " + hermesTempPath().toStdString() + "/output.pnm " + hermesTempPath().toStdString() + "/output.pdf";
+     if(r == 0)
+     {
+-        int c = system(s.c_str());
++        int c = pnmToPdf(hermesTempPath() + "/output.pnm", hermesTempPath() + "/output.pdf", 200) ? 0 : 1;
+         if(c != 0)
+             QMessageBox::critical(this, tr("Erreur"), tr("Votre document a pu être numérisé, mais un problème est survenu lors de son traitement.\nErreur %1").arg(QString::number(c)));
+         else
