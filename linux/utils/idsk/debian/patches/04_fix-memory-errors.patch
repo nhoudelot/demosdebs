@@ -1,0 +1,129 @@
+Description: fix out-of-bounds accesses and other memory errors
+ Problems reported by GCC with the hardening flags (-O2, _FORTIFY_SOURCE=3):
+  - FileExist() and GetNomDir() index StDirEntry.Nom[8] up to 11/12 to reach
+    the extension: undefined behaviour that GCC uses to cut the loop
+    (-Waggressive-loop-optimizations). Walk the packed bytes through a
+    pointer instead;
+  - OnViewFic() removes the AMSDOS header with an overlapping memcpy():
+    use memmove();
+  - OnViewFic() and GetFileInDsk() read TabDir[64] before checking the
+    index: stop at the last directory entry;
+  - Hexdecimal() truncates the "#XXXX:" offset (buffer of 6 for 7 chars),
+    so the colon was never printed;
+  - ReadDsk() ignored the fread() result: reject files shorter than the
+    DSK header;
+  - DWORD is "unsigned long", which is 64-bit on LP64 architectures:
+    use uint32_t as the comment says.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-22
+--- a/src/GestDsk.cpp
++++ b/src/GestDsk.cpp
+@@ -10,6 +10,7 @@
+ #include "endianPPC.h"
+ #include "Outils.h"
+ #include <cerrno>
++#include <cstddef>
+ 
+ #ifdef _MSC_VER
+ #define snprintf _snprintf
+@@ -433,8 +434,11 @@
+ 	int i;
+ 	for ( i = 0; i < 64; i++ ) {
+ 		StDirEntry * Dir = GetInfoDirEntry( i );
++		// Nom[8], Ext[3] and NumPage are contiguous: walk them through a
++		// byte pointer instead of indexing past the end of Nom[8]
++		unsigned char * NomExt = reinterpret_cast<unsigned char *>( Dir ) + offsetof( StDirEntry, Nom );
+ 		for(int q=0;q<12;q++)
+-		    Dir->Nom[q]=Dir->Nom[q]&127; // Avoid missing hidden files
++		    NomExt[q]=NomExt[q]&127; // Avoid missing hidden files
+ 		if (  Dir->User != USER_DELETED
+ 			  && ! strncmp( Nom, ( char * )Dir->Nom, 11 ) // 11 = 8+3 car le point est enlevé
+ 			  )
+@@ -461,8 +465,10 @@
+     else
+         NomFic.copy( DirLoc.Nom, std::min((int)NomFic.size(), 8 ),0);
+ 
++    // Nom[8] and Ext[3] are contiguous (packed structure)
++    char * NomExt = reinterpret_cast<char *>( &DirLoc ) + offsetof( StDirEntry, Nom );
+     for ( i = 0; i < 11; i++ )
+-        DirLoc.Nom[ i ] = ( unsigned char )toupper( DirLoc.Nom[ i ] );
++        NomExt[ i ] = ( unsigned char )toupper( NomExt[ i ] );
+ 
+     return( &DirLoc );
+ }
+@@ -599,7 +605,13 @@
+     FILE* fp ;
+ 
+     if ( (fp=fopen(NomFic.c_str(),"rb"))!=NULL ) {
+-		fread(ImgDsk,sizeof(ImgDsk),1,fp);
++		// Read as many bytes as available (DSK files are smaller than
++		// ImgDsk) and reject files too short to hold the header.
++		size_t Lu = fread(ImgDsk,1,sizeof(ImgDsk),fp);
++		if ( Lu < sizeof(CPCEMUEnt) ) {
++			fclose(fp);
++			return( false );
++		}
+ 		Infos = ( CPCEMUEnt * )ImgDsk;
+         if ( isBigEndian( ) ) FixEndianDsk( false ); // fix endian for Big endianness machines (PPC)
+ 		if (  ! strncmp( Infos->debut, "MV -", 4 )
+@@ -864,6 +876,7 @@
+         }
+ 		memset( current , 0, sizeof( current ) );
+ 		i++;
++		if ( i >= 64 ) break; // last directory entry reached
+ 		strncpy(current, GetNomAmsdos( TabDir[ i ].Nom ), 16 );
+ 		strncat(current, GetNomAmsdos( TabDir[ i ].Ext ), 3);
+ 
+@@ -990,7 +1003,7 @@
+ 				if ( CheckAmsdos( p ) )  {
+ 					TailleFic = p[ 0x18 +1 ] *256 + p[ 0x18 ];
+ 					TailleBloc -= sizeof( StAmsdos );
+-					memcpy( p  , &p[ 0x80 ]  , TailleBloc  );
++					memmove( p  , &p[ 0x80 ]  , TailleBloc  );
+ 				}
+ 				FirstBlock = false;
+ 
+@@ -1004,6 +1017,7 @@
+ 		}
+ 		memset( current , 0, sizeof( current ) );
+ 		i++;
++		if ( i >= 64 ) break; // last directory entry reached
+ 		strncpy(current, GetNomAmsdos( TabDir[ i ].Nom ), 16 );
+ 		strncat(current, GetNomAmsdos( TabDir[ i ].Ext ), 3);
+ 		if ( i > 64 ) return false;
+@@ -1018,13 +1032,13 @@
+ bool DSK::Hexdecimal() {
+ 
+ 	int TailleCourante=0;
+-	char OffSet[ 7 ];
++	char OffSet[ 8 ];
+ 	const char * CodeHexa = "0123456789ABCDEF";
+ 
+ 	while (TailleCourante <=  TailleFic ) {
+ 		// display the offset
+-		memset( OffSet, 0 , 7 );
+-		snprintf( OffSet,6,"#%.4X:", TailleCourante );
++		memset( OffSet, 0 , sizeof( OffSet ) );
++		snprintf( OffSet, sizeof( OffSet ), "#%.4X:", TailleCourante );
+ 		strcat( Listing, OffSet );
+ 		strcat( Listing, " ");
+ 		char Ascii[ 18 ];
+--- a/src/MyType.h
++++ b/src/MyType.h
+@@ -1,11 +1,13 @@
+ #ifndef MYTYPE_H_
+ #define MYTYPE_H_
+ 
++#include <stdint.h>
++
+ /* types definitions to be coherent with Visual Basic C++ types */ 
+ 
+ typedef    unsigned char        BYTE;   /* unsigned 8-bit type */
+ typedef    unsigned short       WORD;   /* unsigned 16-bit type */
+-typedef    unsigned long        DWORD;  /* unsigned 32-bit type */
++typedef    uint32_t             DWORD;  /* unsigned 32-bit type */
+ 
+ 
+ /* constant defintion usefull in the code */

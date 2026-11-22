@@ -1,7 +1,16 @@
 idsk for Debian
---------------
+---------------
 
-some files where not really in utf-8
+The upstream tarball is the v0.20 tag of https://github.com/cpcsdk/idsk.
+Changes to the upstream sources are applied by quilt (debian/patches):
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 20 May 2018 12:18:49 +0200
+ - 01_convert_utf8: some source files were not really in UTF-8;
+ - 02_fix_compilation: CMake minimum version and C++11 standard;
+ - 03_backport-upstream-fixes: two fixes from the upstream master branch
+   (build with modern GCC, zeroed buffer for new disk images);
+ - 04_fix-memory-errors: out-of-bounds accesses and overlapping copies
+   found with the hardening flags, 32-bit DWORD on 64-bit architectures.
 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 15:40:00 +0100

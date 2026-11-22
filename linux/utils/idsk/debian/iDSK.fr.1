@@ -14,94 +14,158 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "IDSK" "1" "2026-06-09" "Manuel utilisateur iDSK" "iDSK 0.20"
+.TH "IDSK" "1" "2026-11-22" "Manuel utilisateur iDSK" "iDSK 0.20"
 .hy
 .SH NOM
 .PP
-idsk - éditeur en ligne de commande pour images de disquettes DSK de
-l\[cq]Amstrad CPC
+iDSK - éditeur en ligne de commande d\[cq]images disque DSK pour Amstrad
+CPC
 .SH SYNOPSIS
 .PP
 \f[B]iDSK\f[R] \f[I]fichierDSK\f[R] [\f[I]OPTION\f[R]]\&...
 [\f[I]fichier\f[R]]\&...
 .SH DESCRIPTION
 .PP
-\f[B]iDSK\f[R] est un utilitaire en ligne de commande permettant
-d\[cq]éditer des fichiers d\[cq]images disque DSK utilisés par les
-ordinateurs Amstrad CPC.
-Les fichiers DSK sont des images virtuelles de disquettes contenant des
-fichiers au format AMSDOS.
+\f[B]iDSK\f[R] édite les fichiers d\[cq]images disque DSK, les
+disquettes virtuelles utilisées par les émulateurs d\[cq]Amstrad CPC.
+Les fichiers stockés sur l\[cq]image sont au format AMSDOS (noms 8+3,
+numéros d\[cq]utilisateur, en-tête AMSDOS facultatif de 128 octets).
 .PP
-Il permet de lister, importer, exporter et supprimer des fichiers dans
-une image disque, ainsi que de créer de nouvelles images vierges.
-Il peut également afficher le contenu de fichiers source BASIC et DAMS
-(stockés dans un format tokenisé, et non en ASCII pur), et désassembler
-des fichiers binaires Z80.
+Il affiche le catalogue du disque, importe, exporte et supprime des
+fichiers, et crée de nouvelles images vierges.
+Il affiche aussi les programmes BASIC (stockés sous forme tokenisée, et
+non en ASCII), les fichiers texte et les fichiers binaires en
+hexadécimal, et désassemble les fichiers binaires Z80.
+Les en-têtes AMSDOS sont ajoutés ou retirés selon les besoins.
+.PP
+Le premier argument qui n\[cq]est pas une option est l\[cq]image DSK.
+Les autres arguments sont les fichiers à traiter par l\[cq]opération
+choisie.
+Sans opération, \f[B]iDSK\f[R] affiche le catalogue, comme avec
+\f[B]-l\f[R].
+Si l\[cq]image manque, \f[B]iDSK\f[R] affiche une aide courte et
+s\[cq]arrête.
+.PP
+Les messages de progression sont écrits sur la sortie d\[cq]erreur ; les
+catalogues et les listings sur la sortie standard.
 .SH OPTIONS
-.SS Opérations sur les fichiers
+.SS Opérations sur le disque
 .TP
-\f[B]-l\f[R]
-Afficher le catalogue du disque.
+\f[B]-l\f[R], \f[B]--list\f[R]
+Afficher le catalogue du disque : nom, extension et numéro
+d\[cq]utilisateur de chaque fichier.
+C\[cq]est l\[cq]opération par défaut.
 .TP
-\f[B]-g\f[R] \f[I]fichier\f[R]
-Exporter (extraire) un fichier de l\[cq]image.
+\f[B]-n\f[R], \f[B]--new\f[R]
+Créer une nouvelle image DSK vierge (format data : 42 pistes de 9
+secteurs, premier secteur &C1).
+Un fichier existant est écrasé.
 .TP
-\f[B]-i\f[R] \f[I]fichier\f[R]
-Importer un fichier dans l\[cq]image.
+\f[B]-i\f[R], \f[B]--import\f[R] \f[I]fichier\f[R]
+Importer \f[I]fichier\f[R] dans l\[cq]image.
+Le nom AMSDOS est tiré du dernier élément du chemin (8+3 caractères).
+Le catalogue est affiché après l\[cq]import.
 .TP
-\f[B]-r\f[R] \f[I]fichier\f[R]
-Supprimer un fichier de l\[cq]image.
+\f[B]-g\f[R], \f[B]--get\f[R] \f[I]fichier\f[R]
+Exporter \f[I]fichier\f[R] de l\[cq]image.
+Il est écrit sous le même nom dans le dossier courant, ou au chemin
+indiqué si \f[I]fichier\f[R] en contient un.
 .TP
-\f[B]-n\f[R]
-Créer une nouvelle image DSK vierge.
+\f[B]-r\f[R], \f[B]--remove\f[R] \f[I]fichier\f[R]
+Supprimer \f[I]fichier\f[R] de l\[cq]image.
+.SS Paramètres d\[cq]import (avec \f[B]-i\f[R])
 .TP
-\f[B]-f\f[R]
-Forcer l\[cq]écrasement si le fichier de destination existe déjà.
-.SS Attributs de fichier (utilisés avec \f[B]-i\f[R])
+\f[B]-t\f[R], \f[B]--type\f[R] \f[I]type\f[R]
+Type de fichier.
+\f[B]0\f[R] (ASCII) : l\[cq]en-tête AMSDOS présent dans le fichier est
+retiré.
+\f[B]1\f[R] (binaire, par défaut) : un en-tête AMSDOS est créé si le
+fichier n\[cq]en a pas ; un fichier qui en a déjà un le garde.
 .TP
-\f[B]-t\f[R] \f[I]type\f[R]
-Définir le type de fichier : \f[B]0\f[R] pour ASCII, \f[B]1\f[R] pour
-binaire.
+\f[B]-c\f[R], \f[B]--load\f[R] \f[I]adresse\f[R]
+Adresse de chargement d\[cq]un fichier binaire, en hexadécimal (par
+exemple \f[B]4000\f[R]).
+Implique \f[B]-t 1\f[R].
 .TP
-\f[B]-e\f[R] \f[I]adresse\f[R]
-Définir l\[cq]adresse d\[cq]exécution (hexadécimal) pour un fichier
-binaire.
+\f[B]-e\f[R], \f[B]--exec\f[R] \f[I]adresse\f[R]
+Adresse d\[cq]exécution d\[cq]un fichier binaire, en hexadécimal (par
+exemple \f[B]C000\f[R]).
+Implique \f[B]-t 1\f[R].
 .TP
-\f[B]-c\f[R] \f[I]adresse\f[R]
-Définir l\[cq]adresse de chargement (hexadécimal) pour un fichier
-binaire.
+\f[B]-u\f[R], \f[B]--user\f[R] \f[I]numéro\f[R]
+Numéro d\[cq]utilisateur du fichier importé (\f[B]0\f[R] par défaut).
 .TP
-\f[B]-o\f[R]
-Marquer le fichier importé comme étant en lecture seule.
+\f[B]-o\f[R], \f[B]--write-protect\f[R]
+Marquer le fichier importé en lecture seule.
 .TP
-\f[B]-s\f[R]
-Marquer le fichier importé comme fichier système.
+\f[B]-s\f[R], \f[B]--system\f[R]
+Marquer le fichier importé comme fichier système (caché).
 .TP
-\f[B]-u\f[R] \f[I]numéro\f[R]
-Définir le numéro d\[cq]utilisateur pour le fichier importé.
+\f[B]-f\f[R], \f[B]--force\f[R]
+Remplacer sans confirmation un fichier déjà présent dans l\[cq]image.
+Sans cette option, \f[B]iDSK\f[R] demande une confirmation (Y/N) sur
+l\[cq]entrée standard.
 .SS Affichage et analyse
 .TP
-\f[B]-b\f[R] \f[I]fichier\f[R]
-Afficher un fichier source BASIC Amstrad tokenisé.
+\f[B]-b\f[R], \f[B]--basic\f[R] \f[I]fichier\f[R]
+Afficher un programme Locomotive BASIC tokenisé.
 .TP
-\f[B]-p\f[R]
-Couper les lignes dépassant 80 caractères (utilisé avec \f[B]-b\f[R]).
+\f[B]-p\f[R], \f[B]--split-lines\f[R]
+Avec \f[B]-b\f[R], couper les lignes de plus de 80 caractères.
 .TP
-\f[B]-d\f[R] \f[I]fichier\f[R]
-Afficher un fichier source DAMS assembleur.
+\f[B]-a\f[R], \f[B]--ascii\f[R] \f[I]fichier\f[R]
+Afficher un fichier texte.
 .TP
-\f[B]-h\f[R] \f[I]fichier\f[R]
-Afficher un fichier binaire en hexadécimal.
+\f[B]-h\f[R], \f[B]--hex\f[R] \f[I]fichier\f[R]
+Afficher un fichier en hexadécimal, avec ses caractères ASCII.
 .TP
-\f[B]-z\f[R] \f[I]fichier\f[R]
+\f[B]-z\f[R], \f[B]--disassemble\f[R] \f[I]fichier\f[R]
 Désassembler un fichier binaire Z80.
+.TP
+\f[B]-d\f[R], \f[B]--dams\f[R] \f[I]fichier\f[R]
+Afficher un fichier source de l\[cq]assembleur DAMS.
+Pas encore implémenté : \f[B]iDSK\f[R] affiche seulement un message.
+.SH CODE DE RETOUR
+.TP
+\f[B]0\f[R]
+Succès, ou aide affichée parce qu\[cq]aucune image DSK n\[cq]a été
+donnée.
+.TP
+\f[B]1\f[R]
+Option inconnue, image illisible ou non prise en charge, fichier absent
+de l\[cq]image, ou fichier impossible à écrire.
 .SH EXEMPLES
 .PP
-Lister le contenu d\[cq]une image disque :
+Créer une nouvelle image disque vierge :
+.IP
+.nf
+\f[C]
+iDSK floppy.dsk -n
+\f[R]
+.fi
+.PP
+Afficher le contenu d\[cq]une image disque :
 .IP
 .nf
 \f[C]
 iDSK floppy.dsk -l
+\f[R]
+.fi
+.PP
+Importer un fichier binaire chargé en &4000 et lancé en &4000, en
+remplaçant la copie existante :
+.IP
+.nf
+\f[C]
+iDSK floppy.dsk -i myprog.bin -t 1 -c 4000 -e 4000 -f
+\f[R]
+.fi
+.PP
+Importer un fichier texte :
+.IP
+.nf
+\f[C]
+iDSK floppy.dsk -i readme.txt -t 0
 \f[R]
 .fi
 .PP
@@ -113,24 +177,7 @@ iDSK floppy.dsk -g myprog.bas
 \f[R]
 .fi
 .PP
-Importer un fichier binaire avec des adresses de chargement et
-d\[cq]exécution :
-.IP
-.nf
-\f[C]
-iDSK floppy.dsk -i myprog.bin -t 1 -c 4000 -e C000
-\f[R]
-.fi
-.PP
-Créer une nouvelle image disque vierge :
-.IP
-.nf
-\f[C]
-iDSK floppy2.dsk -n
-\f[R]
-.fi
-.PP
-Afficher un fichier BASIC tokenisé en coupant à 80 caractères :
+Afficher un programme BASIC en coupant les lignes longues :
 .IP
 .nf
 \f[C]
@@ -139,18 +186,32 @@ iDSK floppy.dsk -b myprog.bas -p
 .fi
 .SH BOGUES
 .PP
-Aucun bogue connu.
-Veuillez signaler les bogues sur
-<https://github.com/cpcsdk/idsk/issues>.
+L\[cq]affichage DAMS (\f[B]-d\f[R]) n\[cq]est pas implémenté.
+.PP
+\f[B]-n\f[R] ne crée que le format data.
+Seules les images simple face, de 9 secteurs par piste (formats data,
+système ou IBM) et 64 entrées de catalogue sont prises en charge.
+Les en-têtes AMSDOS ne peuvent pas être créés pour les fichiers binaires
+de 64 Kio ou plus.
+.PP
+Signalez les bogues sur <https://github.com/cpcsdk/idsk/issues>.
 .SH VOIR AUSSI
 .PP
-\f[B]dsktools\f[R](1)
+\f[B]cap32\f[R](6)
 .SH AUTEURS
 .PP
-\f[B]iDSK\f[R] a été initialement écrit par Sid (IMPACT) et développé
-par PulkoMandy (Shinra Team), Thierry JOUIN (Ramlaid), Demoniak, et
-d\[cq]autres contributeurs du projet cpcsdk.
+\f[B]iDSK\f[R] a été écrit par Jérôme Le Saux (Sid, du groupe IMPACT) et
+est maintenu par Adrien Destugues (PulkoMandy, du Shinra Team), avec des
+contributions de Colin Pitrat, Thomas Bernard et Romain Giot.
+Il reprend du code de CPCemu, de Marco Vieth et Rainer Loritz, et de
+ManageDSK, de Ludovic Deplanque (Demoniak).
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+\f[B]iDSK\f[R] is distributed under the terms of the MIT (Expat)
+license.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5.

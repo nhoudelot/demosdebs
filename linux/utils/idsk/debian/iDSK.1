@@ -14,89 +14,153 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "IDSK" "1" "2026-06-09" "iDSK User Manual" "iDSK 0.20"
+.TH "IDSK" "1" "2026-11-22" "iDSK User Manual" "iDSK 0.20"
 .hy
 .SH NAME
 .PP
-idsk - command-line editor for Amstrad CPC DSK disk images
+iDSK - command-line editor for Amstrad CPC DSK disk images
 .SH SYNOPSIS
 .PP
 \f[B]iDSK\f[R] \f[I]DSKfile\f[R] [\f[I]OPTION\f[R]]\&...
 [\f[I]file\f[R]]\&...
 .SH DESCRIPTION
 .PP
-\f[B]iDSK\f[R] is a command-line utility for editing DSK disk image
-files used by Amstrad CPC home computers.
-DSK files are virtual floppy disk images containing files stored in
-AMSDOS format.
+\f[B]iDSK\f[R] edits DSK disk image files, the virtual floppy disks used
+by Amstrad CPC emulators.
+The files stored on the image use the AMSDOS format (8+3 file names,
+user numbers, optional 128-byte AMSDOS header).
 .PP
-It allows listing, importing, exporting, and removing files within a
-disk image, as well as creating new empty disk images.
-It can also display the contents of BASIC and DAMS source files (stored
-in a tokenized format, not plain ASCII), and disassemble Z80 binary
-files.
+It lists the disk catalog, imports, exports and removes files, and
+creates new empty images.
+It can also display BASIC programs (stored in a tokenized format, not
+plain ASCII), text files and binary files as hexadecimal dumps, and
+disassemble Z80 binary files.
+AMSDOS headers are added and removed as needed.
+.PP
+The first argument that is not an option is the DSK image.
+Every other argument is a file to process with the selected operation.
+When no operation is given, \f[B]iDSK\f[R] lists the catalog, as with
+\f[B]-l\f[R].
+When the image is missing, \f[B]iDSK\f[R] prints a short help and exits.
+.PP
+Progress messages are written on the standard error; catalogs and file
+listings on the standard output.
 .SH OPTIONS
-.SS File operations
+.SS Disk operations
 .TP
-\f[B]-l\f[R]
-List the disk catalog.
+\f[B]-l\f[R], \f[B]--list\f[R]
+List the disk catalog: name, extension and user number of each file.
+This is the default operation.
 .TP
-\f[B]-g\f[R] \f[I]file\f[R]
-Export (get) a file from the image.
+\f[B]-n\f[R], \f[B]--new\f[R]
+Create a new empty DSK image (data format: 42 tracks of 9 sectors, first
+sector &C1).
+An existing file is overwritten.
 .TP
-\f[B]-i\f[R] \f[I]file\f[R]
-Import a file into the image.
+\f[B]-i\f[R], \f[B]--import\f[R] \f[I]file\f[R]
+Import \f[I]file\f[R] into the image.
+The AMSDOS name is made from the last component of the path (8+3
+characters).
+The catalog is printed after the import.
 .TP
-\f[B]-r\f[R] \f[I]file\f[R]
-Remove a file from the image.
+\f[B]-g\f[R], \f[B]--get\f[R] \f[I]file\f[R]
+Export \f[I]file\f[R] from the image.
+It is written under the same name, in the current directory, or at the
+given path if \f[I]file\f[R] contains one.
 .TP
-\f[B]-n\f[R]
-Create a new empty DSK image file.
+\f[B]-r\f[R], \f[B]--remove\f[R] \f[I]file\f[R]
+Remove \f[I]file\f[R] from the image.
+.SS Import settings (used with \f[B]-i\f[R])
 .TP
-\f[B]-f\f[R]
-Force overwriting if the destination file already exists.
-.SS File attributes (used with \f[B]-i\f[R])
+\f[B]-t\f[R], \f[B]--type\f[R] \f[I]type\f[R]
+File type.
+\f[B]0\f[R] (ASCII): an AMSDOS header present in the file is removed.
+\f[B]1\f[R] (binary, default): an AMSDOS header is created when the file
+has none; a file that already has one keeps it.
 .TP
-\f[B]-t\f[R] \f[I]type\f[R]
-Set the file type: \f[B]0\f[R] for ASCII, \f[B]1\f[R] for binary.
+\f[B]-c\f[R], \f[B]--load\f[R] \f[I]address\f[R]
+Loading address of a binary file, in hexadecimal (for example
+\f[B]4000\f[R]).
+Implies \f[B]-t 1\f[R].
 .TP
-\f[B]-e\f[R] \f[I]address\f[R]
-Set the execution address (hexadecimal) for a binary file.
+\f[B]-e\f[R], \f[B]--exec\f[R] \f[I]address\f[R]
+Execution address of a binary file, in hexadecimal (for example
+\f[B]C000\f[R]).
+Implies \f[B]-t 1\f[R].
 .TP
-\f[B]-c\f[R] \f[I]address\f[R]
-Set the loading address (hexadecimal) for a binary file.
+\f[B]-u\f[R], \f[B]--user\f[R] \f[I]number\f[R]
+User number of the imported file (default \f[B]0\f[R]).
 .TP
-\f[B]-o\f[R]
+\f[B]-o\f[R], \f[B]--write-protect\f[R]
 Mark the imported file as read-only.
 .TP
-\f[B]-s\f[R]
-Mark the imported file as a system file.
+\f[B]-s\f[R], \f[B]--system\f[R]
+Mark the imported file as a system (hidden) file.
 .TP
-\f[B]-u\f[R] \f[I]number\f[R]
-Set the user number for the imported file.
+\f[B]-f\f[R], \f[B]--force\f[R]
+Replace a file that already exists in the image without asking.
+Without this option, \f[B]iDSK\f[R] asks for a confirmation (Y/N) on the
+standard input.
 .SS Display and analysis
 .TP
-\f[B]-b\f[R] \f[I]file\f[R]
-Display a tokenized Amstrad BASIC source file.
+\f[B]-b\f[R], \f[B]--basic\f[R] \f[I]file\f[R]
+List a tokenized Locomotive BASIC program.
 .TP
-\f[B]-p\f[R]
-Split lines longer than 80 characters (used with \f[B]-b\f[R]).
+\f[B]-p\f[R], \f[B]--split-lines\f[R]
+With \f[B]-b\f[R], split the lines longer than 80 characters.
 .TP
-\f[B]-d\f[R] \f[I]file\f[R]
-Display a DAMS assembly source file.
+\f[B]-a\f[R], \f[B]--ascii\f[R] \f[I]file\f[R]
+Display a text file.
 .TP
-\f[B]-h\f[R] \f[I]file\f[R]
-Display a binary file as hexadecimal.
+\f[B]-h\f[R], \f[B]--hex\f[R] \f[I]file\f[R]
+Display a file as a hexadecimal dump with its ASCII characters.
 .TP
-\f[B]-z\f[R] \f[I]file\f[R]
+\f[B]-z\f[R], \f[B]--disassemble\f[R] \f[I]file\f[R]
 Disassemble a Z80 binary file.
+.TP
+\f[B]-d\f[R], \f[B]--dams\f[R] \f[I]file\f[R]
+List a DAMS assembler source file.
+Not implemented yet: \f[B]iDSK\f[R] only prints a message.
+.SH EXIT STATUS
+.TP
+\f[B]0\f[R]
+Success, or help printed because no DSK image was given.
+.TP
+\f[B]1\f[R]
+Unknown option, unreadable or unsupported image, file not found in the
+image, or file that cannot be written.
 .SH EXAMPLES
+.PP
+Create a new empty disk image:
+.IP
+.nf
+\f[C]
+iDSK floppy.dsk -n
+\f[R]
+.fi
 .PP
 List the contents of a disk image:
 .IP
 .nf
 \f[C]
 iDSK floppy.dsk -l
+\f[R]
+.fi
+.PP
+Import a binary file loaded at &4000 and started at &4000, replacing the
+existing copy:
+.IP
+.nf
+\f[C]
+iDSK floppy.dsk -i myprog.bin -t 1 -c 4000 -e 4000 -f
+\f[R]
+.fi
+.PP
+Import a text file:
+.IP
+.nf
+\f[C]
+iDSK floppy.dsk -i readme.txt -t 0
 \f[R]
 .fi
 .PP
@@ -108,23 +172,7 @@ iDSK floppy.dsk -g myprog.bas
 \f[R]
 .fi
 .PP
-Import a binary file with specific load and execution addresses:
-.IP
-.nf
-\f[C]
-iDSK floppy.dsk -i myprog.bin -t 1 -c 4000 -e C000
-\f[R]
-.fi
-.PP
-Create a new empty disk image:
-.IP
-.nf
-\f[C]
-iDSK floppy2.dsk -n
-\f[R]
-.fi
-.PP
-Display a tokenized BASIC file, wrapping at 80 characters:
+List a BASIC program, splitting long lines:
 .IP
 .nf
 \f[C]
@@ -133,17 +181,31 @@ iDSK floppy.dsk -b myprog.bas -p
 .fi
 .SH BUGS
 .PP
-No known bugs.
+The DAMS listing (\f[B]-d\f[R]) is not implemented.
+.PP
+Only the data format is created by \f[B]-n\f[R].
+Only single-sided images with 9 sectors per track (data, system or IBM
+format) and 64 directory entries are supported.
+AMSDOS headers cannot be created for binary files of 64 KiB or more.
+.PP
 Please report bugs at <https://github.com/cpcsdk/idsk/issues>.
 .SH SEE ALSO
 .PP
-\f[B]dsktools\f[R](1)
+\f[B]cap32\f[R](6)
 .SH AUTHORS
 .PP
-\f[B]iDSK\f[R] was originally written by Sid (IMPACT) and further
-developed by PulkoMandy (Shinra Team), Thierry JOUIN (Ramlaid),
-Demoniak, and other contributors from the cpcsdk project.
+\f[B]iDSK\f[R] was written by Jérôme Le Saux (Sid, from IMPACT) and is
+maintained by Adrien Destugues (PulkoMandy, from the Shinra Team), with
+contributions from Colin Pitrat, Thomas Bernard and Romain Giot.
+It includes code from CPCemu by Marco Vieth and Rainer Loritz, and from
+ManageDSK by Ludovic Deplanque (Demoniak).
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+\f[B]iDSK\f[R] is distributed under the terms of the MIT (Expat)
+license.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5.

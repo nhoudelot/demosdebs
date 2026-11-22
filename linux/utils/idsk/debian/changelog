@@ -1,3 +1,26 @@
+idsk (0.20-0ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/03_backport-upstream-fixes.patch : backported upstream
+    commits 52fa3cdc (build with modern GCC, no more environment parsing by
+    getopt_pp) and caed0f16 (new disk images were filled with uninitialised
+    memory)
+  * debian/patches/04_fix-memory-errors.patch : fixed out-of-bounds accesses
+    in the catalog, overlapping memcpy, missing colon in the hexadecimal dump,
+    unchecked fread, and 64-bit DWORD type
+  * debian/rules : enabled all hardening flags
+  * debian/copyright : upstream license is MIT (Expat), not GPL-3+, with the
+    copyright holders listed in COPYING
+  * debian/iDSK.1.md, debian/iDSK.fr.1.md : documented all options (-a and
+    long options were missing), exit status, and actual behaviour of -n, -t
+    and -d
+  * debian/completion : added bash completion
+  * debian/control : fixed description (DAMS listing is not implemented)
+  * debian/source/lintian-overrides : debian/watch stays at version 4
+  * debian/README.source : listed the patches
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 15:40:00 +0100
+
 idsk (0.20-0ddebs6) unstable; urgency=medium
 
   * updated manual, and added French version

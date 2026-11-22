@@ -1,0 +1,76 @@
+# bash completion for iDSK(1)
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+# Print the files of a DSK image as NAME.EXT, from the "iDSK <dsk> -l" catalog
+_iDSK_catalog()
+{
+    [[ -r $1 ]] || return
+    iDSK "$1" -l 2>/dev/null |
+        sed -nE 's/^([^ .]+) *\.([^ ]*) +[0-9]+$/\1.\2/p; s/^([^ .]+) *\. +[0-9]+$/\1/p'
+}
+
+_iDSK()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    local opts_noarg='-l --list -n --new -f --force -o --write-protect
+        -s --system -p --split-lines'
+    local opts_arg='-i --import -g --get -r --remove -b --basic -a --ascii
+        -h --hex -z --disassemble -d --dams -t --type -c --load -e --exec
+        -u --user'
+
+    # Find the DSK image (first non-option word) and the last file operation
+    local i w dsk='' mode=''
+    for ((i = 1; i < cword; i++)); do
+        w=${words[i]}
+        case $w in
+            -i | --import | -g | --get | -r | --remove | -b | --basic | \
+                -a | --ascii | -h | --hex | -z | --disassemble | -d | --dams)
+                mode=$w ;;
+            -t | --type | -c | --load | -e | --exec | -u | --user)
+                ((i++)) ;;
+            -*) ;;
+            *) [[ -z $dsk ]] && dsk=$w ;;
+        esac
+    done
+
+    case $prev in
+        -t | --type)
+            COMPREPLY=($(compgen -W '0 1' -- "$cur"))
+            return
+            ;;
+        -c | --load | -e | --exec | -u | --user)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W "$opts_noarg $opts_arg" -- "$cur"))
+        return
+    fi
+
+    if [[ -z $dsk ]]; then
+        _filedir '@(dsk|DSK)'
+        return
+    fi
+
+    case $mode in
+        -i | --import)
+            _filedir
+            ;;
+        '')
+            ;;
+        *)
+            local IFS=$'\n'
+            COMPREPLY=($(compgen -W "$(_iDSK_catalog "$dsk")" -- "${cur^^}"))
+            ;;
+    esac
+} &&
+    complete -F _iDSK iDSK
+
+# ex: filetype=sh

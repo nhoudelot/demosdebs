@@ -1,10 +1,10 @@
 % IDSK(1) Manuel utilisateur iDSK | iDSK 0.20
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% 2026-06-09
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5
+% 2026-11-22
 
 # NOM
 
-idsk - éditeur en ligne de commande pour images de disquettes DSK de l'Amstrad CPC
+iDSK - éditeur en ligne de commande d'images disque DSK pour Amstrad CPC
 
 # SYNOPSIS
 
@@ -12,111 +12,163 @@ idsk - éditeur en ligne de commande pour images de disquettes DSK de l'Amstrad 
 
 # DESCRIPTION
 
-**iDSK** est un utilitaire en ligne de commande permettant d'éditer des
-fichiers d'images disque DSK utilisés par les ordinateurs Amstrad CPC. Les
-fichiers DSK sont des images virtuelles de disquettes contenant des fichiers
-au format AMSDOS.
+**iDSK** édite les fichiers d'images disque DSK, les disquettes virtuelles
+utilisées par les émulateurs d'Amstrad CPC. Les fichiers stockés sur
+l'image sont au format AMSDOS (noms 8+3, numéros d'utilisateur, en-tête
+AMSDOS facultatif de 128 octets).
 
-Il permet de lister, importer, exporter et supprimer des fichiers dans une
-image disque, ainsi que de créer de nouvelles images vierges. Il peut
-également afficher le contenu de fichiers source BASIC et DAMS (stockés dans
-un format tokenisé, et non en ASCII pur), et désassembler des fichiers
-binaires Z80.
+Il affiche le catalogue du disque, importe, exporte et supprime des
+fichiers, et crée de nouvelles images vierges. Il affiche aussi les
+programmes BASIC (stockés sous forme tokenisée, et non en ASCII), les
+fichiers texte et les fichiers binaires en hexadécimal, et désassemble les
+fichiers binaires Z80. Les en-têtes AMSDOS sont ajoutés ou retirés selon
+les besoins.
+
+Le premier argument qui n'est pas une option est l'image DSK. Les autres
+arguments sont les fichiers à traiter par l'opération choisie. Sans
+opération, **iDSK** affiche le catalogue, comme avec **-l**. Si l'image
+manque, **iDSK** affiche une aide courte et s'arrête.
+
+Les messages de progression sont écrits sur la sortie d'erreur ; les
+catalogues et les listings sur la sortie standard.
 
 # OPTIONS
 
-## Opérations sur les fichiers
+## Opérations sur le disque
 
-**-l**
-:   Afficher le catalogue du disque.
+**-l**, **\--list**
+:   Afficher le catalogue du disque : nom, extension et numéro
+    d'utilisateur de chaque fichier. C'est l'opération par défaut.
 
-**-g** *fichier*
-:   Exporter (extraire) un fichier de l'image.
+**-n**, **\--new**
+:   Créer une nouvelle image DSK vierge (format data : 42 pistes de
+    9 secteurs, premier secteur &C1). Un fichier existant est écrasé.
 
-**-i** *fichier*
-:   Importer un fichier dans l'image.
+**-i**, **\--import** *fichier*
+:   Importer *fichier* dans l'image. Le nom AMSDOS est tiré du dernier
+    élément du chemin (8+3 caractères). Le catalogue est affiché après
+    l'import.
 
-**-r** *fichier*
-:   Supprimer un fichier de l'image.
+**-g**, **\--get** *fichier*
+:   Exporter *fichier* de l'image. Il est écrit sous le même nom dans le
+    dossier courant, ou au chemin indiqué si *fichier* en contient un.
 
-**-n**
-:   Créer une nouvelle image DSK vierge.
+**-r**, **\--remove** *fichier*
+:   Supprimer *fichier* de l'image.
 
-**-f**
-:   Forcer l'écrasement si le fichier de destination existe déjà.
+## Paramètres d'import (avec **-i**)
 
-## Attributs de fichier (utilisés avec **-i**)
+**-t**, **\--type** *type*
+:   Type de fichier. **0** (ASCII) : l'en-tête AMSDOS présent dans le
+    fichier est retiré. **1** (binaire, par défaut) : un en-tête AMSDOS est
+    créé si le fichier n'en a pas ; un fichier qui en a déjà un le garde.
 
-**-t** *type*
-:   Définir le type de fichier : **0** pour ASCII, **1** pour binaire.
+**-c**, **\--load** *adresse*
+:   Adresse de chargement d'un fichier binaire, en hexadécimal (par
+    exemple **4000**). Implique **-t 1**.
 
-**-e** *adresse*
-:   Définir l'adresse d'exécution (hexadécimal) pour un fichier binaire.
+**-e**, **\--exec** *adresse*
+:   Adresse d'exécution d'un fichier binaire, en hexadécimal (par exemple
+    **C000**). Implique **-t 1**.
 
-**-c** *adresse*
-:   Définir l'adresse de chargement (hexadécimal) pour un fichier binaire.
+**-u**, **\--user** *numéro*
+:   Numéro d'utilisateur du fichier importé (**0** par défaut).
 
-**-o**
-:   Marquer le fichier importé comme étant en lecture seule.
+**-o**, **\--write-protect**
+:   Marquer le fichier importé en lecture seule.
 
-**-s**
-:   Marquer le fichier importé comme fichier système.
+**-s**, **\--system**
+:   Marquer le fichier importé comme fichier système (caché).
 
-**-u** *numéro*
-:   Définir le numéro d'utilisateur pour le fichier importé.
+**-f**, **\--force**
+:   Remplacer sans confirmation un fichier déjà présent dans l'image. Sans
+    cette option, **iDSK** demande une confirmation (Y/N) sur l'entrée
+    standard.
 
 ## Affichage et analyse
 
-**-b** *fichier*
-:   Afficher un fichier source BASIC Amstrad tokenisé.
+**-b**, **\--basic** *fichier*
+:   Afficher un programme Locomotive BASIC tokenisé.
 
-**-p**
-:   Couper les lignes dépassant 80 caractères (utilisé avec **-b**).
+**-p**, **\--split-lines**
+:   Avec **-b**, couper les lignes de plus de 80 caractères.
 
-**-d** *fichier*
-:   Afficher un fichier source DAMS assembleur.
+**-a**, **\--ascii** *fichier*
+:   Afficher un fichier texte.
 
-**-h** *fichier*
-:   Afficher un fichier binaire en hexadécimal.
+**-h**, **\--hex** *fichier*
+:   Afficher un fichier en hexadécimal, avec ses caractères ASCII.
 
-**-z** *fichier*
+**-z**, **\--disassemble** *fichier*
 :   Désassembler un fichier binaire Z80.
+
+**-d**, **\--dams** *fichier*
+:   Afficher un fichier source de l'assembleur DAMS. Pas encore
+    implémenté : **iDSK** affiche seulement un message.
+
+# CODE DE RETOUR
+
+**0**
+:   Succès, ou aide affichée parce qu'aucune image DSK n'a été donnée.
+
+**1**
+:   Option inconnue, image illisible ou non prise en charge, fichier absent
+    de l'image, ou fichier impossible à écrire.
 
 # EXEMPLES
 
-Lister le contenu d'une image disque :
+Créer une nouvelle image disque vierge :
+
+    iDSK floppy.dsk -n
+
+Afficher le contenu d'une image disque :
 
     iDSK floppy.dsk -l
+
+Importer un fichier binaire chargé en &4000 et lancé en &4000, en
+remplaçant la copie existante :
+
+    iDSK floppy.dsk -i myprog.bin -t 1 -c 4000 -e 4000 -f
+
+Importer un fichier texte :
+
+    iDSK floppy.dsk -i readme.txt -t 0
 
 Exporter un fichier d'une image disque :
 
     iDSK floppy.dsk -g myprog.bas
 
-Importer un fichier binaire avec des adresses de chargement et d'exécution :
-
-    iDSK floppy.dsk -i myprog.bin -t 1 -c 4000 -e C000
-
-Créer une nouvelle image disque vierge :
-
-    iDSK floppy2.dsk -n
-
-Afficher un fichier BASIC tokenisé en coupant à 80 caractères :
+Afficher un programme BASIC en coupant les lignes longues :
 
     iDSK floppy.dsk -b myprog.bas -p
 
 # BOGUES
 
-Aucun bogue connu. Veuillez signaler les bogues sur
-<https://github.com/cpcsdk/idsk/issues>.
+L'affichage DAMS (**-d**) n'est pas implémenté.
+
+**-n** ne crée que le format data. Seules les images simple face, de
+9 secteurs par piste (formats data, système ou IBM) et 64 entrées de
+catalogue sont prises en charge. Les en-têtes AMSDOS ne peuvent pas être
+créés pour les fichiers binaires de 64 Kio ou plus.
+
+Signalez les bogues sur <https://github.com/cpcsdk/idsk/issues>.
 
 # VOIR AUSSI
 
-**dsktools**(1)
+**cap32**(6)
 
 # AUTEURS
 
-**iDSK** a été initialement écrit par Sid (IMPACT) et développé par
-PulkoMandy (Shinra Team), Thierry JOUIN (Ramlaid), Demoniak, et d'autres
-contributeurs du projet cpcsdk.
+**iDSK** a été écrit par Jérôme Le Saux (Sid, du groupe IMPACT) et est
+maintenu par Adrien Destugues (PulkoMandy, du Shinra Team), avec des
+contributions de Colin Pitrat, Thomas Bernard et Romain Giot. Il reprend du
+code de CPCemu, de Marco Vieth et Rainer Loritz, et de ManageDSK, de
+Ludovic Deplanque (Demoniak).
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+**iDSK** is distributed under the terms of the MIT (Expat) license.
