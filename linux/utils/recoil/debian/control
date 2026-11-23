@@ -1,13 +1,13 @@
 Source: recoil
-Maintainer: Piotr Fusik <fox@scene.pl>
+Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Section: utils
 Priority: optional
 Build-Depends:
  debhelper-compat (= 13),
+ libgimp-3.0-dev | libgimp2.0-dev,
  libpng-dev,
  pkgconf,
  xsltproc,
- libgimp2.0-dev
 Standards-Version: 4.7.3
 Homepage: https://recoil.sourceforge.net/
 Rules-Requires-Root: no
@@ -15,47 +15,66 @@ Rules-Requires-Root: no
 Package: recoil-2png
 Architecture: any
 Depends:
+ ${misc:Depends},
  ${shlibs:Depends},
- ${misc:Depends}
-Description: Provides "recoil2png" command-line converter
- of pictures in native formats of
- Amiga, Amstrad CPC, Apple II, Atari 8-bit/Portfolio/ST/TT/Falcon,
- BBC Micro, Commodore VIC-20/64/16/116/Plus4/128, Electronika BK, FM Towns,
- HP 48, Macintosh 128K, MSX, NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe,
- Sharp X68000, Tandy 1000, Timex 2048, TRS-80, TRS-80 Color Computer,
- Vector-06C, ZX81 and ZX Spectrum computers.
+Suggests:
+ recoil-thumbnailer,
+Description: converter of retro computer pictures to PNG
+ RECOIL (Retro Computer Image Library) decodes over 500 picture formats
+ native to vintage computers: Amiga, Amstrad CPC, Apple II, Atari 8-bit,
+ Atari Portfolio, Atari ST/TT/Falcon, BBC Micro, Commodore VIC-20/64/16/
+ 116/Plus4/128, Electronika BK, FM Towns, HP 48, Macintosh 128K, MSX,
+ NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe, Sharp X68000, Tandy 1000,
+ Timex 2048, TRS-80, TRS-80 Color Computer, Vector-06C, ZX81 and ZX Spectrum.
+ .
+ This package provides the recoil2png command-line converter.
 
 Package: recoil-gimp
 Architecture: any
-Depends: gimp, ${shlibs:Depends}
-Description: GIMP plugin capable of loading pictures in native formats of
- Amiga, Amstrad CPC, Apple II, Atari 8-bit/Portfolio/ST/TT/Falcon,
- BBC Micro, Commodore VIC-20/64/16/116/Plus4/128, Electronika BK, FM Towns,
- HP 48, Macintosh 128K, MSX, NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe,
- Sharp X68000, Tandy 1000, Timex 2048, TRS-80, TRS-80 Color Computer,
- Vector-06C, ZX81 and ZX Spectrum computers.
+Depends:
+ ${gimp:Depends},
+ ${misc:Depends},
+ ${shlibs:Depends},
+Description: GIMP plugin loading retro computer pictures
+ RECOIL (Retro Computer Image Library) decodes over 500 picture formats
+ native to vintage computers: Amiga, Amstrad CPC, Apple II, Atari 8-bit,
+ Atari Portfolio, Atari ST/TT/Falcon, BBC Micro, Commodore VIC-20/64/16/
+ 116/Plus4/128, Electronika BK, FM Towns, HP 48, Macintosh 128K, MSX,
+ NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe, Sharp X68000, Tandy 1000,
+ Timex 2048, TRS-80, TRS-80 Color Computer, Vector-06C, ZX81 and ZX Spectrum.
+ .
+ This package provides a plugin that lets GIMP open these pictures. It is
+ built for GIMP 3 on distributions that ship it, and for GIMP 2 elsewhere.
 
 Package: recoil-thumbnailer
 Architecture: all
 Depends:
- recoil-2png,
- ${misc:Depends}
-Description: GNOME thumbnailer for pictures in native formats of
- Amiga, Amstrad CPC, Apple II, Atari 8-bit/Portfolio/ST/TT/Falcon,
- BBC Micro, Commodore VIC-20/64/16/116/Plus4/128, Electronika BK, FM Towns,
- HP 48, Macintosh 128K, MSX, NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe,
- Sharp X68000, Tandy 1000, Timex 2048, TRS-80, TRS-80 Color Computer,
- Vector-06C, ZX81 and ZX Spectrum computers.
+ recoil-2png (>= ${source:Upstream-Version}),
+ ${misc:Depends},
+Description: GNOME thumbnailer for retro computer pictures
+ RECOIL (Retro Computer Image Library) decodes over 500 picture formats
+ native to vintage computers: Amiga, Amstrad CPC, Apple II, Atari 8-bit,
+ Atari Portfolio, Atari ST/TT/Falcon, BBC Micro, Commodore VIC-20/64/16/
+ 116/Plus4/128, Electronika BK, FM Towns, HP 48, Macintosh 128K, MSX,
+ NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe, Sharp X68000, Tandy 1000,
+ Timex 2048, TRS-80, TRS-80 Color Computer, Vector-06C, ZX81 and ZX Spectrum.
+ .
+ This package provides the MIME types of these formats and a thumbnailer
+ using recoil2png, so that file managers such as Nautilus show previews.
 
 Package: recoil-xnview
 Architecture: any
 Depends:
  xnview,
- ${shlibs:Depends},
  ${misc:Depends},
-Description: Plugin for XnView MP to decode pictures in native formats of
- Amiga, Amstrad CPC, Apple II, Atari 8-bit/Portfolio/ST/TT/Falcon,
- BBC Micro, Commodore VIC-20/64/16/116/Plus4/128, Electronika BK, FM Towns,
- HP 48, Macintosh 128K, MSX, NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe,
- Sharp X68000, Tandy 1000, Timex 2048, TRS-80, TRS-80 Color Computer,
- Vector-06C, ZX81 and ZX Spectrum computers.
+ ${shlibs:Depends},
+Description: XnView MP plugin decoding retro computer pictures
+ RECOIL (Retro Computer Image Library) decodes over 500 picture formats
+ native to vintage computers: Amiga, Amstrad CPC, Apple II, Atari 8-bit,
+ Atari Portfolio, Atari ST/TT/Falcon, BBC Micro, Commodore VIC-20/64/16/
+ 116/Plus4/128, Electronika BK, FM Towns, HP 48, Macintosh 128K, MSX,
+ NEC PC-80/88/98, Oric, Psion Series 3, SAM Coupe, Sharp X68000, Tandy 1000,
+ Timex 2048, TRS-80, TRS-80 Color Computer, Vector-06C, ZX81 and ZX Spectrum.
+ .
+ This package provides the plugin for XnView MP, installed in /opt/XnView
+ where the official XnView MP package (xnview) lives.

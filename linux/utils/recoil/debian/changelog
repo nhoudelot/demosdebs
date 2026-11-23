@@ -1,3 +1,38 @@
+recoil (7.0.0-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release.
+    - adds a GIMP 3 plugin: recoil-gimp is now built for GIMP 3 where
+      libgimp-3.0-dev exists (trixie, resolute and later) and for GIMP 2
+      elsewhere, which fixes the build on these distributions
+    - upstream license changed from GPL-2+ to MIT
+  * debian/control :
+    - Maintainer set to Nicolas HOUDELOT
+    - Build-Depends on libgimp-3.0-dev | libgimp2.0-dev
+    - rewritten descriptions (short synopsis, no duplicate long description)
+    - added ${misc:Depends} to recoil-gimp, ${gimp:Depends} set by
+      debian/rules
+  * debian/copyright : MIT license for upstream files, full GPL-2+ text
+  * debian/patches : replaced 01_adapt_makefile.patch and
+    02_fix_include_path.patch by 01_build-flags.patch (CPPFLAGS and LDFLAGS
+    on every compiler call, pkg-config instead of gimptool for cross builds)
+  * debian/rules :
+    - use buildtools.mk for CC and PKG_CONFIG, optimize=+lto instead of
+      a hand-written -flto
+    - separate arch and indep build/install steps
+    - install the GIMP plugin in the directory given by pkg-config
+  * debian/clean : remove the build products
+  * debian/recoil2png.1.md, debian/recoil2png.fr.1.md : new English and French
+    manual pages, documenting --pal and --ntsc
+  * debian/completion : added bash completion
+  * debian/watch : use the SourceForge RSS feed (the sf.net redirector no
+    longer answers)
+  * debian/*lintian-overrides : XnView MP plugin in /opt/XnView, groff
+    messages from pandoc, watch file version 4
+  * debian/resources : removed unused VueScan files
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 23:30:00 +0100
+
 recoil (6.4.5-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

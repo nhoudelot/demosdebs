@@ -1,0 +1,45 @@
+Description: use dpkg-buildflags and pkg-config in the Makefile
+ Pass CPPFLAGS and LDFLAGS to every compiler call so that the hardening
+ flags (fortify, relro, bindnow) are applied, and query libpng, GIMP 2 and
+ GIMP 3 with $(PKG_CONFIG) instead of gimptool, which cannot run when
+ cross-compiling.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-23
+--- a/Makefile
++++ b/Makefile
+@@ -4,6 +4,7 @@
+ MAGICK_CODER_PATH = $(shell (magick -list configure || convert -list configure) | awk '$$1 == "CODER_PATH" {print $$2}')
+ 
+ FUT ?= fut
++PKG_CONFIG ?= pkg-config
+ CFLAGS ?= -O2 -Wall
+ INSTALL ?= install
+ INSTALL_PROGRAM ?= $(INSTALL)
+@@ -12,13 +13,13 @@
+ all: recoil2png recoil-mime.xml
+ 
+ recoil2png: recoil2png.c pngsave.c pngsave.h recoil-stdio.c recoil-stdio.h recoil.c recoil.h
+-	$(CC) $(CFLAGS) recoil2png.c pngsave.c recoil-stdio.c recoil.c -lpng -lz -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) `$(PKG_CONFIG) --cflags libpng` recoil2png.c pngsave.c recoil-stdio.c recoil.c $(LDFLAGS) `$(PKG_CONFIG) --libs libpng` -o $@
+ 
+ file-recoil: file-recoil.c recoil-stdio.c recoil-stdio.h recoil.c recoil.h formats.h
+-	$(CC) $(CFLAGS) `gimptool-2.0 --cflags` file-recoil.c recoil-stdio.c recoil.c -o $@ `gimptool-2.0 --libs`
++	$(CC) $(CPPFLAGS) $(CFLAGS) `$(PKG_CONFIG) --cflags gimp-2.0` file-recoil.c recoil-stdio.c recoil.c $(LDFLAGS) `$(PKG_CONFIG) --libs gimp-2.0` -o $@
+ 
+ file-recoil3: file-recoil3.c recoil-stdio.c recoil-stdio.h recoil.c recoil.h formats.h
+-	$(CC) $(CFLAGS) `gimptool-3 --cflags` file-recoil3.c recoil-stdio.c recoil.c -o $@ `gimptool-3 --libs`
++	$(CC) $(CPPFLAGS) $(CFLAGS) `$(PKG_CONFIG) --cflags gimp-3.0` file-recoil3.c recoil-stdio.c recoil.c $(LDFLAGS) `$(PKG_CONFIG) --libs gimp-3.0` -o $@
+ 
+ imagemagick/recoil.so: imagemagick/recoilmagick.c recoil.c recoil.h formats.h
+ 	$(CC) $(CFLAGS) $(MAGICK_CFLAGS) -shared -fPIC imagemagick/recoilmagick.c recoil.c -o $@
+@@ -110,7 +111,7 @@
+ 	done
+ 
+ Xrecoil.usr: Xrecoil.c formats.h recoil-stdio.c recoil-stdio.h recoil.c recoil.h
+-	$(CC) $(CFLAGS) Xrecoil.c recoil-stdio.c recoil.c -shared -fPIC -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) Xrecoil.c recoil-stdio.c recoil.c -shared -fPIC $(LDFLAGS) -o $@
+ 
+ install-xnview: Xrecoil.usr
+ 	mkdir -p $(XNVIEW)/Plugins

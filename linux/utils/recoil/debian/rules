@@ -1,20 +1,41 @@
 #!/usr/bin/make -f
 
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-export DEB_CFLAGS_MAINT_APPEND  = -flto
-export DEB_LDFLAGS_MAINT_APPEND  = -flto
-export CC = $(DEB_HOST_GNU_TYPE)-gcc
-export PKG_CONFIG_PATH=/usr/lib/$(DEB_HOST_MULTIARCH)/pkgconfig/
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=+lto
+export DEB_CFLAGS_MAINT_APPEND = -Wall
+
+include /usr/share/dpkg/architecture.mk
+include /usr/share/dpkg/buildtools.mk
+export CC PKG_CONFIG
+
+# GIMP 3 plugin where libgimp-3.0-dev exists (trixie, resolute and later),
+# GIMP 2 plugin elsewhere (bookworm, noble)
+GIMP_PC := $(shell $(PKG_CONFIG) --exists gimp-3.0 && echo gimp-3.0 || echo gimp-2.0)
+GIMP_PLUGIN := $(if $(filter gimp-3.0,$(GIMP_PC)),file-recoil3,file-recoil)
+GIMP_DEPENDS := $(if $(filter gimp-3.0,$(GIMP_PC)),gimp (>= 3~),gimp (<< 3~))
+GIMP_PLUGINDIR = $(shell $(PKG_CONFIG) --variable=gimplibdir $(GIMP_PC))/plug-ins/file-recoil
 
 %:
 	dh $@
 
-# skip "make clean" to avoid dependency on fut
+# skip "make clean": recoil.c is generated from recoil.fu by fut, which is not
+# packaged. The build products are listed in debian/clean.
 override_dh_auto_clean:
 
-override_dh_auto_build:
-	$(MAKE) CFLAGS="$(CFLAGS)" recoil2png file-recoil Xrecoil.usr
+override_dh_auto_build-arch:
+	$(MAKE) recoil2png $(GIMP_PLUGIN) Xrecoil.usr
 
-override_dh_auto_install:
-	$(MAKE) CC=$(DEB_HOST_GNU_TYPE)-gcc PREFIX=$$(pwd)/debian/tmp/usr XNVIEW=$$(pwd)/debian/tmp/opt/XnView BUILDING_PACKAGE=1 install-thumbnailer install-xnview
+override_dh_auto_build-indep:
+	$(MAKE) recoil-mime.xml
 
+override_dh_auto_install-arch:
+	$(MAKE) PREFIX=$(CURDIR)/debian/tmp/usr XNVIEW=$(CURDIR)/debian/tmp/opt/XnView \
+		BUILDING_PACKAGE=1 install-recoil2png install-xnview
+	install -D -m 755 $(GIMP_PLUGIN) debian/recoil-gimp$(GIMP_PLUGINDIR)/file-recoil
+
+override_dh_auto_install-indep:
+	$(MAKE) PREFIX=$(CURDIR)/debian/tmp/usr BUILDING_PACKAGE=1 install-mime
+	mkdir -p debian/tmp/usr/share/thumbnailers
+	xsltproc -o debian/tmp/usr/share/thumbnailers/recoil.thumbnailer recoil.thumbnailer.xsl formats.xml
+
+override_dh_gencontrol:
+	dh_gencontrol -- -Vgimp:Depends="$(GIMP_DEPENDS)"

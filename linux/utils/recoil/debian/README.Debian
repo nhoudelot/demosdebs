@@ -1,0 +1,28 @@
+recoil for Debian
+=================
+
+GIMP plugin
+-----------
+
+GIMP 2 and GIMP 3 plugins are incompatible. The recoil-gimp package
+contains the GIMP 3 plugin on distributions that ship GIMP 3 (Debian
+trixie, Ubuntu 26.04 and later) and the GIMP 2 plugin elsewhere (Debian
+bookworm, Ubuntu 24.04). Its dependency on gimp is set accordingly.
+
+XnView MP plugin
+----------------
+
+recoil-xnview installs Xrecoil.usr in /opt/XnView/Plugins, where the
+official XnView MP package (named xnview, downloaded from
+https://www.xnview.com/) is installed. Hence the lintian overrides
+for dir-or-file-in-opt.
+
+Manual page
+-----------
+
+The upstream recoil2png.1 does not document --pal and --ntsc. It is
+replaced by debian/recoil2png.1.md and its French translation.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 23:30:00 +0100

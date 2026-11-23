@@ -1,0 +1,47 @@
+# bash completion for recoil2png(1)
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_recoil2png()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $prev in
+        -o)
+            _filedir png
+            return
+            ;;
+        -p)
+            _filedir '@(act|pal|vpl)'
+            return
+            ;;
+    esac
+
+    case $cur in
+        --output=*)
+            cur=${cur#*=}
+            _filedir png
+            return
+            ;;
+        --palette=*)
+            cur=${cur#*=}
+            _filedir '@(act|pal|vpl)'
+            return
+            ;;
+        -*)
+            COMPREPLY=($(compgen -W '-o --output= --pal --ntsc -p --palette=
+                -h --help -v --version' -- "$cur"))
+            [[ ${#COMPREPLY[@]} -eq 1 && ${COMPREPLY[0]} == *= ]] &&
+                compopt -o nospace
+            return
+            ;;
+    esac
+
+    _filedir
+}
+complete -F _recoil2png recoil2png
