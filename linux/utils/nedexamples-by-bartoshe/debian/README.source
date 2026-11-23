@@ -1,7 +1,26 @@
 nedexamples-by-bartoshe for Debian
----------------------------------
+----------------------------------
 
-examples have been repackaged
+The orig tarball gathers several zip archives of the "exampleszip"
+directory of the deaddeer project on SourceForge:
+  https://sourceforge.net/projects/deaddeer/files/exampleszip/
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 29 Jun 2020 23:14:46 +0200
+  - dragonhell.zip (2016-10-17)        -> dragonhell/
+  - flowers.zip (2014-07-30)           -> flowers/
+  - fractalbulb.zip (2014-12-10)       -> fractalbulb/
+  - madonna.zip (2017-08-24)           -> madonna/
+  - orgasmsofthedeath.zip (2016-10-08) -> orgasmsofthedeath/
+  - residentevil.zip (2016-11-25)      -> residentevil-fronthall/ and
+                                          residentevil-village/
 
+The zip archives only hold the NED scripts and their resources. The
+data/player.conf file of each directory was added for the package: it
+tells nedplayer which script to run, in full screen. Each fonts/
+directory is a link to /usr/share/nedplayer/fonts (debian/links).
+
+There is no upstream version number: the archives are not versioned, so
+the package uses 1.0, and there is no debian/watch file.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 12:00:00 +0100

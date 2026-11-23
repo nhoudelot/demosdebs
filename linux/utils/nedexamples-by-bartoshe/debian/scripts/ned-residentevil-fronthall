@@ -10,10 +10,8 @@ APP_DESC="Demo by bartoshe, released in 2016"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/share/${domain} || exit
-	nedplayer
-	cd $backuppwd || exit
+	cd /usr/share/${domain}
+	exec nedplayer
 }
 
 if [ "$#" -gt "1" ]; then

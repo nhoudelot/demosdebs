@@ -4,16 +4,14 @@ source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=nedexamples-by-bartoshe/fractalbulb
 
-APP_FULLNAME="Ned examples"
+APP_FULLNAME="Ned Fractal Bulb"
 APP_COPYRIGHT="bartoshe"
-APP_DESC="Demo by bartoshe, released in 2014"
+APP_DESC="Demo by bartoshe, released in 2013"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/share/${domain} || exit
-	nedplayer
-	cd $backuppwd || exit
+	cd /usr/share/${domain}
+	exec nedplayer
 }
 
 if [ "$#" -gt "1" ]; then
