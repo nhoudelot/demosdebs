@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "propulse" "1" "2026-06-10" "\[lq]Propulse Tracker 0.9.6.1\[rq] \[lq]\[rq] \[lq]2026-06-10\[rq] \[lq]General Commands Manual\[rq]" ""
+.TH "propulse" "1" "2026-11-23" "Version 0.9.6.1" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -22,7 +22,7 @@
 ProTracker modules
 .SH SYNOPSIS
 .PP
-\f[B]propulse\f[R] [\f[I]file\f[R]]
+\f[B]propulse\f[R]
 .SH DESCRIPTION
 .PP
 \f[B]Propulse\f[R] is a tracker for creating and playing Amiga
@@ -30,18 +30,16 @@ ProTracker compatible modules (.MOD), using an interface inspired by
 Impulse Tracker and Schism Tracker.
 .PP
 It features a highly accurate playback engine based on 8bitbubsy\[cq]s
-work, itself derived from a disassembly of the original Amiga ProTracker
-firmware.
-Test cases such as \f[I]black_queen.mod\f[R] and MPT test modules play
-correctly.
+work, itself derived from a disassembly of the original Amiga
+ProTracker.
+Test cases such as \f[I]black_queen.mod\f[R] and the MPT test modules
+play correctly.
 .PP
-An optional \f[I]file\f[R] argument can be passed to open a module
-directly on startup.
-.SH OPTIONS
+Modules and samples are opened with the built-in file requesters
+(\f[B]F9\f[R] and the sample screen), or by dropping a file onto the
+window.
 .PP
-\f[B]propulse\f[R] does not currently support command-line options
-beyond opening a file on startup.
-.SH FEATURES
+Features:
 .IP \[bu] 2
 Familiar keyboard commands from Impulse Tracker and Schism Tracker
 .IP \[bu] 2
@@ -51,11 +49,14 @@ screen layouts
 WAV export with optional loop and fade out
 .IP \[bu] 2
 Integrated mouse-driven sample editor
+.SH OPTIONS
+.PP
+\f[B]propulse\f[R] does not take any command-line option or argument.
 .SH SUPPORTED FORMATS
 .TP
 \f[B]MOD\f[R]
-Loads and saves Amiga ProTracker modules, including 15-sample Ultimate
-SoundTracker mods, NoiseTracker, and PowerPacked files.
+Loads and saves Amiga ProTracker modules, and loads 15-sample Ultimate
+SoundTracker modules, NoiseTracker modules and PowerPacked files.
 .TP
 \f[B]P61A\f[R]
 Imports The Player 6.1a crunched modules.
@@ -64,26 +65,82 @@ Imports The Player 6.1a crunched modules.
 Imports Impulse Tracker and Scream Tracker 3 modules.
 .TP
 \f[B]Samples\f[R]
-raw, IFF 8SVX, WAV, MP3, and Ogg Vorbis (requires BASS library).
+Raw, IFF 8SVX and WAV, plus MP3 and Ogg Vorbis through the BASS library.
+.SH KEYS
+.PP
+The default global shortcuts are listed below.
+Press \f[B]F1\f[R] on any screen for the shortcuts of that screen.
+All of them can be changed in \f[I]keyboard.ini\f[R].
+.TP
+\f[B]Escape\f[R]
+Main menu.
+.TP
+\f[B]F1\f[R], \f[B]Ctrl+F1\f[R]
+Help for the current screen, about screen.
+.TP
+\f[B]F2\f[R], \f[B]F3\f[R], \f[B]F11\f[R], \f[B]F12\f[R]
+Pattern editor, sample list, order list, configuration.
+.TP
+\f[B]F4\f[R]
+Message log.
+.TP
+\f[B]F5\f[R], \f[B]F6\f[R], \f[B]F7\f[R], \f[B]F8\f[R]
+Play song, play pattern, play from cursor, stop.
+.TP
+\f[B]F9\f[R], \f[B]Ctrl+O\f[R]
+Load a module.
+.TP
+\f[B]F10\f[R], \f[B]Ctrl+S\f[R]
+Save as, save the current module.
+.TP
+\f[B]Shift+F10\f[R]
+Render the selected pattern data to a sample.
+.TP
+\f[B]Ctrl+1\f[R] to \f[B]Ctrl+4\f[R]
+Mute or unmute a channel.
+.TP
+\f[B]Alt+Return\f[R]
+Toggle fullscreen mode.
+.TP
+\f[B]Ctrl+Q\f[R]
+Quit.
 .SH FILES
 .TP
-\f[I]\[ti]/.config/propulse/\f[R]
-Per-user configuration directory (keybindings, colour palette,
-settings).
+\f[I]$XDG_CONFIG_HOME/propulse/propulse.ini\f[R]
+Program settings.
+\f[I]$XDG_CONFIG_HOME\f[R] defaults to \f[I]\[ti]/.config\f[R].
+.TP
+\f[I]$XDG_CONFIG_HOME/propulse/keyboard.ini\f[R]
+Keybindings.
+.TP
+\f[I]$XDG_CONFIG_HOME/propulse/palette.ini\f[R]
+Current colour palette.
+.TP
+\f[I]$XDG_CONFIG_HOME/propulse/bookmarks-modules.ini\f[R], \f[I]$XDG_CONFIG_HOME/propulse/bookmarks-samples.ini\f[R]
+Bookmarked directories of the module and sample file requesters.
 .TP
 \f[I]/usr/share/propulse/data/\f[R]
-Shared data files (fonts, palettes, icons).
+Shared data: bitmap fonts, colour palettes, screen layouts, MIDI
+controller definitions and help text.
 .SH BUGS
 .PP
-No known bugs.
-Please report issues at <https://github.com/hukkax/Propulse/issues>.
+Please report bugs at <https://github.com/hukkax/Propulse/issues>.
 .SH SEE ALSO
 .PP
 \f[B]schismtracker\f[R](1)
-.SH AUTHOR
-.PP
-Propulse was written by hukka <https://github.com/hukkax>.
-.PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+.PP
+Propulse was written by hukka (Joel Toivonen)
+<https://github.com/hukkax>.
+Its replayer is adapted from pt2play by Olav Sørensen (8bitbubsy).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright 2016-2022 Joel Toivonen (hukka).
+Propulse is distributed under the GNU Lesser General Public License
+version 3.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,hukka.

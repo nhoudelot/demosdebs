@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "propulse" "1" "2026-06-10" "\[lq]Propulse Tracker 0.9.6.1\[rq] \[lq]\[rq] \[lq]2026-06-10\[rq] \[lq]Manuel des commandes générales\[rq]" ""
+.TH "propulse" "1" "2026-11-23" "Version 0.9.6.1" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
@@ -22,27 +22,24 @@
 Amiga ProTracker
 .SH SYNOPSIS
 .PP
-\f[B]propulse\f[R] [\f[I]fichier\f[R]]
+\f[B]propulse\f[R]
 .SH DESCRIPTION
 .PP
 \f[B]Propulse\f[R] est un tracker permettant de créer et de jouer des
 modules compatibles Amiga ProTracker (.MOD), avec une interface inspirée
 d\[cq]Impulse Tracker et de Schism Tracker.
 .PP
-Il dispose d\[cq]un moteur de lecture très fidèle basé sur le travail de
-8bitbubsy, lui-même issu d\[cq]un désassemblage du firmware original de
-l\[cq]Amiga ProTracker.
+Il dispose d\[cq]un moteur de lecture très fidèle, basé sur le travail
+de 8bitbubsy, lui-même issu d\[cq]un désassemblage du ProTracker
+original de l\[cq]Amiga.
 Les cas de test tels que \f[I]black_queen.mod\f[R] et les modules de
-test MPT sont reproduits correctement.
+test MPT sont joués correctement.
 .PP
-Un argument \f[I]fichier\f[R] optionnel peut être passé pour ouvrir un
-module directement au démarrage.
-.SH OPTIONS
+Les modules et les échantillons s\[cq]ouvrent avec les sélecteurs de
+fichiers intégrés (\f[B]F9\f[R] et l\[cq]écran des échantillons), ou en
+déposant un fichier sur la fenêtre.
 .PP
-\f[B]propulse\f[R] ne prend actuellement pas en charge d\[cq]options en
-ligne de commande, si ce n\[cq]est l\[cq]ouverture d\[cq]un fichier au
-démarrage.
-.SH FONCTIONNALITÉS
+Fonctionnalités :
 .IP \[bu] 2
 Raccourcis clavier familiers issus d\[cq]Impulse Tracker et de Schism
 Tracker
@@ -53,12 +50,16 @@ d\[cq]écran entièrement configurables
 Export WAV avec bouclage et fondu de fin optionnels
 .IP \[bu] 2
 Éditeur d\[cq]échantillons intégré, piloté à la souris
-.SH FORMATS SUPPORTÉS
+.SH OPTIONS
+.PP
+\f[B]propulse\f[R] n\[cq]accepte aucune option ni aucun argument en
+ligne de commande.
+.SH FORMATS PRIS EN CHARGE
 .TP
 \f[B]MOD\f[R]
-Charge et sauvegarde les modules Amiga ProTracker, y compris les modules
-Ultimate SoundTracker à 15 samples, NoiseTracker et les fichiers
-PowerPacked.
+Charge et enregistre les modules Amiga ProTracker, et charge les modules
+Ultimate SoundTracker à 15 échantillons, les modules NoiseTracker et les
+fichiers PowerPacked.
 .TP
 \f[B]P61A\f[R]
 Importe les modules compressés au format The Player 6.1a.
@@ -67,27 +68,87 @@ Importe les modules compressés au format The Player 6.1a.
 Importe les modules Impulse Tracker et Scream Tracker 3.
 .TP
 \f[B]Échantillons\f[R]
-raw, IFF 8SVX, WAV, MP3 et Ogg Vorbis (nécessite la bibliothèque BASS).
+Raw, IFF 8SVX et WAV, ainsi que MP3 et Ogg Vorbis grâce à la
+bibliothèque BASS.
+.SH TOUCHES
+.PP
+Voici les raccourcis globaux par défaut.
+\f[B]F1\f[R] affiche, sur chaque écran, les raccourcis propres à cet
+écran.
+Tous peuvent être modifiés dans \f[I]keyboard.ini\f[R].
+.TP
+\f[B]Échap\f[R]
+Menu principal.
+.TP
+\f[B]F1\f[R], \f[B]Ctrl+F1\f[R]
+Aide de l\[cq]écran courant, écran « À propos ».
+.TP
+\f[B]F2\f[R], \f[B]F3\f[R], \f[B]F11\f[R], \f[B]F12\f[R]
+Éditeur de motifs, liste des échantillons, liste d\[cq]ordre,
+configuration.
+.TP
+\f[B]F4\f[R]
+Journal des messages.
+.TP
+\f[B]F5\f[R], \f[B]F6\f[R], \f[B]F7\f[R], \f[B]F8\f[R]
+Jouer le morceau, jouer le motif, jouer depuis le curseur, arrêter.
+.TP
+\f[B]F9\f[R], \f[B]Ctrl+O\f[R]
+Charger un module.
+.TP
+\f[B]F10\f[R], \f[B]Ctrl+S\f[R]
+Enregistrer sous, enregistrer le module courant.
+.TP
+\f[B]Maj+F10\f[R]
+Rendre la sélection du motif dans un échantillon.
+.TP
+\f[B]Ctrl+1\f[R] à \f[B]Ctrl+4\f[R]
+Couper ou rétablir le son d\[cq]une voie.
+.TP
+\f[B]Alt+Entrée\f[R]
+Basculer en plein écran.
+.TP
+\f[B]Ctrl+Q\f[R]
+Quitter.
 .SH FICHIERS
 .TP
-\f[I]\[ti]/.config/propulse/\f[R]
-Répertoire de configuration par utilisateur (raccourcis, palette de
-couleurs, paramètres).
+\f[I]$XDG_CONFIG_HOME/propulse/propulse.ini\f[R]
+Réglages du programme.
+\f[I]$XDG_CONFIG_HOME\f[R] vaut \f[I]\[ti]/.config\f[R] par défaut.
+.TP
+\f[I]$XDG_CONFIG_HOME/propulse/keyboard.ini\f[R]
+Raccourcis clavier.
+.TP
+\f[I]$XDG_CONFIG_HOME/propulse/palette.ini\f[R]
+Palette de couleurs courante.
+.TP
+\f[I]$XDG_CONFIG_HOME/propulse/bookmarks-modules.ini\f[R], \f[I]$XDG_CONFIG_HOME/propulse/bookmarks-samples.ini\f[R]
+Dossiers favoris des sélecteurs de modules et d\[cq]échantillons.
 .TP
 \f[I]/usr/share/propulse/data/\f[R]
-Fichiers de données partagés (polices, palettes, icônes).
+Données partagées : polices bitmap, palettes de couleurs, dispositions
+d\[cq]écran, définitions des contrôleurs MIDI et texte d\[cq]aide.
 .SH BOGUES
 .PP
-Aucun bogue connu.
-Merci de signaler tout problème sur
+Merci de signaler les bogues sur
 <https://github.com/hukkax/Propulse/issues>.
 .SH VOIR AUSSI
 .PP
 \f[B]schismtracker\f[R](1)
-.SH AUTEUR
+.SH AUTEURS
 .PP
-Propulse a été écrit par hukka <https://github.com/hukkax>.
+Propulse a été écrit par hukka (Joel Toivonen)
+<https://github.com/hukkax>.
+Son moteur de lecture est adapté de pt2play d\[cq]Olav Sørensen
+(8bitbubsy).
 .PP
-Empaquetage Debian/Ubuntu par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright 2016-2022 Joel Toivonen (hukka).
+Propulse is distributed under the GNU Lesser General Public License
+version 3.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,hukka.

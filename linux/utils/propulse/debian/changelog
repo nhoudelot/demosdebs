@@ -1,3 +1,29 @@
+propulse (0.9.6.1+git20220205-0ddebs4) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : added libbass2 to Depends, the executable needs
+    libbass.so (no soname) and did not start without it
+  * debian/control : sorted Build-Depends, updated the description
+  * debian/patches/03_default-dirs-home.patch : the file requesters open
+    the home directory instead of /usr/bin
+  * debian/patches/04_hardening-linker-flags.patch : link with full
+    RELRO (BIND_NOW)
+  * debian/rules : enabled hardening=+all, removed the empty
+    --lazarusdir option
+  * debian/clean : remove the executable and the lazbuild unit directory
+  * debian/propulse.1.md, debian/propulse.fr.1.md : removed the
+    nonexistent file argument, added keys and files, fixed the title
+    line
+  * debian/resources/propulse.desktop : added Keywords, French
+    translations, fixed Categories
+  * debian/copyright : documented the third-party headers and the
+    prebuilt binaries
+  * debian/README.Debian : added
+  * debian/propulse.lintian-overrides, debian/source/lintian-overrides :
+    added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 20:09:57 +0100
+
 propulse (0.9.6.1+git20220205-0ddebs3) unstable; urgency=medium
 
   * updated manual, added French version

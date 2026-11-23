@@ -1,0 +1,20 @@
+Description: link the Release build with full RELRO
+ Pass "-z relro -z now" to the linker so that the executable gets the
+ RELRO and BIND_NOW hardening. PIE is not enabled: the Free Pascal RTL
+ shipped by Debian is not built as position independent code, and a PIE
+ executable would then contain text relocations.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/src/Propulse.lpi
++++ b/src/Propulse.lpi
+@@ -69,6 +69,8 @@
+               <IgnoredMessages idx5057="True" idx5024="True" idx4080="True" idx4079="True"/>
+             </CompilerMessages>
+             <CustomOptions Value="-dRELEASE
++-k-z -krelro
++-k-z -know
+ -OoFASTMATH
+ -OoLOOPUNROLL
+ -OoREMOVEEMPTYPROCS

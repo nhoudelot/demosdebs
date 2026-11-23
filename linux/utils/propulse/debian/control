@@ -5,12 +5,12 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
- lcl-utils,
+ dh-exec (>= 0.3),
  lazarus,
+ lcl-utils,
  libbass-dev,
  libsdl2-dev,
  libsoxr-dev,
- dh-exec (>=0.3)
 Standards-Version: 4.7.3
 Homepage: https://github.com/hukkax/Propulse
 
@@ -19,6 +19,7 @@ Architecture: amd64 i386
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
+ libbass2,
 Description: crossplatform tracker compatible with Amiga ProTracker modules
  Propulse is a tracker for creating and playing Amiga ProTracker compatible
  modules (.MOD), using an interface inspired by Impulse Tracker and Schism
@@ -26,7 +27,7 @@ Description: crossplatform tracker compatible with Amiga ProTracker modules
  .
  Key features:
   - Highly accurate playback engine based on 8bitbubsy's work, itself derived
-    from a disassembly of the original Amiga ProTracker firmware; test cases
+    from a disassembly of the original Amiga ProTracker; test cases
     such as black_queen.mod and MPT play correctly
   - Familiar keyboard commands from Impulse Tracker and Schism Tracker
   - Fully configurable keybindings, colour palettes, bitmap fonts, and screen
@@ -39,4 +40,5 @@ Description: crossplatform tracker compatible with Amiga ProTracker modules
     Ultimate SoundTracker mods, NoiseTracker, and PowerPacked files
   - P61A: imports The Player 6.1a crunched modules
   - IT and S3M: imports Impulse Tracker and Scream Tracker 3 modules
-  - Samples: raw, IFF 8SVX, WAV, MP3, and Ogg Vorbis (requires BASS library)
+  - Samples: raw, IFF 8SVX and WAV, plus MP3 and Ogg Vorbis through the
+    BASS library

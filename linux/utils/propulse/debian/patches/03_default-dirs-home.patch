@@ -1,0 +1,35 @@
+Description: default module and sample directories to the home directory
+ Upstream uses the program directory as the default location for the module
+ and sample file requesters. Once installed, this is /usr/bin, which is
+ useless and read-only, so use the user home directory instead. A program
+ directory already saved in an existing propulse.ini is replaced as well.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/src/mainwindow.pas
++++ b/src/mainwindow.pas
+@@ -1420,8 +1420,8 @@
+ 		{$ENDIF}
+ 
+ 		Sect := 'Directory';
+-		Cfg.AddString	(Sect, 'Modules', 		@Dirs.Modules, 			AppPath);
+-		Cfg.AddString	(Sect, 'Samples', 		@Dirs.Samples, 			AppPath);
++		Cfg.AddString	(Sect, 'Modules', 		@Dirs.Modules, 			GetUserDir);
++		Cfg.AddString	(Sect, 'Samples', 		@Dirs.Samples, 			GetUserDir);
+ 		Cfg.AddByte		(Sect, 'SortMode',		@Dirs.FileSortMode,   	FILESORT_NAME).Max := FILESORT_EXT;
+ 		Cfg.AddByte		(Sect, 'SortModeS',		@Dirs.SampleSortMode, 	FILESORT_NAME).Max := FILESORT_EXT;
+ 
+@@ -1477,9 +1477,9 @@
+ 	//
+ 	InitConfiguration;
+ 
+-	if Options.Dirs.Modules = '' then
+-		Options.Dirs.Modules := AppPath;
+-	if Options.Dirs.Samples = '' then
++	if (Options.Dirs.Modules = '') or (Options.Dirs.Modules = AppPath) then
++		Options.Dirs.Modules := GetUserDir;
++	if (Options.Dirs.Samples = '') or (Options.Dirs.Samples = AppPath) then
+ 		Options.Dirs.Samples := Options.Dirs.Modules;
+ 
+ 

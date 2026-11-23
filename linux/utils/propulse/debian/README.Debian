@@ -1,0 +1,34 @@
+propulse for Debian
+-------------------
+
+Changes from the upstream sources:
+
+ * The program is built from source with lazbuild and linked with the system
+   SDL2, libsoxr and BASS (libbass2) libraries. The prebuilt binaries shipped
+   in bin/ are not used.
+ * Data files (fonts, palettes, layouts, help) are installed in
+   /usr/share/propulse/data/ instead of a data/ folder next to the
+   executable (01_adapt-path.patch).
+ * The "-rpath=." linker option is removed (02_skip-rpath.patch).
+ * The module and sample file requesters open the home directory by default
+   instead of the program directory, /usr/bin once installed. A program
+   directory already saved in an existing propulse.ini is replaced as well
+   (03_default-dirs-home.patch).
+ * The executable is linked with full RELRO (BIND_NOW). It is not built as
+   PIE because the Free Pascal RTL shipped by Debian is not position
+   independent code (04_hardening-linker-flags.patch).
+
+The configuration is stored in $XDG_CONFIG_HOME/propulse/ (~/.config/propulse/
+by default), following the XDG Base Directory specification through the Free
+Pascal GetAppConfigDir() function.
+
+Propulse does not read command-line arguments: modules and samples are opened
+from the built-in file requesters or by dropping a file onto the window.
+
+The help.txt and MIDI controller files of /usr/share/propulse/data/ use the
+character set of the Propulse bitmap fonts. They are read by the program and
+are kept as is.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 21:00:00 +0100

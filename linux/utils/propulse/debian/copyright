@@ -1,10 +1,76 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Source: https://github.com/hukkax/Propulse
-Upstream-Name: propulse
+Upstream-Name: Propulse
+Upstream-Contact: hukka <hukkax@gmail.com>
 
 Files: *
-Copyright: 2016-2022 hukka (Joel Toivonen)
+Copyright: 2016-2022 Joel Toivonen (hukka)
+           Olav Sørensen (8bitbubsy), for the code adapted from pt2play
 License: LGPL-3
+Comment: license.txt is the LGPL-3. A few source headers (propulse.pas)
+ still mention the GPL-3+, which is compatible.
+
+Files: bin/*
+Copyright: 2016-2022 Joel Toivonen (hukka)
+           1997-2022 Sam Lantinga <slouken@libsdl.org>
+           2007-2013 Rob Sykes <robs@users.sourceforge.net>
+License: LGPL-3
+Comment: Upstream prebuilt binaries (Windows archive, Linux executable,
+ SDL2 and libsoxr). They are not used by the package, which builds
+ Propulse from source and links with the system libraries. The license
+ of libsoxr is given in libsoxr-copyright.txt.
+
+Files: src/include/graphics32.pas
+       src/include/graphics32_lowlevel.pas
+Copyright: 2000-2009 Alex A. Denisov and the Graphics32 contributors
+License: MPL-1.1 or LGPL-2.1 with linking exception
+ The full text of the Mozilla Public License 1.1 and of the linking exception
+ is in src/include/graphics32-license.txt.
+ .
+ On Debian systems, the complete text of the Mozilla Public License 1.1 can
+ be found in "/usr/share/common-licenses/MPL-1.1", and the complete text of
+ the GNU Lesser General Public License version 2.1 in
+ "/usr/share/common-licenses/LGPL-2.1".
+
+Files: src/include/sdl2/*
+Copyright: 1997-2013 Sam Lantinga <slouken@libsdl.org>
+           2012-2017 Tim Blume aka End/EV1313
+License: MPL-2.0
+ On Debian systems, the complete text of the Mozilla Public License 2.0 can
+ be found in "/usr/share/common-licenses/MPL-2.0".
+
+Files: src/include/soxr.pas
+Copyright: 2007-2013 Rob Sykes <robs@users.sourceforge.net>
+License: LGPL-2.1+
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License as published by
+ the Free Software Foundation; either version 2.1 of the License, or (at
+ your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 2.1 can be found in "/usr/share/common-licenses/LGPL-2.1".
+
+Files: src/include/fpwavformat.pas
+       src/include/fpwavreader.pas
+       src/include/fpwavwriter.pas
+Copyright: 2014 Mazen NEIFER of the Free Pascal development team
+           2010 Dmitry Boyarintsev
+License: LGPL-2+ with FPC static linking exception
+ These files are part of the Free Pascal Free Components Library, which is
+ distributed under the GNU Lesser General Public License version 2 or later,
+ with an exception allowing static linking (see COPYING.modifiedLGPL in the
+ Free Pascal sources).
+ .
+ On Debian systems, the complete text of the GNU Library General Public
+ License version 2 can be found in "/usr/share/common-licenses/LGPL-2".
+
+Files: src/include/bass/*
+       bin/linux-64bit/libbass.so
+Copyright: 1999-2016 Un4seen Developments Ltd.
+License: BASS
+ BASS is free for non-commercial use. See https://www.un4seen.com/ for the
+ complete license. The headers are only used to call the system libbass,
+ provided by the libbass2 package; the prebuilt copy in bin/ is not used.
 
 Files: debian/*
 Copyright: 2025-2026 Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -41,5 +107,5 @@ License: LGPL-3
  You should have received a copy of the GNU General Public License
  along with this program. If not, see <https://www.gnu.org/licenses/>.
  .
- On Debian systems, the complete text of the GNU General
+ On Debian systems, the complete text of the GNU Lesser General
  Public License version 3 can be found in "/usr/share/common-licenses/LGPL-3".
