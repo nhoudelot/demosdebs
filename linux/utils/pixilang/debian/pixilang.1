@@ -14,25 +14,135 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "pixilang" "1" "2025-04-20" "Pixilang User Manuals" ""
+.TH "pixilang" "1" "2026-11-23" "Version 3.8.6f" "User Commands"
 .hy
 .SH NAME
 .PP
-pixilang - the command to run Pixilang.
+\f[B]pixilang\f[R] - pixel-oriented programming language interpreter
 .SH SYNOPSIS
 .PP
-pixilang [\f[I]options\f[R]]
+\f[B]pixilang\f[R] [\f[I]options\f[R]] [\f[I]filename\f[R]
+[\f[I]arg\f[R] \&...]]
+.PP
+\f[B]pixilang\f[R] \f[B]clearall\f[R]
+.PP
+\f[B]pixilang\f[R] \f[B]-?\f[R] | \f[B]--help\f[R]
 .SH DESCRIPTION
 .PP
-Pixilang is a program released by Alexander Zolotov (NightRadio) and Mik
-Razuvaev (Goglus) in 2025.
+\f[B]Pixilang\f[R] is a pixel-oriented programming language for small
+graphics and sound applications, created by Alexander Zolotov
+(NightRadio) and Mik Razuvaev (Goglus) for non-programmers, demo makers
+and artists.
+.PP
+\f[I]filename\f[R] is a Pixilang source file (UTF-8 text, usually with
+the \f[I].pixi\f[R] or \f[I].txt\f[R] extension) or a bytecode file
+(\f[I].pixicode\f[R]).
+The program is compiled and run in a window.
+The arguments that follow \f[I]filename\f[R] are not read by
+\f[B]pixilang\f[R]: they are given to the Pixilang program.
+.PP
+Without \f[I]filename\f[R], \f[B]pixilang\f[R] opens a file browser to
+choose the program to run.
+The same window gives access to the preferences (audio driver, screen,
+scale\&...)
+and to the bytecode compiler.
+.PP
+Example programs and the \f[I].pixi\f[R] libraries they include are
+provided by the \f[B]pixilang-examples\f[R] package, in
+\f[I]/usr/share/pixilang/\f[R].
 .SH OPTIONS
+.PP
+The options must come before \f[I]filename\f[R].
 .TP
---help
-Display help for the command
+\f[B]-?\f[R], \f[B]--help\f[R]
+Show a short help and exit.
+This option is only recognised as the first argument.
+.TP
+\f[B]clearall\f[R]
+Remove all the settings and support files (preferences, list of recent
+files, saved states) of Pixilang, then exit.
+.TP
+\f[B]-ncl\f[R]
+Disable logging to the console.
+.TP
+\f[B]-nfl\f[R]
+Disable logging to the log file.
+.TP
+\f[B]-cfg\f[R] \f[I]config\f[R]
+Apply additional configuration options, in the format
+\f[I]\[lq]OPTION1=VALUE|OPTION2=VALUE|\&...\[rq]\f[R].
+The option names are the ones of the configuration file (see
+\f[B]FILES\f[R]).
+Example: \f[B]pixilang -cfg \[lq]width=1280|height=720\[rq]
+demo.pixi\f[R]
+.TP
+\f[B]-c\f[R]
+Compile \f[I]filename\f[R] and save the bytecode in
+\f[I]filename\f[R].pixicode instead of running it.
+.TP
+\f[B]-i\f[R] \f[I]dir\f[R]
+Add \f[I]dir\f[R] to the search path for files included with the
+\f[B]include\f[R] directive.
+This option can be given several times.
+.TP
+\f[B]-id\f[R] \f[I]number\f[R]
+Set the identifier of this instance of the engine (0 to 255, default 0).
+It selects the files used to save the state of the program, so that
+several instances can run at the same time.
+.SH FILES
+.TP
+\f[I]$XDG_CONFIG_HOME/Pixilang/pixilang_config.ini\f[R]
+User configuration file (by default \f[I]\[ti]/.config/Pixilang/\f[R]).
+A file named \f[I]pixilang_config.ini\f[R] in the current directory is
+read first.
+A commented example, describing all the options (audio driver and
+device, sample rate, buffer size, window size, full screen,
+\f[B]pixi_idir\f[R] include directories\&...), is installed as
+\f[I]/usr/share/doc/pixilang/examples/pixilang_config.ini\f[R].
+.TP
+\f[I]$XDG_CONFIG_HOME/Pixilang/\f[R]
+Settings and support files of the interface, removed by \f[B]pixilang
+clearall\f[R].
+.TP
+\f[I]/tmp/pixilang_log.txt\f[R]
+Log file, disabled by \f[B]-nfl\f[R].
+.TP
+\f[I]/usr/share/pixilang/examples/\f[R], \f[I]/usr/share/pixilang/lib/\f[R]
+Example programs and libraries (package \f[B]pixilang-examples\f[R]).
+Copy them to a writable directory before running the examples that save
+files.
+.SH ENVIRONMENT
+.TP
+\f[B]XDG_CONFIG_HOME\f[R]
+Base directory of the configuration folder.
+\f[I]\[ti]/.config\f[R] is used when it is unset or empty.
 .SH BUGS
 .PP
-No known bugs.
+The examples of the \f[I]native_library\f[R] folder need a native
+library: the prebuilt libraries of the upstream archive are not
+installed, rebuild \f[I]library.so\f[R] with the provided
+\f[I]Makefile\f[R].
+.PP
+Report bugs of the Debian package to the maintainer, and upstream bugs
+to <https://warmplace.ru/forum/>.
+.SH SEE ALSO
+.PP
+\f[B]ffmpeg\f[R](1)
+.PP
+Online manual: <https://warmplace.ru/soft/pixilang/manual.php>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Alexander Zolotov
-(NightRadio) and Mik Razuvaev (Goglus).
+.PP
+Pixilang was written by Alexander Zolotov (NightRadio) and Mik Razuvaev
+(Goglus), <https://warmplace.ru/>.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Pixilang is distributed under the MIT license.
+The example programs and libraries are in the public domain, unless
+another license is given inside the file.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Alexander
+Zolotov (NightRadio),Mik Razuvaev (Goglus).

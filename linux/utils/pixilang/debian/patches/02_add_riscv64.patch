@@ -1,16 +1,9 @@
-Description: adapt to build a RISCV binary
+Description: recognise the riscv64 architecture
+ Define ARCH_NAME and ARCH_RISCV64 when building for 64-bit RISC-V.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2025-04-21
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
---- /dev/null
-+++ b/pixilang3/make/MAKE_LINUX_RISCV64
-@@ -0,0 +1,4 @@
-+
-+MAKE_OPTIONS="TARGET_OS=linux_x11_opengles TARGET_ARCH=riscv64 COLOR_TYPE=COLOR32BITS MAKE_WITH_SDL=2 STYPE=PS_STYPE_FLOAT32"
-+make -j8 $MAKE_OPTIONS
-+make install $MAKE_OPTIONS
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
 --- a/lib_sundog/sundog.h
 +++ b/lib_sundog/sundog.h
 @@ -88,6 +88,10 @@

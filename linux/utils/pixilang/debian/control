@@ -5,12 +5,17 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
- dh-exec (>=0.3),
- libsdl2-dev,
- libglu-dev,
  libasound2-dev,
+ libegl-dev,
+ libgl-dev,
+ libgles-dev,
+ libglu-dev,
  libjack-dev,
  libpng-dev,
+ libsdl2-dev,
+ libx11-dev,
+ libxi-dev,
+ libxrandr-dev,
  zlib1g-dev
 Standards-Version: 4.7.3
 Homepage: https://warmplace.ru/soft/pixilang/
@@ -22,11 +27,38 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  sensible-utils
-Description: Pixel-oriented programming language for small graphics/sound
- Originally created by Alexander Zolotov (NightRadio) and Mik Razuvaev (Goglus)
- for non-programmers and artists. It is cross-platform and open source (MIT).
+Recommends:
+ pixilang-examples (>= ${source:Upstream-Version}),
+ xdg-utils
+Suggests:
+ ffmpeg,
+ libjack-jackd2-0 | libjack0
+Description: pixel-oriented programming language for graphics and sound
+ Pixilang is a pixel-oriented programming language for small graphics and
+ sound applications, originally created by Alexander Zolotov (NightRadio)
+ and Mik Razuvaev (Goglus) for non-programmers, demo makers and artists.
  .
- Pixilang programs are stored in text files (UTF-8 encoding) with extensions
- txt or pixi. So you can use your favorite text editor to create/edit these
- files. Pixilang has no built-in editor
+ Programs are UTF-8 text files with the .pixi or .txt extension, written
+ with any text editor: Pixilang has no built-in editor. Without argument,
+ the interpreter opens a file browser to choose the program to run.
+ .
+ Features include containers (pixel images, arrays), OpenGL acceleration,
+ the SunVox modular synthesizer engine, MIDI, audio input and output
+ (ALSA, JACK, SDL), and loading or saving of PNG, JPEG, GIF, WAV, OGG,
+ MP3 and FLAC files.
 
+Package: pixilang-examples
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends}
+Recommends:
+ pixilang
+Description: pixel-oriented programming language - examples and libraries
+ Pixilang is a pixel-oriented programming language for small graphics and
+ sound applications, originally created by Alexander Zolotov (NightRadio)
+ and Mik Razuvaev (Goglus) for non-programmers, demo makers and artists.
+ .
+ This package contains the example programs (basics, graphics, OpenGL,
+ demoscene, sound, SunVox, MIDI, benchmarks) and the *.pixi libraries
+ they include, in /usr/share/pixilang.

@@ -1,0 +1,28 @@
+Description: link with the system zlib and libpng
+ Do not build the copies of zlib 1.3.1 and libpng 1.6.50 shipped in lib_zlib/
+ and lib_png/: use the libraries packaged by the distribution instead.
+ Only the standard API of both libraries is used.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/pixilang3/make/Makefile
++++ b/pixilang3/make/Makefile
+@@ -23,9 +23,7 @@
+ 
+ include $(SUNDOG)sundog_makefile.inc
+ include $(JPEG)jpeg_makefile.inc
+-include $(PNG)png_makefile.inc
+ include $(GIF)gif_makefile.inc
+-include $(ZLIB)zlib_makefile.inc
+ include $(DSP)dsp_makefile.inc
+ include $(SUNVOX)sunvox_makefile.inc
+ include $(VORBIS)vorbis_makefile.inc
+@@ -139,6 +137,7 @@
+ 	mv -f $(APPNAME).exe ../bin/wince
+ endif
+ SUNDOG_DEFINES += -D$(STYPE) -DSUNVOX_LIB
++LIBS += -lpng -lz
+ 
+ ##
+ ## Main rules

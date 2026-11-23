@@ -1,0 +1,43 @@
+pixilang for Debian
+-------------------
+
+Executable
+ Pixilang is built from source with the upstream Makefile
+ (pixilang3/make/), with the options of the upstream MAKE_LINUX_* scripts:
+ OpenGL on amd64 and i386, OpenGL ES (EGL) on the other architectures,
+ SDL2, 32-bit colours. The prebuilt executables of pixilang3/bin/ are not
+ used.
+
+ The package uses the zlib and libpng of the system instead of the copies
+ shipped in lib_zlib/ and lib_png/. The other bundled libraries (giflib,
+ libFLAC, Tremor, libvorbis, dr_mp3, jpgd/jpge) are kept: some of them are
+ modified for the SunDog engine (lib_flac/libFLAC/SUNDOG_PORT_HOWTO.txt),
+ and the bundled giflib is older than the giflib 5 API of the distribution.
+
+ The executable is built as a hardened PIE: upstream forces -no-pie on x86
+ (patch 03_use-dpkg-buildflags.patch).
+
+Examples and libraries
+ The pixilang-examples package installs the example programs and the
+ *.pixi libraries in /usr/share/pixilang/, in the same layout as the
+ upstream archive, so that the relative "include" paths of the examples
+ still work:
+
+   pixilang /usr/share/pixilang/examples/graphics/demoscene/Au/boot.pixi
+
+ Some examples write files: copy the folders to a writable place first,
+ for example: cp -r /usr/share/pixilang ~/pixilang
+
+ The prebuilt native libraries of examples/native_library/ (*.so, *.dll,
+ *.dylib) are not installed. Rebuild library.so with the Makefile of the
+ lib_linux_x86_64 folder before running call_native_function.pixi.
+
+Files written by Pixilang
+ The configuration and the support files go to
+ $XDG_CONFIG_HOME/Pixilang/ (~/.config/Pixilang/ by default). The log
+ file is /tmp/pixilang_log.txt (option -nfl to disable it). A commented
+ configuration file is installed in /usr/share/doc/pixilang/examples/.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 15:00:00 +0100

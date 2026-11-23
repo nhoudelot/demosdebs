@@ -1,3 +1,33 @@
+pixilang (3.8.6f-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : call the upstream Makefile directly instead of the
+    MAKE_LINUX_* scripts (honours DEB_BUILD_OPTIONS=parallel, no longer
+    overwrites the prebuilt executables of pixilang3/bin/), separate the
+    arch and indep builds, install the upstream changelog
+  * debian/patches/02_add_riscv64.patch : the MAKE_LINUX_RISCV64 script is no
+    longer needed, DEP-3 header completed
+  * debian/patches/03_use-dpkg-buildflags.patch : use CPPFLAGS and drop the
+    -no-pie flag forced on x86 (hardened PIE, _FORTIFY_SOURCE)
+  * debian/patches/04_use-system-zlib-libpng.patch : link with the system
+    zlib and libpng instead of the bundled copies
+  * debian/patches/05_ignore-empty-xdg-config-home.patch : treat an empty
+    XDG_CONFIG_HOME as unset
+  * debian/control : new pixilang-examples package (examples and *.pixi
+    libraries in /usr/share/pixilang), Build-Depends on the X11 and
+    OpenGL/EGL/GLES development packages actually used, removed the unused
+    dh-exec, Recommends xdg-utils, Suggests JACK (loaded with dlopen) and
+    ffmpeg, longer description
+  * debian/resources : desktop entry and icon
+  * debian/pixilang.1.md : rewritten with all the options, new French
+    version debian/pixilang.fr.1.md
+  * debian/completion : added bash completion
+  * debian/copyright : licenses of the bundled libraries
+  * debian/watch, debian/upstream/metadata : added
+  * debian/README.Debian : added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 15:00:00 +0100
+
 pixilang (3.8.6f-0ddebs1) unstable; urgency=medium
 
   * New Upstream release

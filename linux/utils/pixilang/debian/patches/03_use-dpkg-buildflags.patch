@@ -1,0 +1,35 @@
+Description: honour the build flags given by dpkg-buildflags
+ Add CPPFLAGS (needed for _FORTIFY_SOURCE) to the compiler flags and drop
+ the -no-pie linker flag forced on x86, so that the executable is built as
+ a hardened PIE like the rest of the archive.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/lib_sundog/sundog_makefile.inc
++++ b/lib_sundog/sundog_makefile.inc
+@@ -91,15 +91,6 @@
+     CFLAGS2 += -ffunction-sections -fdata-sections -Wall -Wno-unused-variable -Wno-multichar -pipe
+     LDFLAGS2 += -Wl,--gc-sections
+     DEFAULT_LIBS = -lpthread -lstdc++ -lasound -lm -ldl
+-ifneq (,$(findstring x86,$(TARGET_ARCH))) #x86 and x86_64?
+-ifeq (,$(findstring android,$(TARGET_OS))) #not Android?
+-ifneq ($(MAKE_DYNAMIC_LIB),true) #not dynamic lib?
+-#GCC produces PIE (Position Independent Executable) by default in Debian 9.
+-#14 jan 2018: It's ok, but ALL graphics file managers don't recognize such executables. So i disabled it temporarily:
+-    LDFLAGS2 += -no-pie
+-endif #not dynamic lib
+-endif #not android
+-endif #x86 and x86_64
+ ##
+ ## Linux: Raspberry PI (legacy)
+ ##
+@@ -514,7 +505,7 @@
+ endif
+ endif
+ 
+-FINAL_CFLAGS = $(CFLAGS) $(CFLAGS2) $(SUNDOG_DEFINES) $(ADD_SUNDOG_DEFINES) -I./ -I$(SUNDOG) -DAPPNAME="\"$(APPNAME)\""
++FINAL_CFLAGS = $(CPPFLAGS) $(CFLAGS) $(CFLAGS2) $(SUNDOG_DEFINES) $(ADD_SUNDOG_DEFINES) -I./ -I$(SUNDOG) -DAPPNAME="\"$(APPNAME)\""
+ FINAL_LDFLAGS = $(LDFLAGS) $(LDFLAGS2)
+ FINAL_LIBS = $(LIBS) $(DEFAULT_LIBS)
+ 

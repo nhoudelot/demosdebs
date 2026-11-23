@@ -1,0 +1,19 @@
+Description: ignore an empty XDG_CONFIG_HOME
+ The XDG Base Directory specification says that an empty XDG_CONFIG_HOME
+ must be treated as unset: fall back to $HOME/.config instead of creating
+ the configuration folder at the root of the file system.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/lib_sundog/file/file.cpp
++++ b/lib_sundog/file/file.cpp
+@@ -298,7 +298,7 @@
+ 	char* user_p = getenv( "HOME" );
+ 	char* cfg_p = getenv( "XDG_CONFIG_HOME" );
+ 	g_user_path[ 0 ] = 0;
+-	if( cfg_p )
++	if( cfg_p && cfg_p[ 0 ] )
+ 	{
+ 	    smem_strcat( g_user_path, sizeof( g_user_path ), (const char*)cfg_p );
+ 	    smem_strcat( g_user_path, sizeof( g_user_path ), "/" );
