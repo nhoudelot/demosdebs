@@ -1,0 +1,24 @@
+openmascot for Debian
+---------------------
+
+ - Upstream: the GitHub repository LoganTann/OpenMascot (formerly
+   logantann/shimeji-re) has been removed, and no archive of it exists on
+   Software Heritage. The package keeps the 2020-03-26 snapshot, and has
+   no debian/watch file and no Homepage anymore.
+ - The upstream license is MIT (Expat), as stated by the LICENSE file and
+   the start-up banner of the program; the packages up to 0ddebs6 wrongly
+   declared GPL-3.0+ in debian/copyright.
+ - The program displays "OpenMascot V1.1", while the package version is
+   still 1.0+git20200326.
+ - The project is configured from builds/CMakeLists.txt, and the sprite is
+   read from /usr/share/openmascot/img/ instead of the current directory
+   (patches 01 and 02). Patch 04 ports the code to SFML 3, with the SFML 2
+   code kept for bookworm and noble.
+ - Patch 05 fixes runtime bugs: functions without return value (the mascot
+   could crash at start-up with -O2), uninitialised variables, and the
+   work area that was read by running xprop; it is now read with Xlib, so
+   x11-utils is not needed anymore.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 12:00:00 +0100

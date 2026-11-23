@@ -1,3 +1,25 @@
+openmascot (1.0+git20200326-0ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/copyright : the upstream license is MIT (Expat), not GPL-3.0+;
+    removed the dead upstream URL from debian/control (repository deleted)
+  * debian/watch : removed, the upstream repository does not exist anymore
+  * debian/patches/01_adapt_cmakelists.patch : stop overwriting
+    CMAKE_CXX_FLAGS and forcing the Debug build type, so the hardening
+    flags are really used; configure directly from builds/
+  * debian/patches/04_migrate-to-smfl3.patch : added DEP-3 header
+  * debian/patches/05_fix-runtime-bugs.patch : added, fixes missing return
+    values (crash with -O2), uninitialised variables, and reads the work
+    area with Xlib instead of running xprop
+  * debian/rules : use dh --sourcedirectory, debian/clean removed
+  * debian/control : rewritten description
+  * debian/resources/openmascot.desktop : fixed Version and Categories,
+    added Keywords and French translations
+  * debian/openmascot.1.md : rewritten manual page, added French version
+  * debian/README.Debian : added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 10:17:27 +0100
+
 openmascot (1.0+git20200326-0ddebs6) unstable; urgency=medium
 
   * Migrated to SMFL 3 with to help of Claude sonnet 4.6

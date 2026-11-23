@@ -14,25 +14,66 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "openmascot" "1" "2020-01-17" "OpenMascot User Manuals" ""
+.TH "openmascot" "1" "2026-11-23" "Version 1.1" "User Commands"
 .hy
 .SH NAME
 .PP
-openmascot - the command to run OpenMascot.
+\f[B]openmascot\f[R] - shimeji-like mascot for the X11 desktop
 .SH SYNOPSIS
 .PP
-openmascot [\f[I]options\f[R]]
+\f[B]openmascot\f[R]
 .SH DESCRIPTION
 .PP
-OpenMascot is a program released by LoganTann in 2020.
+\f[B]OpenMascot\f[R] is a rewrite in C++ of the idea of
+\f[I]Shimeji\f[R]: a small character lives on the desktop, above the
+other windows.
+It falls down to the bottom of the work area (the screen without the
+panels), and can be picked up and thrown with the mouse.
+.PP
+The program is unfinished: only one mascot and one sprite exist, and the
+walking, climbing and reproduction behaviours described in the upstream
+documentation are not implemented.
+.PP
+The mascot is a borderless 128x128 window, shaped with the X11 SHAPE
+extension and kept above the other windows with the EWMH hints of the
+window manager.
+It needs an X11 session (or XWayland).
 .SH OPTIONS
 .PP
-there is no options to this program
+\f[B]openmascot\f[R] has no command-line option.
+Any argument is ignored.
+.SH CONTROLS
 .TP
---help
-Display help for the command
+\f[B]Left mouse button\f[R]
+Pick the mascot up and drag it.
+When the button is released, the mascot is thrown in the direction of
+the movement, then falls down.
+.TP
+\f[B]Escape\f[R]
+Quit, when the mascot window has the keyboard focus.
+.SH FILES
+.TP
+\f[I]/usr/share/openmascot/img/shime1.png\f[R]
+Sprite of the mascot.
 .SH BUGS
 .PP
-No known bugs.
+There is no menu, and the mascot window rarely gets the keyboard focus:
+stop the program with the window manager or with \f[B]pkill
+openmascot\f[R] when Escape has no effect.
+.PP
+The upstream repository (<https://github.com/LoganTann/OpenMascot>) has
+been removed: bugs cannot be reported there anymore.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),LoganTann.
+.PP
+OpenMascot was written by Logan Tann.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright (c) 2019, 2020 Logan Tann.
+OpenMascot is distributed under the MIT license, see
+\f[I]/usr/share/doc/openmascot/copyright\f[R].
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,LoganTann.

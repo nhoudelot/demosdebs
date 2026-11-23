@@ -1,3 +1,14 @@
+Description: port to SFML 3
+ SFML 3 changed the VideoMode constructor, getSystemHandle() became
+ getNativeHandle(), events are now std::optional<sf::Event> variants,
+ sf::Sprite has no default constructor and sf::Uint8 was removed.
+ The SFML 2 code path is kept under #if SFML_VERSION_MAJOR, for bookworm
+ and noble (SFML 2.5 and 2.6).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
 --- a/src/mascot.cpp
 +++ b/src/mascot.cpp
 @@ -3,8 +3,13 @@

@@ -1,18 +1,37 @@
-Description: updating CMakeLists
- updating CMakeLists to make it more compatible with packaging
-Author: Nicolas HOUDELOT (nicolas@demosdebs.org)
-Applied-Upstream: no
-Last-Update: 2020-06-18
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Description: adapt the CMake build for packaging
+ Rename the executable to lowercase "openmascot". Stop forcing the Debug
+ build type and overwriting CMAKE_CXX_FLAGS (this dropped the hardening
+ flags of dpkg-buildflags), and request C++17 with CMAKE_CXX_STANDARD.
+ The project is now configured directly from builds/ (dh --sourcedirectory),
+ so the upstream ../src paths are kept.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
 --- a/builds/CMakeLists.txt
 +++ b/builds/CMakeLists.txt
-@@ -12,6 +12,6 @@
+@@ -1,10 +1,9 @@
+-cmake_minimum_required( VERSION 3.10 )
+-set(CMAKE_BUILD_TYPE Debug)
+-project(OpenMascot VERSION 1.1)
++cmake_minimum_required( VERSION 3.18 )
++project(OpenMascot VERSION 1.1 LANGUAGES CXX)
+ 
+-SET(CMAKE_CXX_FLAGS "-std=c++17")
+-
+-add_definitions(-g -O2)
++set(CMAKE_CXX_STANDARD 17)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++set(CMAKE_CXX_EXTENSIONS OFF)
+ 
+ find_library( X11 X11 REQUIRED )
+ find_library( XEXT Xext REQUIRED )
+@@ -12,6 +11,6 @@
  find_library( SFML-WINDOW sfml-window REQUIRED )
  find_library( SFML-GRAPHICS sfml-graphics REQUIRED )
  
 -add_executable(OpenMascot ../src/main.cpp ../src/mascot.cpp ../src/system.cpp)
-+add_executable(openmascot src/main.cpp src/mascot.cpp src/system.cpp)
++add_executable(openmascot ../src/main.cpp ../src/mascot.cpp ../src/system.cpp)
  
 -target_link_libraries(OpenMascot ${X11} ${XEXT} ${SFML-SYSTEM} ${SFML-WINDOW} ${SFML-GRAPHICS})
 \ No newline at end of file

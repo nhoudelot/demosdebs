@@ -1,0 +1,223 @@
+Description: fix runtime bugs
+ - Mascot::resetPhysics() and setShape() could reach the end of a non-void
+   function without returning: with -O2, GCC removes the ret instruction of
+   resetPhysics() and execution falls into the next function.
+ - Initialise y, lastTime and clickTime, which were read uninitialised.
+ - Read _NET_WORKAREA with XGetWindowProperty instead of parsing the output
+   of "xprop" through popen(): xprop (x11-utils) was an undeclared runtime
+   dependency, and the mascot fell outside the screen without it. Fall back
+   to the screen size when the window manager provides no work area.
+ - Check that the sprite is loaded, and that the X display can be opened.
+ - Use const char* for the property names passed as string literals.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/src/mascot.cpp
++++ b/src/mascot.cpp
+@@ -1,5 +1,6 @@
+ #include "mascot.h"
+ #include "system.h"
++#include <cstdlib>
+ 
+ Mascot::Mascot(){
+ 	// Create Window
+@@ -17,6 +18,9 @@
+ 
+ 	// var init
+ 	x = sf::Mouse::getPosition().x;
++	y = workarea[1];
++	lastTime = 0;
++	clickTime = 0;
+ 	pressing = grabbing = false;
+ 
+ 	resetPhysics();
+@@ -27,12 +31,15 @@
+ 	sf::Texture newFrame;
+ 	std::string spritesImg[] = {"/usr/share/openmascot/img/shime1.png"};
+ 
+-	for (int i(0); i<std::size(spritesImg);i++){
++	for (std::size_t i(0); i<std::size(spritesImg);i++){
+ 		// Load and store all images defined by spritesImg[]
+ 		frames.push_back(newFrame);
+ 		framesI.push_back(newImg);
+-		framesI[i].loadFromFile(spritesImg[i]);
+-		frames[i].loadFromImage(framesI[i]);
++		if (!framesI[i].loadFromFile(spritesImg[i])
++		    || !frames[i].loadFromImage(framesI[i])) {
++			std::cerr << "Cannot load " << spritesImg[i] << std::endl;
++			std::exit(EXIT_FAILURE);
++		}
+ 	}
+ 	currentFrame.emplace(frames[0]);
+ 	setShape(winHandle, framesI[0]);
+@@ -164,4 +171,5 @@
+ 	physics_t = 0;
+ 	v0 = sf::Vector2i(0,0);
+ 	applyPhysics = false;
++	return 0;
+ }
+--- a/src/system.cpp
++++ b/src/system.cpp
+@@ -5,7 +5,6 @@
+ #include <X11/Xatom.h>
+ #include <X11/Xproto.h>
+ #include <X11/extensions/shape.h>
+-#include <regex>
+ using namespace std;
+ #include <array>
+ #include <cstring>
+@@ -19,15 +18,21 @@
+ 	return true;
+ }
+ 
+-bool addProp32(char* propName, char* propContent, Window window, bool isXmsg) {
++bool addProp32(const char* propName, const char* propContent, Window window, bool isXmsg) {
+ 	Display* display = XOpenDisplay(NULL);
++	if (!display) {
++		std::cerr << "Cannot open the X display\n";
++		return false;
++	}
+ 	Atom wmStateName = XInternAtom(display, propName, True);
+ 	Atom wmStateContent = XInternAtom(display, propContent, True);
+ 	if(wmStateName == 0) {
+ 		std::cerr << "Oopsie on "<<propName<<"\n";
++		XCloseDisplay(display);
+ 		return false;
+ 	} else if (wmStateContent == 0) {
+ 		std::cerr << "Oopsie on "<<propContent<<"\n";
++		XCloseDisplay(display);
+ 		return false;
+ 	}
+ 
+@@ -81,6 +86,10 @@
+ bool setShape(Window wnd, const sf::Image& image) {
+ 	const std::uint8_t* pixelData = image.getPixelsPtr();
+ 	Display* display = XOpenDisplay(NULL);
++	if (!display) {
++		std::cerr << "Cannot open the X display\n";
++		return false;
++	}
+ 
+ 	// Try to set the window shape
+ 	int event_base;
+@@ -112,64 +121,44 @@
+ 	}
+ 
+ 	XCloseDisplay(display);
++	return false;
+ }
+ 
+ // Utils
+ 
+-std::string exec(const char* cmd) {
+-    std::array<char, 128> buffer;
+-    std::string result;
+-    std::unique_ptr<FILE, decltype(&pclose)> pipe(popen(cmd, "r"), pclose);
+-    if (!pipe) {
+-        throw std::runtime_error("popen() failed!");
+-    }
+-    while (fgets(buffer.data(), buffer.size(), pipe.get()) != nullptr) {
+-        result += buffer.data();
+-    }
+-    return result;
+-}
+-
+ std::array<int, 4> net_get_workarea(){
+-	// Dirty fix
+-	std::string xpropWorkArea = exec("xprop -root _NET_WORKAREA");
+-	std::regex workAreaRegex("_NET_WORKAREA\\(CARDINAL\\) = (\\d+), (\\d+), (\\d+), (\\d+).*\\W*");
+-	std::smatch match;
+-	if (std::regex_match(xpropWorkArea, match, workAreaRegex)){
+-		return {std::stoi(match[1]), std::stoi(match[2]),
+-				std::stoi(match[3]), std::stoi(match[4]) };
+-	} else {
+-		std::cerr<<"No regex matches for xprop _NET_WORKAREA result"<<std::endl;
+-		std::cerr<<"OUTPUT : ["<<xpropWorkArea<<']'<<std::endl;
+-		return {0,0,0,0};
+-	}
+-	// Original code that don't work:
+-	/*
+-	Display* display = XOpenDisplay(NULL); //<<-- should be entered as arg.
+-	Atom XA_NET_WM_WORKAREA = XInternAtom(display, "_NET_WORKAREA", False);
+-	x = y = w = h = 0;
+-	// un-used :
++	// Read _NET_WORKAREA with Xlib instead of running xprop.
++	// The property holds x, y, width, height for each desktop:
++	// the first 4 values are those of the first desktop.
++	std::array<int, 4> area = {0, 0, 0, 0};
++	Display* display = XOpenDisplay(NULL);
++	if (!display) {
++		std::cerr << "net_get_workarea: cannot open the X display" << std::endl;
++		return area;
++	}
++	Atom netWorkarea = XInternAtom(display, "_NET_WORKAREA", True);
+ 	Atom typeReturn;
+-	int format;
+-	unsigned long n, extra;
+-	unsigned char* prop;
+-
+-	int status = XGetWindowProperty( display, DefaultRootWindow(display), XA_NET_WM_WORKAREA,
+-				0L, 1L, False, XA_CARDINAL, &typeReturn, &format, &n, &extra, (unsigned char**)&prop);
+-	if (status == Success) {
+-		CARD32* val = (CARD32*) prop;
+-		if (val){
+-			std::cerr<<"_NET_WORKAREA : X: "<<val[0]<<" Y: "<<val[1]<<" W: "<<val[2]<<" H:"<<val[3]<<std::endl;
+-			x = val[0]; y = val[1];
+-			w = val[2]; h = val[3];
+-			XFree((char*) val);
+-			return true;
+-		} else {
+-			std::cerr<<"net_get_workarea:CARD32 val failed !!"<<std::endl;
+-		}
++	int format = 0;
++	unsigned long n = 0, extra = 0;
++	unsigned char* prop = NULL;
++
++	if (netWorkarea != 0
++	    && XGetWindowProperty(display, DefaultRootWindow(display), netWorkarea,
++	                          0L, 4L, False, XA_CARDINAL, &typeReturn, &format,
++	                          &n, &extra, &prop) == Success
++	    && prop != NULL && format == 32 && n >= 4) {
++		// Xlib returns format 32 properties as an array of long
++		const long* val = reinterpret_cast<const long*>(prop);
++		area = {static_cast<int>(val[0]), static_cast<int>(val[1]),
++		        static_cast<int>(val[2]), static_cast<int>(val[3])};
+ 	} else {
+-		std::cerr<<"net_get_workarea:XGetWindowProperty failed !!"<<std::endl;
++		// No EWMH work area: use the whole screen
++		const int screen = DefaultScreen(display);
++		area = {0, 0, DisplayWidth(display, screen), DisplayHeight(display, screen)};
+ 	}
+-	return false;
+-	*/
++	if (prop != NULL)
++		XFree(prop);
++	XCloseDisplay(display);
++	return area;
+ }
+ #undef None // None conflicts with SFML
+--- a/src/system.h
++++ b/src/system.h
+@@ -2,6 +2,7 @@
+ #define SYSTEM_H
+ 
+ #include <iostream>
++#include <array>
+ #include <SFML/Graphics.hpp>
+ #include <X11/Xatom.h>
+ #include <X11/extensions/shape.h>
+@@ -14,12 +15,10 @@
+ 
+ bool defaultProp(Window window);
+ 
+-bool addProp32(char* propName, char* propContent, Window window, bool isXmsg = false);
++bool addProp32(const char* propName, const char* propContent, Window window, bool isXmsg = false);
+ void addProp32_Xchange(Display* display, Window window, Atom wmStateName, Atom wmStateContent);
+ void addProp32_Xmsg(Display* display, Window window, Atom wmStateName, Atom wmStateContent);
+ //bool setTransparency(Window wnd, unsigned char alpha);
+-//std::string exec(const char* cmd);
+ std::array<int, 4> net_get_workarea();
+-std::string exec(const char* cmd);
+ #undef None
+ #endif
