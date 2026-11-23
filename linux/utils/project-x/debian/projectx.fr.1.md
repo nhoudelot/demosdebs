@@ -1,140 +1,226 @@
-% PROJECTX(1) Project X 0.91.10 | Commandes utilisateur
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% Juin 2026
+% PROJECTX(1) Project X 0.91.0.10 | Commandes utilisateur
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5
+% Novembre 2026
 
 # NOM
 
-projectx - utilitaire de démultiplexage et réparation de flux DVB
+projectx - démultiplexeur et outil de réparation de flux DVB
 
 # SYNOPSIS
 
-**projectx** [*OPTIONS*] [*FICHIER*...]
+**projectx**
+
+**projectx** [*OPTION*...] *FICHIER*...
 
 # DESCRIPTION
 
-**Project X** est un utilitaire libre écrit en Java, conçu pour
-démultiplexer, nettoyer et réparer des flux de transport DVB (Digital Video
-Broadcasting). La télévision et la radio numériques européennes utilisent le
-standard DVB pour diffuser leurs données ; Project X permet d'inspecter ces
-transmissions, de prendre en charge un grand nombre de types de flux et de
-corriger les erreurs introduites lors de la réception ou de l'enregistrement.
+**Project X** est un outil Java qui démultiplexe, nettoie et répare les
+enregistrements DVB (Digital Video Broadcasting). Il lit les flux de
+transport MPEG-1/2 (TS), les flux de programme (PS, VOB, MPG), les fichiers
+PVA et les enregistrements de divers décodeurs (Dreambox, Topfield, VDR),
+montre ce qui s'est mal passé pendant la réception, et écrit des flux
+élémentaires (vidéo, audio, sous-titres, télétexte) ou des fichiers
+remultiplexés.
 
-Le programme fonctionne aussi bien avec une interface graphique (GUI) qu'en
-mode ligne de commande sans affichage, ce qui le rend adapté à des flux de
-travail automatisés ou à des serveurs sans écran.
+Sans argument, **projectx** ouvre son interface graphique.
 
-Les formats d'entrée supportés comprennent les flux de transport MPEG-1/2
-(TS), les flux programme (PS/VOB), les flux PVA (AVerMedia, Technisat), ainsi
-que les enregistrements provenant de divers décodeurs (Dreambox, Topfield).
-La sortie peut être constituée de flux élémentaires démultiplexés (vidéo,
-audio, sous-titres) ou de fichiers re-multiplexés.
+Avec des arguments, **projectx** fonctionne en ligne de commande : il
+traite les *FICHIER*s d'entrée avec les réglages courants, affiche ses
+messages sur la sortie standard puis se termine. L'interface graphique
+n'est pas chargée, sauf avec **-gui**. Les options et les fichiers d'entrée
+peuvent être écrits dans n'importe quel ordre.
+
+Un fichier d'entrée dont le nom se termine par **.bfl** ou **.tpl** est lu
+comme une liste de traitement : chaque ligne du fichier est le nom d'un
+fichier d'entrée.
+
+En ligne de commande, les réglages ne sont pas enregistrés à la sortie,
+sauf avec **-saveini**.
 
 # OPTIONS
 
-**-gui**
-:   Démarrer avec l'interface graphique, même lorsque des fichiers d'entrée
-    sont fournis sur la ligne de commande.
+## Options générales
 
 **-?**
-:   Afficher un résumé d'utilisation et quitter.
+:   Affiche la version, l'environnement Java et un court résumé de
+    l'utilisation, puis se termine.
+
+**-gui**
+:   Ouvre l'interface graphique avec les fichiers d'entrée et les options
+    donnés sur la ligne de commande.
 
 **-ini** *FICHIER*
-:   Utiliser *FICHIER* comme fichier de configuration à la place du fichier
-    par défaut `~/.projectx/projectx.conf`.
-
-**-out** *RÉPERTOIRE*
-:   Écrire les fichiers de sortie dans *RÉPERTOIRE* (qui doit exister).
-
-**-name** *NOM*
-:   Utiliser *NOM* comme nom de base pour les fichiers de sortie.
-
-**-demux**
-:   Démultiplexer le flux d'entrée en flux élémentaires séparés (action par
-    défaut).
-
-**-tovdr**
-:   Convertir le flux d'entrée au format VDR.
-
-**-tom2p**
-:   Convertir le flux d'entrée au format MPEG-2 Program Stream (M2P).
-
-**-topva**
-:   Convertir le flux d'entrée au format PVA.
-
-**-tots**
-:   Convertir le flux d'entrée au format MPEG-2 Transport Stream (TS).
-
-**-filter**
-:   Appliquer uniquement un filtrage par PID, sans démultiplexage complet.
-
-**-id** *LISTEPID*
-:   Restreindre le traitement aux PID listés dans *LISTEPID* (valeurs
-    décimales ou hexadécimales préfixées par `0x`, séparées par des virgules).
-
-**-cut** *FICHIER*
-:   Charger les points de coupe/découpage depuis *FICHIER*.
-
-**-chp** *FICHIER*
-:   Charger les marqueurs de chapitres depuis *FICHIER*.
-
-**-split** *TAILLE*
-:   Découper les fichiers de sortie par tranches de *TAILLE* mégaoctets.
-
-**-log**
-:   Écrire un journal de traitement à côté des fichiers de sortie.
+:   Utilise le fichier de configuration *FICHIER* au lieu du fichier par
+    défaut. Le fichier doit exister, sinon **projectx** s'arrête avec le
+    code de sortie 1.
 
 **-saveini**
-:   Sauvegarder les paramètres courants dans le fichier de configuration à
-    la sortie du programme.
+:   Enregistre à la sortie, dans le fichier de configuration actif, les
+    réglages modifiés sur la ligne de commande.
+
+**-set** *CLÉ*=*VALEUR*
+:   Donne la valeur *VALEUR* à la clé de configuration *CLÉ* pour ce
+    lancement. Les clés sont celles du fichier de configuration, par
+    exemple **-set ExportPanel.SplitSize.Value=4000**. Cette option peut
+    être répétée.
+
+**-log**
+:   Écrit le fichier journal normal à côté des fichiers de sortie.
 
 **-webif**
-:   Démarrer l'interface HTTP intégrée pour le contrôle à distance.
+:   Démarre le serveur web intégré, qui permet de suivre et de piloter
+    Project X à distance. Son port est le réglage
+    **NetPanel.WebServerPort**. En ligne de commande, **projectx** reste
+    alors lancé comme serveur au lieu de traiter les fichiers d'entrée.
 
-**-set** *CLÉ=VALEUR*
-:   Substituer une clé de configuration à l'exécution. Cette option peut
-    être répétée pour définir plusieurs clés.
+## Action
+
+Une seule action est utilisée. Sans aucune de ces options, c'est l'action
+enregistrée dans la configuration qui s'applique (démultiplexage par
+défaut).
+
+**-demux**
+:   Démultiplexe l'entrée en flux élémentaires.
+
+**-tovdr**
+:   Remultiplexe l'entrée en enregistrement VDR.
+
+**-tom2p**
+:   Remultiplexe l'entrée en flux de programme MPEG-2 (M2P).
+
+**-topva**
+:   Remultiplexe l'entrée en fichier PVA.
+
+**-tots**
+:   Remultiplexe l'entrée en flux de transport MPEG-2 (TS).
+
+**-filter**
+:   Garde seulement les paquets des flux sélectionnés, sans
+    remultiplexer.
+
+## Entrée et sortie
+
+**-out** *DOSSIER*
+:   Écrit les fichiers de sortie dans *DOSSIER*, qui doit déjà exister.
+
+**-name** *NOM*
+:   Utilise *NOM* comme nom de base des fichiers de sortie.
+
+**-id** *PID*[,*PID*...]
+:   Traite seulement les identifiants de flux (PID) listés. Chaque valeur
+    est un nombre décimal, ou hexadécimal commençant par **0x**.
+
+**-cut** *FICHIER*
+:   Lit les points de coupe dans le fichier texte *FICHIER*, un point par
+    ligne. Les lignes commençant par **(** sont ignorées, et une ligne
+    **CutMode=***N* choisit le mode de coupe.
+
+**-chp** *FICHIER*
+:   Lit les points de chapitre dans le fichier texte *FICHIER*, un point
+    par ligne.
+
+**-split** *TAILLE*
+:   Découpe les fichiers de sortie tous les *TAILLE* mégaoctets.
+
+## Fichiers de projet DVD2AVI
 
 **-dvx1**
-:   Activer le mode DVX 1 : sortie en fichiers projet découpés.
+:   Crée un fichier de projet DVD2AVI (**.d2v**) pendant le
+    démultiplexage.
 
 **-dvx2**
-:   Activer le mode DVX 2 : sortie découpée avec en-tête RIFF pour l'audio
-    AC-3.
+:   Comme **-dvx1**, et ajoute un en-tête RIFF WAVE aux fichiers audio AC-3
+    (**.ac3.wav**).
 
 **-dvx3**
-:   Activer le mode DVX 3 : sortie découpée avec en-tête RIFF pour l'audio
-    MPEG.
+:   Comme **-dvx1**, et ajoute un en-tête RIFF WAVE aux fichiers audio MPEG
+    (**.mpa.wav**).
 
 **-dvx4**
-:   Activer le mode DVX 4 : sortie découpée avec en-têtes RIFF pour l'audio
-    AC-3 et MPEG.
+:   Comme **-dvx1**, et ajoute un en-tête RIFF WAVE aux fichiers audio AC-3
+    et MPEG.
+
+# CODE DE SORTIE
+
+**0**
+:   Succès.
+
+**1**
+:   Le fichier de configuration donné avec **-ini** est introuvable, une
+    erreur a arrêté le traitement, ou une erreur inattendue s'est
+    produite.
+
+**2**
+:   Aucun fichier d'entrée n'a été donné en ligne de commande.
 
 # FICHIERS
 
-`~/.projectx/projectx.conf`
-:   Fichier de configuration utilisateur par défaut. Créé automatiquement
-    au premier lancement. Si un fichier `~/X.ini` est trouvé, il est
-    migré vers cet emplacement.
+*$XDG_CONFIG_HOME/project-x/projectx.conf*
+:   Fichier de configuration de l'utilisateur,
+    *~/.config/project-x/projectx.conf* si **XDG_CONFIG_HOME** n'est pas
+    défini. Il est créé au premier lancement.
+
+*$XDG_CONFIG_HOME/project-x/pjxresources_*\**.properties*
+:   Traductions supplémentaires ou modifiées de l'interface.
+
+*~/.projectx/*
+:   Dossier de configuration des anciennes versions. Le paquet Debian le
+    déplace vers *$XDG_CONFIG_HOME/project-x/* au premier lancement. Un
+    ancien fichier *~/X.ini* est aussi déplacé vers *projectx.conf*.
+
+*/usr/share/doc/project-x/htmls/*
+:   Documentation amont, avec la référence de la ligne de commande
+    (*cli.html*) et une FAQ.
 
 # ENVIRONNEMENT
 
-`JAVA_HOME`
-:   Chemin vers l'environnement d'exécution Java utilisé pour lancer
-    Project X.
+**XDG_CONFIG_HOME**
+:   Dossier de base du dossier de configuration (par défaut *~/.config*).
+
+**JAVA_HOME**, **JAVA_BINDIR**
+:   Environnement Java utilisé par le lanceur **java-wrappers**.
+
+**JAVA_ARGS**
+:   Options supplémentaires passées à la machine virtuelle Java, par
+    exemple **JAVA_ARGS=-Xmx2g** pour autoriser plus de mémoire.
+
+# EXEMPLES
+
+Démultiplexer un enregistrement dans */tmp/out* :
+
+    projectx -demux -out /tmp/out enregistrement.ts
+
+Convertir un enregistrement en flux de programme MPEG-2, découpé tous les
+4000 Mo :
+
+    projectx -tom2p -split 4000 enregistrement.ts
+
+Ouvrir l'interface graphique avec deux fichiers chargés :
+
+    projectx -gui partie1.ts partie2.ts
+
+# BOGUES
+
+Cette version de Project X date de février 2014. Les bogues peuvent être
+signalés au gestionnaire amont : <https://sourceforge.net/p/project-x/bugs/>.
 
 # VOIR AUSSI
 
 **java**(1)
 
-# BOGUES
-
-Les rapports de bogues doivent être soumis au gestionnaire amont à
-l'adresse <https://sourceforge.net/p/project-x/bugs/>.
-
-# AUTEUR
+# AUTEURS
 
 Project X a été écrit par dvb.matt, avec des contributions de TheHorse,
-R-One, roehrist, pstorch, chrisg, jazzydane, Kano, RoEn, catapult, Bonni,
-MartinR et d'autres.
+java.lang, R-One, ghost, roehrist, pstorch, chrisg, jazzydane, Kano, RoEn,
+catapult, Bonni, MartinR et d'autres.
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+Paquet Debian/Ubuntu réalisé par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+Project X is free software, released under the GNU General Public License,
+version 2 or later.

@@ -1,0 +1,66 @@
+Description: store the configuration in $XDG_CONFIG_HOME/project-x
+ The configuration directory was ~/.projectx. Use $XDG_CONFIG_HOME/project-x
+ (~/.config/project-x when the variable is unset, empty or relative), as
+ required by the XDG Base Directory specification. An existing ~/.projectx
+ directory is moved to the new location on first start; if the move fails,
+ the old directory keeps being used. mkdirs() creates ~/.config if needed.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/src/net/sourceforge/dvb/projectx/common/Resource.java
++++ b/src/net/sourceforge/dvb/projectx/common/Resource.java
+@@ -69,8 +69,40 @@
+ 	/** os dependent file separator */
+ 	public static final String filesep = System.getProperty("file.separator");
+ 
+-	/** .projectx directory in user's home directory */
+-	public static final String dotfiledir = System.getProperty("user.home") + filesep + ".projectx";
++	/** configuration directory, following the XDG Base Directory specification */
++	public static final String dotfiledir = getConfigDirectory();
++
++	/**
++	 * Returns $XDG_CONFIG_HOME/project-x (default ~/.config/project-x).
++	 * An existing ~/.projectx directory is moved there on first use.
++	 */
++	private static String getConfigDirectory()
++	{
++		String home = System.getProperty("user.home");
++		String base = System.getenv("XDG_CONFIG_HOME");
++
++		if (base == null || base.length() == 0 || !new File(base).isAbsolute())
++			base = home + filesep + ".config";
++
++		File dir = new File(base, "project-x");
++		File olddir = new File(home, ".projectx");
++
++		try {
++			if (olddir.isDirectory() && !dir.exists())
++			{
++				new File(base).mkdirs();
++
++				if (olddir.renameTo(dir))
++					System.out.println("Moved configuration directory '" + olddir + "' to '" + dir + "'...");
++				else
++					return olddir.getPath();
++			}
++		} catch (SecurityException se) {
++			return olddir.getPath();
++		}
++
++		return dir.getPath();
++	}
+ 
+ 	/** the users locale */
+ 	private static Locale locale = null;
+--- a/src/net/sourceforge/dvb/projectx/common/Settings.java
++++ b/src/net/sourceforge/dvb/projectx/common/Settings.java
+@@ -108,7 +108,7 @@
+ 
+ 		try
+ 		{
+-			dirCreated = new File(configDir).mkdir();
++			dirCreated = new File(configDir).mkdirs();
+ 		}
+ 		catch (SecurityException se)
+ 		{

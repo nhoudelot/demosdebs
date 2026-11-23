@@ -1,133 +1,217 @@
-% PROJECTX(1) Project X 0.91.10 | User Commands
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% June 2026
+% PROJECTX(1) Project X 0.91.0.10 | User Commands
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5
+% November 2026
 
 # NAME
 
-projectx - DVB demultiplexing and stream repair utility
+projectx - DVB stream demultiplexer and repair tool
 
 # SYNOPSIS
 
-**projectx** [*OPTIONS*] [*FILE*...]
+**projectx**
+
+**projectx** [*OPTION*...] *FILE*...
 
 # DESCRIPTION
 
-**Project X** is a free, Java-based utility designed to demultiplex, clean
-up, and repair DVB (Digital Video Broadcasting) transport streams. European
-digital radio and television use the DVB standard to broadcast data; Project X
-lets you inspect those transmissions, handle a wide variety of stream types,
-and correct errors introduced during reception or recording.
+**Project X** is a Java tool that demultiplexes, cleans up and repairs DVB
+(Digital Video Broadcasting) recordings. It reads MPEG-1/2 transport streams
+(TS), program streams (PS, VOB, MPG), PVA files and recordings from various
+set-top boxes (Dreambox, Topfield, VDR), shows what went wrong during
+reception, and writes elementary streams (video, audio, subtitles, teletext)
+or remultiplexed files.
 
-It can operate both with a graphical user interface (GUI) and in headless
-command-line mode, making it suitable for use in automated workflows and
-on servers without a display.
+Without any argument, **projectx** opens its graphical user interface.
 
-Supported input formats include MPEG-1/2 Transport Streams (TS), Program
-Streams (PS/VOB), PVA streams (AVerMedia, Technisat), and recordings from
-various set-top boxes (Dreambox, Topfield). Output can be demultiplexed
-elementary streams (video, audio, subtitles) or re-muxed container files.
+When arguments are given, **projectx** works on the command line: it
+processes the input *FILE*s with the current settings, prints its
+messages on the standard output and exits. The graphical interface is not
+loaded, unless **-gui** is given. Options and input files can be written
+in any order.
+
+An input file whose name ends with **.bfl** or **.tpl** is read as a batch
+list: each line of the file is the name of an input file.
+
+In command line mode, the settings are not saved on exit unless
+**-saveini** is given.
 
 # OPTIONS
 
-**-gui**
-:   Start with the graphical user interface, even when input files are
-    provided on the command line.
+## General options
 
 **-?**
-:   Print a brief usage summary and exit.
+:   Print the version, the Java environment and a short usage summary,
+    then exit.
+
+**-gui**
+:   Open the graphical user interface, with the input files and options
+    given on the command line.
 
 **-ini** *FILE*
-:   Use *FILE* as the configuration file instead of the default
-    `~/.projectx/projectx.conf`.
-
-**-out** *DIRECTORY*
-:   Write output files to *DIRECTORY* (must already exist).
-
-**-name** *BASENAME*
-:   Use *BASENAME* as the base name for output files.
-
-**-demux**
-:   Demultiplex the input stream into separate elementary streams (default
-    action).
-
-**-tovdr**
-:   Convert the input stream to VDR-compatible format.
-
-**-tom2p**
-:   Convert the input stream to MPEG-2 Program Stream (M2P) format.
-
-**-topva**
-:   Convert the input stream to PVA format.
-
-**-tots**
-:   Convert the input stream to MPEG-2 Transport Stream (TS) format.
-
-**-filter**
-:   Apply PID filtering only, without full demultiplexing.
-
-**-id** *PIDLIST*
-:   Restrict processing to the PIDs listed in *PIDLIST* (comma-separated
-    decimal or hexadecimal values prefixed with `0x`).
-
-**-cut** *FILE*
-:   Load cut/trim points from *FILE*.
-
-**-chp** *FILE*
-:   Load chapter markers from *FILE*.
-
-**-split** *SIZE*
-:   Split output files at *SIZE* megabytes.
-
-**-log**
-:   Write a processing log alongside the output files.
+:   Use the configuration file *FILE* instead of the default one. The file
+    must exist, otherwise **projectx** stops with exit status 1.
 
 **-saveini**
-:   Save the current settings back to the configuration file on exit.
+:   Save the settings changed on the command line to the active
+    configuration file on exit.
+
+**-set** *KEY*=*VALUE*
+:   Set the configuration key *KEY* to *VALUE* for this run. The keys are
+    the ones written in the configuration file, for example
+    **-set ExportPanel.SplitSize.Value=4000**. This option may be repeated.
+
+**-log**
+:   Write the normal log file next to the output files.
 
 **-webif**
-:   Start the built-in HTTP interface for remote control.
+:   Start the built-in web server, used to watch and control Project X
+    remotely. Its port is the **NetPanel.WebServerPort** setting. In
+    command line mode, **projectx** then keeps running as a server instead
+    of processing the input files.
 
-**-set** *KEY=VALUE*
-:   Override a single configuration key at runtime. This option may be
-    repeated to set multiple keys.
+## Action
+
+Only one action is used. Without any of these options, the action stored in
+the configuration is used (demultiplexing by default).
+
+**-demux**
+:   Demultiplex the input into elementary streams.
+
+**-tovdr**
+:   Remultiplex the input into a VDR recording.
+
+**-tom2p**
+:   Remultiplex the input into an MPEG-2 program stream (M2P).
+
+**-topva**
+:   Remultiplex the input into a PVA file.
+
+**-tots**
+:   Remultiplex the input into an MPEG-2 transport stream (TS).
+
+**-filter**
+:   Only keep the packets of the selected streams, without
+    remultiplexing.
+
+## Input and output
+
+**-out** *DIRECTORY*
+:   Write the output files into *DIRECTORY*, which must already exist.
+
+**-name** *NAME*
+:   Use *NAME* as the base name of the output files.
+
+**-id** *PID*[,*PID*...]
+:   Only process the listed stream identifiers (PIDs). Each value is a
+    decimal number or a hexadecimal number starting with **0x**.
+
+**-cut** *FILE*
+:   Read the cut points from the text file *FILE*, one point per line.
+    Lines starting with **(** are ignored, and a **CutMode=***N* line sets
+    the cut mode.
+
+**-chp** *FILE*
+:   Read the chapter points from the text file *FILE*, one point per
+    line.
+
+**-split** *SIZE*
+:   Split the output files every *SIZE* megabytes.
+
+## DVD2AVI project files
 
 **-dvx1**
-:   Enable DVX mode 1: split project file output.
+:   Create a DVD2AVI project file (**.d2v**) while demultiplexing.
 
 **-dvx2**
-:   Enable DVX mode 2: split output with RIFF header for AC-3 audio.
+:   Same as **-dvx1**, and add a RIFF WAVE header to the AC-3 audio files
+    (**.ac3.wav**).
 
 **-dvx3**
-:   Enable DVX mode 3: split output with RIFF header for MPEG audio.
+:   Same as **-dvx1**, and add a RIFF WAVE header to the MPEG audio files
+    (**.mpa.wav**).
 
 **-dvx4**
-:   Enable DVX mode 4: split output with RIFF headers for both AC-3 and
-    MPEG audio.
+:   Same as **-dvx1**, and add a RIFF WAVE header to both the AC-3 and
+    MPEG audio files.
+
+# EXIT STATUS
+
+**0**
+:   Success.
+
+**1**
+:   The configuration file given with **-ini** was not found, an error
+    stopped the processing, or an unexpected error occurred.
+
+**2**
+:   No input file was given in command line mode.
 
 # FILES
 
-`~/.projectx/projectx.conf`
-:   Default user configuration file. Created automatically on first run.
-    If an `~/X.ini` file is found, it is migrated to this location.
+*$XDG_CONFIG_HOME/project-x/projectx.conf*
+:   User configuration file, *~/.config/project-x/projectx.conf* when
+    **XDG_CONFIG_HOME** is not set. It is created on first start.
+
+*$XDG_CONFIG_HOME/project-x/pjxresources_*\**.properties*
+:   Additional or modified translations of the user interface.
+
+*~/.projectx/*
+:   Configuration directory of older versions. The Debian package moves it
+    to *$XDG_CONFIG_HOME/project-x/* on first start. An older *~/X.ini*
+    file is also moved to *projectx.conf*.
+
+*/usr/share/doc/project-x/htmls/*
+:   Upstream documentation, including the command line reference
+    (*cli.html*) and a FAQ.
 
 # ENVIRONMENT
 
-`JAVA_HOME`
-:   Path to the Java Runtime Environment used to launch Project X.
+**XDG_CONFIG_HOME**
+:   Base directory of the configuration directory (default *~/.config*).
+
+**JAVA_HOME**, **JAVA_BINDIR**
+:   Java runtime used by the **java-wrappers** launcher.
+
+**JAVA_ARGS**
+:   Additional options given to the Java virtual machine, for example
+    **JAVA_ARGS=-Xmx2g** to allow more memory.
+
+# EXAMPLES
+
+Demultiplex a recording into */tmp/out*:
+
+    projectx -demux -out /tmp/out recording.ts
+
+Convert a recording into an MPEG-2 program stream, split every 4000 MB:
+
+    projectx -tom2p -split 4000 recording.ts
+
+Open the graphical interface with two files loaded:
+
+    projectx -gui part1.ts part2.ts
+
+# BUGS
+
+This version of Project X dates from February 2014. Bugs can be reported
+to the upstream tracker at <https://sourceforge.net/p/project-x/bugs/>.
 
 # SEE ALSO
 
 **java**(1)
 
-# BUGS
-
-Bug reports should be submitted to the upstream tracker at
-<https://sourceforge.net/p/project-x/bugs/>.
-
-# AUTHOR
+# AUTHORS
 
 Project X was written by dvb.matt, with contributions from TheHorse,
-R-One, roehrist, pstorch, chrisg, jazzydane, Kano, RoEn, catapult, Bonni,
-MartinR, and others.
+java.lang, R-One, ghost, roehrist, pstorch, chrisg, jazzydane, Kano, RoEn,
+catapult, Bonni, MartinR and others.
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+Project X is free software, released under the GNU General Public License,
+version 2 or later.

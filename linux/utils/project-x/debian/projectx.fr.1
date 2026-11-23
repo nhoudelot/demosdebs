@@ -14,142 +14,240 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "PROJECTX" "1" "Juin 2026" "Project X 0.91.10" "Commandes utilisateur"
+.TH "PROJECTX" "1" "Novembre 2026" "Project X 0.91.0.10" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-projectx - utilitaire de démultiplexage et réparation de flux DVB
+projectx - démultiplexeur et outil de réparation de flux DVB
 .SH SYNOPSIS
 .PP
-\f[B]projectx\f[R] [\f[I]OPTIONS\f[R]] [\f[I]FICHIER\f[R]\&...]
+\f[B]projectx\f[R]
+.PP
+\f[B]projectx\f[R] [\f[I]OPTION\f[R]\&...]
+\f[I]FICHIER\f[R]\&...
 .SH DESCRIPTION
 .PP
-\f[B]Project X\f[R] est un utilitaire libre écrit en Java, conçu pour
-démultiplexer, nettoyer et réparer des flux de transport DVB (Digital
-Video Broadcasting).
-La télévision et la radio numériques européennes utilisent le standard
-DVB pour diffuser leurs données ; Project X permet d\[cq]inspecter ces
-transmissions, de prendre en charge un grand nombre de types de flux et
-de corriger les erreurs introduites lors de la réception ou de
-l\[cq]enregistrement.
+\f[B]Project X\f[R] est un outil Java qui démultiplexe, nettoie et
+répare les enregistrements DVB (Digital Video Broadcasting).
+Il lit les flux de transport MPEG-1/2 (TS), les flux de programme (PS,
+VOB, MPG), les fichiers PVA et les enregistrements de divers décodeurs
+(Dreambox, Topfield, VDR), montre ce qui s\[cq]est mal passé pendant la
+réception, et écrit des flux élémentaires (vidéo, audio, sous-titres,
+télétexte) ou des fichiers remultiplexés.
 .PP
-Le programme fonctionne aussi bien avec une interface graphique (GUI)
-qu\[cq]en mode ligne de commande sans affichage, ce qui le rend adapté à
-des flux de travail automatisés ou à des serveurs sans écran.
+Sans argument, \f[B]projectx\f[R] ouvre son interface graphique.
 .PP
-Les formats d\[cq]entrée supportés comprennent les flux de transport
-MPEG-1/2 (TS), les flux programme (PS/VOB), les flux PVA (AVerMedia,
-Technisat), ainsi que les enregistrements provenant de divers décodeurs
-(Dreambox, Topfield).
-La sortie peut être constituée de flux élémentaires démultiplexés
-(vidéo, audio, sous-titres) ou de fichiers re-multiplexés.
+Avec des arguments, \f[B]projectx\f[R] fonctionne en ligne de commande :
+il traite les \f[I]FICHIER\f[R]s d\[cq]entrée avec les réglages
+courants, affiche ses messages sur la sortie standard puis se termine.
+L\[cq]interface graphique n\[cq]est pas chargée, sauf avec
+\f[B]-gui\f[R].
+Les options et les fichiers d\[cq]entrée peuvent être écrits dans
+n\[cq]importe quel ordre.
+.PP
+Un fichier d\[cq]entrée dont le nom se termine par \f[B].bfl\f[R] ou
+\f[B].tpl\f[R] est lu comme une liste de traitement : chaque ligne du
+fichier est le nom d\[cq]un fichier d\[cq]entrée.
+.PP
+En ligne de commande, les réglages ne sont pas enregistrés à la sortie,
+sauf avec \f[B]-saveini\f[R].
 .SH OPTIONS
-.TP
-\f[B]-gui\f[R]
-Démarrer avec l\[cq]interface graphique, même lorsque des fichiers
-d\[cq]entrée sont fournis sur la ligne de commande.
+.SS Options générales
 .TP
 \f[B]-?\f[R]
-Afficher un résumé d\[cq]utilisation et quitter.
+Affiche la version, l\[cq]environnement Java et un court résumé de
+l\[cq]utilisation, puis se termine.
+.TP
+\f[B]-gui\f[R]
+Ouvre l\[cq]interface graphique avec les fichiers d\[cq]entrée et les
+options donnés sur la ligne de commande.
 .TP
 \f[B]-ini\f[R] \f[I]FICHIER\f[R]
-Utiliser \f[I]FICHIER\f[R] comme fichier de configuration à la place du
-fichier par défaut \f[V]\[ti]/.projectx/projectx.conf\f[R].
-.TP
-\f[B]-out\f[R] \f[I]RÉPERTOIRE\f[R]
-Écrire les fichiers de sortie dans \f[I]RÉPERTOIRE\f[R] (qui doit
-exister).
-.TP
-\f[B]-name\f[R] \f[I]NOM\f[R]
-Utiliser \f[I]NOM\f[R] comme nom de base pour les fichiers de sortie.
-.TP
-\f[B]-demux\f[R]
-Démultiplexer le flux d\[cq]entrée en flux élémentaires séparés (action
-par défaut).
-.TP
-\f[B]-tovdr\f[R]
-Convertir le flux d\[cq]entrée au format VDR.
-.TP
-\f[B]-tom2p\f[R]
-Convertir le flux d\[cq]entrée au format MPEG-2 Program Stream (M2P).
-.TP
-\f[B]-topva\f[R]
-Convertir le flux d\[cq]entrée au format PVA.
-.TP
-\f[B]-tots\f[R]
-Convertir le flux d\[cq]entrée au format MPEG-2 Transport Stream (TS).
-.TP
-\f[B]-filter\f[R]
-Appliquer uniquement un filtrage par PID, sans démultiplexage complet.
-.TP
-\f[B]-id\f[R] \f[I]LISTEPID\f[R]
-Restreindre le traitement aux PID listés dans \f[I]LISTEPID\f[R]
-(valeurs décimales ou hexadécimales préfixées par \f[V]0x\f[R], séparées
-par des virgules).
-.TP
-\f[B]-cut\f[R] \f[I]FICHIER\f[R]
-Charger les points de coupe/découpage depuis \f[I]FICHIER\f[R].
-.TP
-\f[B]-chp\f[R] \f[I]FICHIER\f[R]
-Charger les marqueurs de chapitres depuis \f[I]FICHIER\f[R].
-.TP
-\f[B]-split\f[R] \f[I]TAILLE\f[R]
-Découper les fichiers de sortie par tranches de \f[I]TAILLE\f[R]
-mégaoctets.
-.TP
-\f[B]-log\f[R]
-Écrire un journal de traitement à côté des fichiers de sortie.
+Utilise le fichier de configuration \f[I]FICHIER\f[R] au lieu du fichier
+par défaut.
+Le fichier doit exister, sinon \f[B]projectx\f[R] s\[cq]arrête avec le
+code de sortie 1.
 .TP
 \f[B]-saveini\f[R]
-Sauvegarder les paramètres courants dans le fichier de configuration à
-la sortie du programme.
+Enregistre à la sortie, dans le fichier de configuration actif, les
+réglages modifiés sur la ligne de commande.
+.TP
+\f[B]-set\f[R] \f[I]CLÉ\f[R]=\f[I]VALEUR\f[R]
+Donne la valeur \f[I]VALEUR\f[R] à la clé de configuration \f[I]CLÉ\f[R]
+pour ce lancement.
+Les clés sont celles du fichier de configuration, par exemple \f[B]-set
+ExportPanel.SplitSize.Value=4000\f[R].
+Cette option peut être répétée.
+.TP
+\f[B]-log\f[R]
+Écrit le fichier journal normal à côté des fichiers de sortie.
 .TP
 \f[B]-webif\f[R]
-Démarrer l\[cq]interface HTTP intégrée pour le contrôle à distance.
+Démarre le serveur web intégré, qui permet de suivre et de piloter
+Project X à distance.
+Son port est le réglage \f[B]NetPanel.WebServerPort\f[R].
+En ligne de commande, \f[B]projectx\f[R] reste alors lancé comme serveur
+au lieu de traiter les fichiers d\[cq]entrée.
+.SS Action
+.PP
+Une seule action est utilisée.
+Sans aucune de ces options, c\[cq]est l\[cq]action enregistrée dans la
+configuration qui s\[cq]applique (démultiplexage par défaut).
 .TP
-\f[B]-set\f[R] \f[I]CLÉ=VALEUR\f[R]
-Substituer une clé de configuration à l\[cq]exécution.
-Cette option peut être répétée pour définir plusieurs clés.
+\f[B]-demux\f[R]
+Démultiplexe l\[cq]entrée en flux élémentaires.
+.TP
+\f[B]-tovdr\f[R]
+Remultiplexe l\[cq]entrée en enregistrement VDR.
+.TP
+\f[B]-tom2p\f[R]
+Remultiplexe l\[cq]entrée en flux de programme MPEG-2 (M2P).
+.TP
+\f[B]-topva\f[R]
+Remultiplexe l\[cq]entrée en fichier PVA.
+.TP
+\f[B]-tots\f[R]
+Remultiplexe l\[cq]entrée en flux de transport MPEG-2 (TS).
+.TP
+\f[B]-filter\f[R]
+Garde seulement les paquets des flux sélectionnés, sans remultiplexer.
+.SS Entrée et sortie
+.TP
+\f[B]-out\f[R] \f[I]DOSSIER\f[R]
+Écrit les fichiers de sortie dans \f[I]DOSSIER\f[R], qui doit déjà
+exister.
+.TP
+\f[B]-name\f[R] \f[I]NOM\f[R]
+Utilise \f[I]NOM\f[R] comme nom de base des fichiers de sortie.
+.TP
+\f[B]-id\f[R] \f[I]PID\f[R][,\f[I]PID\f[R]\&...]
+Traite seulement les identifiants de flux (PID) listés.
+Chaque valeur est un nombre décimal, ou hexadécimal commençant par
+\f[B]0x\f[R].
+.TP
+\f[B]-cut\f[R] \f[I]FICHIER\f[R]
+Lit les points de coupe dans le fichier texte \f[I]FICHIER\f[R], un
+point par ligne.
+Les lignes commençant par \f[B](\f[R] sont ignorées, et une ligne
+\f[B]CutMode=\f[R]\f[I]N\f[R] choisit le mode de coupe.
+.TP
+\f[B]-chp\f[R] \f[I]FICHIER\f[R]
+Lit les points de chapitre dans le fichier texte \f[I]FICHIER\f[R], un
+point par ligne.
+.TP
+\f[B]-split\f[R] \f[I]TAILLE\f[R]
+Découpe les fichiers de sortie tous les \f[I]TAILLE\f[R] mégaoctets.
+.SS Fichiers de projet DVD2AVI
 .TP
 \f[B]-dvx1\f[R]
-Activer le mode DVX 1 : sortie en fichiers projet découpés.
+Crée un fichier de projet DVD2AVI (\f[B].d2v\f[R]) pendant le
+démultiplexage.
 .TP
 \f[B]-dvx2\f[R]
-Activer le mode DVX 2 : sortie découpée avec en-tête RIFF pour
-l\[cq]audio AC-3.
+Comme \f[B]-dvx1\f[R], et ajoute un en-tête RIFF WAVE aux fichiers audio
+AC-3 (\f[B].ac3.wav\f[R]).
 .TP
 \f[B]-dvx3\f[R]
-Activer le mode DVX 3 : sortie découpée avec en-tête RIFF pour
-l\[cq]audio MPEG.
+Comme \f[B]-dvx1\f[R], et ajoute un en-tête RIFF WAVE aux fichiers audio
+MPEG (\f[B].mpa.wav\f[R]).
 .TP
 \f[B]-dvx4\f[R]
-Activer le mode DVX 4 : sortie découpée avec en-têtes RIFF pour
-l\[cq]audio AC-3 et MPEG.
+Comme \f[B]-dvx1\f[R], et ajoute un en-tête RIFF WAVE aux fichiers audio
+AC-3 et MPEG.
+.SH CODE DE SORTIE
+.TP
+\f[B]0\f[R]
+Succès.
+.TP
+\f[B]1\f[R]
+Le fichier de configuration donné avec \f[B]-ini\f[R] est introuvable,
+une erreur a arrêté le traitement, ou une erreur inattendue s\[cq]est
+produite.
+.TP
+\f[B]2\f[R]
+Aucun fichier d\[cq]entrée n\[cq]a été donné en ligne de commande.
 .SH FICHIERS
 .TP
-\f[V]\[ti]/.projectx/projectx.conf\f[R]
-Fichier de configuration utilisateur par défaut.
-Créé automatiquement au premier lancement.
-Si un fichier \f[V]\[ti]/X.ini\f[R] est trouvé, il est migré vers cet
-emplacement.
+\f[I]$XDG_CONFIG_HOME/project-x/projectx.conf\f[R]
+Fichier de configuration de l\[cq]utilisateur,
+\f[I]\[ti]/.config/project-x/projectx.conf\f[R] si
+\f[B]XDG_CONFIG_HOME\f[R] n\[cq]est pas défini.
+Il est créé au premier lancement.
+.TP
+\f[I]$XDG_CONFIG_HOME/project-x/pjxresources_\f[R]*\f[I].properties\f[R]
+Traductions supplémentaires ou modifiées de l\[cq]interface.
+.TP
+\f[I]\[ti]/.projectx/\f[R]
+Dossier de configuration des anciennes versions.
+Le paquet Debian le déplace vers \f[I]$XDG_CONFIG_HOME/project-x/\f[R]
+au premier lancement.
+Un ancien fichier \f[I]\[ti]/X.ini\f[R] est aussi déplacé vers
+\f[I]projectx.conf\f[R].
+.TP
+\f[I]/usr/share/doc/project-x/htmls/\f[R]
+Documentation amont, avec la référence de la ligne de commande
+(\f[I]cli.html\f[R]) et une FAQ.
 .SH ENVIRONNEMENT
 .TP
-\f[V]JAVA_HOME\f[R]
-Chemin vers l\[cq]environnement d\[cq]exécution Java utilisé pour lancer
-Project X.
+\f[B]XDG_CONFIG_HOME\f[R]
+Dossier de base du dossier de configuration (par défaut
+\f[I]\[ti]/.config\f[R]).
+.TP
+\f[B]JAVA_HOME\f[R], \f[B]JAVA_BINDIR\f[R]
+Environnement Java utilisé par le lanceur \f[B]java-wrappers\f[R].
+.TP
+\f[B]JAVA_ARGS\f[R]
+Options supplémentaires passées à la machine virtuelle Java, par exemple
+\f[B]JAVA_ARGS=-Xmx2g\f[R] pour autoriser plus de mémoire.
+.SH EXEMPLES
+.PP
+Démultiplexer un enregistrement dans \f[I]/tmp/out\f[R] :
+.IP
+.nf
+\f[C]
+projectx -demux -out /tmp/out enregistrement.ts
+\f[R]
+.fi
+.PP
+Convertir un enregistrement en flux de programme MPEG-2, découpé tous
+les 4000 Mo :
+.IP
+.nf
+\f[C]
+projectx -tom2p -split 4000 enregistrement.ts
+\f[R]
+.fi
+.PP
+Ouvrir l\[cq]interface graphique avec deux fichiers chargés :
+.IP
+.nf
+\f[C]
+projectx -gui partie1.ts partie2.ts
+\f[R]
+.fi
+.SH BOGUES
+.PP
+Cette version de Project X date de février 2014.
+Les bogues peuvent être signalés au gestionnaire amont :
+<https://sourceforge.net/p/project-x/bugs/>.
 .SH VOIR AUSSI
 .PP
 \f[B]java\f[R](1)
-.SH BOGUES
-.PP
-Les rapports de bogues doivent être soumis au gestionnaire amont à
-l\[cq]adresse <https://sourceforge.net/p/project-x/bugs/>.
-.SH AUTEUR
+.SH AUTEURS
 .PP
 Project X a été écrit par dvb.matt, avec des contributions de TheHorse,
-R-One, roehrist, pstorch, chrisg, jazzydane, Kano, RoEn, catapult,
-Bonni, MartinR et d\[cq]autres.
+java.lang, R-One, ghost, roehrist, pstorch, chrisg, jazzydane, Kano,
+RoEn, catapult, Bonni, MartinR et d\[cq]autres.
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+Paquet Debian/Ubuntu réalisé par Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.PP
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Project X is free software, released under the GNU General Public
+License, version 2 or later.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5.

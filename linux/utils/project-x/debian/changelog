@@ -1,3 +1,32 @@
+project-x (1:0.91.0.10-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New version numbering : the program is ProjectX 0.91.0.10 (07.02.2014),
+    the former 0.91.10 version was wrong. An epoch is added so that
+    0.91.0.10 upgrades 0.91.10. The orig tarball is unchanged, only renamed.
+  * debian/patches/01_adapt_path.patch : desktop entry gets the AudioVideo
+    main category, keywords, a French comment and a standard icon name
+  * debian/patches/03_use-system-libraries.patch : build against the Debian
+    commons-net and oro jars instead of the prebuilt copies of lib/
+  * debian/patches/04_xdg-config-dir.patch : store the configuration in
+    $XDG_CONFIG_HOME/project-x, moving an existing ~/.projectx
+  * debian/rules : Class-Path limited to commons-net and oro (drops the
+    useless runtime dependency on ant)
+  * debian/install : jar moved to /usr/share/project-x (fixes bad-jar-name)
+  * debian/control : removed unneeded ant-optional build dependency
+  * debian/copyright : converted to the machine-readable format
+  * debian/completion : added bash completion
+  * debian/projectx.1.md, debian/projectx.fr.1.md : options checked against
+    the source code, added exit status, files, environment and examples
+  * debian/project-x.doc-base : registered the HTML documentation
+  * debian/README.Debian : documented the configuration directory
+  * debian/clean : clean all the build products
+  * debian/upstream/metadata : removed the unknown Version field
+  * lintian overrides for the upstream Windows DLLs and pandoc groff
+    messages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 14:55:23 +0100
+
 project-x (0.91.10-0ddebs10) unstable; urgency=medium
 
   * updated manual, added French version

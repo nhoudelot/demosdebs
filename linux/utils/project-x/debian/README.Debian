@@ -1,0 +1,42 @@
+project-x for Debian
+====================
+
+Configuration directory
+-----------------------
+
+Upstream Project X stores its settings in ~/.projectx/. The Debian package
+follows the XDG Base Directory specification and uses
+$XDG_CONFIG_HOME/project-x/ instead (~/.config/project-x/ when the variable
+is not set). An existing ~/.projectx/ directory is moved there the first
+time Project X starts (patch 04_xdg-config-dir.patch).
+
+Libraries
+---------
+
+The upstream archive ships prebuilt copies of commons-net 1.3.0 and
+jakarta-oro 2.0.8 in lib/. They are not used: Project X is built and run
+with the Debian libcommons-net-java and liboro-java packages (patch
+03_use-system-libraries.patch). The Windows DLLs of lib/ are not used
+either.
+
+Version
+-------
+
+The program reports itself as "ProjectX 0.91.0.10" (07.02.2014). Older
+packages were wrongly numbered 0.91.10, which dpkg sorts after 0.91.0.10.
+The package version therefore carries the epoch "1:" (1:0.91.0.10), so
+that it upgrades 0.91.10. The orig tarball is the same as before, only
+renamed.
+
+Starting
+--------
+
+Without argument, projectx opens the graphical interface. With arguments,
+it runs on the command line; see projectx(1). Java options can be given
+with the JAVA_ARGS environment variable, for example:
+
+  JAVA_ARGS=-Xmx2g projectx
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 15:00:00 +0100

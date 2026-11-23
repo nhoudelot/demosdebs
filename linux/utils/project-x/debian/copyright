@@ -1,62 +1,135 @@
-This package was debianized by Mario Limonciello <superm1@ubuntu.com> on
-Tue, 21 Jan 2008 16:41:23 -0500
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Project X
+Upstream-Contact: dvb.matt
+Source: https://sourceforge.net/projects/project-x
+Comment: The lib/ directory of the upstream archive ships prebuilt copies of
+ commons-net and jakarta-oro, as well as Windows DLLs. They are not used:
+ the package is built against the Debian libcommons-net-java and
+ liboro-java packages.
 
-This original source for this package was obtained via the website
-https://sourceforge.net/projects/project-x
+Files: *
+Copyright: 2001-2013 dvb.matt
+           2004-2007 roehrist
+           2004-2005 pstorch
+License: GPL-2.0+
+Comment: Other contributors: TheHorse (keyboard control of preview),
+ java.lang (conditional patch of H-resolution), R-One (DTS support),
+ ghost (dreambox file segment completion), roehrist (CVS, X-input),
+ pstorch (i18n support), chrisg (Topfield disk access), jazzydane (Danish
+ translation), Kano / RoEn (Unix build script), catapult, Bonni (Topfield
+ 5x00 export), MartinR (Gui-BaseOutputFileName).
 
-It is distributed in a .zip archive, so it had to be repackaged.
+Files: src/edu/stanford/ejalbert/BrowserLauncher.java
+Copyright: 1999-2001 Eric Albert <ejalbert@cs.stanford.edu>
+License: BrowserLauncher
+ This code is Copyright 1999-2001 by Eric Albert (ejalbert@cs.stanford.edu)
+ and may be redistributed or modified in any form without restrictions as
+ long as the portion of this comment from this paragraph through the end of
+ the comment is not removed. The author requests that he be notified of any
+ application, applet, or other binary that makes use of this code, but
+ that's more out of curiosity than anything and is not required. This
+ software includes no warranty. The author is not repsonsible for any loss
+ of data or functionality or any adverse or unexpected effects of using this
+ software.
 
-Additionally, due to DFSG, the lib/ directory has been removed from 
-the .orig.tar.gz due to questionable licensing on multiple binaries 
-shipped within it, as well as several unnecessary binaries under 
-the Apache License.
+Files: src/net/sourceforge/dvb/projectx/gui/MemoryMonitor.java
+       src/net/sourceforge/dvb/projectx/gui/UISwitchListener.java
+Copyright: 1998-1999 Sun Microsystems, Inc.
+License: Sun-demo
+ Sun grants you ("Licensee") a non-exclusive, royalty free, license to use,
+ modify and redistribute this software in source and binary code form,
+ provided that i) this copyright notice and license appear on all copies of
+ the software; and ii) Licensee does not utilize the software in a manner
+ which is disparaging to Sun.
+ .
+ This software is provided "AS IS," without a warranty of any kind. ALL
+ EXPRESS OR IMPLIED CONDITIONS, REPRESENTATIONS AND WARRANTIES, INCLUDING ANY
+ IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR
+ NON-INFRINGEMENT, ARE HEREBY EXCLUDED. SUN AND ITS LICENSORS SHALL NOT BE
+ LIABLE FOR ANY DAMAGES SUFFERED BY LICENSEE AS A RESULT OF USING, MODIFYING
+ OR DISTRIBUTING THE SOFTWARE OR ITS DERIVATIVES. IN NO EVENT WILL SUN OR ITS
+ LICENSORS BE LIABLE FOR ANY LOST REVENUE, PROFIT OR DATA, OR FOR DIRECT,
+ INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL OR PUNITIVE DAMAGES, HOWEVER
+ CAUSED AND REGARDLESS OF THE THEORY OF LIABILITY, ARISING OUT OF THE USE OF
+ OR INABILITY TO USE SOFTWARE, EVEN IF SUN HAS BEEN ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGES.
+ .
+ This software is not designed or intended for use in on-line control of
+ aircraft, air traffic, aircraft navigation or aircraft communications; or
+ in the design, construction, operation or maintenance of any nuclear
+ facility. Licensee represents and warrants that it will not use or
+ redistribute the Software for such purposes.
 
-Copyright:
+Files: src/net/sourceforge/dvb/projectx/net/X_URLDecoder.java
+Copyright: 2003 Sun Microsystems, Inc.
+License: Sun-proprietary
+ SUN PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
+Comment: Copy of java.net.URLDecoder from the Sun JDK 1.4, adapted by the
+ upstream author. The header gives no other license terms.
 
- ProjectX:
- dvb.matt
+Files: src/net/sourceforge/dvb/projectx/video/MpvDecoder.java
+Copyright: 1996 MPEG Software Simulation Group
+           2003-2010 dvb.matt
+License: GPL-2.0+ and MSSG
 
- Portions copyright Eric Albert
- * This code is Copyright 1999-2001 by Eric Albert (ejalbert@cs.stanford.edu) and may be
- * redistributed or modified in any form without restrictions as long as the portion of this
- * comment from this paragraph through the end of the comment is not removed.  The author
- * requests that he be notified of any application, applet, or other binary that makes use of
- * this code, but that's more out of curiosity than anything and is not required.  This software
- * includes no warranty.  The author is not repsonsible for any loss of data or functionality
- * or any adverse or unexpected effects of using this software.
+Files: src/net/sourceforge/dvb/projectx/io/BitWalker.java
+Copyright: 1996 MPEG Software Simulation Group
+           2006 Arno
+License: MSSG
 
- Other Contributors: 
- TheHorse - keyboardcontrol of preview
- java.lang - conditional patch of H-resolution
- R-One - DTS support
- ghost - dreambox file segment completion
- roehrist - CVS, X-input
- pstorch - i18n support
- chrisg - Topfield disk access (AddOn)
- jazzydane - danish translation
- Kano / RoEn - Unix buils script
- catapult,Bonni - Topfield 5x00 export
- MartinR - Gui-BaseOutputFileName
+Files: lib/*
+Copyright: 2000-2004 The Apache Software Foundation
+License: Apache-1.1 and Apache-2.0
+Comment: Prebuilt jars (commons-net 1.3.0 under Apache-2.0, jakarta-oro
+ 2.0.8 under Apache-1.1) and Windows DLLs shipped by upstream. They are not
+ used to build the package.
 
+Files: debian/*
+Copyright: 2008 Mario Limonciello <superm1@ubuntu.com>
+           2014-2026 Nicolas HOUDELOT <nicolas@demosdebs.org>
+License: GPL-2.0+
 
-License:
-
- This Package is free software; you can redistribute it and/or
- modify it under the terms of the GNU General Public
- License as published by the Free Software Foundation; either
- version 2 of the License, or (at your option) any later version.
-
+License: GPL-2.0+
+ This package is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
  This package is distributed in the hope that it will be useful,
  but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- General Public License for more details.
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program. If not, see <https://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
 
- You should have received a copy of the GNU General Public
- License along with this package; if not, write to the Free Software
- Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+License: Apache-1.1
+ The Apache Software License, Version 1.1: see META-INF/LICENSE inside
+ lib/jakarta-oro-2.0.8.jar.
 
-On Debian & Ubuntu systems, a complete copy of the GPL can be found under
-/usr/share/common-licenses/GPL
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ use this file except in compliance with the License. You may obtain a copy
+ of the License at https://www.apache.org/licenses/LICENSE-2.0
+ .
+ On Debian systems, the complete text of the Apache License, Version 2.0 can
+ be found in "/usr/share/common-licenses/Apache-2.0".
 
-The Debian packaging is © 2008, Mario Limonciello <superm1@ubuntu.com> and is
-also licensed under the GPL.
+License: MSSG
+ These software programs are available to the user without any license fee
+ or royalty on an "as is" basis. The MPEG Software Simulation Group
+ disclaims any and all warranties, whether express, implied, or statuary,
+ including any implied warranties or merchantability or of fitness for a
+ particular purpose. In no event shall the copyright-holder be liable for
+ any incidental, punitive, or consequential damages of any kind whatsoever
+ arising from the use of these programs.
+ .
+ This disclaimer of warranty extends to the user of these programs and
+ user's customers, employees, agents, transferees, successors, and assigns.
+ .
+ The MPEG Software Simulation Group does not represent or warrant that the
+ programs furnished hereunder are free of infringement of any third-party
+ patents.

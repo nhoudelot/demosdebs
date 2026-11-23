@@ -1,9 +1,11 @@
-Description: adapt classpath and desktop icon
+Description: adapt classpath and desktop entry
+ Use the Debian jar locations in the manifest, launch /usr/bin/projectx from
+ the desktop entry, add the AudioVideo main category, keywords and a French
+ comment, and use a standard icon name.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2024-03-11
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
 --- a/MANIFEST.MF
 +++ b/MANIFEST.MF
 @@ -1,4 +1,4 @@
@@ -14,14 +16,19 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +Class-Path: /usr/share/java/commons-net.jar /usr/share/java/oro.jar
 --- a/projectx.desktop
 +++ b/projectx.desktop
-@@ -1,8 +1,8 @@
+@@ -1,10 +1,12 @@
  [Desktop Entry]
  X-SuSE-translate=true
 -Categories=AudioVideo;AudioVideoEditing;
-+Categories=AudioVideoEditing;
++Categories=AudioVideo;Video;AudioVideoEditing;
++Keywords=DVB;demux;MPEG;transport stream;TS;PVA;VDR;subtitle;
  Comment=A video editing and demultiplexing tool
 -Exec=java -jar /usr/share/projectx/ProjectX.jar
++Comment[fr]=Outil de démultiplexage et de réparation de flux DVB
 +Exec=/usr/bin/projectx
  GenericName=ProjectX
- Icon=package_multimedia
+-Icon=package_multimedia
++Icon=applications-multimedia
  Name=ProjectX
+ Name[de]=ProjectX
+ Terminal=false
