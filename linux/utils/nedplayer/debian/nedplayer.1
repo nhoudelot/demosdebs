@@ -14,78 +14,113 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "nedplayer" "1" "2026-06-09" "NED Player User Manual" ""
+.TH "nedplayer" "1" "2026-11-23" "Version 3.14.98" "User Commands"
 .hy
 .SH NAME
 .PP
-nedplayer - runtime player for NED scripting language productions
+nedplayer - player for productions written in the NED scripting language
 .SH SYNOPSIS
 .PP
-\f[B]nedplayer\f[R]
+\f[B]nedplayer\f[R] [\f[I]FILE\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]nedplayer\f[R] is a runtime engine for productions written in the
-NED scripting language, part of the Dead Deer framework developed by
+\f[B]nedplayer\f[R] is the runtime of the Dead Deer framework by
 bartoshe.
-It is primarily used for demoscene content, interactive presentations
-and simple games.
+It runs productions written in the NED scripting language: demoscene
+productions, interactive presentations and simple games.
+It renders with OpenGL, plays sound with OpenAL and Ogg Vorbis, and
+reads JPEG 2000 images and TrueType fonts.
 .PP
-The player must be invoked from the directory that contains the
-\f[B]data/\f[R] sub-directory with a valid \f[B]player.conf\f[R] file.
-On startup it reads that configuration file to determine which NED
-script to load and which display mode to use.
+With a \f[I]FILE\f[R] argument, \f[B]nedplayer\f[R] opens that NED
+script in a window.
+The fonts are then taken from \f[I]/usr/share/nedplayer/fonts\f[R].
 .PP
-The engine supports:
-.IP \[bu] 2
-OpenGL hardware-accelerated 3-D rendering
-.IP \[bu] 2
-OpenAL positional audio
-.IP \[bu] 2
-Vorbis/Ogg music playback
-.IP \[bu] 2
-JPEG 2000 image decoding
-.IP \[bu] 2
-TrueType font rendering via FreeType
-.IP \[bu] 2
-A built-in NED scripting virtual machine for animations, particle
-systems, physics and finite-state machines
+Without argument, \f[B]nedplayer\f[R] reads \f[I]data/player.conf\f[R]
+in the current directory.
+This is how packaged productions are started: their launcher changes to
+the directory of the production, then runs \f[B]nedplayer\f[R].
+.PP
+The window is 85% of the screen height, with a 15:9 aspect ratio.
 .SH OPTIONS
 .PP
-\f[B]nedplayer\f[R] takes no command-line options.
-All configuration is read from the \f[B]data/player.conf\f[R] file
-located in the current working directory.
+\f[B]nedplayer\f[R] has no options.
+.TP
+\f[I]FILE\f[R]
+NED script to run (usually a \f[I].ned\f[R] file).
+A relative name is resolved against the current directory.
+The script runs in a window.
+.SH CONFIGURATION
+.PP
+\f[I]data/player.conf\f[R] is a text file of three lines:
+.IP "1." 3
+the NED script to run, relative to the base directory of line 2 (or an
+absolute path);
+.IP "2." 3
+the base directory, usually \f[B].\f[R] (the current directory); the
+fonts are read from its \f[I]fonts/\f[R] sub-directory;
+.IP "3." 3
+the display mode: \f[B]windowed\f[R] opens a window, any other value
+(\f[B]fullscreen\f[R] for example) runs in full screen.
+.PP
+The following lines are ignored.
+Example:
+.IP
+.nf
+\f[C]
+data/script_fire_tutorial.ned
+\&.
+fullscreen
+\f[R]
+.fi
 .SH FILES
 .TP
-\f[I]./data/player.conf\f[R]
-Main configuration file.
-The first line gives the path to the NED script to execute (relative to
-the current directory).
-Subsequent lines may contain display-mode hints such as
-\f[B]fullscreen\f[R], \f[B]windowed\f[R] or \f[B]fullscreenlowres\f[R].
+\f[I]data/player.conf\f[R]
+Configuration read when \f[B]nedplayer\f[R] runs without argument.
 .TP
-\f[I]./data/\f[R]
-Directory containing all assets (scripts, images, sounds, fonts) used by
-the production.
+\f[I]/usr/share/nedplayer/fonts/\f[R]
+TrueType fonts used by the scripts.
+They are links to the system fonts: \f[I]tahoma.ttf\f[R] (package
+fonts-wine), \f[I]segoe.ttf\f[R] (package fonts-segoe) and the Microsoft
+core fonts \f[I]arial.ttf\f[R], \f[I]cour.ttf\f[R],
+\f[I]impact.ttf\f[R], \f[I]trebuc.ttf\f[R] and \f[I]verdana.ttf\f[R]
+(package ttf-mscorefonts-installer).
 .SH EXIT STATUS
 .TP
 \f[B]0\f[R]
 Normal exit.
 .TP
 \f[B]non-zero\f[R]
-The player could not initialise (missing \f[B]data/player.conf\f[R],
-OpenGL context failure, etc.).
+\f[I]FILE\f[R] or \f[I]data/player.conf\f[R] could not be opened, or the
+player could not start.
 .SH BUGS
 .PP
-No known bugs.
-Please report issues to the Debian package maintainer.
+On amd64, the scripts are compiled to x86-64 machine code at run time.
+This compiler does not exist for the other architectures: there, the
+Debian package uses the bytecode interpreter of the engine, which is
+slower.
+.PP
+A script that uses one of the Microsoft core fonts needs the
+ttf-mscorefonts-installer package, which downloads them.
 .SH SEE ALSO
 .PP
-The Dead Deer project homepage: <https://deaddeer.free.fr/>
+\f[B]nedscript-fire-tutorial\f[R], the fire effect tutorial (package
+nedscript-fire-tutorial).
+.PP
+Dead Deer project: <https://deaddeer.free.fr/> and
+<https://sourceforge.net/projects/deaddeer/>
 .SH AUTHORS
 .PP
-bartoshe.
+NED Player and the Dead Deer framework are written by Laurent Cancé
+Francis (bartoshe).
 .PP
 Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
-.SH AUTHORS
-bartoshe; Packaged for Debian/Ubuntu by Nicolas HOUDELOT
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
 <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+NED Player is distributed under the GNU General Public License, version
+3 or later.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,bartoshe.

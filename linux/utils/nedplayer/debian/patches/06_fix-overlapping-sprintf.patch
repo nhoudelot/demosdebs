@@ -1,0 +1,256 @@
+Description: fix sprintf calls whose destination is also an argument
+ The engine appends to strings with sprintf(s,"%s...",s,...). Overlapping
+ source and destination is undefined behaviour: since glibc 2.37 the
+ result is the appended text only. In 3.13 this broke the shader
+ translator (empty GLSL operands, then a crash); upstream fixed the
+ translator in 3.14, and this patch fixes the remaining calls (script
+ commands, dialogs, script runtime...).
+ These calls now write at the end of the string:
+ sprintf(s+strlen(s),"...",...), which gives the same result.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-23
+--- a/Player/GraphicInterface.cpp
++++ b/Player/GraphicInterface.cpp
+@@ -574,7 +574,7 @@
+ 	strcpy(ssGraychars,ss);
+ 	while (font.LenString(ssGraychars)*WXSCALINGFONTMENU+font.LenString("_")*WXSCALINGFONTMENU+8+8<len)
+ 	{
+-		sprintf(ssGraychars,"%s_",ssGraychars);
++		sprintf(ssGraychars+strlen(ssGraychars),"_");
+ 	}
+ 	return ssGraychars;
+ }
+--- a/Player/dialogs.cpp
++++ b/Player/dialogs.cpp
+@@ -1205,7 +1205,7 @@
+                             
+                             if (TRIANGULARISATION_ERROR)
+                             {
+-                                if (strlen(str_error_bspapply)>0) sprintf(str_error_bspapply,"%s,(%d)",str_error_bspapply,n);
++                                if (strlen(str_error_bspapply)>0) sprintf(str_error_bspapply+strlen(str_error_bspapply),",(%d)",n);
+                                 else sprintf(str_error_bspapply,"(%d)",n);
+                             }
+                         }
+@@ -1540,7 +1540,7 @@
+ 
+                         if (TRIANGULARISATION_ERROR)
+                         {
+-                            if (strlen(str_error_bspapply)>0) sprintf(str_error_bspapply,"%s,(%d)",str_error_bspapply,n);
++                            if (strlen(str_error_bspapply)>0) sprintf(str_error_bspapply+strlen(str_error_bspapply),",(%d)",n);
+                             else sprintf(str_error_bspapply,"(%d)",n);
+                         }
+                     }
+--- a/Player/functions.cpp
++++ b/Player/functions.cpp
+@@ -2328,7 +2328,7 @@
+ 
+     if (occ)
+     {
+-        sprintf(Scene.WorldObjectsAdded[Scene.SelectedWO]->Name,"%s%d",Scene.WorldObjectsAdded[Scene.SelectedWO]->Name,Scene.SelectedWO);
++        sprintf(Scene.WorldObjectsAdded[Scene.SelectedWO]->Name+strlen(Scene.WorldObjectsAdded[Scene.SelectedWO]->Name),"%d",Scene.SelectedWO);
+ 
+         for (n=0;n<Scene.nbWorldObjectsAdded;n++)
+             if (arr[n]) ReplaceAdddedWithTag(n,nt);
+@@ -3862,7 +3862,7 @@
+ 
+ 				if (strlen(name)<=2) sprintf(name,"OBJECT");
+ 
+-				sprintf(name,"%s_%d",name,id);
++				sprintf(name+strlen(name),"_%d",id);
+ 				sprintf(obj->Name,"%s",name);
+ 
+ 				M.Id();
+--- a/Player/render.cpp
++++ b/Player/render.cpp
+@@ -12521,7 +12521,7 @@
+ 
+ 				if (n>=prevwoadd)
+ 				{
+-					sprintf(Scene.WorldObjectsAdded[n]->Name,"%s!",Scene.WorldObjectsAdded[n]->Name);
++					sprintf(Scene.WorldObjectsAdded[n]->Name+strlen(Scene.WorldObjectsAdded[n]->Name),"!");
+ 				}
+ 			}
+ 
+--- a/Player/script_meshes.cpp
++++ b/Player/script_meshes.cpp
+@@ -747,7 +747,7 @@
+ 	{			
+ 		char *serror=(char*) malloc(256*list_debug_strings.Length());
+ 		sprintf(serror,"ERROR%c%c",13,10);
+-		for (int n=0;n<list_debug_strings.Length();n++) sprintf(serror,"%s%c%c%s",serror,13,10,*list_debug_strings[n]);
++		for (int n=0;n<list_debug_strings.Length();n++) sprintf(serror+strlen(serror),"%c%c%s",13,10,*list_debug_strings[n]);
+ 		serror_script_mesh=serror;
+ 		CleanDebug();
+ 	}
+--- a/Player/scripts_command.cpp
++++ b/Player/scripts_command.cpp
+@@ -407,52 +407,52 @@
+ 		sprintf(res,"UNDO");
+ 		break;
+ 	case 1: //"ADD CUBE"
+-		sprintf(res,"%s %3.3f %3.3f %3.3f",res,DIM*PGActif.x,DIM*PGActif.y,DIM*PGActif.z);
++		sprintf(res+strlen(res)," %3.3f %3.3f %3.3f",DIM*PGActif.x,DIM*PGActif.y,DIM*PGActif.z);
+ 		break;
+ 	case 2: //"ADD CYLINDER"
+-		sprintf(res,"%s %3.3f %3.3f %d",res,DIM*PGActif.y,DIM*PGActif.x,PGActif.nbGen*2);
++		sprintf(res+strlen(res)," %3.3f %3.3f %d",DIM*PGActif.y,DIM*PGActif.x,PGActif.nbGen*2);
+ 		break;
+ 	case 3: //"ADD TUNNEL"
+-		sprintf(res,"%s %3.3f %3.3f %3.3f %d",res,DIM*(PGActif.x)/2,DIM*PGActif.y,DIM*PGActif.z,PGActif.nbGen/2);
++		sprintf(res+strlen(res)," %3.3f %3.3f %3.3f %d",DIM*(PGActif.x)/2,DIM*PGActif.y,DIM*PGActif.z,PGActif.nbGen/2);
+ 		break;
+ 	case 4: //"ADD STAIRS1"
+-		sprintf(res,"%s %3.3f %3.3f %3.3f %3.3f %d %3.3f %3.3f",res,DIM*(PGActif.x)*2,DIM*(PGActif.y),DIM*(PGActif.z),DIM*0.5f*PGActif.param,PGActif.nbGen,-1,0);
++		sprintf(res+strlen(res)," %3.3f %3.3f %3.3f %3.3f %d %3.3f %3.3f",DIM*(PGActif.x)*2,DIM*(PGActif.y),DIM*(PGActif.z),DIM*0.5f*PGActif.param,PGActif.nbGen,-1,0);
+ 		break;
+ 	case 5: //"ADD STAIRS2"
+-		sprintf(res,"%s %3.3f %3.3f %3.3f %3.3f %d %3.3f %3.3f",res,DIM*(PGActif.x)*2,DIM*(PGActif.y),DIM*(PGActif.z),DIM*0.5f*PGActif.param,PGActif.nbGen,DIM*PGActif.z*0.75f,PGActif.dquarts*45.0f/PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %3.3f %3.3f %3.3f %d %3.3f %3.3f",DIM*(PGActif.x)*2,DIM*(PGActif.y),DIM*(PGActif.z),DIM*0.5f*PGActif.param,PGActif.nbGen,DIM*PGActif.z*0.75f,PGActif.dquarts*45.0f/PGActif.nbGen);
+ 		break;
+ 	case 6: //"ADD SPHERE"
+-		sprintf(res,"%s %3.3f %d",res,DIM*PGActif.x,PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %d",DIM*PGActif.x,PGActif.nbGen);
+ 		break;
+ 	case 7: //"ADD GRID"
+-		sprintf(res,"%s %3.3f %3.3f %d",res,DIM*PGActif.x*PGActif.nbGen,DIM*PGActif.z*PGActif.nbGen,PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %3.3f %d",DIM*PGActif.x*PGActif.nbGen,DIM*PGActif.z*PGActif.nbGen,PGActif.nbGen);
+ 		break;
+ 	case 8: //"ADD PRISM"
+-		sprintf(res,"%s %3.3f %3.3f",res,DIM*PGActif.x,DIM*PGActif.y);
++		sprintf(res+strlen(res)," %3.3f %3.3f",DIM*PGActif.x,DIM*PGActif.y);
+ 		break;
+ 	case 9: //"ADD ARC"
+-		sprintf(res,"%s %3.3f %3.3f %d",res,DIM*PGActif.x,DIM*PGActif.x/PGActif.param,PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %3.3f %d",DIM*PGActif.x,DIM*PGActif.x/PGActif.param,PGActif.nbGen);
+ 		break;
+ 	case 10: //"ADD SPHERETRI"
+-		sprintf(res,"%s %3.3f %d",res,DIM*PGActif.x,PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %d",DIM*PGActif.x,PGActif.nbGen);
+ 		break;
+ 	case 11: //"ADD ENVIRO"
+-		sprintf(res,"%s %3.3f %d",res,DIM*PGActif.x,PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %d",DIM*PGActif.x,PGActif.nbGen);
+ 		break;
+     case 12: //"ADD HALFPIPE"
+-        sprintf(res,"%s %3.3f %d",res,DIM*PGActif.x,PGActif.nbGen);
++        sprintf(res+strlen(res)," %3.3f %d",DIM*PGActif.x,PGActif.nbGen);
+         break;
+     case 13: //"ADD CONE"
+-        sprintf(res,"%s %3.3f %3.3f %d",res,DIM*PGActif.x,DIM*PGActif.y,PGActif.nbGen);
++        sprintf(res+strlen(res)," %3.3f %3.3f %d",DIM*PGActif.x,DIM*PGActif.y,PGActif.nbGen);
+         break;
+     case 14: //"ADD TORUS"
+-        sprintf(res,"%s %3.3f %3.3f %d",res,DIM*PGActif.x,DIM*PGActif.z*0.5f,(3*PGActif.nbGen)/2);
++        sprintf(res+strlen(res)," %3.3f %3.3f %d",DIM*PGActif.x,DIM*PGActif.z*0.5f,(3*PGActif.nbGen)/2);
+         break;
+ 	case 15: //"ADD DISK"
+-		sprintf(res,"%s %3.3f %d %d",res,DIM*PGActif.x,PGActif.nbGen*PGActif.x,PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %d %d",DIM*PGActif.x,PGActif.nbGen*PGActif.x,PGActif.nbGen);
+ 		break;
+ 	case 16: //"ADD DOME"
+-		sprintf(res,"%s %3.3f %d",res,DIM*PGActif.x,PGActif.nbGen);
++		sprintf(res+strlen(res)," %3.3f %d",DIM*PGActif.x,PGActif.nbGen);
+ 		break;
+ 	};
+ 
+@@ -463,12 +463,12 @@
+ 		{
+ 			if (TabKeys[KEY_RETURN]==0)
+ 			{
+-				if (str_cmp_match(res,"TPOS")) sprintf(res,"%s SPACE CTRL",res);
+-				if (str_cmp_match(res,"TNEG")) sprintf(res,"%s SPACE CTRL",res);
+-				if (str_cmp_match(res,"RPOS")) sprintf(res,"%s SPACE CTRL",res);
+-				if (str_cmp_match(res,"RNEG")) sprintf(res,"%s SPACE CTRL",res);
+-				if (str_cmp_match(res,"SPOS")) sprintf(res,"%s SPACE CTRL",res);
+-				if (str_cmp_match(res,"SNEG")) sprintf(res,"%s SPACE CTRL",res);
++				if (str_cmp_match(res,"TPOS")) sprintf(res+strlen(res)," SPACE CTRL");
++				if (str_cmp_match(res,"TNEG")) sprintf(res+strlen(res)," SPACE CTRL");
++				if (str_cmp_match(res,"RPOS")) sprintf(res+strlen(res)," SPACE CTRL");
++				if (str_cmp_match(res,"RNEG")) sprintf(res+strlen(res)," SPACE CTRL");
++				if (str_cmp_match(res,"SPOS")) sprintf(res+strlen(res)," SPACE CTRL");
++				if (str_cmp_match(res,"SNEG")) sprintf(res+strlen(res)," SPACE CTRL");
+ 			}
+ 		}
+ 	}
+@@ -478,21 +478,21 @@
+ 		{
+ 			if (TabKeys[KEY_RETURN])
+ 			{
+-				if (str_cmp_match(res,"TPOS")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"TNEG")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"RPOS")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"RNEG")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"SPOS")) sprintf(res,"%s SPACE RETURN",res);
+-				if (str_cmp_match(res,"SNEG")) sprintf(res,"%s SPACE RETURN",res);
++				if (str_cmp_match(res,"TPOS")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"TNEG")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"RPOS")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"RNEG")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"SPOS")) sprintf(res+strlen(res)," SPACE RETURN");
++				if (str_cmp_match(res,"SNEG")) sprintf(res+strlen(res)," SPACE RETURN");
+ 			}
+ 			else
+ 			{
+-				if (str_cmp_match(res,"TPOS")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"TNEG")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"RPOS")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"RNEG")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"SPOS")) sprintf(res,"%s SPACE",res);
+-				if (str_cmp_match(res,"SNEG")) sprintf(res,"%s SPACE",res);
++				if (str_cmp_match(res,"TPOS")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"TNEG")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"RPOS")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"RNEG")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"SPOS")) sprintf(res+strlen(res)," SPACE");
++				if (str_cmp_match(res,"SNEG")) sprintf(res+strlen(res)," SPACE");
+ 			}
+ 		}
+ 	}
+@@ -6153,7 +6153,7 @@
+ 		sprintf(ssz,"");
+ 
+ 		for (n=1;n<nb;n++)
+-			sprintf(ssz,"%s %s",ssz,args[n]);
++			sprintf(ssz+strlen(ssz)," %s",args[n]);
+ 
+ 		if (TOGGLE_SELECTION)
+ 		{
+--- a/lib3d/base/maths.cpp
++++ b/lib3d/base/maths.cpp
+@@ -28,6 +28,7 @@
+ #define WIN32_LEAN_AND_MEAN
+ 
+ #include <stdio.h>
++#include <string.h>
+ #include <math.h>
+ #include "maths.h"
+ 
+@@ -3395,8 +3396,8 @@
+     {
+         for (int j=0;j<n;j++)
+         {
+-            if (j!=n-1) sprintf(s,"%s%3.5f ",s,a[i*n+j]);
+-            else sprintf(s,"%s%3.5f\n",s,a[i*n+j]);
++            if (j!=n-1) sprintf(s+strlen(s),"%3.5f ",a[i*n+j]);
++            else sprintf(s+strlen(s),"%3.5f\n",a[i*n+j]);
+         }
+     }
+     return s;
+--- a/libscripts/script_prog_exe.cpp
++++ b/libscripts/script_prog_exe.cpp
+@@ -25029,11 +25029,11 @@
+ 				int c=Operations[n].codeasm.op[pm]&255;
+ 			    unsigned char a=HX[(c>>4)&0xF];
+ 				unsigned char b=HX[c&0xF];
+-				sprintf(ssq,"%s %c%c",ssq,a,b);
++				sprintf(ssq+strlen(ssq)," %c%c",a,b);
+ 				po++;
+ 				if (po==20)
+ 				{
+-					sprintf(ssq,"%s%c%c",ssq,13,10);
++					sprintf(ssq+strlen(ssq),"%c%c",13,10);
+ 					po=0;
+ 				}
+ 			}

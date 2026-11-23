@@ -4,33 +4,43 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- pkg-config,
- libwxgtk3.0-gtk3-dev|libwxgtk3.0-dev,
- libfreetype6-dev,
- libvorbis-dev, 
+ pkgconf,
+ libwxgtk3.2-dev,
+ libgl-dev,
+ libglu1-mesa-dev,
+ libfreetype-dev,
+ libvorbis-dev,
  libogg-dev,
  libopenal-dev,
- libopenjpeg-dev
+ libopenjpeg-dev,
+ zlib1g-dev
 Standards-Version: 4.7.3
 Homepage: https://deaddeer.free.fr/
 Rules-Requires-Root: no
 
 Package: nedplayer
-Section: utils
 Architecture: any
 Depends:
  ${shlibs:Depends},
- ${misc:Depends}
-Description: player for NED scripting language demoscene productions
- NED Player is a runtime engine developed by bartoshe for executing
- productions written in the NED scripting language. It is primarily
- aimed at demoscene content, interactive presentations and simple
- games built with the Dead Deer framework.
+ ${misc:Depends},
+ fonts-wine
+Recommends:
+ fonts-segoe,
+ ttf-mscorefonts-installer
+Description: player for productions written in the NED scripting language
+ NED Player is the runtime of the Dead Deer framework by bartoshe. It
+ executes productions written in the NED scripting language: demoscene
+ productions, interactive presentations and simple games.
  .
- The player reads a data/player.conf configuration file and must be
- launched from the directory containing it. It supports OpenGL
- rendering, OpenAL audio, Vorbis/Ogg music, JPEG 2000 images and
- TrueType fonts via FreeType.
+ The player takes a NED file as argument and opens it in a window. Without
+ argument, it reads data/player.conf in the current directory, which gives
+ the file to run and the display mode.
+ .
+ It renders with OpenGL, plays sound with OpenAL and Ogg Vorbis, and
+ reads JPEG 2000 images and TrueType fonts. The fonts used by the scripts
+ are looked up in /usr/share/nedplayer/fonts, which links to the system
+ fonts: Tahoma from fonts-wine, the Microsoft core fonts from
+ ttf-mscorefonts-installer and Segoe from fonts-segoe.
 
 Package: fonts-segoe
 Section: fonts
@@ -38,11 +48,14 @@ Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: Segoe UI-compatible TrueType fonts by Steve Matteson
- This package provides TrueType fonts compatible with the Segoe UI
- family, designed by Steve Matteson. They are used by NED Player
- productions that rely on this typeface for their on-screen text
- rendering.
+Description: Segoe WP Black font used by the NED Player examples
+ This package provides the Segoe WP Black TrueType font (Microsoft,
+ originally shipped with Windows Phone), as distributed with the NED
+ Player fire tutorial. NED Player productions use it for their on-screen
+ text.
+ .
+ This font is not free software: it is covered by the Microsoft font EULA,
+ see /usr/share/doc/fonts-segoe/copyright.
 
 Package: nedscript-fire-tutorial
 Section: demos
@@ -54,7 +67,9 @@ Depends:
  nedplayer,
  common-install-function-ddebs
 Description: fire effect tutorial for NED Player
- This package contains the fire-effect tutorial shipped with the NED
- Player source tree. It demonstrates basic particle and palette
- animation techniques available through the NED scripting language
- and serves as a starting point for learning Dead Deer development.
+ This package contains the fire effect tutorial shipped with the NED
+ Player binary release. It shows the particle and palette animation
+ techniques available in the NED scripting language, and is a starting
+ point for Dead Deer development.
+ .
+ It runs in full screen with the nedscript-fire-tutorial command.

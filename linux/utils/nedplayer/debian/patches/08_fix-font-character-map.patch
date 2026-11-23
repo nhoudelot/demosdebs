@@ -1,0 +1,42 @@
+Description: allocate the character map of bitmap fonts
+ In 3.14, the local character map of Fonte::Load(), MemLoad() and sMemLoad()
+ became a stack array and is copied with strcpy() into the Correspondance
+ member, which is still NULL (it was a pointer to the malloc'ed map in
+ 3.13). Every production crashed while loading its first font. The map is
+ now duplicated with strdup(); the destructor already frees it.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-23
+--- a/Player/cpp/fontes.cpp
++++ b/Player/cpp/fontes.cpp
+@@ -121,7 +121,8 @@
+ 		sprintf(corres,"%s",corres0);
+ 	}
+ 
+-	strcpy(Correspondance,corres);
++	if (Correspondance) free(Correspondance);
++	Correspondance=strdup(corres);
+ 
+ 
+ 	sizex=IM.X;
+@@ -284,7 +285,8 @@
+ 		strcpy(corres,corres0);
+ 	}
+ 
+-	strcpy(Correspondance,corres);
++	if (Correspondance) free(Correspondance);
++	Correspondance=strdup(corres);
+ 
+ 	sizex=w;
+ 	sizey=h;
+@@ -471,7 +473,8 @@
+ 		strcpy(corres,corres0);
+ 	}
+ 
+-	strcpy(Correspondance,corres);
++	if (Correspondance) free(Correspondance);
++	Correspondance=strdup(corres);
+ 
+ 	sizex=w;
+ 	sizey=h;

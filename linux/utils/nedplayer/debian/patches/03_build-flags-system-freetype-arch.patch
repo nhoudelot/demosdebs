@@ -1,0 +1,66 @@
+Description: honour dpkg-buildflags, use system FreeType, select JIT per architecture
+ - CFLAGS/CXXFLAGS are appended to (not overwritten), and CPPFLAGS and LDFLAGS
+   are used, so that the hardening flags reach the compiler and the linker.
+ - CC/CXX are no longer hard-coded to /usr/bin/gcc and /usr/bin/g++, and
+   wx-config can be overridden with WX_CONFIG, for cross-building.
+ - FreeType and OpenJPEG 1.5 come from the system through pkg-config
+   (freetype2, libopenjpeg1); FT2_BUILD_LIBRARY and the ../freetype include
+   directories are dropped.
+ - INTEL/COMPILECODEASM/X64 are now set by ARCH_DEFINES. COMPILECODEASM
+   enables a JIT that emits x86-64 machine code; debian/rules only keeps it
+   on amd64 and uses the bytecode interpreter on the other architectures.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/Player/Player.mk
++++ b/Player/Player.mk
+@@ -15,8 +15,11 @@
+ User                   :=laurent
+ Date                   :=29/06/26
+ CodeLitePath           :=/home/laurent/.codelite
+-LinkerName             :=/usr/bin/g++
+-SharedObjectLinkerName :=/usr/bin/g++ -shared -fPIC
++PKG_CONFIG             ?=pkg-config
++WX_CONFIG              ?=wx-config
++ARCH_DEFINES           ?=-DINTEL -DCOMPILECODEASM -DX64
++LinkerName             := $(CXX)
++SharedObjectLinkerName := $(CXX) -shared -fPIC
+ ObjectSuffix           :=.o
+ DependSuffix           :=.o.d
+ PreprocessSuffix       :=.i
+@@ -28,15 +31,15 @@
+ PreprocessorSwitch     :=-D
+ SourceSwitch           :=-c 
+ OutputFile             :=./nedplayer
+-Preprocessors          :=$(PreprocessorSwitch)CLASSNED $(PreprocessorSwitch)INTEL $(PreprocessorSwitch)COMPILECODEASM $(PreprocessorSwitch)X64 $(PreprocessorSwitch)NDEBUG $(PreprocessorSwitch)GL_GLEXT_PROTOTYPES $(PreprocessorSwitch)LINUX $(PreprocessorSwitch)API3D_OPENGL20 $(PreprocessorSwitch)_DEFINES_OPENGL_NO_SDL_INIT_ $(PreprocessorSwitch)_DEFINES_API_CODE_BSP_LIGHTS_ $(PreprocessorSwitch)_DEFINES_API_CODE_SOFTRENDERER_ $(PreprocessorSwitch)_DEFINES_API_CODE_TREES_ $(PreprocessorSwitch)_DEFINES_API_CODE_METABALLS_ $(PreprocessorSwitch)_DEFINES_API_CODE_GENVEGETAUX_ $(PreprocessorSwitch)_DEFINES_API_CODE_GENTEXTURE_ $(PreprocessorSwitch)_DEFINES_API_CODE_PHYSIC_ $(PreprocessorSwitch)API_OPENAL $(PreprocessorSwitch)LEVELEDIT_PLAYER $(PreprocessorSwitch)FT2_BUILD_LIBRARY $(PreprocessorSwitch)OPJ_STATIC 
++Preprocessors          :=$(PreprocessorSwitch)CLASSNED $(ARCH_DEFINES) $(PreprocessorSwitch)NDEBUG $(PreprocessorSwitch)GL_GLEXT_PROTOTYPES $(PreprocessorSwitch)LINUX $(PreprocessorSwitch)API3D_OPENGL20 $(PreprocessorSwitch)_DEFINES_OPENGL_NO_SDL_INIT_ $(PreprocessorSwitch)_DEFINES_API_CODE_BSP_LIGHTS_ $(PreprocessorSwitch)_DEFINES_API_CODE_SOFTRENDERER_ $(PreprocessorSwitch)_DEFINES_API_CODE_TREES_ $(PreprocessorSwitch)_DEFINES_API_CODE_METABALLS_ $(PreprocessorSwitch)_DEFINES_API_CODE_GENVEGETAUX_ $(PreprocessorSwitch)_DEFINES_API_CODE_GENTEXTURE_ $(PreprocessorSwitch)_DEFINES_API_CODE_PHYSIC_ $(PreprocessorSwitch)API_OPENAL $(PreprocessorSwitch)LEVELEDIT_PLAYER $(PreprocessorSwitch)OPJ_STATIC 
+ ObjectSwitch           :=-o 
+ ArchiveOutputSwitch    := 
+ PreprocessOnlySwitch   :=-E
+ ObjectsFileList        :="Player.txt"
+ PCHCompileFlags        :=
+ MakeDirCommand         :=mkdir -p
+-LinkOptions            :=  $(shell ../wx/wx-config --static --libs gl,core,base adv) -lGL -lGLU -lopenal
+-IncludePath            :=  $(IncludeSwitch). $(IncludeSwitch).. $(IncludeSwitch)../ogg $(IncludeSwitch)../vorbis $(IncludeSwitch)../freetype $(IncludeSwitch)../freetype/include 
++LinkOptions            :=  $(LDFLAGS) $(shell $(WX_CONFIG) --libs gl,core,base,adv) -lGL -lGLU -lopenal $(shell $(PKG_CONFIG) --libs zlib ogg vorbis vorbisfile freetype2 libopenjpeg1)
++IncludePath            :=  $(IncludeSwitch). $(IncludeSwitch).. $(IncludeSwitch)/usr/include/ogg $(IncludeSwitch)/usr/include/vorbis $(shell $(PKG_CONFIG) --cflags freetype2 libopenjpeg1)
+ IncludePCH             := 
+ RcIncludePath          := 
+ Libs                   := 
+@@ -47,13 +50,9 @@
+ ## Common variables
+ ## AR, CXX, CC, AS, CXXFLAGS and CFLAGS can be overriden using an environment variables
+ ##
+-AR       := /usr/bin/ar rcu
+-CXX      := /usr/bin/g++
+-CC       := /usr/bin/gcc
+-CXXFLAGS :=  -O3 $(shell ../wx/wx-config --static --cxxflags --unicode=yes --debug=no) -Wno-write-strings -Wno-format-security -Wno-deprecated-declarations -Wno-unused-result -Wno-format-zero-length -Wno-format-extra-args -Wno-format-overflow  -ffast-math $(Preprocessors)
+-CFLAGS   :=  -O3 $(shell ../wx/wx-config --static --cxxflags --unicode=yes --debug=no) -Wno-write-strings -Wno-format-security  -Wno-deprecated-declarations  -Wno-unused-result  -Wno-format-zero-length  -Wno-format-extra-args  -ffast-math $(Preprocessors)
++CXXFLAGS +=  $(CPPFLAGS) -O3 $(shell $(WX_CONFIG) --cxxflags --unicode=yes --debug=no) -Wno-write-strings -Wno-format-security -Wno-deprecated-declarations -Wno-unused-result -Wno-format-zero-length -Wno-format-extra-args -Wno-format-overflow  -ffast-math $(Preprocessors)
++CFLAGS   +=  $(CPPFLAGS) -O3 $(shell $(WX_CONFIG) --cxxflags --unicode=yes --debug=no) -Wno-write-strings -Wno-format-security  -Wno-deprecated-declarations  -Wno-unused-result  -Wno-format-zero-length  -Wno-format-extra-args  -ffast-math $(Preprocessors)
+ ASFLAGS  := 
+-AS       := /usr/bin/as
+ 
+ 
+ ##

@@ -1,0 +1,33 @@
+nedplayer for Debian
+--------------------
+
+Fonts
+ The NED scripts load their TrueType fonts from /usr/share/nedplayer/fonts
+ (or from the fonts/ directory next to data/player.conf). The fonts shipped
+ by upstream are Microsoft fonts that cannot be redistributed, so this
+ directory only holds links to the system fonts:
+  - tahoma.ttf: fonts-wine (dependency, used by the player itself);
+  - segoe.ttf: fonts-segoe (Segoe WP Black, non-free, see its copyright);
+  - arial, cour, impact, trebuc, verdana: ttf-mscorefonts-installer
+    (recommended; it downloads the fonts from Microsoft).
+
+Command line
+ "nedplayer FILE.ned" runs a script in a window. Debian patch
+ 04_command-line-and-data-dir makes FILE absolute and uses
+ /usr/share/nedplayer as base directory (upstream used the directory of
+ the executable, /usr/bin). Without argument, nedplayer reads
+ data/player.conf in the current directory, see nedplayer(1).
+
+Architectures
+ Upstream compiles the scripts to x86-64 machine code at run time
+ (COMPILECODEASM). debian/rules keeps this on amd64 only. On the other
+ architectures (i386, armhf, arm64, riscv64), the player uses the bytecode
+ interpreter of the engine, which is slower.
+
+Libraries
+ FreeType, Ogg/Vorbis and zlib come from the system. JPEG 2000 images need OpenJPEG 1.5 (libopenjpeg5), which Debian no
+ longer ships: it comes from the demosdebs repository (libs/openjpeg).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 03:00:00 +0100

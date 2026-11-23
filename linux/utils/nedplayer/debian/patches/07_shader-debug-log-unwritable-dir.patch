@@ -1,0 +1,81 @@
+Description: do not crash when the shader log cannot be written
+ When a shader does not compile, the player writes shader_debug.log in the
+ directory of the production. Packaged productions live in /usr/share,
+ which is not writable: fopen() returns NULL and fwrite() crashed. The log
+ is now skipped in that case; the error is still reported by the player.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-23
+--- a/Player/script_anim.cpp
++++ b/Player/script_anim.cpp
+@@ -93842,8 +93842,11 @@
+ 		sprintf(fn,"%s/shader_debug.log",ExecutablePath);
+ #endif
+ 		FILE *f=fopen(fn,"wb");
+-		fwrite(debug,strlen(debug),1,f);
+-		fclose(f);
++		if (f)
++		{
++			fwrite(debug,strlen(debug),1,f);
++			fclose(f);
++		}
+ #endif
+         
+ #ifndef API3D_METAL
+@@ -94092,8 +94095,11 @@
+ 			sprintf(fn,"%s/shader_debug.log",ExecutablePath);
+ #endif
+ 			FILE *f=fopen(fn,"wb");
+-			fwrite(debug,strlen(debug),1,f);
+-			fclose(f);
++			if (f)
++			{
++				fwrite(debug,strlen(debug),1,f);
++				fclose(f);
++			}
+ #endif
+             
+ #ifndef API3D_METAL
+@@ -94201,8 +94207,11 @@
+ 				sprintf(fn,"%s/shader_debug.log",ExecutablePath);
+ #endif
+ 				FILE *f=fopen(fn,"wb");
+-				fwrite(debug,strlen(debug),1,f);
+-				fclose(f);
++				if (f)
++				{
++					fwrite(debug,strlen(debug),1,f);
++					fclose(f);
++				}
+ #endif
+                 
+ #ifndef API3D_METAL
+@@ -94306,8 +94315,11 @@
+ 			sprintf(fn,"%s/shader_debug.log",ExecutablePath);
+ #endif
+ 			FILE *f=fopen(fn,"wb");
+-			fwrite(debug,strlen(debug),1,f);
+-			fclose(f);
++			if (f)
++			{
++				fwrite(debug,strlen(debug),1,f);
++				fclose(f);
++			}
+ #endif
+             
+ #ifndef API3D_METAL
+@@ -94395,8 +94407,11 @@
+ 			sprintf(fn,"%s/shader_debug.log",ExecutablePath);
+ #endif
+ 			FILE *f=fopen(fn,"wb");
+-			fwrite(debug,strlen(debug),1,f);
+-			fclose(f);
++			if (f)
++			{
++				fwrite(debug,strlen(debug),1,f);
++				fclose(f);
++			}
+ #endif
+             
+ #ifndef API3D_METAL

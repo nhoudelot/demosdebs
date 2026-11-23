@@ -14,80 +14,116 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "nedplayer" "1" "2026-06-09" "Manuel utilisateur NED Player" ""
+.TH "nedplayer" "1" "2026-11-23" "Version 3.14.98" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
 nedplayer - lecteur de productions écrites dans le langage de script NED
 .SH SYNOPSIS
 .PP
-\f[B]nedplayer\f[R]
+\f[B]nedplayer\f[R] [\f[I]FICHIER\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]nedplayer\f[R] est un moteur d\[cq]exécution pour les productions
-écrites dans le langage de script NED, composant du framework Dead Deer
-développé par bartoshe.
-Il est principalement destiné aux contenus démo­scene, aux présentations
-interactives et aux jeux simples.
+\f[B]nedplayer\f[R] est le moteur d\[cq]exécution du framework Dead Deer
+de bartoshe.
+Il exécute les productions écrites dans le langage de script NED :
+productions de la demoscene, présentations interactives et jeux simples.
+Il affiche avec OpenGL, joue le son avec OpenAL et Ogg Vorbis, et lit
+les images JPEG 2000 et les polices TrueType.
 .PP
-Le lecteur doit être lancé depuis le répertoire qui contient le
-sous-répertoire \f[B]data/\f[R] avec un fichier \f[B]player.conf\f[R]
-valide.
-Au démarrage, il lit ce fichier de configuration pour déterminer quel
-script NED charger et quel mode d\[cq]affichage utiliser.
+Avec un argument \f[I]FICHIER\f[R], \f[B]nedplayer\f[R] ouvre ce script
+NED dans une fenêtre.
+Les polices sont alors prises dans \f[I]/usr/share/nedplayer/fonts\f[R].
 .PP
-Le moteur supporte :
-.IP \[bu] 2
-le rendu 3-D accéléré par OpenGL
-.IP \[bu] 2
-l\[cq]audio positionnel OpenAL
-.IP \[bu] 2
-la lecture de musique au format Vorbis/Ogg
-.IP \[bu] 2
-le décodage d\[cq]images JPEG 2000
-.IP \[bu] 2
-le rendu de polices TrueType via FreeType
-.IP \[bu] 2
-une machine virtuelle de script NED intégrée pour les animations, les
-systèmes de particules, la physique et les automates à états finis
+Sans argument, \f[B]nedplayer\f[R] lit \f[I]data/player.conf\f[R] dans
+le répertoire courant.
+C\[cq]est ainsi que démarrent les productions empaquetées : leur lanceur
+se place dans le répertoire de la production, puis lance
+\f[B]nedplayer\f[R].
+.PP
+La fenêtre fait 85 % de la hauteur de l\[cq]écran, au format 15:9.
 .SH OPTIONS
 .PP
-\f[B]nedplayer\f[R] n\[cq]accepte aucune option en ligne de commande.
-Toute la configuration est lue dans le fichier
-\f[B]data/player.conf\f[R] situé dans le répertoire de travail courant.
+\f[B]nedplayer\f[R] n\[cq]a pas d\[cq]option.
+.TP
+\f[I]FICHIER\f[R]
+Script NED à exécuter (en général un fichier \f[I].ned\f[R]).
+Un nom relatif est résolu par rapport au répertoire courant.
+Le script s\[cq]exécute dans une fenêtre.
+.SH CONFIGURATION
+.PP
+\f[I]data/player.conf\f[R] est un fichier texte de trois lignes :
+.IP "1." 3
+le script NED à exécuter, relatif au répertoire de base de la ligne 2
+(ou un chemin absolu) ;
+.IP "2." 3
+le répertoire de base, en général \f[B].\f[R] (le répertoire courant) ;
+les polices sont lues dans son sous-répertoire \f[I]fonts/\f[R] ;
+.IP "3." 3
+le mode d\[cq]affichage : \f[B]windowed\f[R] ouvre une fenêtre, toute
+autre valeur (\f[B]fullscreen\f[R] par exemple) passe en plein écran.
+.PP
+Les lignes suivantes sont ignorées.
+Exemple :
+.IP
+.nf
+\f[C]
+data/script_fire_tutorial.ned
+\&.
+fullscreen
+\f[R]
+.fi
 .SH FICHIERS
 .TP
-\f[I]./data/player.conf\f[R]
-Fichier de configuration principal.
-La première ligne indique le chemin vers le script NED à exécuter
-(relatif au répertoire courant).
-Les lignes suivantes peuvent contenir des indications de mode
-d\[cq]affichage : \f[B]fullscreen\f[R], \f[B]windowed\f[R] ou
-\f[B]fullscreenlowres\f[R].
+\f[I]data/player.conf\f[R]
+Configuration lue quand \f[B]nedplayer\f[R] est lancé sans argument.
 .TP
-\f[I]./data/\f[R]
-Répertoire contenant l\[cq]ensemble des ressources (scripts, images,
-sons, polices) utilisées par la production.
-.SH CODES DE RETOUR
+\f[I]/usr/share/nedplayer/fonts/\f[R]
+Polices TrueType utilisées par les scripts.
+Ce sont des liens vers les polices du système : \f[I]tahoma.ttf\f[R]
+(paquet fonts-wine), \f[I]segoe.ttf\f[R] (paquet fonts-segoe) et les
+polices Microsoft \f[I]arial.ttf\f[R], \f[I]cour.ttf\f[R],
+\f[I]impact.ttf\f[R], \f[I]trebuc.ttf\f[R] et \f[I]verdana.ttf\f[R]
+(paquet ttf-mscorefonts-installer).
+.SH CODE DE RETOUR
 .TP
 \f[B]0\f[R]
 Fin normale.
 .TP
 \f[B]valeur non nulle\f[R]
-Impossible d\[cq]initialiser le lecteur (fichier
-\f[B]data/player.conf\f[R] introuvable, échec du contexte OpenGL, etc.).
+\f[I]FICHIER\f[R] ou \f[I]data/player.conf\f[R] n\[cq]a pas pu être
+ouvert, ou le lecteur n\[cq]a pas pu démarrer.
 .SH BOGUES
 .PP
-Aucun bogue connu.
-Merci de signaler tout problème au responsable du paquet Debian.
+Sur amd64, les scripts sont compilés en code machine x86-64 à
+l\[cq]exécution.
+Ce compilateur n\[cq]existe pas pour les autres architectures : le
+paquet Debian y utilise l\[cq]interpréteur de bytecode du moteur, plus
+lent.
+.PP
+Un script qui utilise une des polices Microsoft a besoin du paquet
+ttf-mscorefonts-installer, qui les télécharge.
 .SH VOIR AUSSI
 .PP
-Page d\[cq]accueil du projet Dead Deer : <https://deaddeer.free.fr/>
+\f[B]nedscript-fire-tutorial\f[R], le tutoriel d\[cq]effet de feu
+(paquet nedscript-fire-tutorial).
+.PP
+Projet Dead Deer : <https://deaddeer.free.fr/> et
+<https://sourceforge.net/projects/deaddeer/>
 .SH AUTEURS
 .PP
-bartoshe.
+NED Player et le framework Dead Deer sont écrits par Laurent Cancé
+Francis (bartoshe).
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
-.SH AUTHORS
-bartoshe; Packaged for Debian/Ubuntu by Nicolas HOUDELOT
+Empaqueté pour Debian/Ubuntu par Nicolas HOUDELOT
 <nicolas@demosdebs.org>.
+.PP
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+NED Player is distributed under the GNU General Public License, version
+3 or later.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,bartoshe.

@@ -1,54 +1,69 @@
-% nedplayer(1) NED Player User Manual
-% bartoshe; Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% 2026-06-09
+% nedplayer(1) Version 3.14.98 | User Commands
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,bartoshe
+% 2026-11-23
 
 # NAME
 
-nedplayer - runtime player for NED scripting language productions
+nedplayer - player for productions written in the NED scripting language
 
 # SYNOPSIS
 
-**nedplayer**
+**nedplayer** [*FILE*]
 
 # DESCRIPTION
 
-**nedplayer** is a runtime engine for productions written in the NED
-scripting language, part of the Dead Deer framework developed by
-bartoshe. It is primarily used for demoscene content, interactive
-presentations and simple games.
+**nedplayer** is the runtime of the Dead Deer framework by bartoshe. It
+runs productions written in the NED scripting language: demoscene
+productions, interactive presentations and simple games. It renders with
+OpenGL, plays sound with OpenAL and Ogg Vorbis, and reads JPEG 2000
+images and TrueType fonts.
 
-The player must be invoked from the directory that contains the
-**data/** sub-directory with a valid **player.conf** file. On startup
-it reads that configuration file to determine which NED script to load
-and which display mode to use.
+With a *FILE* argument, **nedplayer** opens that NED script in a window.
+The fonts are then taken from */usr/share/nedplayer/fonts*.
 
-The engine supports:
+Without argument, **nedplayer** reads *data/player.conf* in the current
+directory. This is how packaged productions are started: their launcher
+changes to the directory of the production, then runs **nedplayer**.
 
-- OpenGL hardware-accelerated 3-D rendering
-- OpenAL positional audio
-- Vorbis/Ogg music playback
-- JPEG 2000 image decoding
-- TrueType font rendering via FreeType
-- A built-in NED scripting virtual machine for animations, particle
-  systems, physics and finite-state machines
+The window is 85% of the screen height, with a 15:9 aspect ratio.
 
 # OPTIONS
 
-**nedplayer** takes no command-line options. All configuration is read
-from the **data/player.conf** file located in the current working
-directory.
+**nedplayer** has no options.
+
+*FILE*
+: NED script to run (usually a *.ned* file). A relative name is resolved
+  against the current directory. The script runs in a window.
+
+# CONFIGURATION
+
+*data/player.conf* is a text file of three lines:
+
+1. the NED script to run, relative to the base directory of line 2
+   (or an absolute path);
+2. the base directory, usually **.** (the current directory); the fonts
+   are read from its *fonts/* sub-directory;
+3. the display mode: **windowed** opens a window, any other value
+   (**fullscreen** for example) runs in full screen.
+
+The following lines are ignored. Example:
+
+```
+data/script_fire_tutorial.ned
+.
+fullscreen
+```
 
 # FILES
 
-*./data/player.conf*
-: Main configuration file. The first line gives the path to the NED
-  script to execute (relative to the current directory). Subsequent
-  lines may contain display-mode hints such as **fullscreen**,
-  **windowed** or **fullscreenlowres**.
+*data/player.conf*
+: Configuration read when **nedplayer** runs without argument.
 
-*./data/*
-: Directory containing all assets (scripts, images, sounds, fonts)
-  used by the production.
+*/usr/share/nedplayer/fonts/*
+: TrueType fonts used by the scripts. They are links to the system fonts:
+  *tahoma.ttf* (package fonts-wine), *segoe.ttf* (package fonts-segoe) and
+  the Microsoft core fonts *arial.ttf*, *cour.ttf*, *impact.ttf*,
+  *trebuc.ttf* and *verdana.ttf* (package ttf-mscorefonts-installer).
 
 # EXIT STATUS
 
@@ -56,19 +71,39 @@ directory.
 : Normal exit.
 
 **non-zero**
-: The player could not initialise (missing **data/player.conf**,
-  OpenGL context failure, etc.).
+: *FILE* or *data/player.conf* could not be opened, or the player could
+  not start.
 
 # BUGS
 
-No known bugs. Please report issues to the Debian package maintainer.
+On amd64, the scripts are compiled to x86-64 machine code at run time.
+This compiler does not exist for the other architectures: there, the
+Debian package uses the bytecode interpreter of the engine, which is
+slower.
+
+A script that uses one of the Microsoft core fonts needs the
+ttf-mscorefonts-installer package, which downloads them.
 
 # SEE ALSO
 
-The Dead Deer project homepage: <https://deaddeer.free.fr/>
+**nedscript-fire-tutorial**, the fire effect tutorial (package
+nedscript-fire-tutorial).
+
+Dead Deer project: <https://deaddeer.free.fr/> and
+<https://sourceforge.net/projects/deaddeer/>
 
 # AUTHORS
 
-bartoshe.
+NED Player and the Dead Deer framework are written by Laurent Cancé
+Francis (bartoshe).
 
 Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+NED Player is distributed under the GNU General Public License, version 3
+or later.

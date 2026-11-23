@@ -1,0 +1,67 @@
+Description: fix the command line and the data directory on Debian
+ - With a NED file as argument, the base directory (fonts) was the
+   directory of the executable (/usr/bin), and a relative file name was
+   resolved against it. The file name is now made absolute, and the base
+   directory is /usr/share/nedplayer, where the fonts are installed.
+ - Without argument, a missing data/player.conf made the player crash
+   (fgets on a NULL FILE). It now prints a usage message and exits.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/Player/main.cpp
++++ b/Player/main.cpp
+@@ -24,6 +24,12 @@
+ #include <GL/glu.h>
+ #include <wx/filename.h>
+ #include <wx/stdpaths.h>
++#include <stdlib.h>
++#include <stdio.h>
++
++#ifndef NEDPLAYER_DATADIR
++#define NEDPLAYER_DATADIR "/usr/share/nedplayer"
++#endif
+ 
+ #ifdef STANDALONE
+ char * GameName="Game Name";
+@@ -312,12 +318,20 @@
+ #ifndef NO_PLAYER_CONF
+ 	if (argc>1)
+ 	{
+-		strcpy(filepath_load,argv[1]);
+-		sprintf(title,"NED Player : %s",filepath_load);
+-		strcpy(ss,"windowed");		
+-		wxFileName f(wxStandardPaths::Get().GetExecutablePath());
+-		wxString appPath(f.GetPath());	
+-		strcpy(exepath_load,appPath.c_str());
++		char *abspath=realpath((const char*)argv[1].mb_str(),NULL);
++		if (abspath)
++		{
++			snprintf(filepath_load,sizeof(filepath_load),"%s",abspath);
++			free(abspath);
++		}
++		else
++		{
++			fprintf(stderr,"nedplayer: cannot open %s\n",(const char*)argv[1].mb_str());
++			return false;
++		}
++		snprintf(title,sizeof(title),"NED Player : %s",filepath_load);
++		strcpy(ss,"windowed");
++		snprintf(exepath_load,sizeof(exepath_load),"%s",NEDPLAYER_DATADIR);
+ 	}
+ 	else
+ 	{
+@@ -327,6 +341,13 @@
+ 		strcpy(title,"NED Player");
+ #endif		
+ 		FILE *ft=fopen("data/player.conf","r");
++		if (ft==NULL)
++		{
++			fprintf(stderr,"Usage: nedplayer [FILE.ned]\n"
++				"Without FILE, nedplayer reads data/player.conf in the current directory.\n"
++				"nedplayer: cannot open data/player.conf\n");
++			return false;
++		}
+ 		fgets(filepath_load,1024,ft); str_cleanstuff(filepath_load);
+ 		fgets(exepath_load,1024,ft); str_cleanstuff(exepath_load);
+ 		fgets(ss,1024,ft); str_cleanstuff(ss);

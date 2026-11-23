@@ -1,3 +1,75 @@
+nedplayer (3.14.98-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release 3.14.98 ("Cat's School", sourceszip2026 archives
+    of SourceForge); the orig tarball no longer carries the unused
+    FreeType 2.8 copy nor allsed.sh
+  * debian/patches/01_adapt_makefile.patch,
+    03_build-flags-system-freetype-arch.patch : redone for the
+    regenerated Player.mk (wx "adv" library, no more embedded FreeType)
+  * debian/patches/04_command-line-and-data-dir.patch,
+    05_port-to-wxwidgets-3.2.patch : refreshed for the new main.cpp
+  * debian/patches/06_fix-overlapping-sprintf.patch : upstream fixed the
+    shader translator; the remaining calls are fixed
+  * debian/patches/08_fix-font-character-map.patch : 3.14 copies the font
+    character map into a NULL pointer, every production crashed at the
+    first font
+  * debian/patches/09_fullscreen-on-one-monitor.patch : full screen on the
+    primary monitor instead of the whole virtual desktop (multi-monitor)
+  * debian/copyright : removed FreeType, added lib3d/data/bc3.* (Expat)
+  * debian/README.source : list of the 3.14.98 upstream archives
+  * debian/*.md : version 3.14.98
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 23 Nov 2026 02:08:55 +0100
+
+nedplayer (3.13.48-0ddebs5) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : build with wxWidgets 3.2 (libwxgtk3.0 is gone from
+    all distributions), libfreetype-dev, libgl-dev, libglu1-mesa-dev and
+    zlib1g-dev
+  * debian/control : nedplayer depends on fonts-wine (tahoma.ttf, loaded
+    at startup) and recommends fonts-segoe and ttf-mscorefonts-
+    installer; rewritten descriptions
+  * debian/control, debian/copyright : segoe.ttf is Segoe WP Black by
+    Microsoft (non-free EULA), not a compatible font by Steve Matteson;
+    documented the third-party files (libnsgif, textureatlas, d3dx12,
+    FreeType)
+  * debian/patches/03_build-flags-system-freetype-arch.patch : use dpkg-
+    buildflags (hardening), the system FreeType instead of the embedded
+    2.8 copy, no hard-coded compilers, and per-architecture defines
+  * debian/rules : enable the x86-64 script JIT on amd64 only, bytecode
+    interpreter on the other architectures; use the wx-config of the
+    host architecture for cross-building
+  * debian/patches/04_command-line-and-data-dir.patch : resolve the FILE
+    argument against the current directory, take the fonts from
+    /usr/share/nedplayer, and no crash without data/player.conf
+  * debian/patches : removed 04_systemfont_directory.patch, not listed
+    in series
+  * debian/nedplayer.links : removed the dangling consola.ttf link
+  * debian/resources : icon extracted from Player/icon.c (it was an
+    empty file), fixed the Icon key and added Keywords to the .desktop file
+  * debian/upstream/metadata : DEP-12 fields only
+  * debian/README.Debian : added; debian/README.source : updated
+  * debian/nedplayer.1.md, debian/nedplayer.fr.1.md : document the FILE
+    argument and the real format of data/player.conf
+  * debian/patches/05_port-to-wxwidgets-3.2.patch : explicit
+    wxGLContext, the wxWidgets 2.8 compatibility API of wxGLCanvas is
+    gone in wxWidgets 3.2
+  * debian/patches/06_fix-overlapping-sprintf.patch : sprintf(s,"%s...",s)
+    returns only the appended text since glibc 2.37, so the shader
+    translator generated empty GLSL operands and most productions crashed
+  * debian/patches/07_shader-debug-log-unwritable-dir.patch : no crash
+    when shader_debug.log cannot be written (productions in /usr/share)
+  * debian/nedscript-fire-tutorial.6.md, debian/nedscript-fire-
+    tutorial.fr.6.md : added manual pages
+  * debian/*.lintian-overrides : groff-message (pandoc), unknown-section
+    demos, font embedding flag of segoe.ttf
+  * debian/control : removed the Section of nedplayer, same as the
+    source
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 22 Nov 2026 23:34:13 +0100
+
 nedplayer (3.13.48-0ddebs4) unstable; urgency=medium
 
   * updated manuals, and added French version

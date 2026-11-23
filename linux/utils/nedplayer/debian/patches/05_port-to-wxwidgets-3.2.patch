@@ -1,0 +1,93 @@
+Description: port the OpenGL canvas to wxWidgets 3.x
+ wxWidgets 3.2 (the only version left in Debian and Ubuntu) no longer has
+ the wxWidgets 2.8 compatibility API of wxGLCanvas: implicit context,
+ SetCurrent() without argument, GetContext() and wxGLCanvas::OnSize().
+ The canvas now owns an explicit wxGLContext.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-23
+--- a/Player/main.cpp
++++ b/Player/main.cpp
+@@ -109,6 +109,7 @@
+ public:
+     bool init;
+ 	bool loaded;
++	wxGLContext *context;
+ 	GLCanvas(wxWindow * parent,
+ 	const wxWindowID id = -1,
+ 	const wxPoint & pos = wxDefaultPosition,
+@@ -830,7 +831,7 @@
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ void GLCanvas::Paint()
+ {
+-	SetCurrent();
++	SetCurrent(*context);
+ 	// init OpenGL once, but after SetCurrent
+ 	    
+ 	if (loaded) Render();
+@@ -928,9 +929,10 @@
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ //! Constructor to initialize the canvas.
+ GLCanvas::GLCanvas(wxWindow * parent, const wxWindowID id,const wxPoint & pos, const wxSize & size,long style, const wxString & name)
+-: wxGLCanvas(parent, (wxGLCanvas *)0, id, pos, size, style, name, attribList),
++: wxGLCanvas(parent, id, attribList, pos, size, style, name),
+ init(false)
+ {
++	context = new wxGLContext(this);
+ 	joy = new wxJoystick(wxJOYSTICK1);
+ 	if (joy->IsOk()) joy->SetCapture(this,0);
+ 	joy2 = new wxJoystick(wxJOYSTICK2);
+@@ -940,7 +942,9 @@
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ //! Destructor
+ GLCanvas::~GLCanvas(void)
+-{}                                                      
++{
++	delete context;
++}                                                      
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ //! Paint event. This method gets called every time the graphics
+@@ -950,9 +954,9 @@
+ 	event.Skip();
+ 	wxPaintDC dc(this);
+ #ifndef __WXMOTIF__
+-	if (!GetContext()) return;
++	if (!context) return;
+ #endif
+-	SetCurrent();
++	SetCurrent(*context);
+     
+ 	// init OpenGL once, but after SetCurrent
+ 	wxColour c;
+@@ -1079,7 +1083,6 @@
+ void GLCanvas::OnSize(wxSizeEvent & event)
+ {
+ 	// this is also necessary to update the context on some platforms
+-	wxGLCanvas::OnSize(event);
+ 	
+ 	event.Skip();
+ 
+@@ -1088,10 +1091,10 @@
+ 	int height;
+ 	GetClientSize(&width, &height);
+ #ifndef __WXMOTIF__
+-	if (GetContext())
++	if (context)
+ #endif
+ 	{
+-		SetCurrent();
++		SetCurrent(*context);
+ 		if (loaded)
+ 		{
+ 			WX=width; WY=height;
+@@ -1154,7 +1157,7 @@
+ {
+ 	glcanvas_global=this;
+ 	if (gamekill) return;
+-	SetCurrent();
++	SetCurrent(*context);
+ 	for (int n=0;n<512;n++) TabKeys[n]=0;
+ 	Bouton[0]=0;
+ 	Bouton[1]=0;

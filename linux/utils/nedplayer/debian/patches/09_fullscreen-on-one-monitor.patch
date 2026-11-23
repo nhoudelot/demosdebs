@@ -1,0 +1,53 @@
+Description: run full screen on the primary monitor only
+ The player sizes its window with wxSYS_SCREEN_X/Y, which is the whole
+ virtual desktop when several monitors are connected: the full screen
+ window covered all the monitors. The geometry of the primary monitor
+ (wxDisplay) is now used, and the window is placed on it, in full screen
+ and windowed modes.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-23
+--- a/Player/main.cpp
++++ b/Player/main.cpp
+@@ -24,6 +24,7 @@
+ #include <GL/glu.h>
+ #include <wx/filename.h>
+ #include <wx/stdpaths.h>
++#include <wx/display.h>
+ #include <stdlib.h>
+ #include <stdio.h>
+ 
+@@ -374,8 +375,16 @@
+ #else   
+    FULLSCREEN=true;
+ #endif   
+-	int sx=wxSystemSettings::GetMetric(wxSYS_SCREEN_X);
+-	int sy=wxSystemSettings::GetMetric(wxSYS_SCREEN_Y);
++	// wxSYS_SCREEN_X/Y is the whole virtual desktop with several monitors:
++	// use the geometry of the primary monitor
++	unsigned int primary=0;
++	for (unsigned int d=0;d<wxDisplay::GetCount();d++)
++	{
++		if (wxDisplay(d).IsPrimary()) { primary=d; break; }
++	}
++	wxRect screen=wxDisplay(primary).GetGeometry();
++	int sx=screen.GetWidth();
++	int sy=screen.GetHeight();
+ 
+     if (FULLSCREEN)
+     {
+@@ -390,10 +399,11 @@
+ 	
+ 	//WX=WY*15.0f/9.0f;
+ 	if (WX>sx) WX=sx;
++	wxPoint framepos(screen.GetX()+(sx-WX)/2,screen.GetY()+(sy-WY)/2);
+ #ifdef STANDALONE
+-	frame = new AppFrame(GameName, wxDefaultPosition, wxSize(WX, WY));
++	frame = new AppFrame(GameName, framepos, wxSize(WX, WY));
+ #else    
+-	frame = new AppFrame("NED Player", wxDefaultPosition, wxSize(WX, WY));
++	frame = new AppFrame("NED Player", framepos, wxSize(WX, WY));
+ #endif    
+     activate(true);
+    
