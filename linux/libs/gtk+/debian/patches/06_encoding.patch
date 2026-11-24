@@ -1,3 +1,11 @@
+Description: search the gtkrc files by normalized codeset name
+ gtk_rc_init() now looks for gtkrc.<ll_cc>.<codeset>, gtkrc.<ll>.<codeset>,
+ gtkrc.<codeset>, gtkrc.<ll_cc> and gtkrc.<ll>. The codeset specific files
+ are renamed accordingly and a gtkrc.utf8 file is added.
+Author: Fedora gtk+ package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/gtk+
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/gtk/Makefile.am
 +++ b/gtk/Makefile.am
 @@ -374,10 +374,12 @@

@@ -1,3 +1,10 @@
+Description: do not abort when the locale is not supported by Xlib
+ Print a warning instead of failing an assertion when a string cannot be
+ converted to compound text.
+Author: Fedora gtk+ package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/gtk+
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/gdk/gdkselection.c
 +++ b/gdk/gdkselection.c
 @@ -238,12 +238,14 @@

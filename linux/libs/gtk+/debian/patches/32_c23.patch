@@ -1,3 +1,10 @@
+Description: fix the build with C23 compilers
+ Renames the boolean enum of GtkCalendar, which clashes with the new true and
+ false keywords, and casts the callback pointers to their real type.
+Author: Fedora gtk+ package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/gtk+
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/gtk/gtkcalendar.c
 +++ b/gtk/gtkcalendar.c
 @@ -45,7 +45,7 @@

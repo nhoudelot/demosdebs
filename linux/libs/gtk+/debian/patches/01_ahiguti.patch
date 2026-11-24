@@ -1,3 +1,10 @@
+Description: improve the handling of wide characters in GtkEntry, GtkLabel and GtkText
+ Adds gdk_iswalnum(), gdk_iswspace() and similar helper macros and uses them
+ for word movement and line wrapping with multibyte text.
+Author: Fedora gtk+ package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/gtk+
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/gdk/gdki18n.h
 +++ b/gdk/gdki18n.h
 @@ -51,4 +51,32 @@

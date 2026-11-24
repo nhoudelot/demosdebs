@@ -1,0 +1,87 @@
+Description: apply the Makefile.am changes of earlier patches to Makefile.in
+ The package does not run automake (automake 1.4 is not available any more),
+ so the changes made to gdk/Makefile.am and gtk/Makefile.am by the patches
+ 06_encoding, 22_gtkgdkdep, 25_no_undefined and 27_unused-deps were never
+ used: libgtk was not linked with libgdk, and the gtkrc files with normalized
+ codeset names searched by the patched gtkrc.c were not installed.
+ This patch makes the same changes in the generated Makefile.in files.
+ libtool 1.3.4 cannot link a libtool library into another one, so libgdk
+ is given to the linker as -lgdk from its build directory.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-24
+--- a/gdk/Makefile.in
++++ b/gdk/Makefile.in
+@@ -135,7 +135,7 @@
+ 
+ # libtool stuff: set version and export symbols for resolving
+ libgdkincludedir = $(includedir)/gtk-1.2/gdk
+-libgdk_la_LDFLAGS = @STRIP_BEGIN@ 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE) 	-release $(LT_RELEASE) 	-export-dynamic 	@GLIB_DEPLIBS@		@x_ldflags@		@x_libs@		-lm		@STRIP_END@
++libgdk_la_LDFLAGS = @STRIP_BEGIN@ 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE) 	-release $(LT_RELEASE) 	-export-dynamic 	-no-undefined -Wl,--no-undefined 	$(filter-out -lgmodule -ldl, @GLIB_DEPLIBS@) 	@x_ldflags@		@x_libs@		@STRIP_END@
+ 
+ 
+ #
+--- a/gtk/Makefile.in
++++ b/gtk/Makefile.in
+@@ -135,7 +135,7 @@
+ 
+ # libtool stuff: set version and export symbols for resolving
+ libgtkincludedir = $(includedir)/gtk-1.2/gtk
+-libgtk_la_LDFLAGS = @STRIP_BEGIN@ 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE)		-release $(LT_RELEASE) 						-export-dynamic							@GLIB_DEPLIBS@ 							@x_ldflags@							@x_libs@ 							-lm							@STRIP_END@
++libgtk_la_LDFLAGS = @STRIP_BEGIN@ 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE)		-release $(LT_RELEASE) 						-export-dynamic							-no-undefined -Wl,--no-undefined			$(filter-out -ldl, @GLIB_DEPLIBS@)			@x_ldflags@							$(filter-out -lXi -lXext, @x_libs@)			-lm							@STRIP_END@
+ 
+ #	$(top_builddir)/gdk/libgdk.la
+ 
+@@ -191,7 +191,7 @@
+ CLEANFILES =  $(gen_sources)
+ 
+ gtkconfdir = $(sysconfdir)/gtk
+-gtkconf_DATA = gtkrc.az gtkrc.el gtkrc.eo gtkrc.he gtkrc.hy gtkrc.ja 	gtkrc.ko gtkrc.ru gtkrc.tr gtkrc.th gtkrc.uk gtkrc.iso-8859-2 	gtkrc.iso-8859-5 gtkrc.iso-8859-13 gtkrc.iso-8859-14 	gtkrc.iso-8859-15 gtkrc.zh_CN gtkrc.zh_TW.big5 	gtkrc.ka_GE.georgianacademy gtkrc.ka_GE.georgianps 	gtkrc.vi_VN.tcvn gtkrc.vi_VN.viscii gtkrc.cp1251 gtkrc.cp1255
++gtkconf_DATA = gtkrc.az gtkrc.he gtkrc.hy gtkrc.ja 	gtkrc.ko gtkrc.ru gtkrc.th gtkrc.uk 	gtkrc.utf8 gtkrc.iso88592 	gtkrc.iso88593 gtkrc.iso88595 gtkrc.iso88597 	gtkrc.iso88599 gtkrc.iso885913 gtkrc.iso885914 	gtkrc.iso885915 gtkrc.zh_CN gtkrc.zh_TW.big5 	gtkrc.ka_GE.georgianacademy gtkrc.ka_GE.georgianps 	gtkrc.vi_VN.tcvn gtkrc.vi_VN.viscii gtkrc.cp1251 gtkrc.cp1255
+ 
+ 
+ #
+@@ -228,7 +228,8 @@
+ X_LIBS = @X_LIBS@
+ X_EXTRA_LIBS = @X_EXTRA_LIBS@
+ X_PRE_LIBS = @X_PRE_LIBS@
+-libgtk_la_LIBADD = 
++libgtk_la_DEPENDENCIES = $(top_builddir)/gdk/libgdk.la
++libgtk_la_LIBADD = -L$(top_builddir)/gdk/.libs -lgdk
+ libgtk_la_OBJECTS =  gtkaccelgroup.lo gtkaccellabel.lo gtkadjustment.lo \
+ gtkalignment.lo gtkarg.lo gtkarrow.lo gtkaspectframe.lo gtkbin.lo \
+ gtkbindings.lo gtkbbox.lo gtkbox.lo gtkbutton.lo gtkcalendar.lo \
+@@ -1486,11 +1487,11 @@
+ 	cd $(DESTDIR)$(gtkconfdir) && \
+ 	  for i in cs hr hu pl ro sk sl sq sr ; do \
+ 	    rm -f gtkrc.$$i ; \
+-	    ln -s gtkrc.iso-8859-2 gtkrc.$$i ; \
++	    ln -s gtkrc.iso88592 gtkrc.$$i ; \
+ 	  done ; \
+ 	  for i in bg_BG.iso88595 mk sp ru_RU.iso88595 ; do \
+ 	    rm -f gtkrc.$$i ; \
+-	    ln -s gtkrc.iso-8859-5 gtkrc.$$i ; \
++	    ln -s gtkrc.iso88595 gtkrc.$$i ; \
+ 	  done ; \
+ 	  for i in he_IL.cp1255 he_IL.microsoftcp1255 yi ; do \
+ 	    rm -f gtkrc.$$i ; \
+@@ -1499,12 +1500,12 @@
+ 	rm -f gtkrc.lt gtkrc.lv gtkrc.cy gtkrc.ga gtkrc.et gtkrc.ka \
+ 	     gtkrc.vi_VN.viscii111 gtkrc.vi_VN.tcvn5712 gtkrc.vi \
+ 	     gtkrc.be gtkrc.bg gtkrc.mi ; \
+-	ln -s gtkrc.iso-8859-13 gtkrc.mi ; \
+-	ln -s gtkrc.iso-8859-13 gtkrc.lt ; \
+-	ln -s gtkrc.iso-8859-13 gtkrc.lv ; \
+-	ln -s gtkrc.iso-8859-14 gtkrc.cy ; \
+-	ln -s gtkrc.iso-8859-14 gtkrc.ga ; \
+-	ln -s gtkrc.iso-8859-15 gtkrc.et ; \
++	ln -s gtkrc.iso885913 gtkrc.mi ; \
++	ln -s gtkrc.iso885913 gtkrc.lt ; \
++	ln -s gtkrc.iso885913 gtkrc.lv ; \
++	ln -s gtkrc.iso885914 gtkrc.cy ; \
++	ln -s gtkrc.iso885914 gtkrc.ga ; \
++	ln -s gtkrc.iso885915 gtkrc.et ; \
+ 	ln -s gtkrc.ka_GE.georgianps gtkrc.ka ; \
+ 	ln -s gtkrc.vi_VN.viscii gtkrc.vi_VN.viscii111 ; \
+ 	ln -s gtkrc.vi_VN.tcvn gtkrc.vi ; \

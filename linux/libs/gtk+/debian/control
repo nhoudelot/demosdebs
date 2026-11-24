@@ -1,8 +1,7 @@
 Source: gtk+
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Build-Depends: debhelper-compat (= 10),
- autotools-dev,
+Build-Depends: debhelper-compat (= 13),
  gettext,
  libx11-dev,
  libxext-dev,
@@ -10,68 +9,53 @@ Build-Depends: debhelper-compat (= 10),
  libxmu-dev,
  x11proto-core-dev,
  libglib1.2-dev (>= 1.2.9),
-Standards-Version: 4.6.2
+Standards-Version: 4.7.3
 Section: libs
 Homepage: https://www.gtk.org/
+Rules-Requires-Root: no
 
 Package: libgtk1.2
 Architecture: any
 Multi-Arch: same
-Section: libs
-Pre-Depends: dpkg (>= 1.6.8)
-Depends: libgtk1.2-common (>= ${source:Version}), ${shlibs:Depends},${misc:Depends}
-Conflicts: libgtk-dev (<< 1:1.0.2)
-Replaces: libgtk1.1.5, libgtk1.1.6, libgtk1.1.9, libgtk1.1.11, libgtk1.1.12, libgtk1.1.13, libgtk1.1.14, libgtk1.1.15, libgtk1.1.16
+Depends: libgtk1.2-common (>= ${source:Upstream-Version}), ${shlibs:Depends}, ${misc:Depends}
 Description: GIMP Toolkit set of widgets for X
- GIMP Toolkit is a freely available set of widgets for X.
- gtk is easy to use, and has been implemented in such projects as
- The GNU Image Manipulation Program (The GIMP), GNOME, a GNU
- desktop set of utilities for X, and gzilla, a GNU web-browser.
+ The GIMP Toolkit (GTK+) is a freely available set of widgets for X.
+ GTK+ 1.2 was used by The GIMP 1.x, early GNOME releases and many other
+ programs of that time.
+ .
+ This package contains the shared libraries libgtk and libgdk.
 
 Package: libgtk1.2-dev
 Architecture: any
 Multi-Arch: same
 Section: libdevel
-Pre-Depends: dpkg (>= 1.6.8)
 Depends: libgtk1.2 (= ${binary:Version}), libglib1.2-dev, libx11-dev, libxext-dev, libxi-dev, pkgconf, ${misc:Depends}
 Suggests: libgtk1.2-doc
-Conflicts: libgtk1 (<< 1:1.0.4), libgtk-dev, libgtk1.1.5-dev, libgtk1.1.6-dev, libgtk1.1.7-dev, libgtk1.1.8-dev, libgtk1.1.9-dev, libgtk1.1.11-dev, libgtk1.1.12-dev, libgtk1.1.13-dev, libgtk1.1.14-dev, libgtk1.1.15-dev, libgtk1.1.16-dev, libgtk1.2 (<< 1.2.10-4)
 Provides: libgtk-dev, libgtk1.1-dev
-Replaces: libgtk-dev, libgtk1.1-dev, libgtk1.1.5-dev, libgtk1.1.6-dev, libgtk1.1.9-dev, libgtk1.1.11-dev, libgtk1.1.12-dev, libgtk1.1.13-dev, libgtk1.1.14-dev, libgtk1.1.16-dev, libgtk1.2 (<< 1.2.10-4)
 Description: Development files for the GIMP Toolkit
- Package contains the header files and static libraries for the
- GIMP Toolkit set of widgets for X.
+ Package contains the header files, the gtk-config script, the pkg-config
+ files and the autoconf macro for the GIMP Toolkit 1.2 set of widgets for X.
  .
  Install this package if you wish to develop your own X programs using
- the GIMP Toolkit 1.2, or if you wish to compile your own plug-ins for
- The GIMP.
+ the GIMP Toolkit 1.2.
 
 Package: libgtk1.2-doc
 Architecture: all
-Section: libs
-Pre-Depends: dpkg (>= 1.6.8)
+Multi-Arch: foreign
+Section: doc
 Depends: ${misc:Depends}
-Conflicts: libgtk-dev (<< 1:0.99.4), libgtk-doc, libgtk1.1-doc, libgtk1.1.5-doc, libgtk1.1.6-doc, libgtk1.1.7-doc, libgtk1.1.8-doc, libgtk1.1.9-doc, libgtk1.1.11-doc, libgtk1.1.12-doc, libgtk1.1.13-doc, libgtk1.1.14-doc, libgtk1.1.15-doc, libgtk1.1.16-doc
-Replaces: libgtk-doc, libgtk1.1-doc, libgtk1.1.5-doc, libgtk1.1.6-doc, libgtk1.1.9-doc, libgtk1.1.11-doc, libgtk1.1.12-doc, libgtk1.1.13-doc, libgtk1.1.14-doc, libgtk1.1.15-doc, libgtk1.1.16-doc
-Suggests: devhelp-book-gtk
+Suggests: libgtk1.2-dev
 Description: Documentation for the GIMP Toolkit
- Package contains lots of info-files, HTML docs, FAQs, and
- other handy documentation about the GIMP Toolkit set of widgets
- for X.
- .
- Install this package if you want to have lots of info about the
- GIMP toolkit when you're programming.
+ Package contains the info manuals of GTK+ and GDK, the HTML tutorial and
+ FAQ, and other handy documentation about the GIMP Toolkit 1.2 set of
+ widgets for X.
 
 Package: libgtk1.2-common
 Architecture: all
-Section: libs
+Multi-Arch: foreign
 Depends: ${misc:Depends}
-Replaces: libgtk1.2 (<< 1.2.10-4)
-Description: Common files for the gtk+ library
- GIMP Toolkit is a freely available set of widgets for X.
- gtk is easy to use, and has been implemented in such projects as
- The GNU Image Manipulation Program (The GIMP), GNOME, a GNU
- desktop set of utilities for X, and gzilla, a GNU web-browser.
+Description: Common files for the GTK+ 1.2 library
+ The GIMP Toolkit (GTK+) is a freely available set of widgets for X.
  .
- This package contains the common files which the runtime libraries
- need.
+ This package contains the translations, the locale-specific gtkrc files
+ and the default theme which the runtime libraries need.

@@ -1,3 +1,9 @@
+Description: only track the keyboard focus of real toplevel windows
+ Embedded toplevels such as GtkPlug redirect their events.
+Author: Fedora gtk+ package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/gtk+
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/gtk/gtkwindow.c
 +++ b/gtk/gtkwindow.c
 @@ -985,7 +985,13 @@

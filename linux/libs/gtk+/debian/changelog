@@ -1,6 +1,55 @@
+gtk+ (1.2.10-93ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : use debhelper compatibility v13 (the 93ddebs4 entry
+    announced it, but the package still used v10), Rules-Requires-Root: no
+  * debian/control : removed the obsolete Pre-Depends on dpkg, the
+    Conflicts/Replaces on packages from 1999, and the useless autotools-dev
+    build dependency; libgtk1.2-common and libgtk1.2-doc are Multi-Arch:
+    foreign; libgtk1.2-doc moved to section doc; updated the descriptions
+  * debian/control : libgtk1.2 depends on libgtk1.2-common
+    (>= ${source:Upstream-Version}), as the arch:all package is copied
+    between distributions
+  * debian/rules : enabled all hardening flags (without the Ubuntu
+    --package-metadata linker option), use architecture.mk, let dh_auto_install
+    install into debian/tmp and dh_install split the files
+  * debian/rules : install the upstream changelog in all packages (the
+    arch:all packages had no changelog.Debian)
+  * debian/libgtk1.2.install, debian/not-installed : libtool .la files are no
+    longer shipped
+  * debian/libgtk1.2-doc.info, debian/libgtk1.2-doc.docs : ship the GTK+ and
+    GDK info manuals and the HTML tutorial and FAQ, registered with doc-base
+  * debian/libgtk1.2.symbols : added symbols file
+  * debian/libgtk1.2-common.{preinst,postinst,postrm} : removed, they only
+    handled upgrades from very old versions
+  * debian/libgtk1.2-common.maintscript : remove the gtkrc conffiles that are
+    no longer installed
+  * debian/patches : added DEP-3 headers to the patches taken from Fedora
+  * debian/patches/33_regenerate-makefile-in.patch : the Makefile.am changes
+    of patches 06, 22, 25 and 27 were never used, since automake is not run;
+    apply them to Makefile.in (libgtk is now linked with libgdk, and the
+    gtkrc files with normalized codeset names searched by gtkrc.c are
+    installed)
+  * debian/patches/34_accept-runstatedir.patch : the autoconf 2.13 configure
+    script now accepts the --runstatedir option passed by debhelper >= 11
+  * debian/patches/35_libtool-ldflags.patch : libtool 1.3.4 now passes
+    LDFLAGS when linking the shared libraries (relro and bindnow)
+  * debian/patches/36_manpage-macro.patch : fixed groff warning in
+    gtk-config(1)
+  * debian/copyright : upstream code is LGPL-2+, not GPL-2+; fixed the
+    copyright holders and the Source field
+  * debian/watch : added, version 4, matching the 1.2.x series
+  * lintian : overrides for the ancient upstream libtool, the watch file
+    version, the historical name of the library package, the "sp" locale, a
+    generated HTML file and the ISO-8859-1 encoding of the HTML tutorial
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 20:56:02 +0100
+
 gtk+ (1.2.10-93ddebs6) unstable; urgency=medium
 
-  * Removed xz compression of the package
+  * Recompile for ubuntu 26.04
+  * debian/control : Updated to standards-version 4.7.3
+  * debian/rules : Removed xz compression of the package
   * Backported Fedora C23 patch
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Mar 2026 14:09:05 +0100
