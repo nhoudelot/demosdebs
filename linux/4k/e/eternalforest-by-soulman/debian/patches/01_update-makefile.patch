@@ -1,12 +1,14 @@
 Description: adapt the Makefile to packaging and cross-building
- Use $(CC) and $(PKG_CONFIG) (GCC instead of clang), the system
- shader_minifier.exe, the build flags of the environment (CPPFLAGS, CFLAGS,
- LDFLAGS) for the debug executable, do not run the demo after building it,
- and do not use sstrip.
+ Use $(CC) and $(PKG_CONFIG) (GCC instead of clang), the system Shader
+ Minifier (shader_minifier launcher of the shader-minifier package), the
+ build flags of the environment (CPPFLAGS, CFLAGS, LDFLAGS) for the debug
+ executable, make the debug executable depend on the minified shader
+ (see 02_embed-minified-shader.patch), do not run the demo after building
+ it, and do not use sstrip.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
 Forwarded: not-needed
-Last-Update: 2026-11-14
+Last-Update: 2026-11-24
 --- a/Makefile
 +++ b/Makefile
 @@ -1,14 +1,16 @@
@@ -27,7 +29,7 @@ Last-Update: 2026-11-14
  XZ = xz -c -9e --format=lzma --lzma1=preset=9,lc=0,lp=0,pb=0
  SSTRIP = ./ELFkickers/bin/sstrip
 -SHADER_MINIFIER = ./Shader_Minifier/shader_minifier.exe
-+SHADER_MINIFIER = /usr/bin/shader_minifier.exe
++SHADER_MINIFIER = shader_minifier
  
  EXE = bin/main-4k
  DEBUG_EXE = bin/main-debug
@@ -43,18 +45,22 @@ Last-Update: 2026-11-14
  
  $(SSTRIP):
  	cd ELFkickers; make
-@@ -34,7 +35,7 @@
+@@ -34,26 +35,25 @@
  	@mkdir -p gen
  	unifdef -x2 -DNDEBUG -o $@ $<
  
 -gen/shaders.h: gen/fshader.glsl $(SHADER_MINIFIER)
 +gen/shaders.h: gen/fshader.glsl
  	@mkdir -p gen
- 	TERM=xterm mono $(SHADER_MINIFIER) --preserve-externals $< -o $@
+-	TERM=xterm mono $(SHADER_MINIFIER) --preserve-externals $< -o $@
++	TERM=xterm $(SHADER_MINIFIER) --preserve-externals $< -o $@
  
-@@ -44,16 +45,15 @@
+ obj/%.o: %.c gen/shaders.h
+ 	@mkdir -p obj
+ 	$(CC) -c $(CFLAGS) -o $@ $<
  
- obj/%-debug.o: %.c
+-obj/%-debug.o: %.c
++obj/%-debug.o: %.c gen/shaders.h
  	@mkdir -p obj
 -	$(CC) -c $(CFLAGS) -DDEBUG -o $@ $<
 +	$(CC) -c $(CPPFLAGS) $(CFLAGS) -DDEBUG -o $@ $<

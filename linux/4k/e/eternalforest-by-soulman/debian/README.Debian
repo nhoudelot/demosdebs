@@ -7,15 +7,17 @@ eternalforest-by-soulman for Debian
   /tmp. The debug build is a normal GTK program, compiled with GCC instead of
   clang and the Debian build flags, so it is also built for the other
   architectures.
-* The debug build reads the fragment shader at run time: it is installed as
-  /usr/share/eternalforest-by-soulman/fshader.glsl. The upstream
-  preprocessing of the shader with unifdef in a gen/ directory of the
-  current directory, and the reload of the shader when it is edited, are
-  removed (02_change-data-path.patch).
+* The debug build reads the fragment shader from a file of the current
+  directory at run time (after running unifdef in a gen/ directory there)
+  and reloads it when it is edited. Like the 4k version, the packaged
+  executable embeds instead the shader minified at build time with the
+  system shader_minifier (shader-minifier package): there is no data file
+  (02_embed-minified-shader.patch). The Shader_Minifier copy is an empty git
+  submodule in the upstream archive.
 * Closing the window now stops the program, as the Escape key does
   (03_quit-on-window-close.patch).
 * The icon is made from the upstream preview.png.
 
 Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 14 Nov 2026 11:30:00 +0100
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 12:00:00 +0100

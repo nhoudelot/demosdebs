@@ -1,6 +1,6 @@
 % eternalforest-by-soulman(6) Eternal Forest User Manuals
 % Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Soulman
-% 2026-11-14
+% 2026-11-24
 
 # NAME
 eternalforest-by-soulman - Eternal Forest, a 4k procedural graphics executable
@@ -18,10 +18,6 @@ Exit using the **Esc** key or your window manager's close window shortcut.
 
 # OPTIONS
 There are no options to this program.
-
-# FILES
-*/usr/share/eternalforest-by-soulman/fshader.glsl*
-:   The fragment shader, read at start-up.
 
 # SEE ALSO
 For more information, visit the following links:

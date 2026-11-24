@@ -1,0 +1,106 @@
+Description: embed the minified shader in the debug executable
+ The packaged executable is the debug build, which reads the fragment shader
+ at run time: upstream runs unifdef in a shell to write gen/fshader-debug.glsl
+ in the current directory, loads it, and watches fshader.glsl in the current
+ directory to reload it while editing. Use the shader minified at build time
+ (gen/shaders.h), as the 4k version does: the demo no longer needs a data
+ file, unifdef at run time, nor creates a gen/ directory where it is started.
+ .
+ Shader Minifier 1.6.1 inlines capsule_cone(), called once with the integer
+ literal 0 as a float argument, which gives mix(0,.05,m): the NVIDIA driver
+ rejects it as an ambiguous overload and the picture stays black. Pass 0.0.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-24
+--- a/main.c
++++ b/main.c
+@@ -4,9 +4,7 @@
+ 
+ #include <GLES3/gl32.h>
+ #include <gtk/gtk.h>
+-#ifndef DEBUG
+ #include "gen/shaders.h"
+-#endif
+ 
+ #define DUMMY_VERTEX_SHADER "void main(){gl_Position=vec4(0);}"
+ 
+@@ -80,42 +78,6 @@
+   return TRUE;
+ }
+ 
+-#ifdef DEBUG
+-void load_shader(GLuint shader, const char * filename, GLenum type) {
+-  FILE * f = fopen(filename, "r");
+-  if (!f) {
+-    printf("Failed to open %s\n", filename);
+-    exit(1);
+-  }
+-  fseek(f, 0, SEEK_END);
+-  long length = ftell(f);
+-  fseek(f, 0, SEEK_SET);
+-  char buffer[length + 1];
+-  fread(buffer, 1, length, f);
+-  buffer[length] = '\0';
+-  fclose(f);
+-  const char * source = buffer;
+-  glShaderSource(shader, 1, &source, NULL);
+-  glCompileShader(shader);
+-  handle_compile_error(shader);
+-}
+-
+-void load_fragment_shader() {
+-  system("mkdir -p gen && unifdef -b -x2 -DDEBUG -o gen/fshader-debug.glsl fshader.glsl");
+-  load_shader(fragment_shader, "gen/fshader-debug.glsl", GL_FRAGMENT_SHADER);
+-}
+-
+-void fragment_shader_changed(GFileMonitor * file_monitor, GFile *file, GFile *other_file, GFileMonitorEvent event_type, GtkGLArea * area) {
+-  if (event_type != G_FILE_MONITOR_EVENT_CHANGES_DONE_HINT) {
+-    // events seem to come in bursts of three. The done hint should be last.
+-    return;
+-  }
+-  load_fragment_shader();
+-  glLinkProgram(program);
+-  handle_link_error(program);
+-  gtk_gl_area_queue_render(area);
+-}
+-#endif
+ 
+ void realize(GtkGLArea *area) {
+   gtk_gl_area_make_current(area);
+@@ -129,12 +91,7 @@
+   program = glCreateProgram();
+   GLuint vertex_shader = create_shader(DUMMY_VERTEX_SHADER, GL_VERTEX_SHADER);
+   GLuint geometry_shader = create_shader(GEOMETRY_SHADER, GL_GEOMETRY_SHADER);
+-#ifdef DEBUG
+-  fragment_shader = glCreateShader(GL_FRAGMENT_SHADER);
+-  load_fragment_shader();
+-#else
+   fragment_shader = create_shader(fshader_glsl, GL_FRAGMENT_SHADER);
+-#endif
+   glAttachShader(program, vertex_shader);
+   glAttachShader(program, geometry_shader);
+   glAttachShader(program, fragment_shader);
+@@ -142,11 +99,6 @@
+   handle_link_error(program);
+   glGenVertexArrays(1, &vba);
+ 
+-#ifdef DEBUG
+-  GFile * fragment_shader_file = g_file_new_for_path("fshader.glsl");
+-  GFileMonitor * file_monitor = g_file_monitor_file(fragment_shader_file, G_FILE_MONITOR_NONE, NULL, NULL);
+-  g_signal_connect(file_monitor, "changed", G_CALLBACK(fragment_shader_changed), area);
+-#endif
+ }
+ 
+ void key_press(GtkWidget * widget, GdkEventKey * event, GtkGLArea * area) {
+--- a/fshader.glsl
++++ b/fshader.glsl
+@@ -176,7 +176,7 @@
+     q.xy *= rotate(PI/2);
+     q.y -= 0.5;
+     float head = infinite_cone(q, PI/6);
+-    float beak = capsule_cone(p, vec3(0.6,0,-0.05), vec3(0.36,0,0.013), 0, 0.05);
++    float beak = capsule_cone(p, vec3(0.6,0,-0.05), vec3(0.36,0,0.013), 0.0, 0.05);
+     return min(
+         max(ellipsoid(p, vec3(0.5,0.2,0.1)), head),
+         beak);

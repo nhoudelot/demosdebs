@@ -1,3 +1,22 @@
+eternalforest-by-soulman (1.0-0ddebs4) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/02_embed-minified-shader.patch (was
+    02_change-data-path.patch) : embed the shader minified at build time in
+    the executable, instead of reading it from /usr/share ; pass 0.0
+    instead of 0 to capsule_cone(), whose inlining by Shader Minifier gave
+    an ambiguous mix() call and a black picture with the NVIDIA driver
+  * debian/patches/01_update-makefile.patch : use the shader_minifier
+    launcher of the system, build the minified shader for the debug
+    executable
+  * debian/patches/03_quit-on-window-close.patch : refreshed
+  * debian/control : added shader-minifier and unifdef to Build-Depends
+  * debian/install : the shader is no longer installed
+  * debian/eternalforest-by-soulman.6.md : removed the FILES section
+  * debian/README.Debian : updated
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 12:00:00 +0100
+
 eternalforest-by-soulman (1.0-0ddebs3) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
