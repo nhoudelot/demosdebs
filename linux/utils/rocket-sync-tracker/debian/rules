@@ -7,15 +7,27 @@ export QMAKE = $(DEB_HOST_GNU_TYPE)-qmake
 
 export QT_SELECT := qt5
 
+JSROCKET_SANS_SOCKET = jsRocket syncdata synctrack syncdeviceplayer syncdevice
+JSROCKET_FULL = jsRocket syncdata synctrack syncdeviceplayer syncdeviceclient syncdevice
+
 %:
-	dh $@ --buildsystem=makefile --with nodejs
+	dh $@ --buildsystem=makefile
+
+# Same concatenation as js/Gruntfile.js, without needing grunt
+override_dh_auto_build-indep:
+	dh_auto_build
+	mkdir -p js/build
+	for f in $(JSROCKET_FULL); do cat js/src/$$f.js; echo; done > js/build/jsRocket.js
+	for f in $(JSROCKET_SANS_SOCKET); do cat js/src/$$f.js; echo; done > js/build/jsRocket.sans-socket.js
+
+override_dh_auto_test:
+	dh_auto_test
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	sh -e debian/tests/pkg-js/test
+endif
 
 override_dh_install:
-	cp editor/editor editor/rocket
-	cp contrib/logo.svg contrib/rocket-sync-tracker.svg
-	find . -name ".gitignore" -delete
-	find . -name ".npmignore" -delete
-	find . -name "*.vcproj" -delete
-	find . -name "*.vcxproj" -delete
-	dh_install
+	dh_install -X.gitignore -X.npmignore -X.vcproj -X.vcxproj -Xpackages.config
 
+override_dh_installexamples:
+	dh_installexamples -X.gitignore

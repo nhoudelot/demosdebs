@@ -1,3 +1,31 @@
+rocket-sync-tracker (0.11.0+git20231030-0ddebs5) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : added libqt5websockets5-dev, so that the editor gets
+    its WebSocket server (port 1339) used by jsRocket in edit mode
+  * debian/control : node-jsrocket moved to section javascript, runtime
+    dependencies on nodejs and node-grunt-contrib-concat dropped (browser
+    library, grunt is only an upstream build tool)
+  * debian/control : Multi-Arch fields, Suggests between the binary packages,
+    wrap-and-sort, undefined ${nodejs:Provides} removed
+  * debian/patches/01_adapt_makefile.patch : pass the flags exported by
+    debhelper to qmake ($$(CXXFLAGS)…), DEP-3 header completed
+  * debian/rules : browser builds jsRocket.js and jsRocket.sans-socket.js
+    generated like the upstream Gruntfile, installed in
+    /usr/share/javascript/jsrocket/
+  * debian/rules : files renamed by dh-exec and unwanted files excluded with
+    dh_install -X, instead of copying or deleting files in the source tree
+  * debian/tests/pkg-js/test : added, checks that the jsRocket API loads
+  * debian/node-jsrocket.examples : web example moved to /usr/share/doc
+  * debian/resources/rocket-sync-tracker.desktop : Keywords, French
+    translations, %f argument, valid Categories
+  * debian/copyright : upstream copyright holders and years fixed
+  * debian/rocket.1.md, debian/rocket.fr.1.md : command name fixed (rocket),
+    complete keyboard shortcuts, real settings file, network ports
+  * lintian-overrides : groff-message (pandoc) and watch file version 4
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 12:00:00 +0100
+
 rocket-sync-tracker (0.11.0+git20231030-0ddebs4) unstable; urgency=medium
 
   * updated manual, added French version

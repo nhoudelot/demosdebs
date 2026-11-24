@@ -1,0 +1,14 @@
+# Load the jsRocket sources in the same order as the browser build and
+# check that the public API is defined.
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+cd js/src
+node -e '
+const fs = require("fs"), vm = require("vm");
+const order = ["jsRocket", "syncdata", "synctrack", "syncdeviceplayer", "syncdeviceclient", "syncdevice"];
+const ctx = vm.createContext({});
+for (const f of order) vm.runInContext(fs.readFileSync(f + ".js", "utf8"), ctx, { filename: f + ".js" });
+const R = vm.runInContext("JSRocket", ctx);
+for (const k of ["SyncData", "Track", "SyncDevicePlayer", "SyncDeviceClient", "SyncDevice"])
+  if (typeof R[k] !== "function") throw new Error("JSRocket." + k + " is missing");
+console.log("jsRocket API OK");
+'

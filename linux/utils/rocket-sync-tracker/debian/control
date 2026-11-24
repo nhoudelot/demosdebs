@@ -4,11 +4,13 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
+ dh-exec (>= 0.3),
+ dh-sequence-nodejs,
+ libqt5websockets5-dev,
+ nodejs <!nocheck>,
+ qt5-qmake,
  qtbase5-dev,
  qtbase5-dev-tools,
- qt5-qmake,
- dh-sequence-nodejs,
- dh-exec (>=0.3)
 Standards-Version: 4.7.3
 Homepage: https://github.com/rocket/rocket
 Vcs-Git: https://github.com/rocket/rocket.git
@@ -18,8 +20,11 @@ Rules-Requires-Root: no
 Package: rocket-sync-tracker
 Architecture: any
 Depends:
+ ${misc:Depends},
  ${shlibs:Depends},
- ${misc:Depends}
+Suggests:
+ librocket-dev,
+ node-jsrocket,
 Description: sync-tracker editor for demoscene productions
  Rocket is a tool for synchronizing music and visuals in demoscene
  productions, laid out like a traditional music tracker.
@@ -29,15 +34,19 @@ Description: sync-tracker editor for demoscene productions
  rows using one of four modes: Step, Linear, Smooth (S-curve) or Ramp.
  .
  During development a demo links against librocket, connects to the editor
- over a TCP socket and mirrors all edits in real time. For the final release
- the demo is compiled in player mode and reads back the data-set exported
- from the editor without any network connection.
+ over TCP (port 1338) or, for browser demos, over a WebSocket (port 1339),
+ and mirrors all edits in real time. For the final release the demo is
+ compiled in player mode and reads back the data-set exported from the
+ editor without any network connection.
 
 Package: librocket-dev
 Section: libdevel
 Architecture: any
+Multi-Arch: same
 Depends:
- ${misc:Depends}
+ ${misc:Depends},
+Suggests:
+ rocket-sync-tracker,
 Description: development files for the Rocket sync-tracker library
  This package provides the ANSI C headers and static libraries needed to
  build demo applications that synchronize their visuals to a Rocket
@@ -52,18 +61,22 @@ Description: development files for the Rocket sync-tracker library
  librocket into a demo project.
 
 Package: node-jsrocket
-Section: demos
+Section: javascript
 Architecture: all
+Multi-Arch: foreign
 Depends:
- nodejs,
- node-grunt-contrib-concat,
- ${misc:Depends}
-Provides: ${nodejs:Provides}
+ ${misc:Depends},
+Suggests:
+ rocket-sync-tracker,
 Description: JavaScript/browser client for the Rocket sync-tracker
  jsRocket is the JavaScript implementation of the Rocket sync-tracker
- client, allowing browser-based demos and Node.js applications to
- synchronize their visuals with the Rocket editor.
+ client, allowing browser-based demos to synchronize their visuals with
+ the Rocket editor.
  .
  In edit mode the library connects to rocket-sync-tracker over a WebSocket
- and mirrors all timeline edits in real time. In player mode it parses an
- exported .rocket XML file directly, without any editor connection.
+ (port 1339) and mirrors all timeline edits in real time. In player mode it
+ parses an exported .rocket XML file directly, without any editor
+ connection.
+ .
+ The ready-to-use browser builds are installed in
+ /usr/share/javascript/jsrocket/.

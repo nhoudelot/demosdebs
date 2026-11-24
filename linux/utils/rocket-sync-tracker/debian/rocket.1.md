@@ -1,30 +1,42 @@
-% rocket-sync-tracker(1) Rocket Sync-Tracker User Manual
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% 2024-03-13
+% rocket(1) Version 0.11.0 | User Commands
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Rocket contributors
+% November 2026
 
 # NAME
 
-rocket-sync-tracker - sync-tracker editor for demoscene productions
+rocket - sync-tracker editor for demoscene productions
 
 # SYNOPSIS
 
-**rocket-sync-tracker** [*FILE*]
+**rocket** [*FILE*.rocket]
 
 # DESCRIPTION
 
-**Rocket** is a sync-tracker, a tool for synchronizing music and visuals in
-demoscene productions. It provides a Qt5-based GUI editor and an ANSI C client
-library (**librocket**) that can either communicate with the editor over a
-network socket during development, or play back an exported data-set in the
-final release.
+**rocket** is the graphical editor of Rocket, a sync-tracker: a tool for
+synchronizing music and visuals in demoscene productions. It is shipped in
+the **rocket-sync-tracker** package.
 
-The editor is laid out like a music-tracker: tracks (columns) hold named
-variables; rows represent discrete points in time. Key-frames can be set at
-any row; Rocket interpolates between adjacent key-frames according to a
-per-key-frame interpolation mode.
+The editor is laid out like a music tracker: tracks (columns) hold named
+variables, and rows represent discrete points in time. Key-frames can be set
+at any row, and Rocket interpolates between adjacent key-frames according to
+a per-key-frame interpolation mode.
 
-If *FILE* is provided, the specified **.rocket** project file is opened on
-startup.
+During development, the demo is linked against **librocket** (C, package
+**librocket-dev**) or uses **jsRocket** (JavaScript, package
+**node-jsrocket**). It connects to the editor, which drives the playback
+position and mirrors every edit in real time. For the final release, the
+demo is built in player mode and reads back the data-set exported from the
+editor, without any network connection.
+
+# OPTIONS
+
+*FILE*.rocket
+:   Open this project file on startup. At most one file can be given:
+    with more arguments, the editor shows a usage error.
+
+The program takes no other option, apart from the standard Qt options
+(for example **-platform**, **-style** or **-geometry**), described in the
+Qt documentation.
 
 # INTERPOLATION MODES
 
@@ -43,96 +55,133 @@ startup.
 
 # KEYBOARD SHORTCUTS
 
+## Navigation
+
 **Up**/**Down**/**Left**/**Right**
 :   Move the cursor.
+
+**Tab**/**Shift+Tab**
+:   Move to the next or previous track.
 
 **PgUp**/**PgDn**
 :   Move the cursor 16 rows up or down.
 
 **Home**/**End**
-:   Move the cursor to the beginning or end of the track.
+:   Move the cursor to the first or last row.
+
+**Ctrl+Home**/**Ctrl+End**
+:   Move the cursor to the first or last track.
 
 **Ctrl+Left**/**Ctrl+Right**
 :   Move the current track left or right.
-
-**Enter**
-:   Enter a key-frame value at the cursor position.
-
-**Del**
-:   Delete the key-frame at the cursor position.
-
-**i**
-:   Cycle through interpolation modes.
 
 **k**
 :   Toggle a bookmark on the current row.
 
 **Alt+PgUp**/**Alt+PgDn**
-:   Jump to the previous or next bookmarked row.
+:   Go to the previous or next bookmark.
 
-**Space**
-:   Pause or resume demo playback.
+**Ctrl+1** ... **Ctrl+8**, **Ctrl+9**
+:   Switch to the given page tab, or to the last one.
+
+## Editing
+
+*value*, then **Enter**
+:   Typing a number starts editing the key-frame at the cursor;
+    **Enter** validates it and **Esc** cancels.
+
+**Del**
+:   Delete the key-frames in the selection.
+
+**i**
+:   Cycle through the interpolation modes.
 
 **Shift+Up**/**Down**/**Left**/**Right**
 :   Extend the selection.
 
-**Ctrl+C**
-:   Copy the selection.
+**Ctrl+A**, **Ctrl+T**
+:   Select everything, or the current track.
 
-**Ctrl+V**
-:   Paste.
+**Ctrl+C**, **Ctrl+X**, **Ctrl+V**
+:   Copy, cut and paste.
 
-**Ctrl+Z**
-:   Undo.
-
-**Shift+Ctrl+Z**
-:   Redo.
+**Ctrl+Z**, **Shift+Ctrl+Z**
+:   Undo and redo.
 
 **Ctrl+B**
-:   Bias (offset) the selected key-frames.
+:   Bias the selected key-frames by a given amount.
 
 **Shift+Ctrl+Up**/**Shift+Ctrl+Down**
-:   Quick-bias the selection by ±0.1.
+:   Quick-bias the selection by +0.1/-0.1.
 
 **Ctrl+Up**/**Ctrl+Down**
-:   Quick-bias the selection by ±1.
+:   Quick-bias the selection by +1/-1.
 
 **Ctrl+PgUp**/**Ctrl+PgDn**
-:   Quick-bias the selection by ±10.
+:   Quick-bias the selection by +10/-10.
 
 **Shift+Ctrl+PgUp**/**Shift+Ctrl+PgDn**
-:   Quick-bias the selection by ±100.
+:   Quick-bias the selection by +100/-100.
+
+**Ctrl+R**
+:   Set the number of rows of the document.
+
+## Files and playback
+
+**Ctrl+N**, **Ctrl+O**, **Ctrl+S**, **Shift+Ctrl+S**
+:   New, open, save and save as.
+
+**Ctrl+E**
+:   Remote export: ask the connected demo to write its track files.
+
+**Space**
+:   Pause or resume the connected demo.
+
+**Ctrl+Q**
+:   Quit.
 
 # FILES
 
-***.rocket**
-:   Project file containing all tracks and key-frames for a production.
+*\*.rocket*
+:   XML project file holding all the tracks and key-frames of a production.
 
-**~/.config/rocket/**
-:   Per-user Qt application settings.
+*$XDG_CONFIG_HOME/GNU Rocket Foundation/GNU Rocket Editor.conf*
+:   User settings: recent files and track font. **$XDG_CONFIG_HOME**
+    defaults to *~/.config*.
+
+*/usr/share/rocket-sync-tracker/examples/*
+:   C++ example (package **librocket-dev**).
+
+*/usr/share/javascript/jsrocket/*
+:   Browser builds of jsRocket (package **node-jsrocket**).
 
 # NOTES
 
-During development, **rocket-sync-tracker** listens on TCP port **1338**
-(default) for incoming connections from a demo client linked against
-**librocket**. All edits made in the editor are mirrored to the demo client
-in real time. For the final release, the demo is compiled with the
-**SYNC_PLAYER** preprocessor symbol defined, and plays back the data-set
-previously exported from the editor.
+The editor listens on TCP port **1338** for demos linked against
+**librocket**, and on WebSocket port **1339** for browser demos using
+**jsRocket**. Both servers listen on all network interfaces.
+
+A demo is compiled in player mode by defining the **SYNC_PLAYER**
+preprocessor symbol, and linked against *librocket-player.a* instead of
+*librocket.a*.
 
 # BUGS
 
-Report bugs at: <https://github.com/rocket/rocket/issues>
-
-Or to the Rocket mailing list: <rocket-dev@googlegroups.com>
+Report bugs at <https://github.com/rocket/rocket/issues>.
 
 # SEE ALSO
 
-The full documentation and examples are available in
-**/usr/share/doc/rocket-sync-tracker/**.
+*/usr/share/doc/rocket-sync-tracker/README.md*,
+<https://github.com/rocket/rocket>
 
 # AUTHORS
 
-Developed by the Rocket dev team.
+Rocket was written by Erik Faye-Lund and the Rocket contributors.
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+Rocket is distributed under the zlib license.

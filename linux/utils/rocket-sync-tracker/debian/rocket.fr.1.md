@@ -1,142 +1,192 @@
-% rocket-sync-tracker(1) Manuel d'utilisation de Rocket Sync-Tracker
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% 2024-03-13
+% rocket(1) Version 0.11.0 | Commandes utilisateur
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Rocket contributors
+% novembre 2026
 
 # NOM
 
-rocket-sync-tracker - éditeur de sync-tracker pour les productions demoscène
+rocket - éditeur de sync-tracker pour les productions demoscène
 
 # SYNOPSIS
 
-**rocket-sync-tracker** [*FICHIER*]
+**rocket** [*FICHIER*.rocket]
 
 # DESCRIPTION
 
-**Rocket** est un sync-tracker, un outil de synchronisation entre la musique
-et les visuels dans les productions demoscène. Il fournit un éditeur graphique
-basé sur Qt5 et une bibliothèque cliente en C ANSI (**librocket**) pouvant soit
-communiquer avec l'éditeur via une connexion réseau pendant le développement,
-soit rejouer un jeu de données exporté dans la version finale.
+**rocket** est l'éditeur graphique de Rocket, un sync-tracker : un outil
+qui synchronise la musique et les visuels des productions demoscène. Il est
+fourni par le paquet **rocket-sync-tracker**.
 
-L'interface de l'éditeur est organisée comme un tracker musical : les pistes
-(colonnes) contiennent des variables nommées ; les lignes représentent des
-instants discrets dans le temps. Des images-clés peuvent être définies à
-n'importe quelle ligne ; Rocket interpole entre les images-clés adjacentes
-selon le mode d'interpolation choisi pour chaque image-clé.
+L'éditeur est organisé comme un tracker musical : les pistes (colonnes)
+contiennent des variables nommées, et les lignes représentent des instants
+discrets. Des images-clés peuvent être placées sur n'importe quelle ligne,
+et Rocket interpole entre deux images-clés voisines selon le mode
+d'interpolation choisi pour chacune.
 
-Si *FICHIER* est fourni, le fichier de projet **.rocket** spécifié est ouvert
-au démarrage.
+Pendant le développement, la démo est liée à **librocket** (C, paquet
+**librocket-dev**) ou utilise **jsRocket** (JavaScript, paquet
+**node-jsrocket**). Elle se connecte à l'éditeur, qui pilote la position de
+lecture et lui transmet chaque modification en temps réel. Pour la version
+finale, la démo est compilée en mode lecteur et relit les données exportées
+depuis l'éditeur, sans connexion réseau.
+
+# OPTIONS
+
+*FICHIER*.rocket
+:   Ouvre ce fichier de projet au démarrage. Un seul fichier est accepté :
+    avec plus d'arguments, l'éditeur affiche un message d'usage.
+
+Le programme n'a pas d'autre option, en dehors des options standard de Qt
+(par exemple **-platform**, **-style** ou **-geometry**), décrites dans la
+documentation de Qt.
 
 # MODES D'INTERPOLATION
 
-**Step (Pas)**
+**Step** (palier)
 :   Renvoie toujours la valeur exacte de l'image-clé (aucune interpolation).
 
-**Linear (Linéaire)**
-:   Effectue une interpolation linéaire entre la valeur de l'image-clé
-    courante et celle de la suivante.
+**Linear** (linéaire)
+:   Interpole linéairement entre la valeur de l'image-clé courante et celle
+    de la suivante.
 
-**Smooth (Lissé)**
-:   Applique une interpolation en S (smooth-step) entre deux valeurs.
+**Smooth** (lissé)
+:   Applique une interpolation en S (smooth-step) entre les deux valeurs.
 
-**Ramp (Rampe)**
-:   Similaire à Linear, avec une exponentiation appliquée au facteur
+**Ramp** (rampe)
+:   Comme Linear, avec une élévation à une puissance du facteur
     d'interpolation.
 
 # RACCOURCIS CLAVIER
 
+## Navigation
+
 **Haut**/**Bas**/**Gauche**/**Droite**
 :   Déplacer le curseur.
+
+**Tab**/**Maj+Tab**
+:   Passer à la piste suivante ou précédente.
 
 **PgUp**/**PgDn**
 :   Déplacer le curseur de 16 lignes vers le haut ou le bas.
 
 **Début**/**Fin**
-:   Déplacer le curseur au début ou à la fin de la piste.
+:   Aller à la première ou à la dernière ligne.
+
+**Ctrl+Début**/**Ctrl+Fin**
+:   Aller à la première ou à la dernière piste.
 
 **Ctrl+Gauche**/**Ctrl+Droite**
 :   Déplacer la piste courante vers la gauche ou la droite.
 
-**Entrée**
-:   Saisir une valeur d'image-clé à la position du curseur.
-
-**Suppr**
-:   Supprimer l'image-clé à la position du curseur.
-
-**i**
-:   Faire défiler les modes d'interpolation.
-
 **k**
-:   Activer ou désactiver un signet sur la ligne courante.
+:   Poser ou retirer un signet sur la ligne courante.
 
 **Alt+PgUp**/**Alt+PgDn**
 :   Aller au signet précédent ou suivant.
 
-**Espace**
-:   Mettre en pause ou reprendre la lecture de la démo.
+**Ctrl+1** ... **Ctrl+8**, **Ctrl+9**
+:   Afficher l'onglet de page indiqué, ou le dernier.
+
+## Édition
+
+*valeur*, puis **Entrée**
+:   Taper un nombre commence l'édition de l'image-clé sous le curseur ;
+    **Entrée** la valide et **Échap** l'annule.
+
+**Suppr**
+:   Supprimer les images-clés de la sélection.
+
+**i**
+:   Passer au mode d'interpolation suivant.
 
 **Maj+Haut**/**Bas**/**Gauche**/**Droite**
 :   Étendre la sélection.
 
-**Ctrl+C**
-:   Copier la sélection.
+**Ctrl+A**, **Ctrl+T**
+:   Tout sélectionner, ou sélectionner la piste courante.
 
-**Ctrl+V**
-:   Coller.
+**Ctrl+C**, **Ctrl+X**, **Ctrl+V**
+:   Copier, couper et coller.
 
-**Ctrl+Z**
-:   Annuler.
-
-**Maj+Ctrl+Z**
-:   Rétablir.
+**Ctrl+Z**, **Maj+Ctrl+Z**
+:   Annuler et rétablir.
 
 **Ctrl+B**
-:   Décaler (biaiser) les images-clés sélectionnées.
+:   Décaler (biaiser) les images-clés sélectionnées d'une valeur donnée.
 
 **Maj+Ctrl+Haut**/**Maj+Ctrl+Bas**
-:   Décalage rapide de ±0,1.
+:   Décalage rapide de la sélection de +0,1/-0,1.
 
 **Ctrl+Haut**/**Ctrl+Bas**
-:   Décalage rapide de ±1.
+:   Décalage rapide de la sélection de +1/-1.
 
 **Ctrl+PgUp**/**Ctrl+PgDn**
-:   Décalage rapide de ±10.
+:   Décalage rapide de la sélection de +10/-10.
 
 **Maj+Ctrl+PgUp**/**Maj+Ctrl+PgDn**
-:   Décalage rapide de ±100.
+:   Décalage rapide de la sélection de +100/-100.
+
+**Ctrl+R**
+:   Fixer le nombre de lignes du document.
+
+## Fichiers et lecture
+
+**Ctrl+N**, **Ctrl+O**, **Ctrl+S**, **Maj+Ctrl+S**
+:   Nouveau, ouvrir, enregistrer et enregistrer sous.
+
+**Ctrl+E**
+:   Export distant : demande à la démo connectée d'écrire ses fichiers de
+    pistes.
+
+**Espace**
+:   Mettre en pause ou relancer la démo connectée.
+
+**Ctrl+Q**
+:   Quitter.
 
 # FICHIERS
 
-***.rocket**
-:   Fichier de projet contenant toutes les pistes et images-clés d'une
+*\*.rocket*
+:   Fichier de projet XML contenant toutes les pistes et images-clés d'une
     production.
 
-**~/.config/rocket/**
-:   Paramètres de l'application Qt par utilisateur.
+*$XDG_CONFIG_HOME/GNU Rocket Foundation/GNU Rocket Editor.conf*
+:   Réglages de l'utilisateur : fichiers récents et police des pistes.
+    **$XDG_CONFIG_HOME** vaut *~/.config* par défaut.
+
+*/usr/share/rocket-sync-tracker/examples/*
+:   Exemple en C++ (paquet **librocket-dev**).
+
+*/usr/share/javascript/jsrocket/*
+:   Versions de jsRocket pour navigateur (paquet **node-jsrocket**).
 
 # NOTES
 
-Pendant le développement, **rocket-sync-tracker** écoute sur le port TCP
-**1338** (par défaut) les connexions entrantes d'un client de démo lié à
-**librocket**. Toutes les modifications apportées dans l'éditeur sont
-répercutées en temps réel sur le client. Pour la version finale, la démo est
-compilée avec le symbole préprocesseur **SYNC_PLAYER** défini, et rejoue le
-jeu de données précédemment exporté depuis l'éditeur, sans aucune connexion
+L'éditeur écoute sur le port TCP **1338** pour les démos liées à
+**librocket**, et sur le port WebSocket **1339** pour les démos web qui
+utilisent **jsRocket**. Les deux serveurs écoutent sur toutes les interfaces
 réseau.
+
+Une démo est compilée en mode lecteur en définissant le symbole
+préprocesseur **SYNC_PLAYER**, et liée à *librocket-player.a* au lieu de
+*librocket.a*.
 
 # BOGUES
 
-Signaler les bogues sur : <https://github.com/rocket/rocket/issues>
-
-Ou à la liste de diffusion Rocket : <rocket-dev@googlegroups.com>
+Signaler les bogues sur <https://github.com/rocket/rocket/issues>.
 
 # VOIR AUSSI
 
-La documentation complète et les exemples sont disponibles dans
-**/usr/share/doc/rocket-sync-tracker/**.
+*/usr/share/doc/rocket-sync-tracker/README.md*,
+<https://github.com/rocket/rocket>
 
 # AUTEURS
 
-Développé par l'équipe Rocket dev team.
+Rocket a été écrit par Erik Faye-Lund et les contributeurs de Rocket.
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+Rocket est distribué sous la licence zlib.
