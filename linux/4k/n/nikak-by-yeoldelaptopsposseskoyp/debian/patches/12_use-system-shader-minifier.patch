@@ -1,0 +1,59 @@
+Description: minify the shaders at build time with the system shader_minifier
+ Replaces the pre-minified headers (Shader Minifier 1.1.4) of the former
+ 02_minified_shaders.patch:
+  * use /usr/bin/shader_minifier (shader-minifier package) instead of
+    the bundled shader_minifier.exe, with the upstream options;
+  * make intro_c.o depend on the generated headers and remove them
+    in the clean target.
+ header_fixed.h, the hand-edited upstream header, is kept as is.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-24
+--- a/Makefile
++++ b/Makefile
+@@ -5,7 +5,7 @@
+ NASM       := yasm
+ PKG_CONFIG ?= pkg-config
+ RM_F       := rm -f
+-SHMIN	   := shader_minifier.exe
++SHMIN	   ?= shader_minifier
+ 
+ # Flags
+ CFLAGS   += -Wall -pipe -Wextra -pedantic -Werror=implicit-fallthrough -std=gnu99 -no-pie $(shell $(PKG_CONFIG) --cflags gl sdl2)
+@@ -31,12 +31,13 @@
+ # Default target, builds the final executable
+ all: $(TARGET)
+ 
+-# only for shaders
++# Minified shaders, generated at build time
++SHADERS := raymarch.h blur_reflection.h composite.h dof_tap.h post.h
++
+ %.h: %.glsl
+ 	$(SHMIN) -o $@ --no-renaming-list Z,T,P,X,k,F,t,E,PI,main --preserve-externals $<
+ 
+-shaders: raymarch.h blur_reflection.h composite.h dof_tap.h post.h
+-# end of only for shaders
++shaders: $(SHADERS)
+ 
+ # List of .c files to compile
+ SRC_FILES = intro_c.c
+@@ -48,6 +49,8 @@
+ %.o: %.c
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -MT $@ -MF $@.d -c $< -o $@
+ 
++intro_c.o: $(SHADERS)
++
+ 4klang.o: 4klang.asm 4klang.inc
+ 	$(NASM) $(NASMFLAGS) 4klang.asm -o 4klang.o
+ 
+@@ -56,7 +59,8 @@
+ 	#sstrip $@
+ 
+ clean:
+-	$(RM_F) *.o
++	$(RM_F) *.o *.o.d
++	$(RM_F) $(SHADERS)
+ 	$(RM_F) $(TARGET)
+ 
+ install: $(TARGET)

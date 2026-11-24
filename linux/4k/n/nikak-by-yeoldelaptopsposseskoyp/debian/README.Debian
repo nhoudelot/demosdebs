@@ -13,15 +13,10 @@ The 4klang synthesizer (4klang.asm) is 32-bit x86 assembly: the package
 is only built for i386. It uses absolute addressing, so the executable
 is linked without PIE (hardening-no-pie lintian override).
 
-Shaders are pre-minified in debian/patches/02_minified_shaders.patch,
-because shader_minifier.exe needs mono, which is not available on every
-build target. To regenerate them (mono-runtime needed):
-
-  quilt push 02_minified_shaders.patch
-  make shaders
-  quilt refresh -p ab --no-timestamps
-  quilt pop -a
+The shaders are minified at build time with shader_minifier from the
+shader-minifier package (debian/patches/12_use-system-shader-minifier.patch),
+instead of the shader_minifier.exe shipped in the upstream archive.
 
 Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 15 Nov 2026 23:58:42 +0100
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 03:00:00 +0100
