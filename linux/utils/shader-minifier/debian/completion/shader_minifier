@@ -1,0 +1,51 @@
+# bash completion for shader_minifier(1)
+#
+# The options come from Minifier/options.fs (CliArguments) in the upstream
+# sources. The same function also completes the shader_minifier.exe alias.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_shader_minifier()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $prev in
+        -o | --output | --readable-output)
+            _filedir
+            return
+            ;;
+        --format)
+            COMPREPLY=($(compgen -W 'text indented c-variables c-array js
+                nasm rust json' -- "$cur"))
+            return
+            ;;
+        --field-names)
+            COMPREPLY=($(compgen -W 'rgba xyzw stpq' -- "$cur"))
+            return
+            ;;
+        -D | --no-renaming-list | --preprocess-no-expand)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '--help --version -o --output -v --verbose
+            --debug --hlsl --format --field-names --preserve-externals
+            --preserve-all-globals --no-inlining --aggressive-inlining
+            --no-renaming --no-renaming-list --no-sequence --no-remove-unused
+            --no-overloading --move-declarations --preprocess -D
+            --preprocess-no-expand --export-kkp-symbol-maps
+            --readable-output' -- "$cur"))
+        return
+    fi
+
+    _filedir
+} &&
+    complete -F _shader_minifier shader_minifier shader_minifier.exe
+
+# ex: filetype=sh

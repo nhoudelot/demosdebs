@@ -1,0 +1,20 @@
+shader-minifier for Debian
+==========================
+
+The program is installed as /usr/bin/shader_minifier, the name used by
+upstream in its help message. It runs the .NET assembly
+/usr/lib/shader-minifier/shader_minifier.exe with Mono.
+
+/usr/bin/shader_minifier.exe is kept as a link to the assembly itself, so
+that build scripts written for the upstream binary keep working, as in the
+packages built with it:
+
+  mono /usr/bin/shader_minifier.exe -o shader_code.h shader.frag
+
+Calling /usr/bin/shader_minifier.exe without mono only works when
+binfmt_misc support for CLI programs is active. Before 1.6.1, the package
+installed the assembly itself under that name in /usr/bin.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 01:30:00 +0100

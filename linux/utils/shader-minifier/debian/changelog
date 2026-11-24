@@ -1,3 +1,39 @@
+shader-minifier (1.6.1-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : depend on mono-devel, the only package that ships
+    the netstandard.dll facade needed by shader_minifier.exe 1.6.1
+    ("Could not load file or assembly 'netstandard, Version=2.0.0.0'").
+    dh_clideps does not detect it.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 01:54:04 +0100
+
+shader-minifier (1.6.1-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release.
+  * The orig tarball also contains LICENSE, and no longer .gitattributes
+    and .gitignore.
+  * Install the assembly in /usr/lib/shader-minifier, with a
+    /usr/bin/shader_minifier launcher that runs it with /usr/bin/cli.
+    /usr/bin/shader_minifier.exe stays a link to the assembly, so that
+    "mono /usr/bin/shader_minifier.exe" keeps working in build scripts.
+  * debian/control : longer description, removed ${shlibs:Depends}.
+  * debian/copyright : added Argu, FParsec and FSharp.Core, merged into
+    shader_minifier.exe, updated the years.
+  * debian/shader_minifier.1.md : renamed from shader_minifier.exe.1.md,
+    rewritten with all the 1.6.1 options.
+  * debian/shader_minifier.fr.1.md : added a French manual page.
+  * debian/completion : added bash completion.
+  * debian/watch : no longer repacks the tag tarball, the orig is built from
+    the release binary (see README.source).
+  * debian/README.source, debian/README.Debian : added.
+  * debian/source/lintian-overrides, debian/shader-minifier.lintian-overrides :
+    added overrides for the prebuilt binary, the watch file version and the
+    pandoc groff messages.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 01:30:00 +0100
+
 shader-minifier (1.3.6-0ddebs4) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
