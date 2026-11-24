@@ -1,3 +1,10 @@
+Description: remove __const__ from the x86 byte swapping asm statements
+ GCC 9 rejects asm qualifiers other than volatile/inline/goto. Declare the
+ condition codes as clobbered instead.
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/glib.h
 +++ b/glib.h
 @@ -535,9 +535,10 @@ typedef gint32	GTime;

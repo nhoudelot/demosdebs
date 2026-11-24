@@ -1,3 +1,10 @@
+Description: mark glib.h as a system header to silence -pedantic warnings
+ Without -std=c99, GCC complains about the variadic g_error()/g_warning()
+ macros in every program that includes glib.h.
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/glib.h
 +++ b/glib.h
 @@ -1291,6 +1291,13 @@

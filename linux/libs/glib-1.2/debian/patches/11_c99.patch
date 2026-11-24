@@ -1,3 +1,11 @@
+Description: fix configure tests for C99 compilers
+ Add the missing return types and #include lines, otherwise modern
+ compilers reject implicit int and implicit function declarations and
+ configure detects wrong features.
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 diff -ur glib-1.2.10.orig/configure glib-1.2.10/configure
 --- glib-1.2.10.orig/configure	2019-09-09 23:02:53.452387052 +0200
 +++ glib-1.2.10/configure	2019-09-09 23:08:08.854586763 +0200

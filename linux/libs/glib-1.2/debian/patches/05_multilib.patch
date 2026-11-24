@@ -1,3 +1,10 @@
+Description: make glib-config read its paths from pkg-config
+ The script no longer contains the libdir of the build architecture, so it
+ is identical on every architecture (multilib and Multi-Arch).
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/glib-config.in
 +++ b/glib-config.in
 @@ -1,7 +1,10 @@

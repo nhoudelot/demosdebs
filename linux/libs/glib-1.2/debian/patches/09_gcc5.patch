@@ -1,3 +1,10 @@
+Description: use gnu_inline semantics for G_INLINE_FUNC
+ GCC 5 defaults to C99 inline semantics, which caused multiple definitions
+ of the inline functions of glib.h.
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/glib.h
 +++ b/glib.h
 @@ -204,7 +204,7 @@

@@ -1,3 +1,9 @@
+Description: link libgthread with -no-undefined against its dependencies
+ libgthread must be linked to libglib so that it has no undefined symbols.
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- glib-1.2.10/gthread/Makefile.am.no_undefined	1999-08-26 08:09:43.000000000 -0500
 +++ glib-1.2.10/gthread/Makefile.am	2006-05-04 08:38:36.000000000 -0500
 @@ -17,9 +17,11 @@

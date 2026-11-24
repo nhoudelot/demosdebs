@@ -1,8 +1,37 @@
+glib-1.2 (10-58ddebs6) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : use debhelper compatibility v13 (the previous entry
+    announced it, but the package still used v10)
+  * debian/control : added ${misc:Depends} to libglib1.2-dev
+  * debian/rules : enabled all hardening flags (without the Ubuntu
+    --package-metadata linker option: its "~" breaks libtool 1.3.4), use
+    architecture.mk and let dh_auto_configure pass --libdir, --build and
+    --host
+  * debian/not-installed : libtool .la files are not shipped
+  * debian/patches : added DEP-3 headers to the patches taken from Fedora
+  * debian/patches/12_accept-runstatedir.patch : the autoconf 2.13 configure
+    script now accepts the --runstatedir option passed by debhelper >= 11
+  * debian/patches/13_manpage-macro.patch : fixed groff warning in
+    glib-config(1)
+  * debian/patches/14_libtool-ldflags.patch : libtool 1.3.4 now passes
+    LDFLAGS when linking the shared libraries (relro and bindnow)
+  * debian/libglib1.2ldbl.symbols : added symbols file
+  * debian/copyright : upstream code is LGPL-2+, not GPL-2+; fixed the
+    copyright holders and the Source field
+  * debian/watch : moved to version 4, matching the 1.2.x series
+  * lintian : overrides for the ancient upstream libtool, the watch file
+    version and the historical name of the library package
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 14:49:52 +0100
+
 glib-1.2 (10-58ddebs5) unstable; urgency=medium
 
-  * Removed xz compression of the package
+  * Recompile for ubuntu 26.04
+  * debian/control : Updated to standards-version 4.7.3
+  * debian/rules : Removed xz compression of the package
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Mar 2026 10:26:28 +0100
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Apr 2026 16:27:52 +0200
 
 glib-1.2 (10-58ddebs4) unstable; urgency=medium
 

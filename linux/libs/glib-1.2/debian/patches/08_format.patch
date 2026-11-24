@@ -1,3 +1,10 @@
+Description: fix format string warnings (-Wformat-security)
+ Pass a literal format to g_log() in grel.c, and only warn in testglib.c,
+ which tests a NULL format string on purpose.
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/grel.c
 +++ b/grel.c
 @@ -413,7 +413,7 @@

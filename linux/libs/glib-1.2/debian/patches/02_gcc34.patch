@@ -1,3 +1,10 @@
+Description: stop using __FUNCTION__/__PRETTY_FUNCTION__ as string literals with GCC 3+
+ Since GCC 3.4 these are variables, so G_GNUC_FUNCTION and
+ G_GNUC_PRETTY_FUNCTION can no longer be concatenated with string literals.
+Author: Fedora glib package maintainers
+Origin: vendor, https://src.fedoraproject.org/rpms/glib
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/glib.h
 +++ b/glib.h
 @@ -272,7 +272,7 @@
