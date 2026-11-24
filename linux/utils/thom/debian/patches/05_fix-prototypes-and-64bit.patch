@@ -1,0 +1,115 @@
+Description: fix implicit declarations, 64-bit casts and unchecked reads
+ The disk_ctrl_*() functions were used without prototype (an error by default
+ since GCC 14, previously hidden by -Wno-implicit-function-declaration): declare
+ them in intern/disk.h. Pass the drive number to the GTK signal callback with
+ GINT_TO_POINTER()/GPOINTER_TO_INT() instead of casting an int to a pointer,
+ which is not portable to 64-bit architectures. Check the return value of
+ fread() when loading the ROM files, reading a SAP sector and checking a SAP
+ header, and of fopen() in to7_LoadDisk().
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-24
+--- a/include/intern/disk.h
++++ b/include/intern/disk.h
+@@ -55,11 +55,11 @@
+         disk_ctrl.name = val;       \
+     }
+ 
+-/*extern  DISK_CTRL_SET_FUNC(cmdr)
+-extern  DISK_CTRL_SET_FUNC(tkr)
+-extern  DISK_CTRL_SET_FUNC(secr)
+-extern  DISK_CTRL_SET_FUNC(dr)
+-extern  DISK_CTRL_SET_FUNC(drvr)*/
++extern void disk_ctrl_cmdr(int val);
++extern void disk_ctrl_tkr(int val);
++extern void disk_ctrl_secr(int val);
++extern void disk_ctrl_dr(int val);
++extern void disk_ctrl_drvr(int val);
+ 
+ 
+ extern void InitDisk(void);
+--- a/src/disk.c
++++ b/src/disk.c
+@@ -224,9 +224,13 @@
+     pos = SAP_HEADER_SIZE + (sapsector->track*NBSECT+(sapsector->sector-1))*SAP_SECT_SIZE;
+ 
+     fseek(file, pos, SEEK_SET);
+-    fread(buffer, sizeof(char), (size_t)SAP_SECT_SIZE, file);
++    if (fread(buffer, sizeof(char), (size_t)SAP_SECT_SIZE, file) != (size_t)SAP_SECT_SIZE)
++        err = 4;
+     fclose(file);
+ 
++    if (err)
++        return err;
++
+     /* pour être portable on n'écrit pas directement dans une structure */
+     sapsector->format=buffer[0];
+     sapsector->protection=buffer[1];
+@@ -777,11 +781,16 @@
+         char header[SAP_HEADER_SIZE];
+         FILE *file=fopen(filename, "rb");
+ 
++        size_t header_size;
++
++        if (file == NULL)
++            return ErrorMessage(TO7_CANNOT_OPEN_FILE, NULL);
++
+         /* on vérifie le header */ 
+-        fread(header, sizeof(char), SAP_HEADER_SIZE, file);
++        header_size = fread(header, sizeof(char), SAP_HEADER_SIZE, file);
+         fclose(file);
+ 
+-        if (strncmp(header, sap_header, SAP_HEADER_SIZE))
++        if (header_size != SAP_HEADER_SIZE || strncmp(header, sap_header, SAP_HEADER_SIZE))
+             return ErrorMessage(TO7_BAD_FILE_FORMAT, NULL);
+ 
+         strncpy(disk[drive].filename,filename, FILENAME_LENGTH);
+--- a/src/linux/ugui.c
++++ b/src/linux/ugui.c
+@@ -260,8 +260,10 @@
+ 
+ 
+ 
+-static void toggle_check_disk(GtkWidget *button, int num)
++static void toggle_check_disk(GtkWidget *button, gpointer data)
+ {
++    int num = GPOINTER_TO_INT(data);
++
+     if ( GTK_TOGGLE_BUTTON(button)->active )
+         to7_SetDiskMode(num, TO7_READ_ONLY);
+     else if (to7_SetDiskMode(num, TO7_READ_WRITE)==TO7_READ_ONLY)
+@@ -544,7 +546,7 @@
+             check_button_disk[i]=malloc(sizeof(struct dummy_pair));
+             check_button_disk[i]->num=i;
+             check_button_disk[i]->b=gtk_check_button_new();
+-            gtk_signal_connect( GTK_OBJECT(check_button_disk[i]->b), "toggled", GTK_SIGNAL_FUNC(toggle_check_disk), (gpointer) i);
++            gtk_signal_connect( GTK_OBJECT(check_button_disk[i]->b), "toggled", GTK_SIGNAL_FUNC(toggle_check_disk), GINT_TO_POINTER(i));
+             gtk_box_pack_end( GTK_BOX(hbox_disk[i]), check_button_disk[i]->b, FALSE, TRUE,0);
+             gtk_widget_show(check_button_disk[i]->b);
+ 
+--- a/src/to7.c
++++ b/src/to7.c
+@@ -90,7 +90,12 @@
+     if ((file=fopen(filename,"rb")) == NULL)
+         return ErrorMessage(TO7_CANNOT_FIND_FILE, filename);
+         
+-    fread(dest, sizeof(char), size, file);
++    if (fread(dest, sizeof(char), size, file) != (size_t)size)
++    {
++        fclose(file);
++        return ErrorMessage(TO7_BAD_FILE_FORMAT, NULL);
++    }
++
+     fclose(file);
+ 
+     return TO7_OK;
+@@ -235,7 +240,7 @@
+     fclose(file);
+ 
+     /* extraction du label */
+-    strncpy(memo7_label, mem.cart.bank[0]+label_offset, TO7_MEMO7_LABEL_LENGTH);
++    strncpy(memo7_label, (const char *)mem.cart.bank[0]+label_offset, TO7_MEMO7_LABEL_LENGTH);
+ 
+     for (i=0; i<TO7_MEMO7_LABEL_LENGTH; i++)
+         if ((memo7_label[i]<32) || (memo7_label[i] == 94) || (memo7_label[i]>122))

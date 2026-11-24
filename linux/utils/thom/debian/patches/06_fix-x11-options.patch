@@ -1,0 +1,41 @@
+Description: fix the -display option and the ~/.Xdefaults path
+ GTK+ 1.2 only understands --display, so -display was parsed by Xrm but never
+ used: translate it to --display before gtk_init(). The fallback resource file
+ was read from "$HOME./Xdefaults" instead of "$HOME/.Xdefaults", and the
+ program crashed when HOME was not set; build the path with snprintf().
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-24
+--- a/src/linux/umain.c
++++ b/src/linux/umain.c
+@@ -206,8 +206,15 @@
+         user_db=XrmGetStringDatabase(XResourceManagerString(display));
+     else
+     {
+-        strcat(strcpy(file_name,getenv("HOME")),"./Xdefaults");
+-        user_db=XrmGetFileDatabase(file_name);
++        const char *home = getenv("HOME");
++
++        if (home && home[0])
++        {
++            snprintf(file_name, sizeof(file_name), "%s/.Xdefaults", home);
++            user_db=XrmGetFileDatabase(file_name);
++        }
++        else
++            user_db=NULL;
+     }
+     
+     XrmMergeDatabases(commandline_db, &user_db);
+@@ -389,6 +396,11 @@
+     int drive_type[4];
+     XrmDatabase user_db;    
+ 
++    /* GTK+ 1.2 ne reconnaît que --display: on traduit l'option X11 -display */
++    for (i=1; i<argc; i++)
++        if (!strcmp(argv[i], "-display"))
++            argv[i] = "--display";
++
+     /* Initialisation du serveur X */
+     setlocale(LC_ALL, "fr_FR");
+     gtk_init(&argc, &argv);

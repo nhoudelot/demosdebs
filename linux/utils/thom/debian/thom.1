@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "thom" "1" "2026-06-10" "" "thom User Manuals"
+.TH "thom" "1" "2026-11-24" "Version 1.6" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -23,29 +23,35 @@ thom - Thomson TO7-70 home computer emulator
 .PP
 \f[B]thom\f[R] [\f[B]-m\f[R] \f[I]file.m7\f[R]] [\f[B]-nodisk\f[R]]
 [\f[B]-fast\f[R]] [\f[B]-nosound\f[R]] [\f[B]-geometry\f[R]
-\f[I]wxh+x+y\f[R]] [\f[B]-noshm\f[R]] [\f[B]-display\f[R]
-\f[I]displayname\f[R]] [\f[B]-help\f[R]]
+\f[I]WxH+X+Y\f[R]] [\f[B]-noshm\f[R]] [\f[B]-display\f[R]
+\f[I]displayname\f[R]] [\f[B]-xrm\f[R] \f[I]resourcestring\f[R]]
+[\f[B]--enable-direct-write\f[R]]
+.PP
+\f[B]thom\f[R] \f[B]-help\f[R]
 .SH DESCRIPTION
 .PP
 \f[B]thom\f[R] emulates the Thomson TO7-70, a French 8-bit home computer
 based on the Motorola MC6809E processor.
-It faithfully reproduces the hardware of the TO7-70, including the
-MC6809E CPU, memory card, video card, and the following peripherals:
-optical pen (light pen), joysticks, cassette tape reader, and floppy
-disk controller.
+It reproduces the hardware of the TO7-70: the MC6809E CPU, the memory
+card, the video card, and the following peripherals: optical pen (light
+pen), joysticks, cassette tape reader, Mémo7 cartridge reader and CD
+90-640 floppy disk controller.
 .PP
-The emulator requires an X11 display and GTK+ 1.2.
+The emulator runs in a window under X11 and uses GTK+ 1.2 for its
+control panel.
 Sound output is provided via PulseAudio.
+The user interface and the messages are in French.
 .PP
-The TO7-70 ROM is not included for copyright reasons and must be
-obtained separately.
-ROM files must be placed in \f[B]/usr/share/thom/\f[R].
+The TO7-70 ROM files are not included for copyright reasons and must be
+obtained separately (see \f[B]FILES\f[R]).
+Without the floppy disk controller ROM (\f[I]cd90-640.rom\f[R]), the
+emulator starts without floppy disk support.
 .SS Control Panel
 .PP
-Pressing \f[B]ESC\f[R] suspends emulation and opens the control panel.
-From this menu, the following operations are available:
+Pressing \f[B]Esc\f[R] suspends emulation and opens the control panel.
+From this panel, the following operations are available:
 .IP \[bu] 2
-Reset the TO7-70 (equivalent to pressing the Reset button on the
+Reset the TO7-70 (equivalent to pressing the Reset button of the
 machine)
 .IP \[bu] 2
 Cold restart (power cycle)
@@ -53,15 +59,18 @@ Cold restart (power cycle)
 Adjust emulation speed: exact (MC6809E at 1 MHz) or maximum (full speed,
 disables sound)
 .IP \[bu] 2
-Manage the cartridge slot (Mémo7 format, \f[I].m7\f[R])
+Manage the cartridge reader (Mémo7 format, \f[I].m7\f[R])
 .IP \[bu] 2
-Manage the cassette tape reader (\f[I].k7\f[R] format)
+Manage the cassette tape reader (\f[I].k7\f[R] format), its counter and
+its write protection
 .IP \[bu] 2
 Manage up to four floppy disk drives (\f[I].sap\f[R] format, Thomson
-5\[rq]25 360 KB)
+5\[rq]25 floppy disks) and their write protection
+.IP \[bu] 2
+Quit the emulator
 .SS Keyboard
 .PP
-The TO7-70 keyboard is fully emulated on an AZERTY layout.
+The TO7-70 keyboard is emulated on an AZERTY layout.
 Key mappings:
 .IP \[bu] 2
 \f[B]STOP\f[R] → Tab
@@ -100,16 +109,18 @@ Both the internal 1-bit sound generator and the external 6-bit generator
 Sound is output via PulseAudio.
 .SS Graphics Modes
 .PP
-The emulator supports 8, 16, 24, and 32-bit X11 color depths.
-The default window size is 640x400; the \f[B]-geometry 320x200\f[R]
-option selects a smaller, faster-rendering window.
+The emulator supports 8, 16, 24 and 32-bit X11 color depths.
+The default window size is 640x400; \f[B]-geometry 320x200\f[R] selects
+a smaller window, which is faster to draw.
 .SH OPTIONS
 .TP
 \f[B]-help\f[R]
-Display command-line help.
+Display a short help (in French) and exit.
 .TP
 \f[B]-m\f[R] \f[I]file.m7\f[R]
-Load the Mémo7 ROM cartridge image \f[I]file.m7\f[R] at startup.
+Insert the Mémo7 cartridge image \f[I]file.m7\f[R] at startup.
+Without this option, the default cartridge is loaded (see
+\f[B]FILES\f[R]).
 .TP
 \f[B]-nodisk\f[R]
 Disable the floppy disk controller.
@@ -118,32 +129,89 @@ Disable the floppy disk controller.
 Start the emulator at maximum speed (sound is disabled in this mode).
 .TP
 \f[B]-nosound\f[R]
-Disable sound output.
+Disable sound emulation.
 .TP
-\f[B]-geometry\f[R] \f[I]wxh+x+y\f[R]
-Set the window geometry.
-Two sizes are supported: \f[B]640x400\f[R] (default) and
-\f[B]320x200\f[R] (faster rendering).
+\f[B]-geometry\f[R] \f[I]WxH+X+Y\f[R]
+Set the window size and position, in the standard X11 format.
+Only two sizes are accepted: \f[B]640x400\f[R] (default) and
+\f[B]320x200\f[R].
+The size can be omitted to set only the position (for example
+\f[B]+0+0\f[R]).
 .TP
 \f[B]-noshm\f[R]
 Disable the MIT-SHM X11 shared memory extension.
 .TP
 \f[B]-display\f[R] \f[I]displayname\f[R]
-Specify the X server to connect to.
+Connect to the X server \f[I]displayname\f[R] (for example \f[B]:1\f[R])
+instead of the one given by the \f[B]DISPLAY\f[R] environment variable.
+The GTK+ form \f[B]--display\f[R] \f[I]displayname\f[R] is also
+accepted.
+.TP
+\f[B]-xrm\f[R] \f[I]resourcestring\f[R]
+Set an X resource for this run, as if it were read from the resource
+database (see \f[B]X RESOURCES\f[R]).
+This option can be given several times.
+.TP
+\f[B]--enable-direct-write\f[R]
+Allow writing to real Thomson floppy disks in direct access mode
+(\f[I]/dev/fd0\f[R] and \f[I]/dev/fd1\f[R], 5\[rq]25 drives only).
+By default, direct access is read-only.
+.SH X RESOURCES
+.PP
+The options can also be set as X resources, in the database loaded with
+\f[B]xrdb\f[R](1) or, if no database is loaded, in
+\f[I]\[ti]/.Xdefaults\f[R].
+The command line has priority.
+.TP
+\f[B]thom.memo7:\f[R] \f[I]file.m7\f[R]
+Same as \f[B]-m\f[R].
+.TP
+\f[B]thom.disk:\f[R] \f[B]on\f[R] | \f[B]off\f[R]
+Enable or disable the floppy disk controller.
+.TP
+\f[B]thom.speed:\f[R] \f[B]true\f[R] | \f[B]fast\f[R]
+Exact (\f[B]true\f[R]) or maximum (\f[B]fast\f[R]) emulation speed.
+.TP
+\f[B]thom.sound:\f[R] \f[B]on\f[R] | \f[B]off\f[R]
+Enable or disable sound emulation.
+.TP
+\f[B]thom.geometry:\f[R] \f[I]WxH+X+Y\f[R]
+Same as \f[B]-geometry\f[R].
+.TP
+\f[B]thom.shm:\f[R] \f[B]on\f[R] | \f[B]off\f[R]
+Enable or disable the MIT-SHM extension.
 .SH FILES
 .TP
-\f[I]/usr/share/thom/\f[R]
-Directory where the TO7-70 ROM files must be placed.
+\f[I]to770.rom\f[R], \f[I]cd90-640.rom\f[R]
+TO7-70 monitor ROM and CD 90-640 floppy disk controller ROM.
+They are looked for, in this order, in \f[I]$XDG_DATA_HOME/thom/\f[R]
+(by default \f[I]\[ti]/.local/share/thom/\f[R]), then in the
+\f[I]thom/\f[R] subdirectory of each directory of
+\f[B]XDG_DATA_DIRS\f[R] (by default \f[I]/usr/local/share/thom/\f[R] and
+\f[I]/usr/share/thom/\f[R]).
 .TP
-\f[I]memo7/\f[R]
-Recommended directory for Mémo7 ROM cartridge images (\f[I].m7\f[R]).
+\f[I]./memo7/basic128.m7\f[R], \f[I]./memo7/basic.m7\f[R]
+Default cartridges (BASIC 128, or BASIC 1.0 without floppy disk
+controller), loaded when \f[B]-m\f[R] is not given.
+They are looked for in the \f[I]memo7/\f[R] subdirectory of the current
+directory, then in the \f[I]memo7/\f[R] subdirectory of the ROM
+directories listed above (for example
+\f[I]\[ti]/.local/share/thom/memo7/\f[R]).
 .TP
-\f[I]k7/\f[R]
-Recommended directory for cassette tape images (\f[I].k7\f[R]).
+\f[I]\[ti]/.Xdefaults\f[R]
+X resources read when no resource database is loaded in the X server.
+.SH ENVIRONMENT
 .TP
-\f[I]disks/\f[R]
-Recommended directory for Thomson 5\[rq]25 floppy disk images
-(\f[I].sap\f[R]).
+\f[B]DISPLAY\f[R]
+Default X server.
+.TP
+\f[B]HOME\f[R]
+Location of \f[I]\[ti]/.Xdefaults\f[R] and of the default
+\f[B]XDG_DATA_HOME\f[R].
+.TP
+\f[B]XDG_DATA_HOME\f[R], \f[B]XDG_DATA_DIRS\f[R]
+Directories where the ROM files and default cartridges are looked for
+(see \f[B]FILES\f[R]).
 .SH EXAMPLES
 .PP
 Start the emulator with default settings:
@@ -154,48 +222,65 @@ thom
 \f[R]
 .fi
 .PP
-Start the emulator with a Mémo7 cartridge preloaded:
+Start the emulator with a Mémo7 cartridge:
 .IP
 .nf
 \f[C]
-thom -m memo7/basic128.m7
+thom -m \[ti]/thomson/memo7/basic128.m7
 \f[R]
 .fi
 .PP
-Start at maximum speed (no sound):
+Start at maximum speed:
 .IP
 .nf
 \f[C]
-thom -fast -nosound
+thom -fast
 \f[R]
 .fi
 .PP
-Start in 320x200 windowed mode:
+Start in a 320x200 window at the top left corner of the screen:
 .IP
 .nf
 \f[C]
-thom -geometry 320x200
+thom -geometry 320x200+0+0
 \f[R]
 .fi
 .PP
-Connect to a specific X server:
+Install the ROM files for the current user only:
 .IP
 .nf
 \f[C]
-thom -display :1
+mkdir -p \[ti]/.local/share/thom
+cp to770.rom cd90-640.rom \[ti]/.local/share/thom/
 \f[R]
 .fi
-.SH SEE ALSO
-.PP
-\f[B]xrandr\f[R](1)
 .SH BUGS
 .PP
-No known bugs.
+The user interface and the messages are only available in French.
+.PP
+Report bugs of the Debian package to the package maintainer, and bugs of
+the emulator to <https://sourceforge.net/p/thom/bugs/>.
+.SH SEE ALSO
+.PP
+\f[B]xrdb\f[R](1), \f[B]X\f[R](7)
 .SH AUTHORS
 .PP
-Written by Sylvain Huet in 1996.
-Extended and ported to Linux/Windows by Eric Botcazou (1999-2003).
+Written by Sylvain Huet in 1996 (FunzyTO7-70).
+Extended and ported to MS-DOS, Windows and Linux by Eric Botcazou
+(1999-2003).
 Updated for modern Linux systems in 2016.
-Packaged for Debian by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+.PP
+This manual page was originally written by Nicolas HOUDELOT
+<nicolas@demosdebs.org> for the Debian package, then updated by Claude
+Opus 5.5 <noreply@anthropic.com> and reviewed by Nicolas HOUDELOT.
+.SH COPYRIGHT
+.PP
+Copyright © 1996 Sylvain Huet, 1999-2003 Eric Botcazou.
+.PP
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation; either version 2 of the License, or (at your
+option) any later version.
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>; Eric Botcazou; Sylvain Huet.
+Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude Opus 5.5; Eric
+Botcazou; Sylvain Huet.

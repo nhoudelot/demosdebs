@@ -1,0 +1,43 @@
+# bash completion for thom, the Thomson TO7-70 emulator
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_thom()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $prev in
+        -m)
+            _filedir 'm7'
+            return
+            ;;
+        -geometry)
+            COMPREPLY=($(compgen -W '640x400 320x200' -- "$cur"))
+            return
+            ;;
+        -display | --display)
+            local displays
+            displays=$(command ls /tmp/.X11-unix/ 2>/dev/null | sed -n 's/^X\([0-9]\+\)$/:\1/p')
+            COMPREPLY=($(compgen -W "$displays" -- "$cur"))
+            local trim=${cur%"${cur##*[:=]}"}
+            [[ -n $trim ]] && COMPREPLY=("${COMPREPLY[@]#"$trim"}")
+            return
+            ;;
+        -xrm)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-help -m -nodisk -fast -nosound -geometry
+            -noshm -display -xrm --enable-direct-write' -- "$cur"))
+        return
+    fi
+} &&
+    complete -F _thom thom
+
+# ex: filetype=sh

@@ -14,54 +14,63 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "thom" "1" "2026-06-10" "" "Manuels utilisateur thom"
+.TH "thom" "1" "2026-11-24" "Version 1.6" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-thom - émulateur de micro-ordinateur Thomson TO7-70
+thom - émulateur du micro-ordinateur Thomson TO7-70
 .SH SYNOPSIS
 .PP
 \f[B]thom\f[R] [\f[B]-m\f[R] \f[I]fichier.m7\f[R]] [\f[B]-nodisk\f[R]]
 [\f[B]-fast\f[R]] [\f[B]-nosound\f[R]] [\f[B]-geometry\f[R]
-\f[I]lxh+x+y\f[R]] [\f[B]-noshm\f[R]] [\f[B]-display\f[R]
-\f[I]affichage\f[R]] [\f[B]-help\f[R]]
+\f[I]LxH+X+Y\f[R]] [\f[B]-noshm\f[R]] [\f[B]-display\f[R]
+\f[I]affichage\f[R]] [\f[B]-xrm\f[R] \f[I]ressource\f[R]]
+[\f[B]--enable-direct-write\f[R]]
+.PP
+\f[B]thom\f[R] \f[B]-help\f[R]
 .SH DESCRIPTION
 .PP
 \f[B]thom\f[R] émule le Thomson TO7-70, un micro-ordinateur français 8
 bits fondé sur le processeur Motorola MC6809E.
-Il reproduit fidèlement le matériel du TO7-70 : processeur MC6809E,
-carte mémoire, carte vidéo et les périphériques suivants : crayon
-optique, manettes de jeu, lecteur de cassettes et contrôleur de
-disquettes.
+Il reproduit le matériel du TO7-70 : processeur MC6809E, carte mémoire,
+carte vidéo et les périphériques suivants : crayon optique, manettes de
+jeu, lecteur de cassettes, lecteur de cartouches Mémo7 et contrôleur de
+disquettes CD 90-640.
 .PP
-L\[cq]émulateur nécessite un affichage X11 et GTK+ 1.2.
+L\[cq]émulateur fonctionne dans une fenêtre X11 et utilise GTK+ 1.2 pour
+son panneau de contrôle.
 Le son est restitué via PulseAudio.
+L\[cq]interface et les messages sont en français.
 .PP
-La ROM du TO7-70 n\[cq]est pas fournie pour des raisons de copyright et
-doit être obtenue séparément.
-Les fichiers ROM doivent être placés dans \f[B]/usr/share/thom/\f[R].
+Les fichiers ROM du TO7-70 ne sont pas fournis pour des raisons de
+copyright et doivent être obtenus séparément (voir \f[B]FICHIERS\f[R]).
+Sans la ROM du contrôleur de disquettes (\f[I]cd90-640.rom\f[R]),
+l\[cq]émulateur démarre sans gestion des disquettes.
 .SS Panneau de contrôle
 .PP
 L\[cq]appui sur \f[B]Échap\f[R] suspend l\[cq]émulation et ouvre le
 panneau de contrôle.
-Ce menu permet :
+Ce panneau permet de :
 .IP \[bu] 2
-Réinitialiser le TO7-70 (équivalent à l\[cq]appui sur le bouton Reset)
+réinitialiser le TO7-70 (équivalent à l\[cq]appui sur le bouton Reset) ;
 .IP \[bu] 2
-Redémarrage à froid (équivalent à éteindre puis rallumer)
+redémarrer à froid (équivalent à éteindre puis rallumer) ;
 .IP \[bu] 2
-Régler la vitesse d\[cq]émulation : exacte (MC6809E à 1 MHz) ou maximale
-(vitesse libre, son désactivé)
+régler la vitesse d\[cq]émulation : exacte (MC6809E à 1 MHz) ou maximale
+(vitesse libre, son désactivé) ;
 .IP \[bu] 2
-Gérer le lecteur de cartouches (format Mémo7, \f[I].m7\f[R])
+gérer le lecteur de cartouches (format Mémo7, \f[I].m7\f[R]) ;
 .IP \[bu] 2
-Gérer le lecteur de cassettes (format \f[I].k7\f[R])
+gérer le lecteur de cassettes (format \f[I].k7\f[R]), son compteur et sa
+protection en écriture ;
 .IP \[bu] 2
-Gérer jusqu\[cq]à quatre lecteurs de disquettes (format \f[I].sap\f[R],
-Thomson 5\[rq]25 360 Ko)
+gérer jusqu\[cq]à quatre lecteurs de disquettes (format \f[I].sap\f[R],
+disquettes Thomson 5\[rq]25) et leur protection en écriture ;
+.IP \[bu] 2
+quitter l\[cq]émulateur.
 .SS Clavier
 .PP
-Le clavier du TO7-70 est entièrement émulé sur un clavier AZERTY.
+Le clavier du TO7-70 est émulé sur un clavier AZERTY.
 Correspondances des touches :
 .IP \[bu] 2
 \f[B]STOP\f[R] → Tabulation
@@ -80,19 +89,19 @@ Correspondances des touches :
 .IP \[bu] 2
 Touches fléchées → touches fléchées
 .IP \[bu] 2
-\f[B]#\f[R] est mappé sur \f[B]ù\f[R] (Maj+2)
+\f[B]#\f[R] est associé à \f[B]ù\f[R] (Maj+2)
 .SS Manettes
 .PP
-Le pavé numérique émule la manette 0 (8 directions) ; le bouton Fire est
-mappé sur Ctrl droit.
+Le pavé numérique émule la manette 0 (8 directions) ; le bouton de tir
+est associé à Ctrl droit.
 Le bloc gauche du clavier (A\[en]E, Q\[en]D, W\[en]C) émule la manette 1
 tout en continuant d\[cq]envoyer les lettres correspondantes au TO7-70 ;
-le bouton Fire est mappé sur Ctrl gauche.
+le bouton de tir est associé à Ctrl gauche.
 .SS Crayon optique
 .PP
 La souris émule le crayon optique du TO7-70.
 Le bouton gauche représente la pointe du crayon.
-Le bouton droit bascule l\[cq]affichage du curseur souris.
+Le bouton droit affiche ou masque le curseur de la souris.
 .SS Son
 .PP
 Le générateur sonore interne 1 bit et le générateur externe 6 bits
@@ -102,17 +111,19 @@ Le son est restitué via PulseAudio.
 .PP
 L\[cq]émulateur prend en charge les profondeurs de couleur X11 8, 16, 24
 et 32 bits.
-La taille de fenêtre par défaut est 640x400 ; l\[cq]option
-\f[B]-geometry 320x200\f[R] sélectionne une fenêtre plus petite au rendu
-plus rapide.
+La taille de fenêtre par défaut est 640x400 ; \f[B]-geometry
+320x200\f[R] sélectionne une fenêtre plus petite, plus rapide à
+dessiner.
 .SH OPTIONS
 .TP
 \f[B]-help\f[R]
-Afficher l\[cq]aide en ligne.
+Afficher une aide courte et quitter.
 .TP
 \f[B]-m\f[R] \f[I]fichier.m7\f[R]
-Charger l\[cq]image de cartouche Mémo7 \f[I]fichier.m7\f[R] au
+Insérer l\[cq]image de cartouche Mémo7 \f[I]fichier.m7\f[R] au
 démarrage.
+Sans cette option, la cartouche par défaut est chargée (voir
+\f[B]FICHIERS\f[R]).
 .TP
 \f[B]-nodisk\f[R]
 Désactiver le contrôleur de disquettes.
@@ -122,33 +133,91 @@ Démarrer l\[cq]émulateur à vitesse maximale (le son est désactivé dans
 ce mode).
 .TP
 \f[B]-nosound\f[R]
-Désactiver la sortie sonore.
+Désactiver l\[cq]émulation sonore.
 .TP
-\f[B]-geometry\f[R] \f[I]lxh+x+y\f[R]
-Définir la géométrie de la fenêtre.
-Deux tailles sont supportées : \f[B]640x400\f[R] (par défaut) et
-\f[B]320x200\f[R] (rendu plus rapide).
+\f[B]-geometry\f[R] \f[I]LxH+X+Y\f[R]
+Définir la taille et la position de la fenêtre, au format X11 standard.
+Seules deux tailles sont acceptées : \f[B]640x400\f[R] (par défaut) et
+\f[B]320x200\f[R].
+La taille peut être omise pour ne fixer que la position (par exemple
+\f[B]+0+0\f[R]).
 .TP
 \f[B]-noshm\f[R]
 Désactiver l\[cq]extension X11 MIT-SHM (mémoire partagée).
 .TP
 \f[B]-display\f[R] \f[I]affichage\f[R]
-Spécifier le serveur X à utiliser.
+Se connecter au serveur X \f[I]affichage\f[R] (par exemple \f[B]:1\f[R])
+au lieu de celui de la variable d\[cq]environnement \f[B]DISPLAY\f[R].
+La forme GTK+ \f[B]--display\f[R] \f[I]affichage\f[R] est aussi
+acceptée.
+.TP
+\f[B]-xrm\f[R] \f[I]ressource\f[R]
+Définir une ressource X pour ce lancement, comme si elle était lue dans
+la base de ressources (voir \f[B]RESSOURCES X\f[R]).
+Cette option peut être répétée.
+.TP
+\f[B]--enable-direct-write\f[R]
+Autoriser l\[cq]écriture sur de vraies disquettes Thomson en mode
+d\[cq]accès direct (\f[I]/dev/fd0\f[R] et \f[I]/dev/fd1\f[R], lecteurs
+5\[rq]25 uniquement).
+Par défaut, l\[cq]accès direct se fait en lecture seule.
+.SH RESSOURCES X
+.PP
+Les options peuvent aussi être définies comme ressources X, dans la base
+chargée par \f[B]xrdb\f[R](1) ou, si aucune base n\[cq]est chargée, dans
+\f[I]\[ti]/.Xdefaults\f[R].
+La ligne de commande est prioritaire.
+.TP
+\f[B]thom.memo7:\f[R] \f[I]fichier.m7\f[R]
+Équivalent de \f[B]-m\f[R].
+.TP
+\f[B]thom.disk:\f[R] \f[B]on\f[R] | \f[B]off\f[R]
+Activer ou désactiver le contrôleur de disquettes.
+.TP
+\f[B]thom.speed:\f[R] \f[B]true\f[R] | \f[B]fast\f[R]
+Vitesse d\[cq]émulation exacte (\f[B]true\f[R]) ou maximale
+(\f[B]fast\f[R]).
+.TP
+\f[B]thom.sound:\f[R] \f[B]on\f[R] | \f[B]off\f[R]
+Activer ou désactiver l\[cq]émulation sonore.
+.TP
+\f[B]thom.geometry:\f[R] \f[I]LxH+X+Y\f[R]
+Équivalent de \f[B]-geometry\f[R].
+.TP
+\f[B]thom.shm:\f[R] \f[B]on\f[R] | \f[B]off\f[R]
+Activer ou désactiver l\[cq]extension MIT-SHM.
 .SH FICHIERS
 .TP
-\f[I]/usr/share/thom/\f[R]
-Répertoire où doivent être placés les fichiers ROM du TO7-70.
+\f[I]to770.rom\f[R], \f[I]cd90-640.rom\f[R]
+ROM moniteur du TO7-70 et ROM du contrôleur de disquettes CD 90-640.
+Elles sont cherchées, dans cet ordre, dans
+\f[I]$XDG_DATA_HOME/thom/\f[R] (par défaut
+\f[I]\[ti]/.local/share/thom/\f[R]), puis dans le sous-dossier
+\f[I]thom/\f[R] de chaque dossier de \f[B]XDG_DATA_DIRS\f[R] (par défaut
+\f[I]/usr/local/share/thom/\f[R] et \f[I]/usr/share/thom/\f[R]).
 .TP
-\f[I]memo7/\f[R]
-Répertoire recommandé pour les images de cartouches Mémo7
-(\f[I].m7\f[R]).
+\f[I]./memo7/basic128.m7\f[R], \f[I]./memo7/basic.m7\f[R]
+Cartouches par défaut (BASIC 128, ou BASIC 1.0 sans contrôleur de
+disquettes), chargées quand \f[B]-m\f[R] n\[cq]est pas donnée.
+Elles sont cherchées dans le sous-dossier \f[I]memo7/\f[R] du dossier
+courant, puis dans le sous-dossier \f[I]memo7/\f[R] des dossiers de ROM
+ci-dessus (par exemple \f[I]\[ti]/.local/share/thom/memo7/\f[R]).
 .TP
-\f[I]k7/\f[R]
-Répertoire recommandé pour les images de cassettes (\f[I].k7\f[R]).
+\f[I]\[ti]/.Xdefaults\f[R]
+Ressources X lues quand aucune base de ressources n\[cq]est chargée dans
+le serveur X.
+.SH ENVIRONNEMENT
 .TP
-\f[I]disks/\f[R]
-Répertoire recommandé pour les images de disquettes Thomson 5\[rq]25
-(\f[I].sap\f[R]).
+\f[B]DISPLAY\f[R]
+Serveur X par défaut.
+.TP
+\f[B]HOME\f[R]
+Emplacement de \f[I]\[ti]/.Xdefaults\f[R] et valeur par défaut de
+\f[B]XDG_DATA_HOME\f[R].
+.TP
+\f[B]XDG_DATA_HOME\f[R], \f[B]XDG_DATA_DIRS\f[R]
+Dossiers où sont cherchés les fichiers ROM et les cartouches par défaut
+(voir \f[B]FICHIERS\f[R]).
 .SH EXEMPLES
 .PP
 Lancer l\[cq]émulateur avec les paramètres par défaut :
@@ -159,48 +228,65 @@ thom
 \f[R]
 .fi
 .PP
-Lancer l\[cq]émulateur avec une cartouche Mémo7 préchargée :
+Lancer l\[cq]émulateur avec une cartouche Mémo7 :
 .IP
 .nf
 \f[C]
-thom -m memo7/basic128.m7
+thom -m \[ti]/thomson/memo7/basic128.m7
 \f[R]
 .fi
 .PP
-Lancer à vitesse maximale (sans son) :
+Lancer à vitesse maximale :
 .IP
 .nf
 \f[C]
-thom -fast -nosound
+thom -fast
 \f[R]
 .fi
 .PP
-Lancer en fenêtre 320x200 :
+Lancer dans une fenêtre 320x200 placée en haut à gauche de l\[cq]écran :
 .IP
 .nf
 \f[C]
-thom -geometry 320x200
+thom -geometry 320x200+0+0
 \f[R]
 .fi
 .PP
-Se connecter à un serveur X spécifique :
+Installer les fichiers ROM pour l\[cq]utilisateur courant seulement :
 .IP
 .nf
 \f[C]
-thom -display :1
+mkdir -p \[ti]/.local/share/thom
+cp to770.rom cd90-640.rom \[ti]/.local/share/thom/
 \f[R]
 .fi
-.SH VOIR AUSSI
-.PP
-\f[B]xrandr\f[R](1)
 .SH BOGUES
 .PP
-Aucun bogue connu.
+L\[cq]interface et les messages ne sont disponibles qu\[cq]en français.
+.PP
+Signalez les bogues du paquet Debian à son mainteneur, et ceux de
+l\[cq]émulateur sur <https://sourceforge.net/p/thom/bugs/>.
+.SH VOIR AUSSI
+.PP
+\f[B]xrdb\f[R](1), \f[B]X\f[R](7)
 .SH AUTEURS
 .PP
-Écrit par Sylvain Huet en 1996.
-Porté sous Linux/Windows par Eric Botcazou (1999-2003).
+Écrit par Sylvain Huet en 1996 (FunzyTO7-70).
+Étendu et porté sous MS-DOS, Windows et Linux par Eric Botcazou
+(1999-2003).
 Mis à jour pour les systèmes Linux modernes en 2016.
-Empaquetage Debian par Nicolas HOUDELOT <nicolas@demosdebs.org>.
+.PP
+Cette page de manuel a été écrite à l\[cq]origine par Nicolas HOUDELOT
+<nicolas@demosdebs.org> pour le paquet Debian, puis mise à jour par
+Claude Opus 5.5 <noreply@anthropic.com> et relue par Nicolas HOUDELOT.
+.SH COPYRIGHT
+.PP
+Copyright © 1996 Sylvain Huet, 1999-2003 Eric Botcazou.
+.PP
+This program is free software; you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation; either version 2 of the License, or (at your
+option) any later version.
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>; Eric Botcazou; Sylvain Huet.
+Nicolas HOUDELOT <nicolas@demosdebs.org>; Claude Opus 5.5; Eric
+Botcazou; Sylvain Huet.

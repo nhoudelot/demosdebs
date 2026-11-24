@@ -5,9 +5,10 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  libgtk1.2-dev,
+ libpulse-dev,
  libx11-dev,
  libxext-dev,
- libpulse-dev
+ pkgconf
 Standards-Version: 4.7.3
 Homepage: https://sourceforge.net/projects/thom/
 Rules-Requires-Root: no
@@ -32,3 +33,6 @@ Description: Thomson TO7-70 home computer emulator
  .
  Sound output is provided via PulseAudio. The control panel (ESC key) allows
  managing peripherals and adjusting the emulation speed.
+ .
+ The TO7-70 ROM files (to770.rom and cd90-640.rom) are not included. They are
+ looked for in ~/.local/share/thom/ and then in /usr/share/thom/.

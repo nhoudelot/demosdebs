@@ -1,3 +1,32 @@
+thom (1.6-0ddebs13) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/01_adapt_makefile.patch : use CC, PKG_CONFIG, CPPFLAGS,
+    CFLAGS and LDFLAGS from the environment (hardening, cross-building),
+    drop -march=native, -O3, -flto and -ffast-math, use pkg-config for GTK+
+  * debian/patches/03_change_rompath.patch : look for the ROM files and the
+    default cartridges in the XDG data directories, enlarge path buffers
+  * debian/patches/05_fix-prototypes-and-64bit.patch : added, fixes implicit
+    declarations (GCC 14+), an int-to-pointer cast and unchecked fread()
+  * debian/patches/06_fix-x11-options.patch : added, fixes -display and the
+    ~/.Xdefaults path
+  * debian/rules : enabled hardening=+all, removed the warning flags
+  * debian/control : added pkgconf to Build-Depends, mention the ROM files
+  * debian/copyright : added the license texts
+  * debian/resources : fixed the desktop file name and categories, icon
+    upscaled to 256x256
+  * debian/docs : install the upstream documentation (unused thom-docs.docs
+    removed), change.log installed as upstream changelog
+  * debian/thom.lintian-overrides : added for pandoc groff messages and the
+    latin1 upstream HTML documentation
+  * debian/upstream/metadata : DEP-12 fields
+  * debian/completion : added bash completion
+  * debian/thom.1.md, debian/thom.fr.1.md : documented all the options, the
+    X resources and the ROM locations
+  * debian/README.Debian : added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 14:39:29 +0100
+
 thom (1.6-0ddebs12) unstable; urgency=medium
 
   * update manual and added French version

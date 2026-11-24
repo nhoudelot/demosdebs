@@ -1,11 +1,9 @@
 #!/usr/bin/make -f
 
-#DPKG_EXPORT_BUILDFLAGS = 1
-#include /usr/share/dpkg/buildflags.mk
-
-export DEB_CFLAGS_MAINT_APPEND  = -Wimplicit-function-declaration
-
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
 %:
 	dh $@
 
+override_dh_installchangelogs:
+	dh_installchangelogs change.log

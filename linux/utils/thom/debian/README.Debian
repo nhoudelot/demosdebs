@@ -1,0 +1,29 @@
+thom for Debian
+---------------
+
+ROM files
+  The TO7-70 ROM files (to770.rom and cd90-640.rom) are not included in this
+  package. Since 1.6-0ddebs13, they are looked for in this order:
+    - $XDG_DATA_HOME/thom/ (by default ~/.local/share/thom/), so that a user
+      can install them without root privileges;
+    - <dir>/thom/ for each directory of $XDG_DATA_DIRS (by default
+      /usr/local/share/thom/ and /usr/share/thom/).
+  /usr/share/thom/ was the only location in the previous versions and is
+  still used.
+
+Default cartridges
+  When no cartridge is given with -m, memo7/basic128.m7 (or memo7/basic.m7
+  without the floppy disk controller ROM) is loaded from the current
+  directory, as upstream does, and then from the memo7/ subdirectory of the
+  ROM directories above (for example ~/.local/share/thom/memo7/).
+
+Patches
+  The Debian patches make the build use the Debian compiler flags
+  (hardening) and pkg-config, which allows cross-building; declare the
+  floppy disk controller functions (implicit declarations are errors since
+  GCC 14); make the code 64-bit clean; check file reads; make the -display
+  option work with GTK+ 1.2 and read ~/.Xdefaults instead of "$HOME./Xdefaults".
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 14:39:29 +0100

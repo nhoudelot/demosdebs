@@ -1,17 +1,96 @@
-Description: change rom path
+Description: look for ROM and cartridge files in the XDG data directories
+ The TO7-70 ROM files (to770.rom, cd90-640.rom) are looked for in
+ $XDG_DATA_HOME/thom (default ~/.local/share/thom), then in <dir>/thom for
+ each directory of $XDG_DATA_DIRS (default /usr/local/share:/usr/share), so
+ that a user can install them without root privileges. The default Memo7
+ cartridges (memo7/basic128.m7, memo7/basic.m7) are looked for in ./memo7
+ as before, then in the memo7 subdirectory of the same data directories.
+ The ROM path buffers are enlarged from 32 to 4096 bytes, and the error
+ message buffer is enlarged and filled with a bounded strncat().
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2024-03-13
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-24
 --- a/src/hardware.c
 +++ b/src/hardware.c
-@@ -564,14 +564,14 @@
+@@ -46,7 +46,9 @@
+ 
+ #ifndef SCAN_DEPEND
+    #include <stdio.h>
++   #include <stdlib.h>
+    #include <string.h>
++   #include <unistd.h>
+ #endif
+ 
+ #include "mc68xx/mc6809.h"
+@@ -528,6 +530,61 @@
+ /* InitHardware:
+  *  Initialise la carte mémoire de l'émulateur.
+  */
++/* to7_FindDataFile:
++ *  Cherche un fichier de données (ROM, cartouche) dans $XDG_DATA_HOME/thom
++ *  (par défaut ~/.local/share/thom), puis dans chaque dossier
++ *  <dir>/thom de $XDG_DATA_DIRS (par défaut /usr/local/share:/usr/share).
++ *  Renvoie 1 si le fichier est trouvé; sinon dest reçoit
++ *  /usr/share/thom/<name> (pour le message d'erreur) et renvoie 0.
++ */
++int to7_FindDataFile(char dest[], int size, const char name[])
++{
++    const char *home = getenv("HOME");
++    const char *data_home = getenv("XDG_DATA_HOME");
++    const char *data_dirs = getenv("XDG_DATA_DIRS");
++    const char *p, *end;
++    char path[TO7_PATH_LENGTH];
++
++    path[0] = '\0';
++
++    if (data_home && data_home[0] == '/')
++        snprintf(path, sizeof(path), "%s/thom/%s", data_home, name);
++    else if (home && home[0])
++        snprintf(path, sizeof(path), "%s/.local/share/thom/%s", home, name);
++
++    if (path[0] && access(path, R_OK) == 0)
++        goto found;
++
++    if (!data_dirs || !data_dirs[0])
++        data_dirs = "/usr/local/share:/usr/share";
++
++    for (p = data_dirs; *p; p = end)
++    {
++        end = strchr(p, ':');
++        if (end == NULL)
++            end = p + strlen(p);
++
++        if (end > p && *p == '/')
++        {
++            snprintf(path, sizeof(path), "%.*s/thom/%s", (int)(end - p), p, name);
++            if (access(path, R_OK) == 0)
++                goto found;
++        }
++
++        if (*end == ':')
++            end++;
++    }
++
++    snprintf(dest, size, "/usr/share/thom/%s", name);
++    return 0;
++
++found:
++    snprintf(dest, size, "%s", path);
++    return 1;
++}
++
++
++
+ int InitHardware(int disk_ctrl)
+ {
+     register int i;
+@@ -564,14 +621,14 @@
              break;
  
          case TO7_CD90_640:
 -            strcpy(mem.mon.filename_low[0], "cd90-640.rom");
-+            strcpy(mem.mon.filename_low[0], "/usr/share/thom/cd90-640.rom");
++            to7_FindDataFile(mem.mon.filename_low[0], sizeof(mem.mon.filename_low[0]), "cd90-640.rom");
              break;
  
          default:
@@ -19,7 +98,116 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
      }
  
 -    strcpy(mem.mon.filename_high[0], "to770.rom");
-+    strcpy(mem.mon.filename_high[0], "/usr/share/thom/to770.rom");
++    to7_FindDataFile(mem.mon.filename_high[0], sizeof(mem.mon.filename_high[0]), "to770.rom");
  
      /* définition de la carte mémoire logique */
      mempager.cart.update   = update_cart;
+--- a/include/intern/defs.h
++++ b/include/intern/defs.h
+@@ -92,6 +92,7 @@
+ 
+ 
+ #define FILENAME_LENGTH  128
++#define TO7_PATH_LENGTH  4096
+ 
+ 
+ struct GATE_ARRAY {
+@@ -127,8 +128,8 @@
+         int nbank;
+         int size;
+         uint8 *bank[1];
+-        char filename_low[1][32];
+-        char filename_high[1][32];
++        char filename_low[1][TO7_PATH_LENGTH];
++        char filename_high[1][TO7_PATH_LENGTH];
+     } mon;
+ };
+ 
+--- a/include/to7.h
++++ b/include/to7.h
+@@ -105,6 +105,7 @@
+ extern int   to7_Init(int);
+ extern void  to7_Exit(void);
+ extern int   to7_LoadMemo7(const char []);
++extern int   to7_FindDataFile(char dest[], int size, const char name[]);
+ extern void  to7_Reset(void);
+ extern void  to7_ColdReset(void);
+ extern void  to7_InputReset(int, int);
+--- a/src/errors.c
++++ b/src/errors.c
+@@ -51,6 +51,8 @@
+ #include "to7.h"
+ 
+ 
++#define TO7_ERROR_MSG_LENGTH 256
++
+ static const char *default_error_table[TO7_ERROR_MAX]= {
+     "Erreur: initialisation multiple de l'émulateur.",
+     "Erreur: allocation d'espace impossible.",
+@@ -75,7 +77,7 @@
+         strcpy(to7_error_msg, default_error_table[error]);
+ 
+     if (moreinfo)
+-        strcat(to7_error_msg, moreinfo);
++        strncat(to7_error_msg, moreinfo, TO7_ERROR_MSG_LENGTH - strlen(to7_error_msg) - 1);
+  
+     return TO7_ERROR;
+ }
+@@ -87,7 +89,7 @@
+ /**********************************/
+ 
+ 
+-char to7_error_msg[128];  /* 127 caractères au maximum */
++char to7_error_msg[TO7_ERROR_MSG_LENGTH];  /* 255 caractères au maximum */
+ 
+ 
+ /* RegisterErrorTable:
+--- a/src/linux/umain.c
++++ b/src/linux/umain.c
+@@ -352,6 +352,30 @@
+ 
+ #define IS_5_INCHES(drive) ((drive_type[drive]>0) && (drive_type[drive]<3))
+ 
++/* LoadDefaultMemo7:
++ *  Charge une cartouche par défaut depuis ./memo7, sinon depuis le
++ *  sous-dossier memo7 des dossiers de données (voir to7_FindDataFile).
++ */
++static int LoadDefaultMemo7(const char name[])
++{
++    char path[4096];
++
++    snprintf(path, sizeof(path), "./memo7/%s", name);
++
++    if (access(path, R_OK) != 0)
++    {
++        char data_name[64];
++
++        snprintf(data_name, sizeof(data_name), "memo7/%s", name);
++        if (!to7_FindDataFile(path, sizeof(path), data_name))
++            return TO7_ERROR;
++    }
++
++    return to7_LoadMemo7(path);
++}
++
++
++
+ /* main:
+  *  Point d'entrée du programme appelé par Linux.
+  */
+@@ -412,12 +436,12 @@
+     }
+     else if (disk_ctrl == TO7_NO_DISK_CTRL)
+     {
+-        to7_LoadMemo7("./memo7/basic.m7");
++        LoadDefaultMemo7("basic.m7");
+     }
+     else
+     {
+-        if (to7_LoadMemo7("./memo7/basic128.m7") == TO7_ERROR)
+-            to7_LoadMemo7("./memo7/basic.m7");
++        if (LoadDefaultMemo7("basic128.m7") == TO7_ERROR)
++            LoadDefaultMemo7("basic.m7");
+     }
+ 
+     /* Initialisation de l'interface d'accès direct */
