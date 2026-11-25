@@ -1,0 +1,30 @@
+# bash completion for unlzx(1)
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_unlzx()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -- "$@" || return
+    else
+        _init_completion || return
+    fi
+
+    case $prev in
+        -h | --help | -V | --version)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-c -v -x -h -V --stdin --list --extract
+            --help --version' -- "$cur"))
+        return
+    fi
+
+    _filedir '@(lzx|LZX)'
+} &&
+    complete -F _unlzx unlzx
+
+# ex: filetype=sh

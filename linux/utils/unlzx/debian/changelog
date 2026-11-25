@@ -1,3 +1,31 @@
+unlzx (2.1-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream version 2.1 (unlzx.c modernised again, no Debian patch) :
+    - fixed archives made of several packed blocks : 2.0 stopped after the
+      first merged block with "CRC: archive_header" and exited with 0
+    - skip data by reading it when the archive comes from a pipe (-c)
+    - non-zero exit status when an archive fails, also with several archives
+    - leading slashes removed, entries with a ".." component not written
+    - Huffman decode tables bound-checked against corrupt archives
+    - extracted files get the timestamp stored in the archive
+    - impossible dates (month 13 to 16) listed with "??????" as offset
+    - added -h/--help, -V/--version and long options
+    - Makefile : use CPPFLAGS and LDFLAGS (hardening), no hard-coded CC
+    - README.md : rewritten in English, states that this update of the
+      decompressor was vibe coded
+  * debian/control : Homepage points to the GitHub repository, updated
+    the description
+  * debian/copyright : fixed the upstream authors
+  * debian/rules : cleaned up the LTO flags
+  * debian/upstream/metadata : use DEP-12 fields
+  * debian/completion : added bash completion
+  * debian/unlzx.1.md, debian/unlzx.fr.1.md : documented the new options,
+    the exit status, the timestamps and the known bugs
+  * debian/unlzx.lintian-overrides : groff-message from pandoc
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 00:37:53 +0100
+
 unlzx (2.0-0ddebs2) unstable; urgency=medium
 
   * update manual and added French version

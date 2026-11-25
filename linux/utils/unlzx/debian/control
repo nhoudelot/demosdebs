@@ -5,7 +5,7 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://xavprods.free.fr/lzx/
+Homepage: https://github.com/nhoudelot/unlzx
 Rules-Requires-Root: no
 
 Package: unlzx
@@ -14,11 +14,12 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends}
 Description: extractor for Amiga LZX archives
- LZX is a lossless data compression format based on the LZ77 algorithm,
- originally developed for the Amiga computer platform. It uses Huffman
- coding with two compression modes (stored and packed), and supports
- merged blocks that span multiple files within the same archive.
+ LZX is a lossless compression format based on the LZ77 algorithm and
+ Huffman coding, used by the LZX archiver on the Amiga. Archives contain
+ stored or packed entries, and several files can be merged into a single
+ packed block.
  .
- The unlzx utility can list the contents of LZX archives or extract
- their files, verifying each entry against its embedded CRC-32 checksum.
- Reading from standard input is also supported with the -c option.
+ The unlzx utility lists the contents of LZX archives or extracts their
+ files into the current directory, restoring their timestamps and checking
+ each of them against its CRC-32 checksum. It can read an archive from
+ standard input, and refuses to write outside the current directory.

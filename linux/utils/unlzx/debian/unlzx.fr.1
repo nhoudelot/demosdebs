@@ -14,60 +14,83 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "UNLZX" "1" "2026" "unlzx 2.0" "Manuel des commandes générales"
+.TH "UNLZX" "1" "2026-11-25" "unlzx 2.1" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
-unlzx - extraire ou lister les fichiers des archives Amiga LZX
+unlzx - extraire ou lister les fichiers des archives LZX de l\[cq]Amiga
 .SH SYNOPSIS
 .PP
 \f[B]unlzx\f[R] [\f[B]-v\f[R]|\f[B]-x\f[R]] [\f[B]-c\f[R]]
 [\f[I]archive\f[R] \&...]
+.PP
+\f[B]unlzx\f[R] \f[B]-h\f[R]|\f[B]-V\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]unlzx\f[R] extrait ou liste le contenu des archives LZX.
+\f[B]unlzx\f[R] extrait ou liste le contenu des archives LZX, le format
+de l\[cq]archiveur LZX écrit pour l\[cq]Amiga par Jonathan Forbes et
+Tomi Poutanen.
 .PP
-LZX est un format de compression sans perte basé sur l\[cq]algorithme
-LZ77, développé à l\[cq]origine pour la plateforme Amiga.
-Il utilise le codage de Huffman avec deux modes de compression : stocké
-(non compressé) et compressé (packed).
-Les blocs fusionnés couvrant plusieurs fichiers au sein d\[cq]un même
-flux compressé sont également pris en charge.
+LZX est un format de compression sans perte fondé sur l\[cq]algorithme
+LZ77 et le codage de Huffman.
+Une archive se compose d\[cq]entrées stockées (non compressées) ou
+compressées.
+Plusieurs entrées consécutives peuvent être fusionnées dans un même bloc
+compressé, ce qui améliore la compression des petits fichiers.
 .PP
-Chaque fichier extrait est vérifié par rapport à une somme de contrôle
-CRC-32 stockée dans l\[cq]en-tête de l\[cq]archive.
-Une divergence est signalée mais n\[cq]interrompt pas le traitement des
-fichiers suivants.
+Les fichiers sont extraits dans le répertoire courant.
+Les sous-répertoires enregistrés dans l\[cq]archive sont créés si
+nécessaire, et chaque fichier extrait reçoit la date de modification
+enregistrée dans l\[cq]archive.
+Chaque fichier est vérifié avec la somme de contrôle CRC-32 de son
+en-tête : \f[B]crc good\f[R] ou \f[B]crc bad\f[R] est affiché après son
+nom.
+Une somme incorrecte est signalée mais n\[cq]interrompt pas
+l\[cq]extraction des fichiers suivants.
 .PP
-Sans option, \f[B]unlzx\f[R] fonctionne en mode extraction
-(\f[B]-x\f[R]) par défaut.
+Par sécurité, les barres obliques en tête des noms enregistrés sont
+retirées, et les entrées dont le chemin contient un élément \f[B]..\f[R]
+ne sont pas écrites (leurs données sont tout de même décodées et
+vérifiées).
+.PP
+Sans option, \f[B]unlzx\f[R] extrait les archives (\f[B]-x\f[R]).
+Si plusieurs archives sont indiquées, elles sont traitées l\[cq]une
+après l\[cq]autre.
 .SH OPTIONS
 .TP
-\f[B]-c\f[R]
-Lire l\[cq]archive depuis l\[cq]entrée standard plutôt que depuis un
-fichier.
+\f[B]-c\f[R], \f[B]--stdin\f[R]
+Lire une archive depuis l\[cq]entrée standard.
+Elle est traitée avant les archives indiquées sur la ligne de commande,
+s\[cq]il y en a.
 .TP
-\f[B]-v\f[R]
-Lister le contenu de l\[cq]archive : tailles, horodatages, attributs de
-protection et noms de fichiers.
-N\[cq]extrait aucun fichier.
+\f[B]-v\f[R], \f[B]--list\f[R]
+Lister le contenu des archives sans rien extraire : tailles décompressée
+et compressée, date au format RFC 3339 (heure locale avec son décalage
+UTC), bits de protection Amiga (\f[B]hsparwed\f[R]), nom et commentaire.
+La taille compressée des entrées fusionnées est affichée \f[B]n/a\f[R],
+suivie d\[cq]une ligne \f[B]Merged\f[R] qui donne le total du bloc.
 .TP
-\f[B]-x\f[R]
-Extraire les fichiers de l\[cq]archive dans le répertoire courant, en
-recréant l\[cq]arborescence des sous-répertoires.
-Il s\[cq]agit du mode par défaut.
-.SH ÉTAT DE SORTIE
+\f[B]-x\f[R], \f[B]--extract\f[R]
+Extraire les fichiers dans le répertoire courant.
+C\[cq]est le mode par défaut.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Afficher une aide succincte et quitter.
+.TP
+\f[B]-V\f[R], \f[B]--version\f[R]
+Afficher la version et quitter.
+.SH CODE DE RETOUR
 .TP
 \f[B]0\f[R]
-Tous les archives ont été traités avec succès.
+Toutes les archives ont été traitées avec succès.
 .TP
 \f[B]1\f[R]
-Une erreur s\[cq]est produite lors de l\[cq]extraction ou de la liste
-(données corrompues, erreur d\[cq]E/S, archive invalide).
+Au moins une archive n\[cq]a pas pu être lue ou traitée (fichier absent,
+fichier qui n\[cq]est pas une archive LZX, en-tête ou données corrompus,
+erreur d\[cq]entrée-sortie).
 .TP
 \f[B]2\f[R]
-Utilisation incorrecte (option inconnue ou arguments de fichier
-manquants).
+Utilisation incorrecte (option inconnue ou aucune archive indiquée).
 .SH EXEMPLES
 .PP
 Lister le contenu d\[cq]une archive :
@@ -86,26 +109,39 @@ unlzx jeu.lzx
 \f[R]
 .fi
 .PP
-Extraire depuis l\[cq]entrée standard :
+Extraire une archive lue depuis l\[cq]entrée standard :
 .IP
 .nf
 \f[C]
-cat jeu.lzx | unlzx -c
+unlzx -c < jeu.lzx
 \f[R]
 .fi
-.SH VOIR AUSSI
-.PP
-\f[B]lha\f[R](1), \f[B]unar\f[R](1)
 .SH BOGUES
 .PP
-Aucun bogue connu.
-Signalez les problèmes au responsable du paquet Debian.
+LZX enregistre les dates sans fuseau horaire, avec une année comprise
+entre 1970 et 2033 ; elles sont interprétées comme des heures locales.
+Certaines archives récentes contiennent des dates impossibles (mois 13 à
+16) : elles sont listées avec \f[B]??????\f[R] à la place du décalage
+UTC, et les fichiers extraits gardent l\[cq]heure courante.
+.PP
+Les commentaires des archives ne sont affichés que par \f[B]-v\f[R] ;
+ils ne sont pas restaurés, pas plus que les bits de protection Amiga.
+.SH VOIR AUSSI
+.PP
+\f[B]lha\f[R](1), \f[B]unar\f[R](1), \f[B]lsar\f[R](1),
+\f[B]xdms\f[R](1)
 .SH AUTEURS
 .PP
-Écrit à l\[cq]origine par Jonathan Forbes et Tomi Poutanen (1995).
-Support de l\[cq]entrée standard ajouté par Erik Meusel (2001).
+unlzx 1.0 (1998) a été écrit par un auteur inconnu, avec l\[cq]aide de
+Dan Fraser.
+Erik Meusel a ajouté la lecture depuis l\[cq]entrée standard dans la
+version 1.1 (2001).
+La version 2.0 (2026) est une réécriture en C11 par Nicolas HOUDELOT, la
+version 2.1 corrige l\[cq]extraction des blocs fusionnés et ajoute les
+contrôles de sécurité.
 .PP
-Empaqueté pour Debian/Ubuntu par Nicolas HOUDELOT
-<nicolas@demosdebs.org>
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
 .SH AUTHORS
-Nicolas HOUDELOT.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5.
