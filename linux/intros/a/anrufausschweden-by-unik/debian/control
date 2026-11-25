@@ -11,11 +11,19 @@ Rules-Requires-Root: no
 Package: anrufausschweden-by-unik
 Architecture: i386
 Depends:
+ ${shlibs:Depends},
  ${misc:Depends},
- common-install-function-ddebs(>=1.18),
+ common-install-function-ddebs (>= 1.18),
  libsdl1.2debian,
- libc6,
- libgl1-mesa-glx | libgl1,
- libglu1-mesa | libglu1
-Description: anruf aus schweden is a 64k Intro released in 2004
- Intro by unik, ended 1st pc 64k at Evoke 2004
+ libgl1,
+ libglu1-mesa | libglu1,
+ libstdc++6,
+ libgcc-s1
+Description: anruf aus schweden, 64k intro by unik, released in 2004
+ anruf aus schweden is a 64k intro by unik, ended 1st in the pc 64k
+ competition at Evoke 2004. Code by warp, 3D graphics by tomic and music by
+ dhg.
+ .
+ This package contains the precompiled Linux port of the intro. It plays
+ its music through the OSS device /dev/dsp: install osspd to hear it on a
+ system running PulseAudio or PipeWire.

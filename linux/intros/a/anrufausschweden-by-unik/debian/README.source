@@ -1,17 +1,32 @@
 anrufausschweden-by-unik for Debian
 -----------------------------------
 
+The upstream archive is the Linux port of the intro: a precompiled i386
+executable (ikea), with its nfo and file_id.diz. The music is a FastTracker
+v2.00 module embedded in the executable, played on the OSS device /dev/dsp.
 
-Source files:
-------------- 
+The executable was stripped with sstrip (no section header), so neither the
+compiler version nor the list of source files can be read from it anymore.
+It needs GLIBC_2.1 and GLIBCXX_3.4 at most, which points to GCC 3.4 or
+later. The list of source files below was noted in 2016:
+
 BufferObject.cpp
 Import.cpp
 OGLRenderer.cpp
 Vector.cpp
 main.cpp
 
-music is a FastTracker v2.00 module
-output on oss /dev/dsp
+The sources of the Windows version are available from
+https://ftp.untergrund.net/users/WareNetwork2000/anruf-source.zip
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 01 Nov 2016 15:15:01 +0100
+executable seems to be compiled for an unknown distribution (no compiler string)
 
+<no output: strings -a ikea | grep -i gcc only finds libgcc_s.so.1>
+
+Source files:
+-------------
+<no output: elfls -cd ikea finds no symbol table>
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 14:45:00 +0100

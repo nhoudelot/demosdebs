@@ -1,0 +1,30 @@
+anrufausschweden-by-unik for Debian
+-----------------------------------
+
+Sound
+-----
+
+The Linux port of the intro plays its music directly on the OSS device
+/dev/dsp. Recent systems no longer have this device: without it, the intro
+runs silently. The osspd package (with osspd-pulseaudio or osspd-alsa)
+emulates /dev/dsp and makes the music audible. The result is not always
+good: the sound may stutter on some systems.
+
+Screen resolution
+-----------------
+
+The Windows version of the intro accepts a resolution on its command line
+(1024, 1280 or 1600). The Linux executable has been patched in version
+1.0+1 of this package to run in a window, and the launcher accepts no
+option except --help.
+
+Sources
+-------
+
+The upstream sources of the Windows version (Visual Studio project, with
+minifmod) are available from the Pouet page of the intro. This package
+installs the precompiled Linux port, as it did before.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 14:45:00 +0100

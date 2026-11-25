@@ -14,56 +14,53 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "anrufausschweden-by-unik" "6" "2024-03-19" "anruf aus schweden User Manuals" ""
+.TH "anrufausschweden-by-unik" "6" "2026-11-25" "anruf aus schweden User Manuals" ""
 .hy
 .SH NAME
 .PP
-anrufausschweden-by-unik - is the command to run anruf aus schweden
+anrufausschweden-by-unik - run anruf aus schweden, a 64k intro by unik
 .SH SYNOPSIS
 .PP
-anrufausschweden-by-unik [\f[I]options\f[R]]
+\f[B]anrufausschweden-by-unik\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-anruf aus schweden is a 64k intro released by unik in 2004 It ended 1st
-pc 64k at Evoke 2004
+anruf aus schweden is a 64k intro released by unik in September 2004.
+It ended 1st in the pc 64k competition at Evoke 2004.
 .PP
-This demo use oss sound output, so on pulseaudio system, you better
-install osspd before running it
+Credits: warp (code), tomic (3D graphics), dhg (music).
+.PP
+The intro runs in a window.
+It plays its music on the OSS device \f[I]/dev/dsp\f[R]: on a system
+running PulseAudio or PipeWire, install \f[B]osspd\f[R] to hear it.
+.PP
+The original nfo asks for at least a Pentium III 800, a sound card and a
+graphics card supporting pixel shaders 2.0 (Radeon 9500 or GeForce FX
+5200), and recommends enabling antialiasing in the graphics driver.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=13621
-.PP
-\[lq]anruf aus schweden\[rq] by unik
-.PP
-needs at least a p3-800, a soundcard and a ps2.0 capable graphics card
-(>= r9500/fx5200).
-for full pleasure be sure to enable antialiasing in your drivers!
-.PP
-dhg .xm (guido at unik de) tomic .max (tom at unik de) warp .cpp (markus
-at unik de)
-.PP
-credits for original spherical projection idea to danny oros.
-you can download the sourcecode from our site if you are interested.
-.PP
-cheerios to madenmann for great hardware support at evoke.
-thank you very much!
-hugs to supah, pandur and kaneel for being our testpilots and nice guys.
-.PP
-hellos to aardbei and blackmaiden alienprophets calodox cncd cocoon
-conspiracy cubalid7 digitalunderground dualcrewshining ephidrena
-epidemic equinox exceed excess farbrausch freestyle frogwize haujobb
-headcrash inf kewlers kolor limpninja litewerx lunix mandarine
-madwizards marshals mattcurrent melondezign mfx mindforce moppi
-nesnausk!
-nuance prone purple replay soopadoopa spaceballs spinningkids
-stockholmsyndrome sunflower suburban syndrome threestate
-tokyodawnrecords tpb tpolm vantage
+\f[B]--help\f[R]
+Display a short help and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/i386-linux-gnu/anrufausschweden-by-unik/ikea\f[R]
+The precompiled executable of the intro.
+.TP
+\f[I]/dev/dsp\f[R]
+The OSS sound device used for the music.
 .SH BUGS
 .PP
-No known bugs.
+Without \f[I]/dev/dsp\f[R], the intro runs silently.
+With osspd, the sound may stutter on some systems.
+.SH SEE ALSO
+.PP
+\f[B]osspd\f[R](8), https://www.pouet.net/prod.php?which=13621
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),unik.
+.PP
+anruf aus schweden was made by unik: warp (code), tomic (3D graphics)
+and dhg (music).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,unik.

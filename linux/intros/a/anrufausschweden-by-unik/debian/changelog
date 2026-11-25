@@ -1,3 +1,23 @@
+anrufausschweden-by-unik (1.0+3-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : use ${shlibs:Depends} instead of a hardcoded libc6,
+    added libstdc++6 and libgcc-s1, dropped the obsolete libgl1-mesa-glx,
+    longer description
+  * debian/rules : set the libc6 dependency in ${shlibs:Depends}, as
+    dpkg-shlibdeps cannot read the sstripped executable
+  * debian/scripts : run the executable from its directory, instead of
+    copying it to /tmp/anrufausschweden-by-unik first
+  * debian/resources : added the missing icon (the PNG file was empty), and
+    a Keywords entry in the desktop file, so removed its lintian override
+  * debian/README.Debian : renamed from README.debian, which was not
+    installed, and rewritten (sound through osspd)
+  * debian/README.source : added the analysis of the executable
+  * debian/anrufausschweden-by-unik.6.md : updated, added a French
+    translation of the manual
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 14:45:00 +0100
+
 anrufausschweden-by-unik (1.0+3-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
