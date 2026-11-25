@@ -1,0 +1,48 @@
+ephemera-by-approximate for Debian
+----------------------------------
+
+The upstream archive (ephemera.zip from scene.org) contains the
+precompiled i386 executable of the intro and README.txt. The intro has no
+published sources.
+
+Unpacked executable
+-------------------
+
+The party version, ephemerafinal32bit, is packed with UPX 3.03 and was
+stripped with sstrip, which cut the UPX trailer (PackHeader): "upx -d"
+fails with "CantUnpackException: header corrupted 1". file(1) and
+dpkg-shlibdeps saw it as a static executable without dependencies.
+
+The package installs debian/upx-unpacked/ephemerafinal32bit instead. It
+was made from the upstream file, without changing a single byte of the
+unpacked code:
+
+ 1. debian/upx-unpacked/dump.gdb runs the intro under gdb and stops it
+    when the UPX stub opens /lib/ld-linux.so.2: the program is then fully
+    unpacked at 0x8048000, and the dynamic linker has not relocated
+    anything yet. The image is dumped to img.bin and the process killed.
+ 2. debian/upx-unpacked/rebuild.py writes each PT_LOAD segment back at
+    its file offset, then adds a minimal section header table computed
+    from the dynamic section (.dynsym, .dynstr, .gnu.version*, .rel.*,
+    .dynamic, .got.plt), so that objdump, dpkg-shlibdeps and lintian can
+    read the executable.
+
+  gdb -q -batch -x debian/upx-unpacked/dump.gdb ./ephemerafinal32bit
+  python3 debian/upx-unpacked/rebuild.py img.bin 0x8048000 ephemerafinal32bit
+
+The result is a dynamically linked i386 executable, which needs
+libGLU.so.1, libGL.so.1, libSDL-1.2.so.0, libstdc++.so.6, libm.so.6,
+libgcc_s.so.1 and libc.so.6 (GLIBC_2.1.3, GLIBCXX_3.4 at most).
+The original packed file stays in the orig tarball.
+
+executable seems to be compiled for an unknown distribution (no compiler string)
+
+<no output: strings -a on the unpacked executable only finds libgcc_s.so.1>
+
+Source files:
+-------------
+<no output: the unpacked executable has no symbol table>
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 22:30:00 +0100

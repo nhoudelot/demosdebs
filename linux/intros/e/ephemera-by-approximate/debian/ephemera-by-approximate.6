@@ -14,48 +14,58 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "ephemera-by-approximate" "6" "2024-03-19" "ephemera User Manuals" ""
+.TH "ephemera-by-approximate" "6" "2026-11-25" "Version 1.0" "ephemera User Manuals"
 .hy
 .SH NAME
 .PP
-ephemera-by-approximate - is the command to run ephemera
+ephemera-by-approximate - 64k intro by Approximate
 .SH SYNOPSIS
 .PP
-ephemera-by-approximate [\f[I]options\f[R]]
+\f[B]ephemera-by-approximate\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-ephemera is a 64k intro released by Approximate in september 2009 ended
-1st conbined 64/4k at Sundown 2009
+\f[B]ephemera\f[R] is a Linux 64k intro by Approximate, released at
+Sundown 2009 in September 2009, where it ranked 1st in the combined
+64k/4k competition.
 .PP
-Cryptic [code/design] velo [Graphics] MeteoriK [Music, Other (Synth)]
+At startup, a small window lets you choose the resolution and the
+display mode before the intro begins.
+The intro uses SDL 1.2, provided by sdl12-compat, and OpenGL.
+The launcher enables the vertical synchronisation.
+.PP
+This package contains the precompiled i386 executable of the intro.
+As explained in the upstream README.txt, the party version was built
+with g++, stripped with sstrip from ELFkickers and packed with UPX to
+about 76.5 kB.
+The package installs the unpacked executable (about 210 kB), whose
+dependencies can be read by the system tools.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=53833
-.PP
-32-bit elf using SDL (for audio, keyboard/mouse and window creation) and
-OpenGL Since it\[cq]s not tried and tested much, any feedback is much
-welcome.
-I really want to get our 64k releases to be on pair with the windows
-versions if possible so I welcome any tips, tricks or discussions on the
-subject.
-Due to not having the wonderful tool called kkrunchy available on the
-Linux platform the executable is packed with upx to about 76.5kb
-(windows version with upx is about 74.4 kb).
-My hope is that releasing more quality content on the Linux platform
-might spark some progress of Linux packers and 64k development.
-Maybe next time we will try to create a OSX binary as well.
-.PP
-For those interested the following tools where used: g++ strip sstrip
-from ELFkickers upx
-.PP
-Anyone wanting to chat about 64k intro/packer development/improvement on
-Linux, feel free to contact me at my gmail address: cryptic.aprx
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/i386-linux-gnu/ephemera-by-approximate/ephemerafinal32bit\f[R]
+The executable of the intro.
+.TP
+\f[I]/usr/share/doc/ephemera-by-approximate/README.txt\f[R]
+The upstream notes of the intro.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=53833
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Approximate.
+.PP
+Cryptic (Approximate): code, design.
+.PP
+velo (Approximate): graphics.
+.PP
+MeteoriK (Approximate): music, synthesizer.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Approximate.

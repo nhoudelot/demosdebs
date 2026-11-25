@@ -12,10 +12,10 @@ APP_EXE="ephemerafinal32bit"
 
 function run()
 {
-	backuppwd=$(pwd)
 	cd /usr/lib/i386-linux-gnu/${domain}
-	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE}
-	cd $backuppwd
+	# SDL12COMPAT_SYNC_TO_VBLANK=1 enables the V-Sync, the intro never asks for it
+	SDL_VIDEODRIVER=x11 SDL12COMPAT_SYNC_TO_VBLANK=1 \
+		LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ exec ./${APP_EXE}
 }
 
 

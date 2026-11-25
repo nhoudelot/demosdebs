@@ -1,3 +1,31 @@
+ephemera-by-approximate (1.0-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/upx-unpacked : install the executable unpacked from the UPX
+    party version (dumped from memory, with a rebuilt section header
+    table), so dpkg-shlibdeps now computes its dependencies (GL, GLU,
+    libstdc++, libgcc); the dump and rebuild scripts are included, see
+    README.source; removed the statically-linked-binary override
+  * debian/control : build depends on the GL, GLU and SDL 1.2 development
+    packages, needed by dpkg-shlibdeps; removed the invalid
+    Applied-Upstream field from the source paragraph; added
+    Rules-Requires-Root; longer description
+  * debian/copyright : the upstream archive has no license, so use
+    public-domain (probably freeware) instead of GPL-3.0+; added the full
+    GPL-3.0+ notice for debian/*
+  * debian/scripts : enabled the V-Sync of sdl12-compat
+    (SDL12COMPAT_SYNC_TO_VBLANK=1), the launcher now uses exec
+  * debian/resources : added the missing icon (the PNG was empty), from
+    the startup menu of the intro; added Keywords to the desktop file, so
+    removed its lintian override
+  * debian/ephemera-by-approximate-docs.docs : removed, it listed
+    missing files for a package that does not exist
+  * debian/README.source : rewritten
+  * debian/ephemera-by-approximate.6.md : updated, added a French
+    translation of the manual
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 22:30:00 +0100
+
 ephemera-by-approximate (1.0-0ddebs10) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
