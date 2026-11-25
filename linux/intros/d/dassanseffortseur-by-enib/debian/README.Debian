@@ -1,6 +1,23 @@
 dassanseffortseur-by-enib for Debian
------------------------------------
+------------------------------------
 
-strip and upx compression removed
+The demo is built from the sources found in src/, and installed as
+/usr/bin/dassanseffortseur-by-enib. The prebuilt executables of the
+upstream archive (DasSanseffortseur, DasSanseffortseur-noGTK and
+DasSanseffortseur-SFML) are not installed. The X11 version with the GTK
+launcher is the one built.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Sep 2020 12:34:02 +0200
+Changes from the upstream sources:
+
+ * the executable is neither stripped nor compressed with UPX, and is
+   built with the hardening flags of dpkg-buildflags;
+ * the system RtAudio library is used instead of the embedded
+   librtaudio_static.a, with support for RtAudio 5 and 6;
+ * the SSE intrinsics go through SIMDe (SIMD Everywhere), so the demo is
+   also built for ARM and the other non-x86 architectures;
+ * V-Sync is enabled (glXSwapIntervalEXT). The animation follows the
+   music time, so its speed does not change.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 21:30:00 +0100

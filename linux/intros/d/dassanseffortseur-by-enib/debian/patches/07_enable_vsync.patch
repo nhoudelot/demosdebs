@@ -1,0 +1,43 @@
+Description: enable V-Sync
+ The X11/GLX window never asked for V-Sync: the demo rendered as fast as
+ possible (tearing, 100% GPU). Call glXSwapIntervalEXT (or the MESA/SGI
+ variants) right after glXMakeCurrent. The animation is driven by the
+ music time, so its speed does not depend on the frame rate.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/src/window.cpp
++++ b/src/window.cpp
+@@ -1,4 +1,5 @@
+ #include "window.hpp"
++#include <cstring>
+ 
+ 
+ #ifdef __WIN32__
+@@ -270,6 +271,25 @@
+ 
+     glXMakeCurrent(dpy, win, cx);
+ 
++    /* Enable V-Sync, now that the context is current */
++    {
++        typedef void (*SwapIntervalEXTProc)(Display*, GLXDrawable, int);
++        typedef int (*SwapIntervalProc)(int);
++        SwapIntervalEXTProc swapIntervalEXT = (SwapIntervalEXTProc)
++            glXGetProcAddressARB((const GLubyte*)"glXSwapIntervalEXT");
++        SwapIntervalProc swapIntervalMESA = (SwapIntervalProc)
++            glXGetProcAddressARB((const GLubyte*)"glXSwapIntervalMESA");
++        SwapIntervalProc swapIntervalSGI = (SwapIntervalProc)
++            glXGetProcAddressARB((const GLubyte*)"glXSwapIntervalSGI");
++        const char* glxExts = glXQueryExtensionsString(dpy, vi->screen);
++        if (glxExts && strstr(glxExts, "GLX_EXT_swap_control") && swapIntervalEXT)
++            swapIntervalEXT(dpy, win, 1);
++        else if (glxExts && strstr(glxExts, "GLX_MESA_swap_control") && swapIntervalMESA)
++            swapIntervalMESA(1);
++        else if (glxExts && strstr(glxExts, "GLX_SGI_swap_control") && swapIntervalSGI)
++            swapIntervalSGI(1);
++    }
++
+     XMapWindow(dpy, win);
+     //Hide Cursor
+     // Create the cursor's pixmap (1x1 pixels)

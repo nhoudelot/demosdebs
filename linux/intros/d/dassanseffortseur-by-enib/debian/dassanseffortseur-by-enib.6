@@ -14,33 +14,65 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "dassanseffortseur-by-enib" "6" "2024-03-19" "Das Sanseffortseur User Manuals" ""
+.TH "dassanseffortseur-by-enib" "6" "2026-11-25" "Version 1.0" "Das Sanseffortseur User Manuals"
 .hy
 .SH NAME
 .PP
-dassanseffortseur-by-enib - the command to run Das Sanseffortseur.
+dassanseffortseur-by-enib - 64k intro by lamogui (ENIB)
 .SH SYNOPSIS
 .PP
-dassanseffortseur-by-enib [\f[I]options\f[R]]
+\f[B]dassanseffortseur-by-enib\f[R]
 .SH DESCRIPTION
 .PP
-Das Sanseffortseur is an intro 64k released by Enib in june 2016.
-It ended 2nd at API8 2016
+\f[B]Das Sanseffortseur\f[R] is a 64k intro by Julien De Loor (lamogui),
+a student of the ENIB engineering school, released at API8 in June 2016,
+where it ranked 2nd in the PC 64k competition.
+It was his first demo.
 .PP
-lamogui [Code & Tool]
+The scenes are raymarched in GLSL shaders.
+The music, composed by Pierre De Loor, is played in real time by the
+Tunefish 4 synthesizer of Brain Control.
+The title refers to the elevator called \[lq]sanseffortseur\[rq] in the
+French movie \f[I]Astérix & Obélix : Mission Cléopâtre\f[R].
+.PP
+A GTK launcher opens first.
+It lets you choose the resolution (from 426x240 to 1920x1200, 426x240 by
+default), the full screen mode and the FXAA anti-aliasing.
+Click \f[B]Demo !\f[R] to start the demo, or \f[B]Die !\f[R] to quit.
+In full screen mode, the demo uses the size of the screen.
+.PP
+Press \f[B]Escape\f[R] to quit the demo.
+.PP
+This package builds the demo from the sources, with V-Sync enabled.
 .SH OPTIONS
+.PP
+The program has no options of its own.
+The standard GTK options, such as \f[B]--display\f[R], are accepted.
+.SH ENVIRONMENT
 .TP
---help
-Display help for the command
-.SH INFOS
+\f[B]DISPLAY\f[R]
+The X display to use.
+.SH BUGS
+.PP
+The demo needs an OpenGL 2.1 driver (GLSL 1.20) and an audio output
+supported by RtAudio (ALSA, PulseAudio or JACK).
+Without an audio device the demo stops at once, since the animation
+follows the music.
+.SH SEE ALSO
 .PP
 https://www.pouet.net/prod.php?which=67607
 .PP
-First demo, presented at the French demo contest API8.
-The demo is runnable on Linux 64bits environnement that must have: -
-Pulse Audio - OpenGL (with some GLEXT obviouly) - X11 - GTK2 (Optional)
-.SH BUGS
-.PP
-No known bugs.
+/usr/share/doc/dassanseffortseur-by-enib/readme.nfo
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Enib.
+.PP
+Julien De Loor (lamogui): code and tool.
+.PP
+Pierre De Loor: music.
+.PP
+Brain Control: Tunefish 4 synthesizer.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,lamogui.

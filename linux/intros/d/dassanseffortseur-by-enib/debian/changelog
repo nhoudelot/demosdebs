@@ -1,3 +1,29 @@
+dassanseffortseur-by-enib (1.0-0ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/05_fix_rtaudio.patch : with RtAudio 6, check the error
+    codes returned by openStream() and startStream() (RtAudio 6 never
+    throws, the former catch was dead code)
+  * debian/patches/06_use_dpkg_buildflags.patch : pass CPPFLAGS when
+    compiling (_FORTIFY_SOURCE) and CXXFLAGS when linking, fixed the clean
+    target
+  * debian/patches/07_enable_vsync.patch : enable V-Sync
+  * debian/control : removed the unused dependency on
+    common-install-function-ddebs, rewrote the description
+  * debian/copyright : filled in Upstream-Contact, the demo code has no
+    license (public-domain, probably freeware), the Tunefish 4 / Enigma
+    files of Brain Control are under GPL-3+
+  * debian/resources : added the icon (the PNG file was empty), made from
+    the Pouët screenshot, added Keywords and Comment[fr] to the desktop
+    file
+  * debian/dassanseffortseur-by-enib.6.md : rewritten (the --help option
+    did not exist), added the French manual page
+  * debian/dassanseffortseur-by-enib.lintian-overrides : override the
+    groff-message false positive of pandoc
+  * debian/README.Debian : described the changes from the upstream sources
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 21:22:10 +0100
+
 dassanseffortseur-by-enib (1.0-0ddebs6) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

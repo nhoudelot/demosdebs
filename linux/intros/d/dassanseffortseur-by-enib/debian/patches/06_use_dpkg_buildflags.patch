@@ -1,0 +1,41 @@
+Description: use the build flags of dpkg-buildflags
+ Pass CPPFLAGS when compiling (needed for _FORTIFY_SOURCE) and CXXFLAGS
+ when linking (LTO, PIE), build the executable as a real target, and
+ define RM_F so that "make clean" really removes the build products.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/src/makefile
++++ b/src/makefile
+@@ -75,21 +75,22 @@
+ 	texture.hpp  \
+ 	datastream.hpp
+ 
+-all: $(OBJ) $(FILECPP) $(FILEC) $(HEADER)
+-	$(CXX) -o $(TARGET) $(OBJ) $(LDFLAGS)
+-	#strip -s -x -X -v $(TARGET)
+-	#upx --ultra-brute $(TARGET)
++RM_F := rm -f
++
++all: $(TARGET)
++
++$(TARGET): $(OBJ)
++	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJ) $(LDFLAGS)
+ 
+ %.o: %.cpp $(HEADER)
+ 	@echo Compile C++ $< to $@
+-	$(CXX) -c $< -o $@ $(CXXFLAGS)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+ 
+ install: $(TARGET)
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)
+-	-@$(RM_F) $(DESTDIR)$(bindir)/$(TARGET)
++	$(RM_F) $(DESTDIR)$(bindir)/$(TARGET)
+ 	$(INSTALL_PROGRAM) $(TARGET) $(DESTDIR)$(bindir)
+ 
+ clean:
+-	-@$(RM_F) *.o
+-	-@$(RM_F) *~
++	$(RM_F) *.o *~ $(TARGET)
+ 

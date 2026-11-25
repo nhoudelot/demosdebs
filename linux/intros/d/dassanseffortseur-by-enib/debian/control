@@ -20,12 +20,16 @@ Package: dassanseffortseur-by-enib
 Architecture: any
 Depends:
  ${misc:Depends},
- ${shlibs:Depends},
- common-install-function-ddebs(>=1.61)
-Description: Demo by Enib, released in 2016
- First demo, presented at the French demo contest API8.
- The demo is runnable on Linux 64bits environnement that must have:
-   - Pulse Audio
-   - OpenGL (with some GLEXT obviouly) 
-   - X11
-   - GTK2 (Optional)
+ ${shlibs:Depends}
+Description: 64k intro by lamogui (ENIB), released in 2016
+ Das Sanseffortseur is the first demo of Julien De Loor (lamogui), a
+ student of the ENIB engineering school. It ranked 2nd in the PC 64k
+ competition of API8 2016, a French demo contest.
+ .
+ The scenes are raymarched in GLSL shaders, and the music, composed by
+ Pierre De Loor, is played by the Tunefish 4 synthesizer of Brain
+ Control. A GTK launcher lets you choose the resolution, the full screen
+ mode and the FXAA anti-aliasing.
+ .
+ This package builds the demo from the sources, with the system RtAudio
+ library and SIMDe, so it also runs on non-x86 architectures.
