@@ -1,0 +1,63 @@
+Description: Restore the shader rendering of the party version
+ The last upstream commit replaces MAXDEPTH by 1, which only casts the
+ primary ray: no reflection and no transmission, so the bottles are not
+ transparent. The party version was built with 18, as shown by the shader
+ embedded in cenotaph_safe.
+ .
+ The shader also defines a function named texture(), like the GLSL
+ built-in. Recent versions of Shader Minifier take the calls for the
+ side-effect free built-in and remove them, so the bottle label pattern
+ disappears. Rename the function to labelTexture().
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/main/Makefile
++++ b/main/Makefile
+@@ -41,7 +41,7 @@
+ 	sed -i 's/m_reflectance/i/g' shader.frag.min
+ 	sed -i 's/m_transparency/c/g' shader.frag.min
+ 
+-	sed -i 's/MAXDEPTH/1/g' shader.frag.min
++	sed -i 's/MAXDEPTH/18/g' shader.frag.min
+ 
+ 	sed -i 's/\bRay\b/Co/g' shader.frag.min
+ 	sed -i 's/\bMat\b/Cr/g' shader.frag.min
+--- a/main/shader.frag
++++ b/main/shader.frag
+@@ -138,7 +138,7 @@
+     }
+ }
+ 
+-void texture(vec3 point, vec3 normal, inout Mat mat) {
++void labelTexture(vec3 point, vec3 normal, inout Mat mat) {
+     float angle = atan(normal.x, normal.z);
+     if (abs(point.y) < 0.5 ) {
+         vec2 uv = vec2(angle, point.y)*vec2(2.5,7.0)+vec2(0.0,-1.5);
+@@ -174,7 +174,7 @@
+                     mat.m_diffuse = mat.m_diffuse.yxz*0.7;
+                 }
+             }
+-            texture(ray.m_point, normal, mat);
++            labelTexture(ray.m_point, normal, mat);
+       
+             //oh god blackle clean this up
+             ray.m_color += (mat.m_diffuse * diffuse * (- mat.m_transparency + 1.0) + specular)*lightcols[i];
+@@ -188,7 +188,7 @@
+     Mat mat = mats[ray.m_mat];
+     float sgn = sign(scene(ray.m_origin).x);
+     vec3 normal = -sceneGrad(ray.m_point);
+-    texture(ray.m_point, normal, mat);
++    labelTexture(ray.m_point, normal, mat);
+     float frensel = abs(dot(ray.m_direction, normal));
+     vec3 atten = ray.m_attenuation * mat.m_reflectance * (1.0 - frensel*0.98);
+     vec3 reflected = reflect(ray.m_direction, normal);
+@@ -200,7 +200,7 @@
+     Mat mat = mats[ray.m_mat];
+     float sgn = sign(scene(ray.m_origin).x);
+     vec3 normal = -sceneGrad(ray.m_point);
+-    texture(ray.m_point, normal, mat);
++    labelTexture(ray.m_point, normal, mat);
+     // float frensel = sqrt(abs(dot(ray.m_direction, normal)));
+     vec3 atten = ray.m_attenuation * mat.m_transparency;// * frensel;
+ 
