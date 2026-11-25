@@ -1,0 +1,24 @@
+abouttime-by-approximate for Debian
+-----------------------------------
+
+The upstream archive (about_time.zip from scene.org) contains the
+precompiled i386 executable of the intro, packed with UPX 3.01, and the
+sources of the software synthesizer by MeteoriK (synth_src/, GPL). The
+intro itself has no published sources.
+
+The UPX header has been altered, so "upx -d" cannot unpack the executable.
+The analysis below was made on the image unpacked in memory (dumped with
+gdb when the process exits). It needs GLIBC_2.4, GLIBCXX_3.4 and GCC_3.0
+at most.
+
+executable seems to be compiled for an unknown distribution (no compiler string)
+
+<no output: strings -a on the unpacked image only finds GCC_3.0 and libgcc_s.so.1>
+
+Source files:
+-------------
+<no output: the unpacked image has no section header and no symbol table>
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 15:00:00 +0100

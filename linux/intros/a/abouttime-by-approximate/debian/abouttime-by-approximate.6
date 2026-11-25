@@ -14,29 +14,48 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "abouttime-by-approximate" "6" "2024-03-19" "About Time User Manuals" ""
+.TH "abouttime-by-approximate" "6" "2026-11-25" "About Time User Manuals" ""
 .hy
 .SH NAME
 .PP
-abouttime-by-approximate - is the command to run About Time
+abouttime-by-approximate - run About Time, a 64k intro by Approximate
 .SH SYNOPSIS
 .PP
-abouttime-by-approximate [\f[I]options\f[R]]
+\f[B]abouttime-by-approximate\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-About Time is a 64k intro released by Approximate in september 2008 It
-ended 2nd combined demo at Sundown 2008
+About Time is a Linux 64k intro released by Approximate in September
+2008.
+It ended 2nd in the combined demo competition at Sundown 2008.
 .PP
-Cryptic [Code, graphics] velo [additional graphics] MeteoriK [Synth]
+Credits: Cryptic (code, graphics), velo (additional graphics), MeteoriK
+(synthesizer).
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=51667
+\f[B]--help\f[R]
+Display a short help and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/i386-linux-gnu/abouttime-by-approximate/approximate_about_time.elf\f[R]
+The precompiled executable of the intro, packed with UPX.
+.TP
+\f[I]/usr/lib/i386-linux-gnu/abouttime-by-approximate/libinitshim.so\f[R]
+A small library preloaded by the launcher.
+It provides the _init function that the executable needs and that glibc
+no longer exports.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=51667
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Approximate.
+.PP
+About Time was made by Approximate: Cryptic (code, graphics), velo
+(additional graphics) and MeteoriK (synthesizer).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Approximate.

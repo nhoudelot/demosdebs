@@ -1,0 +1,26 @@
+abouttime-by-approximate for Debian
+-----------------------------------
+
+Startup fix
+-----------
+
+approximate_about_time.elf is packed with UPX 3.01. Once unpacked in
+memory, it is a dynamically linked i386 executable, which needs
+libSDL-1.2.so.0, libGL.so.1, libGLU.so.1, libstdc++.so.6 and
+libgcc_s.so.1. These libraries are declared by hand in debian/control:
+file(1) and dpkg-shlibdeps see the packed file as a static executable.
+
+The executable was linked without crti.o, and calls _init through its PLT.
+Old versions of glibc exported an _init function from libc.so.6, but
+current versions do not, so the intro stopped at once with:
+
+  symbol lookup error: approximate_about_time.elf: undefined symbol: _init
+
+The package builds a tiny library, libinitshim.so (debian/shim/initshim.S),
+which provides an empty _init. The launcher preloads it with LD_PRELOAD.
+Before, the _init of libc only reinitialised libc, so this changes nothing
+else in the intro.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 15:00:00 +0100

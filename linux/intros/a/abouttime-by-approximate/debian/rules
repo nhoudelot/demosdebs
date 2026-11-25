@@ -1,8 +1,15 @@
 #!/usr/bin/make -f
 
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+include /usr/share/dpkg/buildtools.mk
+
 %:
 	dh $@
 
+override_dh_auto_build:
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -shared -fPIC -nostartfiles \
+		-Wl,-soname,libinitshim.so -o debian/libinitshim.so \
+		debian/shim/initshim.S -Wl,--no-as-needed -lc
+
 override_dh_strip:
 	dh_strip -Xapproximate_about_time.elf
-

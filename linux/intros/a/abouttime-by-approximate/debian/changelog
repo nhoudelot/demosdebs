@@ -1,3 +1,26 @@
+abouttime-by-approximate (1.0-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Fixed the intro, which stopped at startup with "undefined symbol: _init"
+    on current glibc versions:
+    - debian/shim/initshim.S : added a small library providing an empty
+      _init, built by debian/rules and preloaded by the launcher
+    - see README.Debian
+  * debian/control : added the libraries needed by the UPX-packed
+    executable (SDL 1.2, GL, GLU, libstdc++, libgcc), which dpkg-shlibdeps
+    cannot see, longer description
+  * debian/rules : enabled all hardening options for the new library
+  * debian/copyright : documented the GPL sources of the synthesizer
+  * debian/resources : added a Keywords entry in the desktop file, so
+    removed its lintian override
+  * debian/README.Debian, debian/README.source : added
+  * debian/abouttime-by-approximate-docs.docs : removed, it listed
+    missing files for a package that does not exist
+  * debian/abouttime-by-approximate.6.md : updated, added a French
+    translation of the manual
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 15:00:00 +0100
+
 abouttime-by-approximate (1.0-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

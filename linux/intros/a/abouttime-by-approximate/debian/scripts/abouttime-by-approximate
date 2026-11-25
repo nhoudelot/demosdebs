@@ -6,16 +6,17 @@ domain=abouttime-by-approximate
 
 APP_FULLNAME="About Time"
 APP_COPYRIGHT="Approximate"
-APP_DESC="demo by Approximate released in 2008"
+APP_DESC="64k intro by Approximate, released in 2008"
 
 APP_EXE="approximate_about_time.elf"
+APP_DIR="/usr/lib/i386-linux-gnu/${domain}"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/i386-linux-gnu/${domain}
-	./${APP_EXE}
-	cd $backuppwd
+	cd "${APP_DIR}"
+	# libinitshim.so provides the _init function that glibc no longer
+	# exports, see /usr/share/doc/abouttime-by-approximate/README.Debian
+	LD_PRELOAD="${APP_DIR}/libinitshim.so" exec "./${APP_EXE}"
 }
 
 if [ "$#" -gt "1" ]; then
