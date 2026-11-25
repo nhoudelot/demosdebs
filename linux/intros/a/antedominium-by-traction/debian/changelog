@@ -1,3 +1,30 @@
+antedominium-by-traction (1.0+2-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/09_fix-warnings.patch : release the list payloads with
+    ::operator delete() instead of free(), as they are allocated with new,
+    and complete the DEP-3 header
+  * debian/patches/10_vsync-events-and-options.patch : enable V-Sync, read
+    all pending events on each frame, follow the drawable size, start
+    fullscreen with a -w/--window option as documented in the manual
+  * debian/patches/11_stream-music-from-audio-callback.patch : play the
+    music from an SDL audio callback instead of decoding the whole song
+    before the start, and keep running without music if there is no
+    audio device
+  * debian/patches/12_makefile-hardening-and-cleanup.patch : pass CPPFLAGS
+    and the pkg-config cflags to the compiler, drop -L/usr/lib
+  * debian/rules : enable all hardening options, PIE included
+  * debian/resources : added the missing icon (the PNG file was empty), and
+    a Keywords entry in the desktop file, so removed its lintian override
+  * debian/control : fixed the name of the intro (Ante Dominum), longer
+    description
+  * debian/copyright : documented the unused FMOD Ex binaries
+  * debian/antedominium-by-traction.6.md : updated options, added a French
+    translation of the manual
+  * debian/docs : removed, as it was empty
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 14:38:23 +0100
+
 antedominium-by-traction (1.0+2-0ddebs10) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

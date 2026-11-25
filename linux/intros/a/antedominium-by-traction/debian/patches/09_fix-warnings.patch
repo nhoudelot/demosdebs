@@ -1,15 +1,17 @@
-Description: fixing several simple warnings 
+Description: fix several simple compiler warnings
+ Deleting a void pointer is undefined behaviour: release the list payloads,
+ which are allocated with new, through ::operator delete() instead.
+ The destructors were not run before either, so the behaviour is unchanged.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Assisted-by : Claude Sonnet 4.6
-Applied-Upstream: no
-Last-Update: 2026-04-11
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
 --- a/lista.cpp
 +++ b/lista.cpp
 @@ -1,4 +1,5 @@
  #include <stdio.h>
-+#include <cstdlib>
++#include <new>
  #include "lista.hpp"
  
  //#define LISTDEBUG
@@ -18,7 +20,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  		if (current->payload != 0)      //poistetaan lasti jos sitä on
  		{
 -			delete current->payload;
-+			free(current->payload);
++			::operator delete(current->payload);
  		}
  		delete current; //tuhotaan solmu
  
@@ -27,7 +29,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  		if (start->payload != 0)
  		{
 -			delete start->payload;
-+			free(start->payload);
++			::operator delete(start->payload);
  		}
  		delete start; //poistetaan start-osoittimen osoittama alkio
  		start = temp; //ja laitetaan se osoittamaan listan toiseen alkioon, joka on nyt ensimmäinen
@@ -36,7 +38,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  	if (current->payload != 0)
  	{
 -		delete current->payload;
-+		free(current->payload);
++		::operator delete(current->payload);
  	}
  	delete current;
  	current = temp; //current on joko seuraava tai edellinen (jos seuraavaa ei ollut)
@@ -45,7 +47,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  			if (end->payload != 0) //jos lista osoittaa johonkin
  			{
 -				delete end->payload;
-+				free(end->payload);
++				::operator delete(end->payload);
  			}
  			delete end;     //poistetaan viimeinen alkio
  			end = 0;        //nollataan nämä, muuten ne osoittavat jonnekin jota ei ole enää olemassa
@@ -54,7 +56,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  			if (end->payload != 0)
  			{
 -				delete end->payload;
-+				free(end->payload);
++				::operator delete(end->payload);
  			}
  			//jos current osoittaa loppuun, vaihdetaan se osoittamaan uuteen loppuun (muuten ryskis)
  			if (current == end)
@@ -83,7 +85,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  	if (current->payload) //tuhotaan vanha
  	{
 -		delete current->payload;
-+		free(current->payload);
++		::operator delete(current->payload);
  	}
  	current->payload = ptr;
  }

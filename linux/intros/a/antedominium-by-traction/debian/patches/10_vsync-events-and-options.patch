@@ -1,0 +1,188 @@
+Description: enable V-Sync, fix the event loop and add command line options
+ * set the OpenGL attributes before creating the window, and enable V-Sync
+   with SDL_GL_SetSwapInterval(1) once the context exists;
+ * process every pending event on each frame: only one event was read per
+   frame, and a stale event was processed again when the queue was empty;
+   the SDL_KEYDOWN case also fell through into the window event case;
+ * take the viewport size from SDL_GL_GetDrawableSize(), so the picture
+   also follows fullscreen switches, and use it for the loading screen;
+ * start fullscreen at desktop resolution like the original intro, with
+   -w/--window for a window, -f/--fullscreen and -h/--help;
+ * report SDL errors instead of crashing on a missing window or context.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/main.cpp
++++ b/main.cpp
+@@ -1,4 +1,5 @@
+ #include <stdio.h>
++#include <string.h>
+ 
+ #ifndef OS_X
+ #include <GL/gl.h>
+@@ -51,15 +52,45 @@
+ bool debugflag = false;
+ bool HRT=true;
+ 
++static void usage(const char *prog)
++{
++	printf("Usage: %s [OPTION]\n"
++	       "Run Ante Dominum, a 64k intro by Traction (Breakpoint 2006).\n\n"
++	       "  -f, --fullscreen   run fullscreen at desktop resolution (default)\n"
++	       "  -w, --window       run in a resizable window\n"
++	       "  -h, --help         display this help and exit\n\n"
++	       "Keys: F toggles fullscreen, Esc or Q quits.\n", prog);
++}
++
+ int main(int argc, char **argv)
+ {
+ 	bool done = false;
++	bool fullscreen = true;
++
++	for (int i = 1; i < argc; i++)
++	{
++		if (!strcmp(argv[i], "-w") || !strcmp(argv[i], "--window"))
++			fullscreen = false;
++		else if (!strcmp(argv[i], "-f") || !strcmp(argv[i], "--fullscreen"))
++			fullscreen = true;
++		else if (!strcmp(argv[i], "-h") || !strcmp(argv[i], "--help"))
++		{
++			usage(argv[0]);
++			return 0;
++		}
++		else
++		{
++			fprintf(stderr, "%s: unknown option '%s'\n", argv[0], argv[i]);
++			usage(argv[0]);
++			return 1;
++		}
++	}
+ 
+ 	//if we want to run the intro
+ 	if (runflag==true)
+ 	{
+ 		//create window and sound if necessary
+-		if(!win.create(false)) return 0;
++		if(!win.create(fullscreen)) return 1;
+ 		if (musicflag==true)
+ 		{
+ 			if(!sound.init())
+@@ -76,8 +107,7 @@
+ 		clearcolor = Vector(1,1,1);
+ 		glClearColor(clearcolor.x, clearcolor.y, clearcolor.z, 1);
+ 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+-//		glViewport(0, 0, OPENGL_XRES, OPENGL_YRES);
+-		glViewport(0, 0, 1024, 768);
++		glViewport(0, 0, OPENGL_XRES, OPENGL_YRES);
+ 		glScalef(0.02,0.02,0.02);
+ 		font_write(-0.9f, -0.9f, "please wait...");
+ //		font_write(0.0f, 0.0f, "please wait...");
+@@ -123,34 +153,35 @@
+                         }
+                         else*/
+ 		SDL_Event event;
+-		Uint32 windowID = SDL_GetWindowID(win.sdlWindow);
+ 		while(!done)
+ 		{
+-			SDL_PollEvent(&event);
+-			switch(event.type)
++			while (SDL_PollEvent(&event))
+ 			{
+-			case SDL_QUIT:
+-				done = true;
+-				break;
+-			case SDL_KEYDOWN:
+-				switch (event.key.keysym.sym)
++				switch(event.type)
+ 				{
+-				case SDLK_ESCAPE:done = true;break;
+-				case SDLK_q: done = true; break;
+-				case SDLK_f: win.ToggleFullscreen(); break;
+-				default:
++				case SDL_QUIT:
++					done = true;
+ 					break;
+-				}
+-			case SDL_WINDOWEVENT:
+-				if (event.window.windowID == windowID)  {
+-					if (event.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-						OPENGL_XRES = event.window.data1;
+-						OPENGL_YRES = event.window.data2;
++				case SDL_KEYDOWN:
++					switch (event.key.keysym.sym)
++					{
++					case SDLK_ESCAPE:done = true;break;
++					case SDLK_q: done = true; break;
++					case SDLK_f: win.ToggleFullscreen(); break;
++					default:
++						break;
+ 					}
++					break;
++				default:
++					break;
+ 				}
+-				break;
+ 			}
+ 
++			/* follows resizing and fullscreen switches */
++			SDL_GL_GetDrawableSize(win.sdlWindow, &OPENGL_XRES, &OPENGL_YRES);
++			if (OPENGL_YRES < 1)
++				OPENGL_YRES = 1;
++
+ 			{
+ 				glEnable(GL_POINT_SMOOTH);
+ 				glHint(GL_POINT_SMOOTH_HINT, GL_NICEST);
+--- a/win32.cpp
++++ b/win32.cpp
+@@ -1,3 +1,4 @@
++#include <stdio.h>
+ #include <SDL2/SDL.h>
+ #include "win32.hpp"
+ 
+@@ -22,19 +23,37 @@
+ 
+ bool Window::create(bool bflag)
+ {
+-	SDL_Init(SDL_INIT_VIDEO);
++	if (SDL_Init(SDL_INIT_VIDEO) < 0) {
++		fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
++		return false;
++	}
+ 
+-	int SDL_flags = SDL_WINDOW_OPENGL+SDL_WINDOW_RESIZABLE;;
+-	SDL_ShowCursor(0);
++	Uint32 SDL_flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE;
+ 
+-#ifdef FULLSCREEN
+-	SDL_flags += SDL_WINDOW_FULLSCREEN_DESKTOP;
+-#endif
++	if (bflag)
++		SDL_flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
++
++	/* attributes must be set before the window and the context are created */
++	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
++	SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 24 );
+ 
+ 	sdlWindow = SDL_CreateWindow("Ante Dominum by traction",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,WINDOW_WIDTH,WINDOW_HEIGHT,SDL_flags);
++	if (sdlWindow == NULL) {
++		fprintf(stderr, "SDL_CreateWindow failed: %s\n", SDL_GetError());
++		return false;
++	}
+ 	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
+-
+-	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
++	if (sdlGlcontext == NULL) {
++		fprintf(stderr, "SDL_GL_CreateContext failed: %s\n", SDL_GetError());
++		return false;
++	}
++
++	/* V-Sync, only effective once the context exists */
++	SDL_GL_SetSwapInterval(1);
++
++	SDL_ShowCursor(bflag ? SDL_DISABLE : SDL_ENABLE);
++	SDL_GL_GetDrawableSize(sdlWindow, &OPENGL_XRES, &OPENGL_YRES);
++	OPENGL_FULLSCREEN = bflag;
+ 
+ 	return true;
+ }

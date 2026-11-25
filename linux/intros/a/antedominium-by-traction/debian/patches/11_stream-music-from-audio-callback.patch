@@ -1,0 +1,252 @@
+Description: stream the music from an SDL audio callback
+ The previous openmpt port decoded the whole song before the intro started
+ and queued it with SDL_QueueAudio(): about 94 MB of samples, a pause
+ before the start, and getOrder()/getRow() always reported the end of the
+ song. Render the module from an SDL audio callback instead, protect the
+ libopenmpt calls with the audio device lock, and keep running without
+ music when no audio device is available instead of quitting.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/main.cpp
++++ b/main.cpp
+@@ -94,7 +94,10 @@
+ 		if (musicflag==true)
+ 		{
+ 			if(!sound.init())
+-				return 0;
++			{
++				fprintf(stderr, "running without music\n");
++				musicflag = false;
++			}
+ 		}
+ 
+ 		//**************ENGINEN INITIT TÄHÄN********************
+--- a/sound.cpp
++++ b/sound.cpp
+@@ -1,90 +1,119 @@
+-/*
+-        Sound system via FMOD (_NOT_ MiniFMOD)
+- */
+-#include <stdio.h>
+-#include <fstream>
+-#include "sound.hpp"
+-
+-int Sound::getOrder()
+-{
+-	return mod->get_current_order();
+-}
+-int Sound::getRow()
+-{
+-	return mod->get_current_row();
+-}
+-int Sound::getTime() {
+-	return (int)mod->get_position_seconds();
+-}
+-
+-Sound::Sound()
+-{
+-
+-}
+-
+-Sound::~Sound()
+-{
+-
+-}
+-
+-
+-bool Sound::init()
+-{
+-	/* Initialisation of SDL */
+-	if (SDL_Init(SDL_INIT_AUDIO) < 0) {
+-    		std::cout << "SDL_INIT_AUDIO fail" << std::endl;
+-            return false;
+-    }
+-    SDL_zero(spec);
+-    spec.freq = 48000;
+-    spec.format = AUDIO_F32SYS;
+-    spec.channels = 2;
+-    spec.samples = 4096;
+-    spec.callback = nullptr;
+-
+-    device = SDL_OpenAudioDevice(nullptr, 0, &spec, nullptr, 0);
+-    if (device == 0) {
+-    	std::cout << "SDL device not found " << std::endl;
+-        return false;
+-    }
+-    
+-    /* Loading Module */
+-    std::ifstream file("/usr/share/antedominium-by-traction/music.xm", std::ios::binary );
+-	if (!file.is_open()) {
+-		std::cout << "couldn't find music.xm" << std::endl;
+-        return false;
+-    }
+-    mod = new openmpt::module(file);
+-
+-    return true; // Initialization successful
+-}
+-
+-void Sound::play()
+-{
+-	const int numChannels = 2; // Stereo
+-    const int bufferSize = 4096; // Number of frames per channel
+-    float* audioBuffer = new float[bufferSize * numChannels];
+-
+-    mod->set_position_seconds(0); // Ensure song starts from the beginning
+-    mod->set_repeat_count(0); // Set repeat count to 0 for playing once
+-
+-    int framesRead;
+-    do {
+-        framesRead = mod->read_interleaved_stereo(48000, bufferSize, audioBuffer);
+-        if (framesRead > 0) {
+-            SDL_QueueAudio(device, audioBuffer, framesRead * numChannels * sizeof(float));
+-        }        
+-    } while (framesRead > 0);
+-    SDL_PauseAudioDevice(device, 0);
+-}
+-
+-void Sound::release()
+-{
+-	if (mod != nullptr) {
+-        delete mod;
+-        mod = nullptr;
+-    }
+-    if (device != 0) {
+-            SDL_CloseAudioDevice(device);
+-    }
+-}
++/*
++        Sound system via libopenmpt and SDL2 (was FMOD Ex)
++ */
++#include <stdio.h>
++#include <fstream>
++#include "sound.hpp"
++
++#define MUSIC_FILE "/usr/share/antedominium-by-traction/music.xm"
++
++/* called by SDL from its audio thread: render the module on demand */
++void Sound::callback(void *userdata, Uint8 *stream, int len)
++{
++	Sound *self = (Sound *)userdata;
++	float *out = (float *)stream;
++	size_t frames = len / (2 * sizeof(float));
++	size_t done = 0;
++
++	if (self->mod != nullptr)
++		done = self->mod->read_interleaved_stereo(self->spec.freq, frames, out);
++
++	/* end of the song: fill the rest with silence */
++	for (size_t i = done * 2; i < frames * 2; i++)
++		out[i] = 0.0f;
++}
++
++int Sound::getOrder()
++{
++	if (mod == nullptr)
++		return 0;
++	SDL_LockAudioDevice(device);
++	int order = mod->get_current_order();
++	SDL_UnlockAudioDevice(device);
++	return order;
++}
++int Sound::getRow()
++{
++	if (mod == nullptr)
++		return 0;
++	SDL_LockAudioDevice(device);
++	int row = mod->get_current_row();
++	SDL_UnlockAudioDevice(device);
++	return row;
++}
++int Sound::getTime() {
++	if (mod == nullptr)
++		return 0;
++	SDL_LockAudioDevice(device);
++	int seconds = (int)mod->get_position_seconds();
++	SDL_UnlockAudioDevice(device);
++	return seconds;
++}
++
++Sound::Sound()
++{
++
++}
++
++Sound::~Sound()
++{
++
++}
++
++
++bool Sound::init()
++{
++	if (SDL_InitSubSystem(SDL_INIT_AUDIO) < 0) {
++		fprintf(stderr, "SDL audio initialisation failed: %s\n", SDL_GetError());
++		return false;
++	}
++
++	/* load the module before the device starts calling back */
++	std::ifstream file(MUSIC_FILE, std::ios::binary);
++	if (!file.is_open()) {
++		fprintf(stderr, "couldn't open %s\n", MUSIC_FILE);
++		return false;
++	}
++	mod = new openmpt::module(file);
++	mod->set_repeat_count(0); // play the song once
++
++	SDL_AudioSpec wanted;
++	SDL_zero(wanted);
++	wanted.freq = 48000;
++	wanted.format = AUDIO_F32SYS;
++	wanted.channels = 2;
++	wanted.samples = 1024;
++	wanted.callback = Sound::callback;
++	wanted.userdata = this;
++
++	/* SDL converts to the device format if needed: spec stays as wanted */
++	device = SDL_OpenAudioDevice(nullptr, 0, &wanted, &spec, SDL_AUDIO_ALLOW_FREQUENCY_CHANGE);
++	if (device == 0) {
++		fprintf(stderr, "couldn't open the audio device: %s\n", SDL_GetError());
++		delete mod;
++		mod = nullptr;
++		return false;
++	}
++
++	return true;
++}
++
++void Sound::play()
++{
++	SDL_LockAudioDevice(device);
++	mod->set_position_seconds(0); // Ensure song starts from the beginning
++	SDL_UnlockAudioDevice(device);
++	SDL_PauseAudioDevice(device, 0);
++}
++
++void Sound::release()
++{
++	if (device != 0) {
++		SDL_CloseAudioDevice(device); // stops the callback first
++		device = 0;
++	}
++	if (mod != nullptr) {
++		delete mod;
++		mod = nullptr;
++	}
++}
+--- a/sound.hpp
++++ b/sound.hpp
+@@ -27,10 +27,10 @@
+ 
+ openmpt::module *mod = nullptr;
+ SDL_AudioSpec spec;
+-SDL_AudioDeviceID device;
++SDL_AudioDeviceID device = 0;
+ 
+ private:
+-unsigned int fmod_sync;
++static void callback(void *userdata, Uint8 *stream, int len);
+ };
+ 
+ #endif

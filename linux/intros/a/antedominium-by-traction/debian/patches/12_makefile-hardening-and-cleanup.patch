@@ -1,0 +1,88 @@
+Description: use the build flags properly in the Makefile
+ * pass CPPFLAGS to the compiler (the hardening flags of dpkg-buildflags
+   need them for _FORTIFY_SOURCE) and CXXFLAGS to the linker;
+ * give the pkg-config cflags to the C++ compiler, which builds every file;
+ * put the libraries after the objects, and drop -L/usr/lib, which could
+   find libraries of the wrong architecture when cross-building;
+ * keep a single -std=c++17 instead of -std=gnu++98 -fabi-version=2
+   -std=c++17, and fix the C rule (extra parenthesis);
+ * drop the FULLSCREEN switch (now the -w option) and the manual parallel
+   build handling, done by debhelper.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/Makefile
++++ b/Makefile
+@@ -11,7 +11,6 @@
+ PLATFORM = WIN32
+ endif
+ 
+-FULLSCREEN = FALSE
+ WINDOW_WIDTH = 800
+ WINDOW_HEIGHT = 600
+ 
+@@ -23,21 +22,18 @@
+ OBJ = changer.o filter.o hermitecurve.o lista.o matrix.o path.o stuff.o texture.o win32.o complex.o floater.o liikkuva.o main.o molekyylidata.o primitives.o sync.o timer.o config.o font.o line.o matikka.o object3d.o sound.o tausta.o vector.o alku.o curves.o field.o newton.o rossler.o cell.o dla.o iterator.o platon.o runko.o converge.o fibotree.o lorentz.o pot2d.o
+ 
+ TARGET = antedominium-by-traction
+-LDFLAGS += -lm
+-CFLAGS += -DWINDOW_WIDTH=$(WINDOW_WIDTH) -DWINDOW_HEIGHT=$(WINDOW_HEIGHT) -Wall -std=gnu90 -pipe
+-CXXFLAGS += -Wall -fno-exceptions -fno-rtti -DWINDOW_WIDTH=$(WINDOW_WIDTH) -DWINDOW_HEIGHT=$(WINDOW_HEIGHT) -std=gnu++98 -fabi-version=2 -pipe -std=c++17
++LIBS = -lm
++CPPFLAGS += -DWINDOW_WIDTH=$(WINDOW_WIDTH) -DWINDOW_HEIGHT=$(WINDOW_HEIGHT)
++CFLAGS += -Wall -std=gnu90 -pipe
++CXXFLAGS += -Wall -fno-exceptions -fno-rtti -std=c++17 -pipe
+ CCFLAGS =
+ RELEASES =
+ #variable de nettoyage
+ RM_F = rm -f
+ 
+-ifeq ($(FULLSCREEN),TRUE)
+-	CFLAGS += -DFULLSCREEN
+-endif
+-
+ ifeq ($(PLATFORM), LINUX)
+-	LDFLAGS += -L/usr/lib/ -I./ $(shell $(PKG_CONFIG) --libs glu gl sdl2 libopenmpt)
+-	CFLAGS += $(shell $(PKG_CONFIG) --cflags glu gl sdl2)
++	LIBS += $(shell $(PKG_CONFIG) --libs glu gl sdl2 libopenmpt)
++	CPPFLAGS += $(shell $(PKG_CONFIG) --cflags glu gl sdl2 libopenmpt)
+ endif
+ 
+ #variables d'instalation
+@@ -58,14 +54,6 @@
+ CP = cp -R
+ MKDIR = mkdir
+ 
+-#parallel compilation if available
+-ifneq (,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
+- NUMJOBS = $(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
+- MAKEFLAGS += -j$(NUMJOBS)
+-endif
+-
+-export
+-
+ all: $(TARGET)
+ 
+ clean:
+@@ -73,16 +61,16 @@
+ 	 $(RM_F) $(TARGET)
+ 
+ %.o: %.c $(HEADERS)
+-	$(CC) $(EXTRACFLAGS) $(CFLAGS)) -c $<
++	$(CC) $(EXTRACFLAGS) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+ 
+ %.o: %.cpp $(HEADERS)
+-	$(CXX) $(EXTRACFLAGS) $(CXXFLAGS) -c $<
++	$(CXX) $(EXTRACFLAGS) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+ 
+ %.o: ./Effects/%.cpp $(HEADERS)
+-	$(CXX) $(EXTRACFLAGS) $(CXXFLAGS) -c $<
++	$(CXX) $(EXTRACFLAGS) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+ 
+ $(TARGET): $(OBJ)
+-	$(CXX) -o $@ $(OBJ) $(LDFLAGS)
++	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $(OBJ) $(LIBS)
+ 
+ install: $(TARGET)
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)
