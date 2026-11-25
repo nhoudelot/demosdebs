@@ -1,10 +1,12 @@
-Description: updating makefile
- updating makefile to make it more compatible with packaging
+Description: Adapt the Makefile for packaging and cross-building
+ Build a normal executable with $(CC), honour CPPFLAGS, CFLAGS and LDFLAGS
+ (hardening), use pkg-config for the libraries, use the system
+ shader_minifier, and add an install target. The vondehi packer and the
+ hand-stripping of the ELF file are not used.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2025-01-31
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
 --- a/Makefile
 +++ b/Makefile
 @@ -25,12 +25,32 @@
@@ -52,7 +54,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 -shipping.elf : shipping.c shader.h Makefile
 -	gcc -o $@ $< $(CFLAGS) -DDEFAULT_SAMPLES='"1000"'
 +$(TARGET): shipping.c shader.h Makefile
-+	$(CC)  $(CFLAGS) -DDEFAULT_SAMPLES='"1000"' $< $(LDFLAGS) -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) -DDEFAULT_SAMPLES='"1000"' $< $(LDFLAGS) -o $@
  
  shipping_unpacked : shipping.elf
  	mv $< $@

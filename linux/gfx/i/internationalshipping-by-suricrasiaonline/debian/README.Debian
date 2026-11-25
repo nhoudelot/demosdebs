@@ -1,0 +1,26 @@
+internationalshipping-by-suricrasiaonline for Debian
+---------------------------------------------------
+
+The party version is a 4k executable for amd64, packed with vondehi and
+stripped by hand. This package builds a normal executable from
+shipping.c instead, with the Debian hardening flags. It is therefore not
+4k any more, but it builds on every architecture (the x86-64 assembly
+was replaced by C).
+
+The executable is installed as
+/usr/bin/internationalshipping-by-suricrasiaonline instead of
+"shipping". The shader is still minified at build time, with the
+shader_minifier from the shader-minifier package instead of the upstream
+copy, which is left in the source package but not used.
+
+Rendering 1000 samples per pixel (the default) can take several minutes
+on a slow graphics card: use the SAMPLES environment variable for a
+quicker preview, for example
+
+  SAMPLES=10 internationalshipping-by-suricrasiaonline
+
+Nothing is rendered when the window is less than 1920 pixels wide.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 12:00:00 +0100

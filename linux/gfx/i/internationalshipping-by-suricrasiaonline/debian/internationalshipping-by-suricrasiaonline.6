@@ -14,43 +14,63 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "internationalshipping-by-suricrasiaonline" "6" "2025-01-31" "International Shipping User Manuals" ""
+.TH "internationalshipping-by-suricrasiaonline" "6" "2026-11-25" "Version 1.0" "International Shipping User Manuals"
 .hy
 .SH NAME
 .PP
-internationalshipping-by-suricrasiaonline - the command to run
-International Shipping.
+internationalshipping-by-suricrasiaonline - 4k procedural graphics by
+Suricrasia Online
 .SH SYNOPSIS
 .PP
-internationalshipping-by-suricrasiaonline [\f[I]options\f[R]]
+[\f[B]SAMPLES\f[R]=\f[I]number\f[R]]
+\f[B]internationalshipping-by-suricrasiaonline\f[R]
 .SH DESCRIPTION
 .PP
-International Shipping is a demo released by Suricrasia Online in april
-2019.
-1st 4k procedural gfx at Revision 2019
+\f[B]International Shipping\f[R] is a 4k procedural graphics prod by
+Suricrasia Online, released at Revision 2019 in April 2019, where it won
+the 4k procedural gfx competition.
 .PP
-blackle [gfx, code]
+A GLSL path tracer renders, line after line, a paper boat floating on an
+ocean generated with FFTW.
+The image is shown in a full screen GTK window, and the render time is
+printed on the standard output at the end.
+.PP
+Press \f[B]Escape\f[R] to quit.
+.PP
+This package builds a normal executable from the sources instead of the
+packed 4k party version.
 .SH OPTIONS
 .PP
-there is no options to this program
+The program has no options; see \f[B]ENVIRONMENT\f[R].
+.SH ENVIRONMENT
+.TP
+\f[B]SAMPLES\f[R]
+Number of samples per pixel (1000 by default).
+More samples give a less noisy image, but take longer to render.
+Upstream timings with a Quadro K1000M: 1 sample 0.9 s, 10 samples 2.9 s,
+100 samples 17.2 s, 1000 samples 165.6 s; with a GTX 980 Ti: 1.2 s, 1.3
+s, 2.3 s, 12.2 s.
+.RS
 .PP
-By default this will render with 1000 samples per pixel, on my machine
-(i7-3720QM/Quadro K1000M) this takes about 165 seconds.
-.PP
-You can choose the number of samples you want with an environment
-variable:
-.PP
-SAMPLES=10 internationalshipping
-.PP
-This takes 3 seconds on my machine.
-See the .nfo file for render timings on a K1000M and a 980 Ti.
-Please note, it will only render if your screen is at least 1920 pixels
-wide.
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=81049
+Example: \f[B]SAMPLES=10 internationalshipping-by-suricrasiaonline\f[R]
+.RE
 .SH BUGS
 .PP
-No known bugs.
+The demo needs an OpenGL 4.3 driver.
+The canvas is always 1920x1080: nothing is rendered when the window is
+less than 1920 pixels wide.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=81049
+.PP
+https://suricrasia.online/demoscene/shipping.html
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Suricrasia Online.
+.PP
+blackle mori (Suricrasia Online): graphics, code.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Suricrasia
+Online.

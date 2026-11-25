@@ -1,10 +1,11 @@
-Description: fixing several warnings 
+Description: Fix compiler warnings
+ Use memcpy() instead of type punning through a pointer cast, and call
+ gtk_init() with its real prototype.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Assisted-by : Claude Sonnet 4.6
-Applied-Upstream: no
-Last-Update: 2026-04-11
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
 --- a/shipping.c
 +++ b/shipping.c
 @@ -1,5 +1,6 @@
