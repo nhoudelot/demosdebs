@@ -1,10 +1,9 @@
-Description: Fix implicit-function-declaration
-In dpkg version 1.22.6, the compiler flag -Werror=implicit-function-declaration was enabled by default for all architectures 
+Description: fix implicit-function-declaration
+ Since dpkg 1.22.6, the compiler flag -Werror=implicit-function-declaration
+ is enabled by default for all architectures.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Forwarded: not-needed
 Last-Update: 2024-05-14
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/cool_mzx/cool_mzx.c
 +++ b/cool_mzx/cool_mzx.c
 @@ -12,6 +12,7 @@

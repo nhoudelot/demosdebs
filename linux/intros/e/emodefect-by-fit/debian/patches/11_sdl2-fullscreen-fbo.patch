@@ -1,15 +1,14 @@
-Description: fullscreen desktop, Fixed FBO, resizable window
- Claude : All the scene is rendered in a 640x480 FBO (Original demo resolution).
- At the end of each frame, the FBO is blitted to the default framebuffer using 
- glBlitFramebuffer(), maintaining the 4:3 aspect ratio 
- (black pillarbox/letterbox bars if necessary).
- The glCopyTexSubImage2D() function of the "shine" effect reads from the linked 
- FBO, so the visual behavior is identical to the original.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Description: fullscreen desktop, fixed FBO, resizable window
+ The whole scene is rendered in a 640x480 FBO (the original resolution of
+ the demo). At the end of each frame, the FBO is blitted to the default
+ framebuffer with glBlitFramebuffer(), keeping the 4:3 aspect ratio (black
+ pillarbox or letterbox bars if necessary). The glCopyTexSubImage2D() call
+ of the "shine" effect reads from the bound FBO, so the rendering is
+ identical to the original.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-13
-
 --- a/main.c
 +++ b/main.c
 @@ -4,6 +4,7 @@

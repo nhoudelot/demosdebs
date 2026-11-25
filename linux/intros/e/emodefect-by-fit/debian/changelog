@@ -1,3 +1,27 @@
+emodefect-by-fit (1.0-0ddebs15) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/13_vsync-and-buildflags.patch : enable the V-Sync;
+    pass CPPFLAGS and CFLAGS to every compilation and link, and no longer
+    overwrite the CFLAGS of the environment in cool_mzx/Makefile, so all
+    the hardening flags are used; compile cool_mzx with -funsigned-char
+    again, as upstream did
+  * debian/patches : fixed the DEP-3 headers of patches 06 and 08 to 12
+    (indented descriptions, Author and Forwarded fields; Assisted-By
+    Claude Sonnet 4.6 instead of Generated-by for patches 10 to 12)
+  * debian/copyright : the upstream README says "Use as you wish", used
+    as license instead of public-domain; upstream source URL
+  * debian/control : longer descriptions
+  * debian/docs : README.txt was listed twice
+  * debian/resources : added the missing icon (the PNG was empty), from
+    the pouet.net screenshot; added Keywords to the desktop file
+  * debian/emodefect-by-fit.6.md : updated, added a French translation of
+    the manual
+  * debian/emodefect-by-fit.lintian-overrides : override the
+    groff-message of the pandoc preamble
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 22:30:00 +0100
+
 emodefect-by-fit (1.0-0ddebs14) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

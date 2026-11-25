@@ -1,11 +1,11 @@
-Description: GCC 15 Compatibility — -std=gnu11 and GL_GLEXT_PROTOTYPES activation
- Claude : GCC 15 (Ubuntu 26.04) becomes stricter on several points of C90.
- It switches to -std=gnu11, which is a compatible superset, and adds
- GL_GLEXT_PROTOTYPES so that <GL/glext.h> declares the prototypes of
+Description: GCC 15 compatibility, -std=gnu11 and GL_GLEXT_PROTOTYPES
+ GCC 15 (Ubuntu 26.04) is stricter on several points of C90. The build
+ switches to -std=gnu11, which is a compatible superset, and defines
+ GL_GLEXT_PROTOTYPES so that <GL/glext.h> declares the prototypes of the
  OpenGL 3.0 functions (FBO, glBlitFramebuffer, etc.) without using GLEW.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-13
 --- a/Makefile
 +++ b/Makefile

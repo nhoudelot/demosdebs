@@ -1,0 +1,64 @@
+Description: enable the V-Sync and use all the dpkg build flags
+ SDL_GL_SetSwapInterval(1) is called after SDL_GL_CreateContext, the demo
+ never enabled the vertical synchronisation.
+ .
+ Both Makefiles now pass CPPFLAGS when compiling and CFLAGS when linking,
+ and cool_mzx/Makefile no longer overwrites the CFLAGS of the environment
+ with a call to dpkg-buildflags, so the hardening flags (and the cross
+ compiler flags) given by debhelper are used everywhere.
+ .
+ cool_mzx is compiled again with -funsigned-char, as in the upstream
+ Makefile: the player then behaves the same on x86 and ARM, where char
+ is unsigned by default.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/Makefile
++++ b/Makefile
+@@ -19,13 +19,13 @@
+ all: $(TARGET)
+ 
+ $(TARGET): $(OBJ) cool_mzx/cool_mzx.a
+-	$(CC) -o $@ $(OBJ) cool_mzx/cool_mzx.a $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $(OBJ) cool_mzx/cool_mzx.a $(LDFLAGS)
+ 
+ cool_mzx/cool_mzx.a:
+ 	cd cool_mzx && $(MAKE)
+ 
+ %.o: %.c
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ clean:
+ 	-@$(RM_F) *.o main emo_defect *~ $(TARGET)
+--- a/cool_mzx/Makefile
++++ b/cool_mzx/Makefile
+@@ -1,6 +1,5 @@
+ SHELL := /bin/sh
+-CFLAGS :=$(shell dpkg-buildflags --get CFLAGS)
+-CFLAGS += -Wall -pipe -std=gnu90
++CFLAGS += -Wall -pipe -std=gnu90 -funsigned-char
+ 
+ OBJ = cool_mzx.o pt.o sd_dsp16.o sd_main.o sd_mix.o sd_ns.o
+ HEADERS = cool_mzx.h pt.h sd_dsp16.h sd_main.h sd_mix.h sd_ns.h
+@@ -10,7 +9,7 @@
+ 	$(RANLIB)  $@
+ 
+ %.o: %.c $(HEADERS)
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ clean:
+ 	-@$(RM_F) *.o *.a *~ *.bak
+--- a/main.c
++++ b/main.c
+@@ -81,6 +81,8 @@
+ 		SDL_ShowCursor(0);
+ 	}
+ 	SDL_GLContext glcontext = SDL_GL_CreateContext(window);
++	/* Enable the V-Sync, it must be set after the context creation */
++	SDL_GL_SetSwapInterval(1);
+ 
+ 	/* Création du FBO fixe 640x480 (résolution d'origine de la démo) */
+ 	glGenFramebuffers(1, &fbo);
