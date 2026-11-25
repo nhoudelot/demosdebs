@@ -1,7 +1,28 @@
 #!/usr/bin/make -f
 
-# See FEATURE AREAS in dpkg-buildflags(1).
-#export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+include /usr/share/dpkg/architecture.mk
+
+TESTDIR = build/debian-test
 
 %:
-	dh $@ --buildsystem=cmake  --builddirectory=build
+	dh $@ --buildsystem=cmake --builddirectory=build
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+ifeq ($(DEB_BUILD_ARCH),$(DEB_HOST_ARCH))
+	build/unshieldv3 --version
+	set -e; for z in test-data/*.Z; do \
+		n=$$(basename $$z .Z); \
+		build/unshieldv3 info $$z; \
+		build/unshieldv3 list -v $$z; \
+		mkdir -p $(TESTDIR)/$$n; \
+		build/unshieldv3 extract $$z $(TESTDIR)/$$n; \
+		diff -r $(TESTDIR)/TestArchive1-NoCompression $(TESTDIR)/$$n; \
+	done
+endif
+endif
+
+override_dh_installchangelogs:
+	dh_installchangelogs CHANGELOG.md

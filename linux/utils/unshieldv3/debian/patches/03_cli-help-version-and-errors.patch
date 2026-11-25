@@ -1,0 +1,81 @@
+Description: proper help and version commands, report errors cleanly
+ "unshieldv3 help" printed the summary on stderr and exited with status 1.
+ An explicit help request (help, -h, --help) now prints it on stdout and
+ exits with 0; invalid usage still prints it on stderr with status 1.
+ "version" and "--version" print the version.
+ .
+ Exceptions thrown for unreadable or corrupted archives were not caught,
+ so the program died with "terminate called after throwing an instance
+ of ..." and a core dump. main() now prints the message and exits with 1.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-25
+--- a/main.cpp
++++ b/main.cpp
+@@ -117,13 +117,19 @@
+ /**********************************************************************
+  *  Command-line
+  **********************************************************************/
++static void print_usage(ostream& out) {
++    out << "unshieldv3 version " << CMAKE_PROJECT_VER << endl;
++    out << "usage: " << endl;
++    out << "  unshieldv3 help                        Produce this message" << endl;
++    out << "  unshieldv3 version                     Show the version" << endl;
++    out << "  unshieldv3 info ARCHIVE.Z              Show archive metadata" << endl;
++    out << "  unshieldv3 list [-v] ARCHIVE.Z         List ARCHIVE contents" << endl;
++    out << "  unshieldv3 extract ARCHIVE.Z DESTDIR   Extract ARCHIVE to DESTDIR" << endl;
++}
++
++// Invalid usage: summary on stderr, failure.
+ int cmd_help(deque<string> subargs = {}) {
+-    cerr << "unshieldv3 version " << CMAKE_PROJECT_VER << endl;
+-    cerr << "usage: " << endl;
+-    cerr << "  unshieldv3 help                        Produce this message" << endl;
+-    cerr << "  unshieldv3 info ARCHIVE.Z              Show archive metadata" << endl;
+-    cerr << "  unshieldv3 list [-v] ARCHIVE.Z         List ARCHIVE contents" << endl;
+-    cerr << "  unshieldv3 extract ARCHIVE.Z DESTDIR   Extract ARCHIVE to DESTDIR" << endl;
++    print_usage(cerr);
+     return 1;
+ }
+ 
+@@ -188,7 +194,7 @@
+     return extract(archive, destdir) ? 0 : 1;
+ }
+ 
+-int main(int argc, char** argv) {
++static int run(int argc, char** argv) {
+     vector<string> args;
+     for (int i = 0; i < argc; i++) {
+         args.push_back(argv[i]);
+@@ -199,8 +205,15 @@
+ 
+     deque<string> subargs = deque<string> {args.begin() + 2, args.end()};
+ 
+-    if (args[1] == "help") {
+-        return cmd_help(subargs);
++    // Explicit request: summary on stdout, success.
++    if (args[1] == "help" || args[1] == "-h" || args[1] == "--help") {
++        print_usage(cout);
++        return 0;
++    }
++
++    if (args[1] == "version" || args[1] == "--version") {
++        cout << "unshieldv3 " << CMAKE_PROJECT_VER << endl;
++        return 0;
+     }
+ 
+     if (args[1] == "info") {
+@@ -218,3 +231,12 @@
+     cmd_help();
+     return 1;
+ }
++
++int main(int argc, char** argv) {
++    try {
++        return run(argc, argv);
++    } catch (const std::exception& e) {
++        cerr << "unshieldv3: " << e.what() << endl;
++        return 1;
++    }
++}

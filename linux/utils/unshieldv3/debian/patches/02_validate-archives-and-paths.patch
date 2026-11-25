@@ -1,0 +1,104 @@
+Description: validate archives and reject unsafe file names
+ Malformed archives were only checked with assert(), which aborts the
+ program, and short reads went unnoticed, so truncated archives produced
+ garbage. They now raise an exception with a clear message.
+ .
+ isValidName() only looked for "..\\" and "../": an entry named "..",
+ ending with "\\.." or starting with a separator (absolute path, which
+ std::filesystem::operator/ keeps as is) could be written outside of the
+ destination directory. Every path component is now checked.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-25
+--- a/ISArchiveV3.cpp
++++ b/ISArchiveV3.cpp
+@@ -48,10 +48,16 @@
+         throw std::runtime_error(os.str());
+     }
+     uint64_t file_size = fs::file_size(apath);
+-    assert(file_size > sizeof(Header));
++    if (file_size <= sizeof(Header)) {
++        throw std::runtime_error("Not an InstallShield V3 archive (file too small): " + apath.string());
++    }
+     fin.read(reinterpret_cast<char*>(&hdr), sizeof(Header));
+-    assert(hdr.signature1 == 0x8C655D13 && hdr.signature2 == 0x02013a);
+-    assert(hdr.toc_address < file_size);
++    if (fin.fail() || hdr.signature1 != 0x8C655D13 || hdr.signature2 != 0x02013a) {
++        throw std::runtime_error("Not an InstallShield V3 archive (bad signature): " + apath.string());
++    }
++    if (hdr.toc_address >= file_size) {
++        throw std::runtime_error("Corrupted archive (invalid table of contents address): " + apath.string());
++    }
+     fin.seekg(hdr.toc_address, std::ios::beg);
+ 
+     for (int i = 0; i < hdr.dir_count; i++) {
+@@ -171,7 +177,7 @@
+     fin.seekg(file->offset, std::ios::beg);
+     std::vector<unsigned char> buf(file->compressed_size);
+     std::vector<unsigned char> out;
+-    fin.read(reinterpret_cast<char*>(&buf[0]), file->compressed_size);
++    fin.read(reinterpret_cast<char*>(buf.data()), file->compressed_size);
+     if (fin.fail()) {
+         throw std::runtime_error("Read failed");
+     }
+@@ -194,31 +200,54 @@
+ }
+ 
+ template<class T> T ISArchiveV3::read() {
+-    T re;
++    T re{};
+     fin.read(reinterpret_cast<char*>(&re), sizeof(re));
++    if (fin.fail()) {
++        throw std::runtime_error("Truncated or corrupted archive: " + m_path.string());
++    }
+     return re;
+ }
+ 
+ std::string ISArchiveV3::readString8() {
+     uint8_t len = read<uint8_t>();
+     std::vector<char> buf(len);
+-    fin.read(&buf[0], len);
++    fin.read(buf.data(), len);
++    if (fin.fail()) {
++        throw std::runtime_error("Truncated or corrupted archive: " + m_path.string());
++    }
+     return std::string(buf.begin(), buf.end());
+ }
+ 
+ std::string ISArchiveV3::readString16() {
+     uint16_t len = read<uint16_t>();
+     std::vector<char> buf(len);
+-    fin.read(&buf[0], len);
++    fin.read(buf.data(), len);
++    if (fin.fail()) {
++        throw std::runtime_error("Truncated or corrupted archive: " + m_path.string());
++    }
+     return std::string(buf.begin(), buf.end());
+ }
+ 
+ bool ISArchiveV3::isValidName(const std::string& name) const {
+-    if (name.find("..\\") != std::string::npos) {
++    // Refuse anything that could be written outside of the destination
++    // directory: empty names, absolute paths and ".." components, with
++    // either separator ('/' is a separator once extracted on POSIX).
++    if (name.empty() || name[0] == '\\' || name[0] == '/') {
+         return false;
+     }
+-    if (name.find("../") != std::string::npos) {
++    if (name.find('\0') != std::string::npos) {
+         return false;
+     }
++    size_t start = 0;
++    while (start <= name.size()) {
++        size_t end = name.find_first_of("\\/", start);
++        if (end == std::string::npos) {
++            end = name.size();
++        }
++        if (name.compare(start, end - start, "..") == 0) {
++            return false;
++        }
++        start = end + 1;
++    }
+     return true;
+ }

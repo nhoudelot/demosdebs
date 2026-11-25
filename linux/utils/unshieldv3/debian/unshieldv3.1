@@ -14,65 +14,99 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "unshieldv3" "1" "2026-06-05" "unshieldv3 User Manuals" ""
+.TH "unshieldv3" "1" "2026-11-25" "Version 0.2.2" "User Commands"
 .hy
 .SH NAME
 .PP
 \f[B]unshieldv3\f[R] - extract InstallShield V3 (Z) archives
 .SH SYNOPSIS
 .PP
-\f[B]unshieldv3\f[R] \f[I]COMMAND\f[R] [\f[I]options\f[R]]
-[\f[I]arguments\f[R]]
+\f[B]unshieldv3\f[R] \f[B]info\f[R] \f[I]ARCHIVE.Z\f[R]
+.PD 0
+.P
+.PD
+\f[B]unshieldv3\f[R] \f[B]list\f[R] [\f[B]-v\f[R]] \f[I]ARCHIVE.Z\f[R]
+.PD 0
+.P
+.PD
+\f[B]unshieldv3\f[R] \f[B]extract\f[R] \f[I]ARCHIVE.Z\f[R]
+\f[I]DESTDIR\f[R]
+.PD 0
+.P
+.PD
+\f[B]unshieldv3\f[R] \f[B]help\f[R] | \f[B]-h\f[R] | \f[B]--help\f[R]
+.PD 0
+.P
+.PD
+\f[B]unshieldv3\f[R] \f[B]version\f[R] | \f[B]--version\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]unshieldv3\f[R] extracts files from InstallShield V3 archives (Z
-format).
+\f[B]unshieldv3\f[R] shows the metadata of InstallShield V3 archives (Z
+format), lists their contents and extracts them.
 .PP
 InstallShield Z format is a compressed archive format used by version 3
-of the InstallShield installation software.
-Z files can be recognised by their magic marker:
+of the InstallShield installation software, found on many Windows 3.x
+and Windows 95 era installation disks.
+Z files can be recognised by their magic marker
 \f[V]13 5D 65 8C 3A 01 02 00\f[R].
-Contained files are compressed with the PKware implode algorithm.
+Contained files are compressed with the PKWare Data Compression Library
+\[lq]implode\[rq] algorithm, or stored uncompressed.
+.PP
+The first argument is a command.
+Only the \f[B]list\f[R] command takes an option.
 .SH COMMANDS
 .TP
-\f[B]help\f[R]
-Display a usage summary and exit.
-.TP
 \f[B]info\f[R] \f[I]ARCHIVE.Z\f[R]
-Show metadata for \f[I]ARCHIVE.Z\f[R]: file count, compressed size,
-uncompressed size, and multi-volume information when applicable.
+Show the metadata of \f[I]ARCHIVE.Z\f[R]: file count, compressed size,
+uncompressed size, and volume information for a multi-volume archive.
 .TP
 \f[B]list\f[R] [\f[B]-v\f[R]] \f[I]ARCHIVE.Z\f[R]
-List the contents of \f[I]ARCHIVE.Z\f[R].
-With \f[B]-v\f[R], also display the uncompressed size and the timestamp
-of each file.
+List the files of \f[I]ARCHIVE.Z\f[R], with their path inside the
+archive (directories are separated by a backslash).
 .TP
 \f[B]extract\f[R] \f[I]ARCHIVE.Z\f[R] \f[I]DESTDIR\f[R]
-Extract all files from \f[I]ARCHIVE.Z\f[R] into the existing directory
-\f[I]DESTDIR\f[R], recreating the internal directory structure.
+Extract all files of \f[I]ARCHIVE.Z\f[R] into \f[I]DESTDIR\f[R], which
+must already exist, recreating the directory structure of the archive.
+Existing files are overwritten.
+For each file, the path and the compressed and uncompressed sizes are
+printed.
+Entries with an absolute path or a \f[B]..\f[R] component are refused,
+so nothing can be written outside of \f[I]DESTDIR\f[R].
+.TP
+\f[B]help\f[R], \f[B]-h\f[R], \f[B]--help\f[R]
+Print a usage summary on standard output and exit.
+.TP
+\f[B]version\f[R], \f[B]--version\f[R]
+Print the version and exit.
+.SH OPTIONS
+.TP
+\f[B]-v\f[R]
+With \f[B]list\f[R]: also display the uncompressed size and the date and
+time of each file.
+It must come right after \f[B]list\f[R].
 .SH EXAMPLES
 .PP
-List files in an archive with verbose output:
+Show the metadata of an archive:
 .IP
 .nf
 \f[C]
-unshieldv3 list -v NETSCAPE.Z
+unshieldv3 info DATA.Z
 \f[R]
 .fi
 .PP
-Show archive metadata:
+List the files of an archive with their size and date:
 .IP
 .nf
 \f[C]
-unshieldv3 info NETSCAPE.Z
+unshieldv3 list -v DATA.Z
 \f[R]
 .fi
 .PP
-Extract an archive to /tmp/out:
+Extract an archive into a new directory:
 .IP
 .nf
 \f[C]
-unshieldv3 extract NETSCAPE.Z /tmp/out
+mkdir out && unshieldv3 extract DATA.Z out
 \f[R]
 .fi
 .SH EXIT STATUS
@@ -81,20 +115,34 @@ unshieldv3 extract NETSCAPE.Z /tmp/out
 Success.
 .TP
 \f[B]1\f[R]
-An error occurred (archive not found, destination directory missing,
-write failure, or invalid usage).
+Invalid usage (the usage summary is then printed on standard error),
+archive not found, file that is not an InstallShield V3 archive,
+corrupted archive, unsafe file name, missing destination directory, or
+write failure.
 .SH BUGS
 .PP
-No known bugs.
-Please report issues at <https://github.com/wfrisch/unshieldv3/issues>.
+Multi-volume archives are detected by \f[B]info\f[R], but each volume is
+read on its own: a file split across several volumes is not reassembled.
+.PP
+Only little-endian systems are supported.
+.PP
+Please report issues at <https://github.com/wfr/unshieldv3/issues>.
 .SH SEE ALSO
 .PP
-\f[B]unshield\f[R](1) \[em] extracts later InstallShield archive
-formats.
+\f[B]unshield\f[R](1), which extracts later InstallShield cabinet files.
 .SH AUTHORS
 .PP
-Wolfgang Frisch <wfrisch@riseup.net>.
+\f[B]unshieldv3\f[R] was written by Wolfgang Frisch
+<wfrisch@riseup.net>.
+The \[lq]implode\[rq] decompressor (blast) is by Mark Adler.
 .PP
-Packaged for Debian by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright © 2019-2025 Wolfgang Frisch.
+Licensed under the Apache License, Version 2.0.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org), Wolfgang Frisch.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Wolfgang
+Frisch.

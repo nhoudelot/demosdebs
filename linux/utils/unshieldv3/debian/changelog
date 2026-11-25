@@ -1,3 +1,32 @@
+unshieldv3 (0.2.2-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches :
+    - 01_fix-version-and-generated-header.patch : report version 0.2.2
+      instead of 0.2.0, generate config.h in the build directory
+    - 02_validate-archives-and-paths.patch : refuse absolute paths and ".."
+      components in archive entries (path traversal), replace assert() and
+      unchecked reads with error messages for invalid or truncated archives
+    - 03_cli-help-version-and-errors.patch : help/-h/--help exit with 0 on
+      stdout, add version/--version, catch exceptions instead of aborting
+  * debian/rules : enabled hardening=+all, run the four upstream test
+    archives in dh_auto_test (extracted contents must be identical),
+    install CHANGELOG.md as the upstream changelog
+  * debian/control : rewrote the description (synopsis-is-a-sentence)
+  * debian/copyright : added blast.c/blast.h (Zlib, Mark Adler), fixed the
+    Apache-2.0 text and the upstream copyright years
+  * debian/watch : fixed the tag pattern, uscan found no version
+  * debian/unshieldv3.1.md : rewritten (commands, options, exit status,
+    bugs), fixed the issue tracker URL
+  * debian/unshieldv3.fr.1.md : added French manual page
+  * debian/completion : added bash completion
+  * debian/source/include-binaries : removed, no icon in this package
+  * debian/install : removed, it was empty
+  * debian/source/lintian-overrides, debian/unshieldv3.lintian-overrides :
+    added (watch file v4, pandoc groff-message)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 02:00:00 +0100
+
 unshieldv3 (0.2.2-0ddebs1) unstable; urgency=medium
 
   * Initial release.

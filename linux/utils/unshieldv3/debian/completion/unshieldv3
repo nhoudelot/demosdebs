@@ -1,0 +1,42 @@
+# bash completion for unshieldv3(1)
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_unshieldv3()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -- "$@" || return
+    else
+        _init_completion || return
+    fi
+
+    if ((cword == 1)); then
+        COMPREPLY=($(compgen -W 'info list extract help version -h --help
+            --version' -- "$cur"))
+        return
+    fi
+
+    local arg=$((cword - 1))
+    case ${words[1]} in
+        info)
+            ((arg == 1)) && _filedir z
+            ;;
+        list)
+            if ((cword > 2)) && [[ ${words[2]} == -v ]]; then
+                ((arg--))
+            elif ((arg == 1)) && [[ $cur == -* ]]; then
+                COMPREPLY=($(compgen -W '-v' -- "$cur"))
+                return
+            fi
+            ((arg == 1)) && _filedir z
+            ;;
+        extract)
+            case $arg in
+                1) _filedir z ;;
+                2) _filedir -d ;;
+            esac
+            ;;
+    esac
+}
+complete -F _unshieldv3 unshieldv3
