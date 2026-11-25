@@ -1,14 +1,32 @@
 sugarconvdsk for Debian
------------------
+-----------------------
 
-According to the developer, made with C++ 17 standard
+The upstream executable SugarConvDsk is installed as /usr/bin/sugarconvdsk.
+Only the command line tool is built: the bundled zlib and googletest
+submodules are empty in the upstream archive, the system zlib is used and the
+unit tests (which need the test dumps and googletest) are not run.
 
-But it seems to work with C++ 14 standard
+The version 1.0.216 is the AppVeyor build number of the last upstream release
+(GitHub release "SugarConvDsk-v1.0.216", tag "SugarConvDsk", October 2018).
+Upstream tags do not follow this numbering, so debian/watch only reports a
+future tag named like SugarConvDsk-v<x.y.z>.
 
-so for the moment, build depend of cmake (>=3.1.3)
+Debian patches:
+ - built as C++17 with std::filesystem instead of the deprecated
+   std::experimental::filesystem (libstdc++fs), for GCC 15;
+ - 32-bit values of Kryoflux streams and IPF files are read without sign
+   extension on 64-bit architectures;
+ - command line fixes: the catalog is no longer used as a printf() format,
+   option values are no longer copied into fixed-size buffers with sscanf,
+   a missing source shows the usage instead of crashing, and -h/--help print
+   the usage and exit with status 0. The package is now built with all the
+   hardening flags, including -Werror=format-security.
 
-and will changed it later to cmake (>=3.8.2)
+The manual pages (English and French) are written in debian/*.1.md and
+converted with pandoc before the package build (debian/sugarconvdsk.1 and
+debian/sugarconvdsk.fr.1 are the generated pages). A bash completion is
+installed in /usr/share/bash-completion/completions/sugarconvdsk.
 
-https://cmake.org/cmake/help/v3.1/prop_tgt/CXX_STANDARD.html#prop_tgt:CXX_STANDARD
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 13 May 2018 03:23:54 +0200
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 11:00:00 +0100

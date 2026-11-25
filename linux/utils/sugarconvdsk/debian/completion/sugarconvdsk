@@ -1,0 +1,63 @@
+# bash completion for sugarconvdsk(1)
+#
+# Options take their value after "=" (-o=IPF, -cat=0...). The output formats
+# come from "sugarconvdsk --help", with a built-in list as fallback.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_comp_sugarconvdsk_formats()
+{
+    local list
+    list=$("$1" --help 2>/dev/null | sed -n '/-o=outputformat/,/default output format/s/^ *\([A-Z][A-Z0-9]*\) : .*/\1/p')
+    printf '%s\n' "${list:-EDSK HFE IPF SCP}"
+}
+
+_sugarconvdsk()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    local value
+    case $cur in
+        -o=*)
+            value=${cur#-o=}
+            COMPREPLY=($(compgen -P "-o=" -W "$(_comp_sugarconvdsk_formats "$1")" -- "$value"))
+            ;;
+        -s=*)
+            value=${cur#-s=}
+            COMPREPLY=($(compgen -P "-s=" -W "1 2" -- "$value"))
+            ;;
+        -cat=*)
+            value=${cur#-cat=}
+            COMPREPLY=($(compgen -P "-cat=" -W "ALLUSERS 0 1 2 3 4 5 6 7 8 9 A B C D E F" -- "$value"))
+            ;;
+        -second=*)
+            value=${cur#-second=}
+            local IFS=$'\n'
+            COMPREPLY=($(compgen -f -- "$value"))
+            COMPREPLY=("${COMPREPLY[@]/#/-second=}")
+            compopt -o filenames 2>/dev/null
+            ;;
+        -f=* | -col=*)
+            return
+            ;;
+        -*)
+            COMPREPLY=($(compgen -W '-s=1 -s=2 -second= -o= -r -f= -cat=
+                -sort -l -c -col= -h --help' -- "$cur"))
+            [[ ${#COMPREPLY[@]} -eq 1 && ${COMPREPLY[0]} == *= ]] &&
+                compopt -o nospace
+            ;;
+        *)
+            _filedir
+            return
+            ;;
+    esac
+
+    local trim=${cur%"${cur##*[:=]}"}
+    [[ -n $trim ]] && COMPREPLY=("${COMPREPLY[@]#"$trim"}")
+}
+complete -F _sugarconvdsk sugarconvdsk

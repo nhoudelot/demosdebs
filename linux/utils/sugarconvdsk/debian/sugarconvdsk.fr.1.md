@@ -1,6 +1,6 @@
-% sugarconvdsk(1) Manuel utilisateur SugarConvDsk 1.0.216
-% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
-% 2026-03-28
+% sugarconvdsk(1) SugarConvDsk 1.0.216 | Commandes utilisateur
+% Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5
+% 2026-11-24
 
 # NOM
 
@@ -8,124 +8,175 @@ sugarconvdsk - convertisseur de formats d'images disque Amstrad CPC
 
 # SYNOPSIS
 
-**sugarconvdsk** *source* [*destination*] [**-s=**_face_] [**-second=**_chemin_] [**-o=**_formatdesortie_] [**-r**] [**-f=**_filtre_]
+**sugarconvdsk** *source* [*destination*] [**-s=**_face_] [**-second=**_chemin_] [**-o=**_format_] [**-r**] [**-f=**_filtre_]
 
-**sugarconvdsk** **-cat=**_utilisateur_ [**-sort**] [**-l**] [**-c**] *source*
+**sugarconvdsk** **-cat=**_utilisateur_ [**-sort**] [**-l** | **-c** | **-col=**_x_**,**_y_] *source*
+
+**sugarconvdsk** **-h** | **--help**
 
 # DESCRIPTION
 
-**SugarConvDsk** convertit des images de disquettes Amstrad CPC entre différents
-formats. Il prend en charge de nombreux formats d'entrée et de sortie : DSK,
-EDSK, HFE, IPF, SCP, CT-RAW et Kryoflux.
+**sugarconvdsk** convertit des images de disquettes Amstrad CPC entre
+différents formats. Il lit les fichiers DSK, EDSK, HFE, IPF, SCP, CT-RAW et
+les flux Kryoflux, et écrit des fichiers EDSK, HFE, IPF et SCP.
 
-Lorsque l'option **-cat** n'est pas utilisée, **sugarconvdsk** effectue une
-conversion de format. Lorsque **-cat** est utilisé, il affiche le répertoire
-de la disquette sans effectuer de conversion ; dans ce cas, *destination* et
-tous les paramètres de conversion sont ignorés.
+En interne, chaque format pris en charge est converti en une représentation
+MFM qui gère les bits faibles, les bits optionnels et les pistes à plusieurs
+révolutions, puis réécrit dans le format de sortie choisi.
 
-En interne, l'outil convertit tout format supporté en une représentation MFM
-qui gère les bits faibles, les bits optionnels et les pistes multi-révolutions,
-puis écrit le résultat dans le format de sortie choisi.
+Sans **-cat**, **sugarconvdsk** convertit *source*. Avec **-cat**, il affiche
+seulement le répertoire CP/M de l'image disque : *destination* et toutes les
+options de conversion sont ignorées.
+
+Les options commencent par un seul tiret, et leur valeur suit un signe égal,
+sans espace. Les noms d'options ne tiennent pas compte de la casse, mais les
+noms de formats donnés à **-o** doivent être écrits en majuscules.
 
 # OPTIONS
 
 ## Mode conversion
 
 **-s=**_face_
-:   Sélectionne la face de la disquette à convertir. *face* doit être **1** ou
-    **2**. Si omis, les deux faces sont écrites (selon la pertinence du format
-    choisi).
+:   Ne garde qu'une face de la disquette. *face* vaut **1** ou **2**. Par
+    défaut, les deux faces sont écrites si le format de sortie le permet.
 
 **-second=**_chemin_
-:   Remplace la seconde face de la disquette par l'image source spécifiée par
-    *chemin*.
+:   Utilise la première face de l'image disque *chemin* comme seconde face de
+    la sortie. Seulement quand *source* est un fichier.
 
-**-o=**_formatdesortie_
-:   Sélectionne le format de sortie. Valeurs acceptées :
+**-o=**_format_
+:   Format de sortie, en majuscules :
 
-    **EDSK** — Format Extended DSK (par défaut),
-    **HFE**  — Format HFE,
-    **IPF**  — Format de préservation interchangeable (IPF),
-    **SCP**  — Format Supercard Pro.
+    **EDSK**
+    :   Extended DSK (par défaut ; le fichier reçoit l'extension **.DSK**).
 
-    Si omis, le format de sortie par défaut est EDSK.
+    **HFE**
+    :   HxC Floppy Emulator.
+
+    **IPF**
+    :   Interchangeable Preservation Format (CAPS/SPS).
+
+    **SCP**
+    :   image de flux SuperCard Pro.
+
+    Un format inconnu affiche l'aide et termine avec une erreur.
 
 **-r**
-:   Si *source* est un répertoire, convertit les fichiers récursivement.
+:   Si *source* est un répertoire, convertit aussi ses sous-répertoires.
 
 **-f=**_filtre_
-:   Si *source* est un répertoire, applique un filtre sur les noms de fichiers
-    (par exemple **[CPC]*.dsk**).
+:   Si *source* est un répertoire, ne convertit que les fichiers dont le nom
+    correspond à *filtre*. Les jokers **\*** et **?** sont pris en charge et
+    la comparaison tient compte de la casse ; mettez le filtre entre
+    apostrophes pour que le shell ne l'interprète pas.
 
 ## Mode catalogue
 
 **-cat=**_utilisateur_
-:   Affiche le répertoire de la disquette pour le numéro d'*utilisateur* CP/M
-    donné (0–15). Utilisez **ALLUSERS** pour afficher les entrées de tous les
-    utilisateurs. Cette option empêche toute conversion.
+:   Affiche le répertoire de l'image disque pour le numéro d'*utilisateur*
+    CP/M, donné en hexadécimal (**0** à **F**). **ALLUSERS** liste les
+    fichiers de tous les utilisateurs. Aucune conversion n'est faite.
 
 **-sort**
-:   Trie les fichiers listés par ordre alphabétique.
+:   Trie les fichiers par ordre alphabétique.
 
 **-l**
-:   Affiche un fichier par ligne. Ajoute l'indicateur **H** pour les fichiers
-    cachés et **R** pour les fichiers en lecture seule.
+:   Affiche un fichier par ligne, suivi de l'indicateur **H** pour un fichier
+    caché et **R** pour un fichier en lecture seule (**-** sinon).
 
 **-c**
-:   Affiche les fichiers sur une seule ligne, séparés par des points-virgules.
+:   Affiche tous les fichiers sur une ligne, chacun suivi d'un point-virgule.
+    Ignoré avec **-l**.
+
+**-col=**_x_**,**_y_
+:   Affiche les fichiers sur *x* colonnes séparées par *y* espaces (par
+    défaut : une colonne, 4 espaces). Ignoré avec **-l** ou **-c**.
 
 ## Général
 
-**--help**
-:   Affiche un résumé d'utilisation et quitte.
+**-h**, **--help**
+:   Affiche un résumé d'utilisation, avec les formats pris en charge par
+    cette version, et quitte.
 
 # OPÉRANDES
 
 *source*
-:   Fichier image disque ou répertoire source. Formats d'entrée supportés :
+:   Image disque à lire, ou répertoire contenant des images disque. Formats
+    d'entrée pris en charge :
 
-    **CTRAW**    — Format CT-RAW,
-    **DSK**      — Format DSK standard,
-    **EDSK**     — Format Extended DSK,
-    **HFE**      — Format HFE,
-    **IPF**      — Format de préservation interchangeable,
-    **SCP**      — Format Supercard Pro,
-    **KRYOFLUX** — Ensemble de fichiers RAW Kryoflux.
+    **CTRAW** (CT-RAW), **DSK**, **EDSK** (Extended DSK), **HFE**, **IPF**,
+    **SCP** (SuperCard Pro) et **KRYOFLUX** (fichiers de flux Kryoflux,
+    *track00.0.raw*, *track00.1.raw*...).
 
-    Si *source* est un répertoire, chaque fichier de ce répertoire est converti
-    et enregistré dans le répertoire *destination*.
+    Le format est reconnu d'après le contenu du fichier, pas d'après son
+    extension.
 
 *destination*
-:   Fichier ou répertoire de sortie. Si *source* est un répertoire,
-    *destination* est utilisé comme répertoire de sortie.
+:   Nom du fichier de sortie, **sans extension** : l'extension du format de
+    sortie (**.DSK**, **.HFE**, **.IPF** ou **.SCP**) est toujours ajoutée.
+    Sans *destination*, la sortie est écrite à côté de *source*, sous le même
+    nom avec la nouvelle extension.
+
+    Si *source* est un répertoire, *destination* est le répertoire de sortie
+    et doit se terminer par une barre oblique (**/**) ; chaque fichier de
+    sortie garde le nom de son fichier source.
+
+# CODE DE RETOUR
+
+**0**
+:   Succès, ou aide affichée.
+
+**1**
+:   *source* était un fichier de flux Kryoflux, converti avec les autres
+    fichiers de pistes du même dump.
+
+**255**
+:   Arguments invalides, *source* absente, ou image disque illisible.
 
 # EXEMPLES
 
-Convertir un fichier unique au format IPF :
+Convertir un fichier DSK en IPF, ce qui crée *sortie.IPF* :
 
-    sugarconvdsk disk.dsk output.ipf -o=IPF
+    sugarconvdsk disque.dsk sortie -o=IPF
 
-Convertir récursivement tous les fichiers **[CPC]*.dsk** depuis **/dump** vers
-le format IPF, en enregistrant les résultats dans **/result** :
+Convertir la première face d'un dump en HFE, à côté du fichier source :
 
-    sugarconvdsk /dump /result -o=IPF -r -f=[CPC]*.dsk
+    sugarconvdsk jeu.scp -s=1 -o=HFE
+
+Convertir récursivement en IPF tous les fichiers **[CPC]\*.dsk** de */dump*,
+dans */resultat* :
+
+    sugarconvdsk /dump /resultat/ -o=IPF -r '-f=[CPC]*.dsk'
 
 Afficher le répertoire d'une image disque pour l'utilisateur CP/M 0 :
 
-    sugarconvdsk -cat=0 disk.dsk
+    sugarconvdsk -cat=0 disque.dsk
 
-Afficher les fichiers de tous les utilisateurs, triés alphabétiquement, un par
-ligne :
+Afficher les fichiers de tous les utilisateurs, triés, un par ligne :
 
-    sugarconvdsk -cat=ALLUSERS -sort -l disk.dsk
+    sugarconvdsk -cat=ALLUSERS -sort -l disque.dsk
 
 # BOGUES
 
-Aucun bogue connu. Veuillez signaler les problèmes à
-<https://github.com/Tom1975/SugarConvDsk/issues>.
+Quand *source* est un répertoire et que *destination* ne se termine pas par
+une barre oblique, le dernier élément de *destination* est remplacé par le
+nom de chaque fichier source : les fichiers sont alors écrits dans le
+répertoire parent.
+
+Signalez les bogues sur <https://github.com/Tom1975/SugarConvDsk/issues>.
+
+# VOIR AUSSI
+
+La documentation amont dans */usr/share/doc/sugarconvdsk/README.md*.
 
 # AUTEURS
 
-Tom1975.
+SugarConvDsk a été écrit par Thomas Guillemin (Tom1975).
 
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+
+# COPYRIGHT
+
+SugarConvDsk est distribué sous licence MIT.

@@ -1,3 +1,28 @@
+sugarconvdsk (1.0.216-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/02_update_minimum_cmake.patch : added DEP-3 description
+  * debian/patches/03_use-std-filesystem.patch : build as C++17 with
+    std::filesystem instead of std::experimental::filesystem (GCC 15)
+  * debian/patches/04_fix-64bit-dword-read.patch : no sign extension when
+    reading 32-bit values on 64-bit architectures
+  * debian/patches/05_fix-command-line-handling.patch : fixed format string
+    bug, buffer overflows, uninitialised flag and crash without source,
+    added -h/--help
+  * debian/rules : enabled all hardening flags (format no longer disabled),
+    install with dh-exec instead of override_dh_install
+  * debian/control : added dh-exec, removed obsolete cmake version
+  * debian/completion : added bash completion
+  * debian/sugarconvdsk.1.md, debian/sugarconvdsk.fr.1.md : documented
+    -col, -h, output file naming, hexadecimal user number and exit status
+  * debian/watch : look for x.y.z tags, the releases page no longer lists
+    the archives
+  * debian/source/lintian-overrides, debian/sugarconvdsk.lintian-overrides :
+    added overrides for the watch format and the pandoc groff messages
+  * debian/README.Debian : rewritten
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 24 Nov 2026 11:00:00 +0100
+
 sugarconvdsk (1.0.216-0ddebs8) unstable; urgency=medium
 
   * updated manual and added French version

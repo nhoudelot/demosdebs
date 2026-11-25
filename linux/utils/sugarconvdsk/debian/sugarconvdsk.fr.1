@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "sugarconvdsk" "1" "2026-03-28" "Manuel utilisateur SugarConvDsk 1.0.216" ""
+.TH "sugarconvdsk" "1" "2026-11-24" "SugarConvDsk 1.0.216" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
@@ -23,121 +23,175 @@ sugarconvdsk - convertisseur de formats d\[cq]images disque Amstrad CPC
 .PP
 \f[B]sugarconvdsk\f[R] \f[I]source\f[R] [\f[I]destination\f[R]]
 [\f[B]-s=\f[R]_face_] [\f[B]-second=\f[R]_chemin_]
-[\f[B]-o=\f[R]_formatdesortie_] [\f[B]-r\f[R]] [\f[B]-f=\f[R]_filtre_]
+[\f[B]-o=\f[R]_format_] [\f[B]-r\f[R]] [\f[B]-f=\f[R]_filtre_]
 .PP
 \f[B]sugarconvdsk\f[R] \f[B]-cat=\f[R]_utilisateur_ [\f[B]-sort\f[R]]
-[\f[B]-l\f[R]] [\f[B]-c\f[R]] \f[I]source\f[R]
+[\f[B]-l\f[R] | \f[B]-c\f[R] | \f[B]-col=\f[R]_x_\f[B],\f[R]_y_]
+\f[I]source\f[R]
+.PP
+\f[B]sugarconvdsk\f[R] \f[B]-h\f[R] | \f[B]\[en]help\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]SugarConvDsk\f[R] convertit des images de disquettes Amstrad CPC
+\f[B]sugarconvdsk\f[R] convertit des images de disquettes Amstrad CPC
 entre différents formats.
-Il prend en charge de nombreux formats d\[cq]entrée et de sortie : DSK,
-EDSK, HFE, IPF, SCP, CT-RAW et Kryoflux.
+Il lit les fichiers DSK, EDSK, HFE, IPF, SCP, CT-RAW et les flux
+Kryoflux, et écrit des fichiers EDSK, HFE, IPF et SCP.
 .PP
-Lorsque l\[cq]option \f[B]-cat\f[R] n\[cq]est pas utilisée,
-\f[B]sugarconvdsk\f[R] effectue une conversion de format.
-Lorsque \f[B]-cat\f[R] est utilisé, il affiche le répertoire de la
-disquette sans effectuer de conversion ; dans ce cas,
-\f[I]destination\f[R] et tous les paramètres de conversion sont ignorés.
-.PP
-En interne, l\[cq]outil convertit tout format supporté en une
+En interne, chaque format pris en charge est converti en une
 représentation MFM qui gère les bits faibles, les bits optionnels et les
-pistes multi-révolutions, puis écrit le résultat dans le format de
-sortie choisi.
+pistes à plusieurs révolutions, puis réécrit dans le format de sortie
+choisi.
+.PP
+Sans \f[B]-cat\f[R], \f[B]sugarconvdsk\f[R] convertit \f[I]source\f[R].
+Avec \f[B]-cat\f[R], il affiche seulement le répertoire CP/M de
+l\[cq]image disque : \f[I]destination\f[R] et toutes les options de
+conversion sont ignorées.
+.PP
+Les options commencent par un seul tiret, et leur valeur suit un signe
+égal, sans espace.
+Les noms d\[cq]options ne tiennent pas compte de la casse, mais les noms
+de formats donnés à \f[B]-o\f[R] doivent être écrits en majuscules.
 .SH OPTIONS
 .SS Mode conversion
 .TP
 \f[B]-s=\f[R]_face_
-Sélectionne la face de la disquette à convertir.
-\f[I]face\f[R] doit être \f[B]1\f[R] ou \f[B]2\f[R].
-Si omis, les deux faces sont écrites (selon la pertinence du format
-choisi).
+Ne garde qu\[cq]une face de la disquette.
+\f[I]face\f[R] vaut \f[B]1\f[R] ou \f[B]2\f[R].
+Par défaut, les deux faces sont écrites si le format de sortie le
+permet.
 .TP
 \f[B]-second=\f[R]_chemin_
-Remplace la seconde face de la disquette par l\[cq]image source
-spécifiée par \f[I]chemin\f[R].
+Utilise la première face de l\[cq]image disque \f[I]chemin\f[R] comme
+seconde face de la sortie.
+Seulement quand \f[I]source\f[R] est un fichier.
 .TP
-\f[B]-o=\f[R]_formatdesortie_
-Sélectionne le format de sortie.
-Valeurs acceptées :
+\f[B]-o=\f[R]_format_
+Format de sortie, en majuscules :
 .RS
+.TP
+\f[B]EDSK\f[R]
+Extended DSK (par défaut ; le fichier reçoit l\[cq]extension
+\f[B].DSK\f[R]).
+.TP
+\f[B]HFE\f[R]
+HxC Floppy Emulator.
+.TP
+\f[B]IPF\f[R]
+Interchangeable Preservation Format (CAPS/SPS).
+.TP
+\f[B]SCP\f[R]
+image de flux SuperCard Pro.
 .PP
-\f[B]EDSK\f[R] \[em] Format Extended DSK (par défaut), \f[B]HFE\f[R]
-\[em] Format HFE, \f[B]IPF\f[R] \[em] Format de préservation
-interchangeable (IPF), \f[B]SCP\f[R] \[em] Format Supercard Pro.
-.PP
-Si omis, le format de sortie par défaut est EDSK.
+Un format inconnu affiche l\[cq]aide et termine avec une erreur.
 .RE
 .TP
 \f[B]-r\f[R]
-Si \f[I]source\f[R] est un répertoire, convertit les fichiers
-récursivement.
+Si \f[I]source\f[R] est un répertoire, convertit aussi ses
+sous-répertoires.
 .TP
 \f[B]-f=\f[R]_filtre_
-Si \f[I]source\f[R] est un répertoire, applique un filtre sur les noms
-de fichiers (par exemple **[CPC]*.dsk**).
+Si \f[I]source\f[R] est un répertoire, ne convertit que les fichiers
+dont le nom correspond à \f[I]filtre\f[R].
+Les jokers \f[B]*\f[R] et \f[B]?\f[R] sont pris en charge et la
+comparaison tient compte de la casse ; mettez le filtre entre
+apostrophes pour que le shell ne l\[cq]interprète pas.
 .SS Mode catalogue
 .TP
 \f[B]-cat=\f[R]_utilisateur_
-Affiche le répertoire de la disquette pour le numéro
-d\[cq]\f[I]utilisateur\f[R] CP/M donné (0\[en]15).
-Utilisez \f[B]ALLUSERS\f[R] pour afficher les entrées de tous les
-utilisateurs.
-Cette option empêche toute conversion.
+Affiche le répertoire de l\[cq]image disque pour le numéro
+d\[cq]\f[I]utilisateur\f[R] CP/M, donné en hexadécimal (\f[B]0\f[R] à
+\f[B]F\f[R]).
+\f[B]ALLUSERS\f[R] liste les fichiers de tous les utilisateurs.
+Aucune conversion n\[cq]est faite.
 .TP
 \f[B]-sort\f[R]
-Trie les fichiers listés par ordre alphabétique.
+Trie les fichiers par ordre alphabétique.
 .TP
 \f[B]-l\f[R]
-Affiche un fichier par ligne.
-Ajoute l\[cq]indicateur \f[B]H\f[R] pour les fichiers cachés et
-\f[B]R\f[R] pour les fichiers en lecture seule.
+Affiche un fichier par ligne, suivi de l\[cq]indicateur \f[B]H\f[R] pour
+un fichier caché et \f[B]R\f[R] pour un fichier en lecture seule
+(\f[B]-\f[R] sinon).
 .TP
 \f[B]-c\f[R]
-Affiche les fichiers sur une seule ligne, séparés par des
-points-virgules.
+Affiche tous les fichiers sur une ligne, chacun suivi d\[cq]un
+point-virgule.
+Ignoré avec \f[B]-l\f[R].
+.TP
+\f[B]-col=\f[R]_x_\f[B],\f[R]_y_
+Affiche les fichiers sur \f[I]x\f[R] colonnes séparées par \f[I]y\f[R]
+espaces (par défaut : une colonne, 4 espaces).
+Ignoré avec \f[B]-l\f[R] ou \f[B]-c\f[R].
 .SS Général
 .TP
-\f[B]\[en]help\f[R]
-Affiche un résumé d\[cq]utilisation et quitte.
+\f[B]-h\f[R], \f[B]\[en]help\f[R]
+Affiche un résumé d\[cq]utilisation, avec les formats pris en charge par
+cette version, et quitte.
 .SH OPÉRANDES
 .TP
 \f[I]source\f[R]
-Fichier image disque ou répertoire source.
-Formats d\[cq]entrée supportés :
+Image disque à lire, ou répertoire contenant des images disque.
+Formats d\[cq]entrée pris en charge :
 .RS
 .PP
-\f[B]CTRAW\f[R] \[em] Format CT-RAW, \f[B]DSK\f[R] \[em] Format DSK
-standard, \f[B]EDSK\f[R] \[em] Format Extended DSK, \f[B]HFE\f[R] \[em]
-Format HFE, \f[B]IPF\f[R] \[em] Format de préservation interchangeable,
-\f[B]SCP\f[R] \[em] Format Supercard Pro, \f[B]KRYOFLUX\f[R] \[em]
-Ensemble de fichiers RAW Kryoflux.
+\f[B]CTRAW\f[R] (CT-RAW), \f[B]DSK\f[R], \f[B]EDSK\f[R] (Extended DSK),
+\f[B]HFE\f[R], \f[B]IPF\f[R], \f[B]SCP\f[R] (SuperCard Pro) et
+\f[B]KRYOFLUX\f[R] (fichiers de flux Kryoflux, \f[I]track00.0.raw\f[R],
+\f[I]track00.1.raw\f[R]\&...).
 .PP
-Si \f[I]source\f[R] est un répertoire, chaque fichier de ce répertoire
-est converti et enregistré dans le répertoire \f[I]destination\f[R].
+Le format est reconnu d\[cq]après le contenu du fichier, pas d\[cq]après
+son extension.
 .RE
 .TP
 \f[I]destination\f[R]
-Fichier ou répertoire de sortie.
-Si \f[I]source\f[R] est un répertoire, \f[I]destination\f[R] est utilisé
-comme répertoire de sortie.
+Nom du fichier de sortie, \f[B]sans extension\f[R] : l\[cq]extension du
+format de sortie (\f[B].DSK\f[R], \f[B].HFE\f[R], \f[B].IPF\f[R] ou
+\f[B].SCP\f[R]) est toujours ajoutée.
+Sans \f[I]destination\f[R], la sortie est écrite à côté de
+\f[I]source\f[R], sous le même nom avec la nouvelle extension.
+.RS
+.PP
+Si \f[I]source\f[R] est un répertoire, \f[I]destination\f[R] est le
+répertoire de sortie et doit se terminer par une barre oblique
+(\f[B]/\f[R]) ; chaque fichier de sortie garde le nom de son fichier
+source.
+.RE
+.SH CODE DE RETOUR
+.TP
+\f[B]0\f[R]
+Succès, ou aide affichée.
+.TP
+\f[B]1\f[R]
+\f[I]source\f[R] était un fichier de flux Kryoflux, converti avec les
+autres fichiers de pistes du même dump.
+.TP
+\f[B]255\f[R]
+Arguments invalides, \f[I]source\f[R] absente, ou image disque
+illisible.
 .SH EXEMPLES
 .PP
-Convertir un fichier unique au format IPF :
+Convertir un fichier DSK en IPF, ce qui crée \f[I]sortie.IPF\f[R] :
 .IP
 .nf
 \f[C]
-sugarconvdsk disk.dsk output.ipf -o=IPF
+sugarconvdsk disque.dsk sortie -o=IPF
 \f[R]
 .fi
 .PP
-Convertir récursivement tous les fichiers **[CPC]*.dsk\f[B] depuis
-\f[R]/dump\f[B] vers le format IPF, en enregistrant les résultats dans
-\f[R]/result** :
+Convertir la première face d\[cq]un dump en HFE, à côté du fichier
+source :
 .IP
 .nf
 \f[C]
-sugarconvdsk /dump /result -o=IPF -r -f=[CPC]*.dsk
+sugarconvdsk jeu.scp -s=1 -o=HFE
+\f[R]
+.fi
+.PP
+Convertir récursivement en IPF tous les fichiers \f[B][CPC]*.dsk\f[R] de
+\f[I]/dump\f[R], dans \f[I]/resultat\f[R] :
+.IP
+.nf
+\f[C]
+sugarconvdsk /dump /resultat/ -o=IPF -r \[aq]-f=[CPC]*.dsk\[aq]
 \f[R]
 .fi
 .PP
@@ -146,27 +200,40 @@ CP/M 0 :
 .IP
 .nf
 \f[C]
-sugarconvdsk -cat=0 disk.dsk
+sugarconvdsk -cat=0 disque.dsk
 \f[R]
 .fi
 .PP
-Afficher les fichiers de tous les utilisateurs, triés alphabétiquement,
-un par ligne :
+Afficher les fichiers de tous les utilisateurs, triés, un par ligne :
 .IP
 .nf
 \f[C]
-sugarconvdsk -cat=ALLUSERS -sort -l disk.dsk
+sugarconvdsk -cat=ALLUSERS -sort -l disque.dsk
 \f[R]
 .fi
 .SH BOGUES
 .PP
-Aucun bogue connu.
-Veuillez signaler les problèmes à
+Quand \f[I]source\f[R] est un répertoire et que \f[I]destination\f[R] ne
+se termine pas par une barre oblique, le dernier élément de
+\f[I]destination\f[R] est remplacé par le nom de chaque fichier source :
+les fichiers sont alors écrits dans le répertoire parent.
+.PP
+Signalez les bogues sur
 <https://github.com/Tom1975/SugarConvDsk/issues>.
+.SH VOIR AUSSI
+.PP
+La documentation amont dans
+\f[I]/usr/share/doc/sugarconvdsk/README.md\f[R].
 .SH AUTEURS
 .PP
-Tom1975.
+SugarConvDsk a été écrit par Thomas Guillemin (Tom1975).
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+SugarConvDsk est distribué sous licence MIT.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Packaged for Debian/Ubuntu by Nicolas HOUDELOT
+<nicolas@demosdebs.org>,Claude Opus 5.5.

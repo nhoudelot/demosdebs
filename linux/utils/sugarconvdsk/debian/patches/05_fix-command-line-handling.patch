@@ -1,0 +1,118 @@
+Description: fix command line handling
+ - print the catalog with fputs() instead of using it as a printf format
+   string (format string bug, the package was built with -Wno-format);
+ - initialise the "compact" flag, read uninitialised in catalog mode;
+ - copy -f= and -cat= values without sscanf("%s") into fixed-size buffers
+   (buffer overflow with long arguments);
+ - show the usage when no source is given instead of crashing (-cat=0 alone);
+ - add -h and --help, which print the usage and exit with status 0;
+ - report a source that is neither a file nor a directory;
+ - usage: show the real default output format (EDSK, not IPF) and -col=x,y.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-24
+--- a/SugarConvDsk/main.cpp
++++ b/SugarConvDsk/main.cpp
+@@ -354,7 +354,8 @@
+ void PrintUsage()
+ {
+    printf("Usage : SugarConvDsk source [destination] [-s=side] [-second=side_2_path][-o=outputformat] [-r] [-f=filter]\n");
+-   printf("    or  SugarConvDsk -cat=user [-sort] [-l] [-c] source    \n");
++   printf("    or  SugarConvDsk -cat=user [-sort] [-l] [-c] [-col=x,y] source\n");
++   printf("    or  SugarConvDsk -h | --help\n");
+    printf("\n");
+    printf("    -s=side : Select side of the disk to convert.\n");
+    printf("       Side can be 1 or 2\n");
+@@ -367,7 +368,7 @@
+       printf("        %s : %s format\n", (*it)->GetFormatName(), (*it)->GetFormatDescriptor());
+    }
+ 
+-   printf("    If this parameter is not used, default output format is IPF\n");
++   printf("    If this parameter is not used, default output format is %s\n", out_format_list.empty() ? "none" : out_format_list.front()->GetFormatName());
+    printf("\n");
+    printf("   -second=side_2_path : If source is a single dump, side 1 of side_2_path will be the 2nd side of the output (it will replace any side of the regular output)\n");
+    printf("    source : The source file can be in the following format : \n");
+@@ -389,6 +390,7 @@
+    printf("    - l : Add flags H for hidden files, and R for read - only files.List isdisplayed with one file per line.\n");
+    printf("    - c : Display file on the same line, separated with semicolumn. No result if used with -l option\n");
+    printf("    - col=x,y : specift how to display result : x column, with y space between each column. No result if used with -l or -c option\n");
++   printf("    -h, --help : Display this help and exit.\n");
+ }
+ 
+ 
+@@ -411,7 +413,7 @@
+    int user = 0;  // default user
+    bool sort = false;
+    bool full_list = false;
+-   bool compact;
++   bool compact = false;
+    unsigned int col_number = 1;
+    unsigned int col_intersize = 4;
+ 
+@@ -420,7 +422,12 @@
+       if (argv[i][0] == '-')
+       {
+          // Argument
+-         if (stricmp(argv[i], "-s=1") == 0)
++         if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0)
++         {
++            PrintUsage();
++            return 0;
++         }
++         else if (stricmp(argv[i], "-s=1") == 0)
+          {
+             face_to_convert = IDisk::FACE_1;
+          }
+@@ -434,7 +441,7 @@
+          }
+          else if (strnicmp(argv[i], "-f=", 3) == 0)
+          {
+-            sscanf(argv[i], "-f=%s", filter);
++            strncpy(filter, argv[i] + 3, sizeof(filter) - 1);
+          }
+          else if (strnicmp(argv[i], "-second=", 8) == 0)
+          {
+@@ -446,8 +453,7 @@
+             // cat
+             cat = true;
+             // Get user : 
+-            char user_str[256];
+-            sscanf(argv[i], "-cat=%s", user_str);
++            const char* user_str = argv[i] + 5;
+             // all user ?
+             if (strcmp(user_str, "ALLUSERS")==0)
+                user = -1;
+@@ -516,6 +522,11 @@
+       }
+    }
+ 
++   if (source == nullptr)
++   {
++      arguments_are_ok = false;
++   }
++
+    if (!arguments_are_ok)
+    {
+       PrintUsage();
+@@ -590,7 +601,7 @@
+          }
+          output += buffer;
+       }
+-      printf(output.c_str());
++      fputs(output.c_str(), stdout);
+ 
+       return 0;
+    }
+@@ -626,6 +637,11 @@
+       {
+          return ConversionDirectory(source_path, destination_path);
+       }
++      else
++      {
++         fprintf(stderr, " !! Error : cannot access %s !!\n", source);
++         return -1;
++      }
+    }
+ }
+ 

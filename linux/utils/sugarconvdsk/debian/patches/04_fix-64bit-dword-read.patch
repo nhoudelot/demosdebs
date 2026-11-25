@@ -1,0 +1,46 @@
+Description: avoid sign extension when reading 32-bit little-endian values
+ Bytes are promoted to int before the 24-bit shift: a byte >= 0x80 overflows
+ a signed int (undefined behaviour) and, with a 64-bit unsigned long, is
+ sign-extended to 0xFFFFFFFFxxxxxxxx. Cast the byte to an unsigned type first
+ so the result is the same on 32-bit and 64-bit architectures.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-24
+--- a/CPCCoreEmu/CAPSFile.cpp
++++ b/CPCCoreEmu/CAPSFile.cpp
+@@ -73,12 +73,12 @@
+    return_value = in[3]
+       + (in[2] << 8)
+       + (in[1] << 16)
+-      + (in[0] << 24);
++      + ((unsigned int)in[0] << 24);
+ #else
+    return_value = in[0]
+       + (in[1] << 8)
+       + (in[2] << 16)
+-      + (in[3] << 24);
++      + ((unsigned int)in[3] << 24);
+ 
+ #endif
+ 
+--- a/CPCCoreEmu/FormatTypeRAW.cpp
++++ b/CPCCoreEmu/FormatTypeRAW.cpp
+@@ -743,7 +743,7 @@
+    v = buffer[pos++];
+    v |= (buffer[pos++] << 8);
+    v |= (buffer[pos++] << 16);
+-   v |= (buffer[pos++] << 24);
++   v |= ((unsigned long)buffer[pos++] << 24);
+    stream_position_ += 4;
+    return v;
+ }
+@@ -757,7 +757,7 @@
+    v = c[0];
+    v |= (c[1] << 8);
+    v |= (c[2] << 16);
+-   v |= (c[3] << 24);
++   v |= ((unsigned long)c[3] << 24);
+    stream_position_ += 4;
+    return v;
+ }

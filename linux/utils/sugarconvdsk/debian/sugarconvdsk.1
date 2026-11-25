@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "sugarconvdsk" "1" "2026-03-28" "SugarConvDsk 1.0.216 User Manual" ""
+.TH "sugarconvdsk" "1" "2026-11-24" "SugarConvDsk 1.0.216" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -22,122 +22,171 @@ sugarconvdsk - convert Amstrad CPC disk image formats
 .SH SYNOPSIS
 .PP
 \f[B]sugarconvdsk\f[R] \f[I]source\f[R] [\f[I]destination\f[R]]
-[\f[B]-s=\f[R]_side_] [\f[B]-second=\f[R]_path_]
-[\f[B]-o=\f[R]_outputformat_] [\f[B]-r\f[R]] [\f[B]-f=\f[R]_filter_]
+[\f[B]-s=\f[R]_side_] [\f[B]-second=\f[R]_path_] [\f[B]-o=\f[R]_format_]
+[\f[B]-r\f[R]] [\f[B]-f=\f[R]_filter_]
 .PP
 \f[B]sugarconvdsk\f[R] \f[B]-cat=\f[R]_user_ [\f[B]-sort\f[R]]
-[\f[B]-l\f[R]] [\f[B]-c\f[R]] \f[I]source\f[R]
+[\f[B]-l\f[R] | \f[B]-c\f[R] | \f[B]-col=\f[R]_x_\f[B],\f[R]_y_]
+\f[I]source\f[R]
+.PP
+\f[B]sugarconvdsk\f[R] \f[B]-h\f[R] | \f[B]\[en]help\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]SugarConvDsk\f[R] converts Amstrad CPC disk dump files between
+\f[B]sugarconvdsk\f[R] converts Amstrad CPC disk dump files between
 various formats.
-It supports a wide range of input and output formats including DSK,
-EDSK, HFE, IPF, SCP, CT-RAW, and Kryoflux.
+It reads DSK, EDSK, HFE, IPF, SCP, CT-RAW and Kryoflux stream files, and
+writes EDSK, HFE, IPF and SCP files.
 .PP
-When the \f[B]-cat\f[R] option is not used, \f[B]sugarconvdsk\f[R]
-performs a format conversion.
-When \f[B]-cat\f[R] is used, it displays the disk directory contents
-without performing any conversion; in that case, \f[I]destination\f[R]
-and all conversion flags are ignored.
+Internally, every supported format is converted into an MFM-based
+representation that handles weak bits, optional bits and
+multi-revolution tracks, then written back in the chosen output format.
 .PP
-Internally, the tool converts any supported format into an MFM-based
-representation that handles weak bits, optional bits, and
-multi-revolution tracks, then writes it back in the chosen output
-format.
+When \f[B]-cat\f[R] is not used, \f[B]sugarconvdsk\f[R] converts
+\f[I]source\f[R].
+When \f[B]-cat\f[R] is used, it only prints the CP/M directory of the
+disk image: \f[I]destination\f[R] and all conversion options are
+ignored.
+.PP
+Options start with a single dash and their value is given after an equal
+sign, without spaces.
+Option names are not case sensitive, but the format names given to
+\f[B]-o\f[R] must be written in upper case.
 .SH OPTIONS
 .SS Conversion mode
 .TP
 \f[B]-s=\f[R]_side_
-Select the disk side to convert.
-\f[I]side\f[R] must be \f[B]1\f[R] or \f[B]2\f[R].
-If omitted, both sides are written (where relevant for the chosen
-format).
+Keep only one side of the disk.
+\f[I]side\f[R] is \f[B]1\f[R] or \f[B]2\f[R].
+By default, both sides are written when the output format supports it.
 .TP
 \f[B]-second=\f[R]_path_
-Replace the second side of the disk with the dump source file at
-\f[I]path\f[R].
+Use the first side of the disk image \f[I]path\f[R] as the second side
+of the output.
+Only used when \f[I]source\f[R] is a single file.
 .TP
-\f[B]-o=\f[R]_outputformat_
-Select the output format.
-Accepted values:
+\f[B]-o=\f[R]_format_
+Output format, in upper case:
 .RS
+.TP
+\f[B]EDSK\f[R]
+Extended DSK (default; the file gets the \f[B].DSK\f[R] extension).
+.TP
+\f[B]HFE\f[R]
+HxC Floppy Emulator.
+.TP
+\f[B]IPF\f[R]
+Interchangeable Preservation Format (CAPS/SPS).
+.TP
+\f[B]SCP\f[R]
+SuperCard Pro flux image.
 .PP
-\f[B]EDSK\f[R] \[em] Extended DSK format (default), \f[B]HFE\f[R] \[em]
-HFE format, \f[B]IPF\f[R] \[em] Interchangeable Preservation Format,
-\f[B]SCP\f[R] \[em] Supercard Pro format.
-.PP
-If omitted, the default output format is EDSK.
+An unknown format prints the usage and exits with an error.
 .RE
 .TP
 \f[B]-r\f[R]
-If \f[I]source\f[R] is a directory, convert files recursively.
+If \f[I]source\f[R] is a directory, also convert its subdirectories.
 .TP
 \f[B]-f=\f[R]_filter_
-If \f[I]source\f[R] is a directory, apply a filename filter
-(e.g.\ **[CPC]*.dsk**).
+If \f[I]source\f[R] is a directory, only convert the files whose name
+matches \f[I]filter\f[R].
+The wildcards \f[B]*\f[R] and \f[B]?\f[R] are supported and the match is
+case sensitive; quote the filter so that the shell does not expand it.
 .SS Catalog mode
 .TP
 \f[B]-cat=\f[R]_user_
-Display the disk directory for the given CP/M \f[I]user\f[R] number
-(0\[en]15).
-Use \f[B]ALLUSERS\f[R] to display entries for all users.
-This option prevents any conversion from taking place.
+Print the directory of the disk image for the CP/M \f[I]user\f[R]
+number, given in hexadecimal (\f[B]0\f[R] to \f[B]F\f[R]).
+Use \f[B]ALLUSERS\f[R] to list the files of all users.
+No conversion is done.
 .TP
 \f[B]-sort\f[R]
-Sort the listed files in alphabetical order.
+Sort the files in alphabetical order.
 .TP
 \f[B]-l\f[R]
-Display one file per line.
-Adds flag \f[B]H\f[R] for hidden files and \f[B]R\f[R] for read-only
-files.
+Print one file per line, followed by the flag \f[B]H\f[R] for a hidden
+file and \f[B]R\f[R] for a read-only file (\f[B]-\f[R] otherwise).
 .TP
 \f[B]-c\f[R]
-Display files on a single line, separated by semicolons.
+Print all the files on one line, each one followed by a semicolon.
+Ignored with \f[B]-l\f[R].
+.TP
+\f[B]-col=\f[R]_x_\f[B],\f[R]_y_
+Print the files in \f[I]x\f[R] columns separated by \f[I]y\f[R] spaces
+(default: one column, 4 spaces).
+Ignored with \f[B]-l\f[R] or \f[B]-c\f[R].
 .SS General
 .TP
-\f[B]\[en]help\f[R]
-Display a usage summary and exit.
+\f[B]-h\f[R], \f[B]\[en]help\f[R]
+Print a usage summary, including the formats supported by this build,
+and exit.
 .SH OPERANDS
 .TP
 \f[I]source\f[R]
-Source disk image file or directory.
+Disk image to read, or directory containing disk images.
 Supported input formats:
 .RS
 .PP
-\f[B]CTRAW\f[R] \[em] CT-RAW format, \f[B]DSK\f[R] \[em] standard DSK
-format, \f[B]EDSK\f[R] \[em] Extended DSK format, \f[B]HFE\f[R] \[em]
-HFE format, \f[B]IPF\f[R] \[em] Interchangeable Preservation Format,
-\f[B]SCP\f[R] \[em] Supercard Pro format, \f[B]KRYOFLUX\f[R] \[em]
-Kryoflux RAW file set.
+\f[B]CTRAW\f[R] (CT-RAW), \f[B]DSK\f[R], \f[B]EDSK\f[R] (Extended DSK),
+\f[B]HFE\f[R], \f[B]IPF\f[R], \f[B]SCP\f[R] (SuperCard Pro) and
+\f[B]KRYOFLUX\f[R] (Kryoflux stream files, \f[I]track00.0.raw\f[R],
+\f[I]track00.1.raw\f[R]\&...).
 .PP
-If \f[I]source\f[R] is a directory, every file in that directory is
-converted and saved to the \f[I]destination\f[R] directory.
+The format is detected from the content of the file, not from its
+extension.
 .RE
 .TP
 \f[I]destination\f[R]
-Output file or directory.
-If \f[I]source\f[R] is a directory, \f[I]destination\f[R] is used as the
-output directory.
+Output file name, \f[B]without extension\f[R]: the extension of the
+output format (\f[B].DSK\f[R], \f[B].HFE\f[R], \f[B].IPF\f[R] or
+\f[B].SCP\f[R]) is always appended.
+Without \f[I]destination\f[R], the output is written next to
+\f[I]source\f[R], with the same name and the new extension.
+.RS
+.PP
+If \f[I]source\f[R] is a directory, \f[I]destination\f[R] is the output
+directory and must end with a slash (\f[B]/\f[R]); each output file
+keeps the name of its source file.
+.RE
+.SH EXIT STATUS
+.TP
+\f[B]0\f[R]
+Success, or help printed.
+.TP
+\f[B]1\f[R]
+\f[I]source\f[R] was a Kryoflux stream file, converted with the other
+track files of the same dump.
+.TP
+\f[B]255\f[R]
+Invalid arguments, missing \f[I]source\f[R], or a disk image that cannot
+be read.
 .SH EXAMPLES
 .PP
-Convert a single file to IPF format:
+Convert a DSK file to IPF, creating \f[I]output.IPF\f[R]:
 .IP
 .nf
 \f[C]
-sugarconvdsk disk.dsk output.ipf -o=IPF
+sugarconvdsk disk.dsk output -o=IPF
 \f[R]
 .fi
 .PP
-Recursively convert all **[CPC]*.dsk\f[B] files from \f[R]/dump\f[B] to
-IPF, storing results in \f[R]/result**:
+Convert the first side of a dump to HFE, next to the source file:
 .IP
 .nf
 \f[C]
-sugarconvdsk /dump /result -o=IPF -r -f=[CPC]*.dsk
+sugarconvdsk game.scp -s=1 -o=HFE
 \f[R]
 .fi
 .PP
-Display the directory of a disk image for CP/M user 0:
+Recursively convert all the \f[B][CPC]*.dsk\f[R] files of
+\f[I]/dump\f[R] to IPF, in \f[I]/result\f[R]:
+.IP
+.nf
+\f[C]
+sugarconvdsk /dump /result/ -o=IPF -r \[aq]-f=[CPC]*.dsk\[aq]
+\f[R]
+.fi
+.PP
+Print the directory of a disk image for CP/M user 0:
 .IP
 .nf
 \f[C]
@@ -145,7 +194,7 @@ sugarconvdsk -cat=0 disk.dsk
 \f[R]
 .fi
 .PP
-Display all users\[cq] files, sorted alphabetically, one per line:
+Print the files of all users, sorted, one per line:
 .IP
 .nf
 \f[C]
@@ -154,13 +203,26 @@ sugarconvdsk -cat=ALLUSERS -sort -l disk.dsk
 .fi
 .SH BUGS
 .PP
-No known bugs.
-Please report issues at
-<https://github.com/Tom1975/SugarConvDsk/issues>.
+When \f[I]source\f[R] is a directory and \f[I]destination\f[R] does not
+end with a slash, the last component of \f[I]destination\f[R] is
+replaced by the name of each source file, so the files are written in
+its parent directory.
+.PP
+Report bugs to <https://github.com/Tom1975/SugarConvDsk/issues>.
+.SH SEE ALSO
+.PP
+The upstream documentation in
+\f[I]/usr/share/doc/sugarconvdsk/README.md\f[R].
 .SH AUTHORS
 .PP
-Tom1975.
+SugarConvDsk was written by Thomas Guillemin (Tom1975).
 .PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+SugarConvDsk is distributed under the MIT license.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Packaged for Debian/Ubuntu by Nicolas HOUDELOT
+<nicolas@demosdebs.org>,Claude Opus 5.5.

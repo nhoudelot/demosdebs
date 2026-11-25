@@ -1,0 +1,54 @@
+Description: use std::filesystem (C++17) instead of std::experimental::filesystem
+ Upstream targets C++17 but the Unix code path still used the Filesystem TS
+ (<experimental/filesystem> and libstdc++fs), deprecated in recent GCC.
+ Build in C++17 mode, use <filesystem> and link zlib from the system without
+ the extra stdc++fs library.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-24
+--- a/CPCCoreEmu/includes.h
++++ b/CPCCoreEmu/includes.h
+@@ -15,7 +15,7 @@
+ #ifdef _WIN32
+ #include <experimental\filesystem>
+ namespace fs = std::experimental::filesystem;
+-#elif __unix
+-#include <experimental/filesystem>
+-namespace fs = std::experimental::filesystem;
++#elif defined(__unix__)
++#include <filesystem>
++namespace fs = std::filesystem;
+ #endif
+--- a/CPCCoreEmu/stdafx.h
++++ b/CPCCoreEmu/stdafx.h
+@@ -26,8 +26,8 @@
+ // fs does not exist there
+ #else
+ 
+-#include <experimental/filesystem>
+-namespace fs = std::experimental::filesystem;
++#include <filesystem>
++namespace fs = std::filesystem;
+ 
+ #define stricmp strcasecmp
+ #define strnicmp strncasecmp
+--- a/SugarConvDsk/CMakeLists.txt
++++ b/SugarConvDsk/CMakeLists.txt
+@@ -66,7 +66,7 @@
+ 
+ 
+ if(CMAKE_COMPILER_IS_GNUCC)
+-	set_property(TARGET SugarConvDsk PROPERTY CXX_STANDARD 14)
++	set_property(TARGET SugarConvDsk PROPERTY CXX_STANDARD 17)
+ endif()
+ 
+ set ( CMAKE_CXX_FLAGS_DEBUG ${CMAKE_CXX_FLAGS_DEBUG} )
+@@ -77,6 +77,6 @@
+ if(MSVC)
+ 	target_link_libraries ( SugarConvDsk zlibstatic)
+ else ()
+-	target_link_libraries ( SugarConvDsk  m stdc++fs -lz )
++	target_link_libraries ( SugarConvDsk  m z )
+ endif()
+ 
