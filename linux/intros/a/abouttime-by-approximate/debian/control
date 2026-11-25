@@ -3,7 +3,10 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13)
+ debhelper-compat (= 13),
+ libgl-dev,
+ libglu1-mesa-dev,
+ libsdl1.2-compat-dev | libsdl1.2-dev
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=51667
 Rules-Requires-Root: no
@@ -14,16 +17,14 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  common-install-function-ddebs (>= 1.18),
- libsdl1.2debian,
- libgl1,
- libglu1-mesa | libglu1,
- libstdc++6,
- libgcc-s1
+ libsdl1.2-compat
 Description: About Time, 64k intro by Approximate, released in 2008
  About Time is a Linux 64k intro by Approximate, ended 2nd in the combined
  demo competition at Sundown 2008. Code and graphics by Cryptic, additional
  graphics by velo, synthesizer by MeteoriK.
  .
- This package contains the precompiled executable of the intro. The sources
+ This package contains the precompiled i386 executable of the intro,
+ unpacked from its UPX party version. It uses SDL 1.2 (through
+ sdl12-compat) and OpenGL. The sources
  of its software synthesizer, released under the GPL, are included in the
  source package.

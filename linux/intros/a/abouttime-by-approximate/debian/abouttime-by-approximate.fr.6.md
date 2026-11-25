@@ -22,7 +22,8 @@ MeteoriK (synthétiseur).
 
 # FICHIERS
 */usr/lib/i386-linux-gnu/abouttime-by-approximate/approximate_about_time.elf*
-:   L'exécutable précompilé de l'intro, compressé avec UPX.
+:   L'exécutable précompilé de l'intro, décompressé à partir de sa
+    version de party compressée avec UPX.
 
 */usr/lib/i386-linux-gnu/abouttime-by-approximate/libinitshim.so*
 :   Une petite bibliothèque préchargée par le lanceur. Elle fournit la

@@ -1,3 +1,21 @@
+abouttime-by-approximate (1.0-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/upx-unpacked : install the executable unpacked from the UPX
+    party version (dumped from memory, with a rebuilt section header
+    table), so dpkg-shlibdeps now computes its dependencies; the dump and
+    rebuild scripts are included, see README.source; replaced the
+    statically-linked-binary override with the hardening ones
+  * debian/control : build depends on the GL, GLU and SDL 1.2 development
+    packages, needed by dpkg-shlibdeps; removed the libraries written by
+    hand in Depends, except libsdl1.2-compat; updated description
+  * debian/rules : dh_shlibdeps excludes libsdl1.2debian, replaced by
+    libsdl1.2-compat
+  * debian/README.source, debian/README.Debian : updated
+  * debian/abouttime-by-approximate.6.md : updated FILES section
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 23:50:00 +0100
+
 abouttime-by-approximate (1.0-0ddebs10) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5

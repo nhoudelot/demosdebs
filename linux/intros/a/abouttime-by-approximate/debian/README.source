@@ -6,19 +6,48 @@ precompiled i386 executable of the intro, packed with UPX 3.01, and the
 sources of the software synthesizer by MeteoriK (synth_src/, GPL). The
 intro itself has no published sources.
 
-The UPX header has been altered, so "upx -d" cannot unpack the executable.
-The analysis below was made on the image unpacked in memory (dumped with
-gdb when the process exits). It needs GLIBC_2.4, GLIBCXX_3.4 and GCC_3.0
-at most.
+Unpacked executable
+-------------------
+
+The party version, approximate_about_time.elf, is packed with UPX 3.01
+and its UPX trailer (PackHeader) is missing: "upx -d" fails with
+"CantUnpackException: header corrupted 1". file(1) and dpkg-shlibdeps saw
+it as a static executable without dependencies.
+
+The package installs debian/upx-unpacked/approximate_about_time.elf
+instead. It was made from the upstream file, without changing a single
+byte of the unpacked code:
+
+ 1. debian/upx-unpacked/dump.gdb runs the intro under gdb and stops it
+    when the UPX stub opens /lib/ld-linux.so.2: the program is then fully
+    unpacked at 0x8048000, and the dynamic linker has not relocated
+    anything yet. The image (0x8048000-0x807e000) is dumped to img.bin
+    and the process killed.
+ 2. debian/upx-unpacked/rebuild.py (the same script as in
+    ephemera-by-approximate) writes each PT_LOAD segment back at its file
+    offset, then adds a minimal section header table computed from the
+    dynamic section (.dynsym, .dynstr, .gnu.version*, .rel.*, .dynamic,
+    .got.plt), so that objdump, dpkg-shlibdeps and lintian can read the
+    executable.
+
+  gdb -q -batch -x debian/upx-unpacked/dump.gdb ./approximate_about_time.elf
+  python3 debian/upx-unpacked/rebuild.py img.bin 0x8048000 approximate_about_time.elf
+
+The result is a dynamically linked i386 executable, which needs
+libc.so.6, libGLU.so.1, libGL.so.1, libSDL-1.2.so.0, libstdc++.so.6,
+libm.so.6 and libgcc_s.so.1 (GLIBC_2.4, GLIBCXX_3.4 and GCC_3.0 at
+most). It still calls _init, so the launcher still preloads
+libinitshim.so (see README.Debian). The original packed file stays in the
+orig tarball.
 
 executable seems to be compiled for an unknown distribution (no compiler string)
 
-<no output: strings -a on the unpacked image only finds GCC_3.0 and libgcc_s.so.1>
+GCC_3.0
 
 Source files:
 -------------
-<no output: the unpacked image has no section header and no symbol table>
+<no output: the unpacked executable has no symbol table>
 
 Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 15:00:00 +0100
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 23:50:00 +0100

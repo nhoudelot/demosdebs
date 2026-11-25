@@ -21,7 +21,8 @@ Credits: Cryptic (code, graphics), velo (additional graphics), MeteoriK
 
 # FILES
 */usr/lib/i386-linux-gnu/abouttime-by-approximate/approximate_about_time.elf*
-:   The precompiled executable of the intro, packed with UPX.
+:   The precompiled executable of the intro, unpacked from its UPX
+    party version.
 
 */usr/lib/i386-linux-gnu/abouttime-by-approximate/libinitshim.so*
 :   A small library preloaded by the launcher. It provides the _init
