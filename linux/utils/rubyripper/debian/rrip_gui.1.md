@@ -2,8 +2,8 @@
 title: RRIP_GUI
 section: 1
 header: User Commands
-date: 2026-06-10
-author: "Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>"
+date: 2026-11-25
+author: "Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>, Claude Opus 5.5"
 ---
 
 # NAME
@@ -65,11 +65,13 @@ interactive menus in **rrip_cli**(1):
 
 **$XDG_CONFIG_HOME/rubyripper/settings**
 : User configuration file (defaults to **~/.config/rubyripper/settings** when
-  **XDG_CONFIG_HOME** is not set). Created on first run and shared with
-  **rrip_cli**(1).
+  **XDG_CONFIG_HOME** is not set or empty). Created on first run and shared
+  with **rrip_cli**(1).
 
-**~/.local/share/rubyripper/**
-: Local cache for GnuDB metadata entries.
+**~/.cddb/***category***/***discid*
+: Local copy of the GnuDB (freedb) records, in the standard cddb layout
+  shared with other CD tools. Rubyripper looks there before querying the
+  GnuDB server.
 
 # SEE ALSO
 

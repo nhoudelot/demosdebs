@@ -2,9 +2,9 @@
 title: RRIP_CLI
 section: 1
 header: Commandes utilisateur
-date: 2026-06-10
+date: 2026-11-25
 lang: fr
-author: "Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>"
+author: "Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>, Claude Opus 5.5"
 ---
 
 # NOM
@@ -13,7 +13,7 @@ rrip_cli - extracteur audio CD sécurisé, interface en ligne de commande
 
 # SYNOPSIS
 
-**rrip_cli** [**-V**] [**-f** *FICHIER*] [**-v**] [**-c**] [**-d**] [**-B**] [**-h**]
+**rrip_cli** [**-V**] [**-f** *FICHIER*] [**-v**] [**-c**] [**-d**] [**-B**] [**\-\-testdisc** *DOSSIER*] [**-h**]
 
 # DESCRIPTION
 
@@ -86,6 +86,12 @@ de fichiers et les modes verbeux/débogage.
 : Quitte automatiquement une fois l'extraction terminée. Utile en combinaison
   avec **-d** pour une utilisation sans surveillance.
 
+**\-\-testdisc** *DOSSIER*
+: Option de développement : lit les réponses aux requêtes sur le disque (par
+  exemple le fichier *DOSSIER*/**cdparanoia**, sortie de **cdparanoia -vQ**)
+  dans le dossier *DOSSIER* au lieu d'interroger un vrai lecteur. Utilisée par
+  la suite de tests amont.
+
 **-h**, **\-\-help**
 : Affiche un résumé d'utilisation et quitte.
 
@@ -93,7 +99,16 @@ de fichiers et les modes verbeux/débogage.
 
 **$XDG_CONFIG_HOME/rubyripper/settings**
 : Fichier de configuration utilisateur (par défaut **~/.config/rubyripper/settings**
-  lorsque **XDG_CONFIG_HOME** n'est pas défini). Créé lors du premier lancement.
+  lorsque **XDG_CONFIG_HOME** n'est pas défini ou vide). Créé lors du premier
+  lancement et partagé avec **rrip_gui**(1).
+
+**~/.cddb/***catégorie***/***discid*
+: Copie locale des fiches GnuDB (freedb), dans la disposition cddb standard
+  partagée avec d'autres outils CD. Rubyripper y cherche avant d'interroger
+  le serveur GnuDB.
+
+**/usr/share/bash-completion/completions/rrip_cli**
+: Complétion bash des options.
 
 # VOIR AUSSI
 

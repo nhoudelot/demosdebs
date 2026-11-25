@@ -1,3 +1,40 @@
+rubyripper (0.8.0~rc4+git20260102-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control :
+    - Maintainer is now Nicolas HOUDELOT, removed the old GetDeb maintainer
+    - removed gem2deb, the XS/XB-Ruby-Versions fields and the
+      autopkgtest-pkg-ruby testsuite : the package is installed by the
+      upstream configure script, not as a gem
+    - removed the Vcs-* fields, they pointed to the upstream repository
+    - added ruby and ruby-rspec <!nocheck> to Build-Depends
+    - removed ${shlibs:Depends} (Architecture: all)
+    - only cdparanoia, ruby, ruby-gettext and ruby-gtk3 are hard
+      dependencies; cdrdao, eject, flac, vorbis-tools, the log viewer,
+      cd-discid and libcdio-utils are Recommends, other encoders and
+      normalisation tools are Suggests
+  * debian/copyright : upstream license is GPL-3+, not GPL-2+; added
+    Ian Jacobi and BleskoDev; debian/* is GPL-3.0+ with full license text
+  * debian/rules : dropped the unused ruby dh addon, run the upstream rspec
+    test suite (297 examples) in dh_auto_test
+  * debian/clean : remove Makefile and locale/ created by configure
+  * debian/ruby-tests.rake : removed, never used by the autoconf buildsystem
+  * debian/rubyripper.install : icon and desktop file are already installed
+    by the upstream Makefile, now only installs the bash completion
+  * debian/completion : added bash completion
+  * debian/patches/02_script_executable.patch : only Ruby files with a
+    shebang are installed executable (fixes executable-not-elf-or-script on
+    codecs/other.rb), DEP-3 header
+  * debian/patches/03_xdg-config-and-editor.patch : treat an empty
+    XDG_CONFIG_HOME as unset, detect xed and kwrite as log viewers
+  * debian/upstream/metadata : removed fields not defined by DEP-12
+  * debian/*.1.md : documented --testdisc, the ~/.cddb cache (instead of a
+    wrong ~/.local/share/rubyripper) and the bash completion
+  * lintian overrides : groff-message (pandoc preamble) and
+    older-debian-watch-file-standard
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 03:00:00 +0100
+
 rubyripper (0.8.0~rc4+git20260102-0ddebs2) unstable; urgency=medium
 
   * added manuals

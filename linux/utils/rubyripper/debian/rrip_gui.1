@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "RRIP_GUI" "1" "2026-06-10" "" "User Commands"
+.TH "RRIP_GUI" "1" "2026-11-25" "" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -82,11 +82,13 @@ manager.
 \f[B]$XDG_CONFIG_HOME/rubyripper/settings\f[R]
 User configuration file (defaults to
 \f[B]\[ti]/.config/rubyripper/settings\f[R] when
-\f[B]XDG_CONFIG_HOME\f[R] is not set).
+\f[B]XDG_CONFIG_HOME\f[R] is not set or empty).
 Created on first run and shared with \f[B]rrip_cli\f[R](1).
 .TP
-\f[B]\[ti]/.local/share/rubyripper/\f[R]
-Local cache for GnuDB metadata entries.
+\f[B]\[ti]/.cddb/\f[R]\f[I]category\f[R]\f[B]/\f[R]\f[I]discid\f[R]
+Local copy of the GnuDB (freedb) records, in the standard cddb layout
+shared with other CD tools.
+Rubyripper looks there before querying the GnuDB server.
 .SH SEE ALSO
 .PP
 \f[B]rrip_cli\f[R](1), \f[B]cdparanoia\f[R](1), \f[B]flac\f[R](1),
@@ -98,4 +100,5 @@ Rubyripper was written by Bouke Woudstra and is maintained at
 .PP
 Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>,
+Claude Opus 5.5.

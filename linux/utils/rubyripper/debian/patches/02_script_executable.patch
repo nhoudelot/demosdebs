@@ -1,17 +1,20 @@
-Description: make ruby scripts executable
+Description: install the Ruby files that have a shebang as executable
+ The library files keep their "#!/usr/bin/env ruby" line, so they are
+ installed with mode 755. Files without a shebang (codecs/other.rb) stay
+ at 644, to avoid the lintian tag executable-not-elf-or-script.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2024-03-13
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
 --- a/configure
 +++ b/configure
-@@ -165,7 +165,7 @@
+@@ -165,7 +165,8 @@
  makefile.puts ""
  makefile.puts "install:"
  Dir.glob("#{$RUBYDIR[1..-1]}/**/*.rb").each do |file|
 -  makefile.puts "\t#{$INSTALL} -m 644 #{file} $(prefix)$(DESTDIR)#{$PREFIX}/#{file}"
-+  makefile.puts "\t#{$INSTALL} -m 755 #{file} $(prefix)$(DESTDIR)#{$PREFIX}/#{file}"
++  mode = File.read(file, 2) == '#!' ? 755 : 644
++  makefile.puts "\t#{$INSTALL} -m #{mode} #{file} $(prefix)$(DESTDIR)#{$PREFIX}/#{file}"
  end
  
  if $GTK3

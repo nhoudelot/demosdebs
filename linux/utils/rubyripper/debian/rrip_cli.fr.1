@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "RRIP_CLI" "1" "2026-06-10" "" "Commandes utilisateur"
+.TH "RRIP_CLI" "1" "2026-11-25" "" "Commandes utilisateur"
 .hy
 .SH NOM
 .PP
@@ -23,7 +23,7 @@ rrip_cli - extracteur audio CD sécurisé, interface en ligne de commande
 .PP
 \f[B]rrip_cli\f[R] [\f[B]-V\f[R]] [\f[B]-f\f[R] \f[I]FICHIER\f[R]]
 [\f[B]-v\f[R]] [\f[B]-c\f[R]] [\f[B]-d\f[R]] [\f[B]-B\f[R]]
-[\f[B]-h\f[R]]
+[\f[B]--testdisc\f[R] \f[I]DOSSIER\f[R]] [\f[B]-h\f[R]]
 .SH DESCRIPTION
 .PP
 \f[B]rrip_cli\f[R] est l\[cq]interface en ligne de commande de
@@ -103,6 +103,13 @@ Quitte automatiquement une fois l\[cq]extraction terminée.
 Utile en combinaison avec \f[B]-d\f[R] pour une utilisation sans
 surveillance.
 .TP
+\f[B]--testdisc\f[R] \f[I]DOSSIER\f[R]
+Option de développement : lit les réponses aux requêtes sur le disque
+(par exemple le fichier \f[I]DOSSIER\f[R]/\f[B]cdparanoia\f[R], sortie
+de \f[B]cdparanoia -vQ\f[R]) dans le dossier \f[I]DOSSIER\f[R] au lieu
+d\[cq]interroger un vrai lecteur.
+Utilisée par la suite de tests amont.
+.TP
 \f[B]-h\f[R], \f[B]--help\f[R]
 Affiche un résumé d\[cq]utilisation et quitte.
 .SH FICHIERS
@@ -110,8 +117,16 @@ Affiche un résumé d\[cq]utilisation et quitte.
 \f[B]$XDG_CONFIG_HOME/rubyripper/settings\f[R]
 Fichier de configuration utilisateur (par défaut
 \f[B]\[ti]/.config/rubyripper/settings\f[R] lorsque
-\f[B]XDG_CONFIG_HOME\f[R] n\[cq]est pas défini).
-Créé lors du premier lancement.
+\f[B]XDG_CONFIG_HOME\f[R] n\[cq]est pas défini ou vide).
+Créé lors du premier lancement et partagé avec \f[B]rrip_gui\f[R](1).
+.TP
+\f[B]\[ti]/.cddb/\f[R]\f[I]catégorie\f[R]\f[B]/\f[R]\f[I]discid\f[R]
+Copie locale des fiches GnuDB (freedb), dans la disposition cddb
+standard partagée avec d\[cq]autres outils CD.
+Rubyripper y cherche avant d\[cq]interroger le serveur GnuDB.
+.TP
+\f[B]/usr/share/bash-completion/completions/rrip_cli\f[R]
+Complétion bash des options.
 .SH VOIR AUSSI
 .PP
 \f[B]rrip_gui\f[R](1), \f[B]cdparanoia\f[R](1), \f[B]flac\f[R](1),
@@ -123,4 +138,5 @@ Rubyripper a été écrit par Bouke Woudstra et est maintenu à
 .PP
 Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>,
+Claude Opus 5.5.

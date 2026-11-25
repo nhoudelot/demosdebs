@@ -1,36 +1,38 @@
 Source: rubyripper
 Section: utils
 Priority: optional
-Maintainer: Joao Pinto <joao.pinto@getdeb.net>
-Uploaders: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends: debhelper-compat (= 13),
-               gem2deb,
                rake,
-               ruby-rspec,
-               ruby-gettext
+               ruby,
+               ruby-gettext,
+               ruby-rspec <!nocheck>
 Standards-Version: 4.7.3
-Vcs-Git: https://github.com/bleskodev/rubyripper.git
-Vcs-Browser: https://github.com/bleskodev/rubyripper
 Homepage: https://github.com/bleskodev/rubyripper
-Testsuite: autopkgtest-pkg-ruby
-XS-Ruby-Versions: all
 Rules-Requires-Root: no
 
 Package: rubyripper
 Architecture: all
-XB-Ruby-Versions: ${ruby:Versions}
 XB-ddebs: oneperdistrib
-Depends: ruby,
-		 cdparanoia,
-		 cdrdao,
-         eject,
-         flac,
-         gedit | xed | kwrite | mousepad,
-         ruby-gtk3,
+Depends: cdparanoia,
+         ruby,
          ruby-gettext,
-         vorbis-tools,
-         ${misc:Depends},
-         ${shlibs:Depends}
+         ruby-gtk3,
+         ${misc:Depends}
+Recommends: cd-discid,
+            cdrdao,
+            eject,
+            flac,
+            gedit | xed | kwrite | mousepad,
+            libcdio-utils,
+            vorbis-tools
+Suggests: lame,
+          mp3gain,
+          normalize-audio,
+          opus-tools,
+          sox,
+          vorbisgain,
+          wavpack
 Description: secure audio CD ripper with GTK3 and CLI interfaces
  Rubyripper is a high-quality audio CD ripper that uses cdparanoia to ensure
  reliable and accurate extractions. Inspired by Exact Audio Copy (EAC), it

@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "RRIP_CLI" "1" "2026-06-10" "" "User Commands"
+.TH "RRIP_CLI" "1" "2026-11-25" "" "User Commands"
 .hy
 .SH NAME
 .PP
@@ -23,7 +23,7 @@ rrip_cli - secure audio CD ripper, command-line interface
 .PP
 \f[B]rrip_cli\f[R] [\f[B]-V\f[R]] [\f[B]-f\f[R] \f[I]FILE\f[R]]
 [\f[B]-v\f[R]] [\f[B]-c\f[R]] [\f[B]-d\f[R]] [\f[B]-B\f[R]]
-[\f[B]-h\f[R]]
+[\f[B]--testdisc\f[R] \f[I]DIR\f[R]] [\f[B]-h\f[R]]
 .SH DESCRIPTION
 .PP
 \f[B]rrip_cli\f[R] is the command-line interface of Rubyripper, a secure
@@ -94,6 +94,13 @@ current preferences.
 Exit automatically once the rip is complete.
 Useful in combination with \f[B]-d\f[R] for unattended operation.
 .TP
+\f[B]--testdisc\f[R] \f[I]DIR\f[R]
+Developer option: read the answers of the disc queries (for example the
+file \f[I]DIR\f[R]/\f[B]cdparanoia\f[R], output of \f[B]cdparanoia
+-vQ\f[R]) from the directory \f[I]DIR\f[R] instead of querying a real
+drive.
+Used by the upstream test suite.
+.TP
 \f[B]-h\f[R], \f[B]--help\f[R]
 Print a usage summary and exit.
 .SH FILES
@@ -101,8 +108,16 @@ Print a usage summary and exit.
 \f[B]$XDG_CONFIG_HOME/rubyripper/settings\f[R]
 User configuration file (defaults to
 \f[B]\[ti]/.config/rubyripper/settings\f[R] when
-\f[B]XDG_CONFIG_HOME\f[R] is not set).
-Created on first run.
+\f[B]XDG_CONFIG_HOME\f[R] is not set or empty).
+Created on first run and shared with \f[B]rrip_gui\f[R](1).
+.TP
+\f[B]\[ti]/.cddb/\f[R]\f[I]category\f[R]\f[B]/\f[R]\f[I]discid\f[R]
+Local copy of the GnuDB (freedb) records, in the standard cddb layout
+shared with other CD tools.
+Rubyripper looks there before querying the GnuDB server.
+.TP
+\f[B]/usr/share/bash-completion/completions/rrip_cli\f[R]
+Bash completion of the options.
 .SH SEE ALSO
 .PP
 \f[B]rrip_gui\f[R](1), \f[B]cdparanoia\f[R](1), \f[B]flac\f[R](1),
@@ -114,4 +129,5 @@ Rubyripper was written by Bouke Woudstra and is maintained at
 .PP
 Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>,
+Claude Opus 5.5.

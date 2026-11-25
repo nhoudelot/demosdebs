@@ -1,0 +1,34 @@
+Description: handle an empty XDG_CONFIG_HOME and detect more log viewers
+ The XDG Base Directory specification says an empty XDG_CONFIG_HOME must
+ be treated like an unset one: fall back to ~/.config in both cases.
+ .
+ The default log file viewer is now also looked up as xed (Cinnamon, MATE)
+ and kwrite outside of a KDE session, since the package lets the user
+ install any of gedit, xed, kwrite or mousepad.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-25
+--- a/lib/rubyripper/preferences/main.rb
++++ b/lib/rubyripper/preferences/main.rb
+@@ -58,7 +58,8 @@
+ 
+     # return the default filename
+     def getDefaultFilename
+-      dir = ENV['XDG_CONFIG_HOME'] || File.join(ENV['HOME'], '.config')
++      dir = ENV['XDG_CONFIG_HOME']
++      dir = File.join(ENV['HOME'], '.config') if dir.nil? || dir.empty?
+       File.join(dir, 'rubyripper/settings')
+     end
+   end
+--- a/lib/rubyripper/system/dependency.rb
++++ b/lib/rubyripper/system/dependency.rb
+@@ -230,6 +230,8 @@
+     when ENV['DESKTOP_SESSION'] == 'kde' && installed?('kwrite') then 'kwrite'
+     when installed?('mousepad') then 'mousepad' #Xfce4 editor
+     when installed?('gedit') then 'gedit' #Gnome editor
++    when installed?('xed') then 'xed' #Cinnamon/MATE editor
++    when installed?('kwrite') then 'kwrite'
+     when ENV.key?('EDITOR') then ENV['EDITOR']
+     else 'echo'
+     end

@@ -2,8 +2,8 @@
 title: RRIP_CLI
 section: 1
 header: User Commands
-date: 2026-06-10
-author: "Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>"
+date: 2026-11-25
+author: "Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>, Claude Opus 5.5"
 ---
 
 # NAME
@@ -12,7 +12,7 @@ rrip_cli - secure audio CD ripper, command-line interface
 
 # SYNOPSIS
 
-**rrip_cli** [**-V**] [**-f** *FILE*] [**-v**] [**-c**] [**-d**] [**-B**] [**-h**]
+**rrip_cli** [**-V**] [**-f** *FILE*] [**-v**] [**-c**] [**-d**] [**-B**] [**\-\-testdisc** *DIR*] [**-h**]
 
 # DESCRIPTION
 
@@ -80,6 +80,11 @@ file manager, and verbose/debug modes.
 : Exit automatically once the rip is complete. Useful in combination with
   **-d** for unattended operation.
 
+**\-\-testdisc** *DIR*
+: Developer option: read the answers of the disc queries (for example the
+  file *DIR*/**cdparanoia**, output of **cdparanoia -vQ**) from the directory
+  *DIR* instead of querying a real drive. Used by the upstream test suite.
+
 **-h**, **\-\-help**
 : Print a usage summary and exit.
 
@@ -87,7 +92,16 @@ file manager, and verbose/debug modes.
 
 **$XDG_CONFIG_HOME/rubyripper/settings**
 : User configuration file (defaults to **~/.config/rubyripper/settings** when
-  **XDG_CONFIG_HOME** is not set). Created on first run.
+  **XDG_CONFIG_HOME** is not set or empty). Created on first run and shared
+  with **rrip_gui**(1).
+
+**~/.cddb/***category***/***discid*
+: Local copy of the GnuDB (freedb) records, in the standard cddb layout
+  shared with other CD tools. Rubyripper looks there before querying the
+  GnuDB server.
+
+**/usr/share/bash-completion/completions/rrip_cli**
+: Bash completion of the options.
 
 # SEE ALSO
 

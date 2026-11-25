@@ -1,0 +1,39 @@
+# bash completion for rrip_cli(1)
+#
+# Options come from lib/rubyripper/cli/cliArguments.rb.
+#
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+_rrip_cli()
+{
+    local cur prev words cword
+    if declare -F _comp_initialize >/dev/null; then
+        _comp_initialize -n := -- "$@" || return
+    else
+        _init_completion -n := || return
+    fi
+
+    case $prev in
+        -f | --file)
+            _filedir
+            return
+            ;;
+        --testdisc)
+            _filedir -d
+            return
+            ;;
+        -h | --help | -V | --version)
+            return
+            ;;
+    esac
+
+    if [[ $cur == -* ]]; then
+        COMPREPLY=($(compgen -W '-V --version -f --file -v --verbose
+            -c --configure -d --defaults --testdisc -B --batch -h --help' \
+            -- "$cur"))
+        return
+    fi
+} &&
+    complete -F _rrip_cli rrip_cli
+
+# ex: filetype=sh
