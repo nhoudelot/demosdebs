@@ -1,9 +1,23 @@
 modsvolume2-by-resistancedesire for Debian
 -----------------------------------------
 
+There are no sources for this music disk. The package installs the
+precompiled x86-64 executable MoDS_Vol2. The libopenmpt.so.1 shipped in the
+upstream archive is not used: a link to the system libopenmpt.so.0, which
+exports all the symbols the executable needs, replaces it in the directory
+of the executable.
+
+The relative RPATH "." of the executable is removed at build time, the
+launcher sets LD_LIBRARY_PATH instead.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
 executable seems to be compiled for Ubuntu Xenial (16.04)
 
 GCC: (Ubuntu 5.3.1-14ubuntu2) 5.3.1 20160413
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Jan 2025 01:47:48 +0100
+Source files:
+-------------
+(none: the executable is stripped)
 
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 03:20:03 +0100

@@ -6,7 +6,7 @@ domain=modsvolume2-by-resistancedesire
 
 APP_FULLNAME="MoDS Volume 2"
 APP_COPYRIGHT="Resistance & Desire"
-APP_DESC="Demo by Resistance & Desire, released in 2018"
+APP_DESC="Music disk by Resistance & Desire, released in 2018"
 
 APP_EXE="MoDS_Vol2"
 
@@ -14,7 +14,7 @@ function run()
 {
 	backuppwd=$(pwd)
 	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	./${APP_EXE}
+	LD_LIBRARY_PATH=. ./${APP_EXE}
 	cd $backuppwd || exit
 }
 

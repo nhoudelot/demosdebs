@@ -1,5 +1,19 @@
 #!/usr/bin/make -f
 
+PKG = modsvolume2-by-resistancedesire
+EXE = debian/$(PKG)/usr/lib/x86_64-linux-gnu/$(PKG)/MoDS_Vol2
+
 %:
 	dh $@
 
+# The upstream executable has RPATH "." and needs libopenmpt.so.1, which only
+# exists as a link to the system libopenmpt.so.0 in its directory. The
+# launcher sets LD_LIBRARY_PATH instead of the relative RPATH, and the shlibs
+# are computed without libopenmpt (declared in debian/control).
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+override_dh_shlibdeps:
+	patchelf --remove-rpath $(EXE)
+	cp $(EXE) debian/shlibs-check
+	patchelf --remove-needed libopenmpt.so.1 debian/shlibs-check
+	dpkg-shlibdeps -Tdebian/$(PKG).substvars -edebian/shlibs-check
+	rm -f debian/shlibs-check

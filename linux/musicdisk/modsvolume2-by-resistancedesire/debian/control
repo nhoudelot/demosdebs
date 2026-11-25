@@ -4,9 +4,9 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
- libsdl2-dev,
- libopenmpt-dev,
  debhelper-compat (= 13),
+ libsdl2-dev,
+ patchelf,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=78482
 
@@ -14,13 +14,23 @@ Package: modsvolume2-by-resistancedesire
 Architecture: amd64
 Multi-Arch: foreign
 Depends:
- libopenmpt0|libopenmpt0t64,
+ libopenmpt0t64 | libopenmpt0,
  ${shlibs:Depends},
  ${misc:Depends},
  modsvolume2-by-resistancedesire-data,
  common-install-function-ddebs(>=1.61),
 Description: Music disk by Resistance & Desire, released in 2018
- 2nd wild demo at Deadline (Berlin) 2018
+ MoDS Volume 2 is a music disk by Resistance and Desire, released in
+ October 2018 for the Nintendo DS. It ranked 2nd in the wild demo
+ competition at Deadline 2018 in Berlin. It plays 24 tracker modules
+ (MOD, XM and IT) by MotionRide, AceMan, Dascon, LMan, Ash, Gemini, Optic,
+ Rapture, Cutcreator, TRiACE, Serpent, Voyager, Slash, Alpha C, Jogeir,
+ Juice, Mayday, Swerdmurd, GH and No-XS, Dya, Curt Cool, Virgill, Skipp
+ and Gouafhg.
+ .
+ This package contains the original precompiled Linux port, without the
+ intro of the Nintendo DS version. The modules are played with the system
+ libopenmpt.
 
 Package: modsvolume2-by-resistancedesire-data
 Architecture: all
@@ -28,4 +38,7 @@ Multi-Arch: foreign
 Depends:
  ${misc:Depends},
 Description: Data files for modsvolume2-by-resistancedesire
- modsvolume2-by-resistancedesire data files
+ MoDS Volume 2 is a music disk by Resistance and Desire, released in
+ October 2018.
+ .
+ This package contains the 24 tracker modules.

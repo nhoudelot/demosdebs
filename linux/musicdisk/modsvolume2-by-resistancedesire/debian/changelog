@@ -1,3 +1,25 @@
+modsvolume2-by-resistancedesire (1.0-0ddebs4) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : removed the relative RPATH "." of the executable
+    (lintian relative-library-search-path), computed the shlibs without
+    the libopenmpt.so.1 link
+  * debian/scripts/modsvolume2-by-resistancedesire : set LD_LIBRARY_PATH
+  * debian/control : added patchelf to Build-Depends, removed the unused
+    libopenmpt-dev, libopenmpt0t64 first, extended descriptions
+  * debian/modsvolume2-by-resistancedesire.links : libopenmpt.so.0 link
+    now points to /usr/lib
+  * debian/modsvolume2-by-resistancedesire.6.md : fixed the Pouet link and
+    removed credits from another production, added FILES
+  * debian/modsvolume2-by-resistancedesire.fr.6.md : added French manual page
+  * debian/resources/modsvolume2-by-resistancedesire.desktop : added
+    Keywords, French comment, music disk categories
+  * debian/README.source : explained the libopenmpt link
+  * debian/source/include-binaries : removed stale entries
+  * added lintian overrides for the precompiled executable and library
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 03:20:03 +0100
+
 modsvolume2-by-resistancedesire (1.0-0ddebs3) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
