@@ -1,0 +1,21 @@
+Description: open the audio device with the format of the samples
+ The music is made of 16-bit mono samples recorded at 44100 Hz, and the
+ synth callback writes them as is. Request exactly this format, so that
+ SDL converts it to whatever the device uses (48 kHz, float, stereo...).
+ SDL_AUDIO_ALLOW_ANY_CHANGE let the device impose another format that the
+ callback did not handle, and playing at 48 kHz raised the pitch.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/bluecubes.c
++++ b/bluecubes.c
+@@ -362,7 +362,7 @@
+ 	fmt.samples = 4096;
+ 	fmt.callback = wtfsynth;
+ 	fmt.userdata = NULL;
+-	device = SDL_OpenAudioDevice(NULL, 0, &fmt, NULL, SDL_AUDIO_ALLOW_ANY_CHANGE);
++	device = SDL_OpenAudioDevice(NULL, 0, &fmt, NULL, 0);
+ 	if(device == 0) {
+ 		printf("Unable to open audio: %s\n", SDL_GetError());
+ 		return 1;

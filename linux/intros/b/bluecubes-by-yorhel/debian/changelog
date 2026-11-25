@@ -1,3 +1,27 @@
+bluecubes-by-yorhel (1.0+1-0ddebs12) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/07_48kHz.patch : removed, the samples are recorded at
+    44100 Hz and were played too high
+  * debian/patches/08_fix-audio-format.patch : open the audio device with
+    the format of the samples, SDL converts it to the format of the device
+  * debian/patches/09_vsync-and-viewport.patch : enable V-Sync, use the
+    real window size for the initial viewport, fix the 1024x786 size of
+    "-r 2"
+  * debian/patches/10_makefile-buildflags.patch : pass CPPFLAGS (fortify),
+    do not regenerate the unused data.h nor delete it on clean
+  * debian/patches : fixed the DEP-3 headers of 01 and 02
+  * debian/control : extended description
+  * debian/copyright : upstream source, full GPL-2+ license paragraph
+  * debian/docs : removed duplicate readme.txt, added file_id.diz
+  * debian/resources/bluecubes-by-yorhel.desktop : intro instead of demo,
+    added Keywords and French translations, removed the lintian override
+  * debian/bluecubes-by-yorhel.6.md : fixed the options (-r 1|2|3), added
+    a French manual page
+  * debian/README.source : described the repackaging
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 12:00:00 +0100
+
 bluecubes-by-yorhel (1.0+1-0ddebs11) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

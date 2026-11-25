@@ -1,0 +1,64 @@
+Description: enable V-Sync and use the real size of the window
+ - call SDL_GL_SetSwapInterval(1) after the creation of the GL context: the
+   frame limiter is disabled, so the intro used a whole CPU core and tore;
+ - set the initial viewport from SDL_GL_GetDrawableSize(), which is the
+   desktop size in fullscreen mode, and follow SDL_WINDOWEVENT_SIZE_CHANGED
+   (also sent when toggling fullscreen) instead of SDL_WINDOWEVENT_RESIZED;
+ - the viewport is always 4:3, so use this ratio for the projection;
+ - "-r 2" set a 1024x786 window instead of 1024x768.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/bluecubes.c
++++ b/bluecubes.c
+@@ -58,7 +58,7 @@
+ 			fr = 1;
+ 			switch(argv[argn][0]) {
+ 			case '1': w=800; h=600; break;
+-			case '2': w=1024; h=786; break;
++			case '2': w=1024; h=768; break;
+ 			case '3': w=1280; h=960; break;
+ 			default: fr=0; break;
+ 			}
+@@ -81,7 +81,10 @@
+ 		return 1;
+ 	}
+ 	SDL_GLContext sdlGlcontext = SDL_GL_CreateContext(screen);
+-	ar = (float) w / (float) h;
++	/* V-Sync: must be set after the context creation */
++	SDL_GL_SetSwapInterval(1);
++	/* the viewport is always letterboxed to 4:3 by resize_window() */
++	ar = DEMO_XASPECT / DEMO_YASPECT;
+ 	SDL_ShowCursor(0);
+ 
+ 	glEnable(GL_BLEND);
+@@ -92,7 +95,12 @@
+ 	glDepthFunc(GL_LEQUAL);
+ 	glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);
+ 
+-	glViewport(0, 0, w, h);
++	{
++		int dw, dh;
++		/* real size of the window: the desktop size in fullscreen mode */
++		SDL_GL_GetDrawableSize(screen, &dw, &dh);
++		resize_window(0, 0, dw, dh);
++	}
+ 	glMatrixMode(GL_PROJECTION);
+ 	glLoadIdentity();
+ 	gluPerspective(45.0f, ar, 0.1f, 100.0f);
+@@ -108,10 +116,10 @@
+ 			if(event.type == SDL_WINDOWEVENT)
+ 			{
+ 				if (event.window.windowID == windowID)  {
+-					if (event.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-						 int new_w = event.window.data1;
+-             			 int new_h = event.window.data2;
+-              			 resize_window(0,0, new_w,new_h);
++					if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)  {
++						int new_w, new_h;
++						SDL_GL_GetDrawableSize(screen, &new_w, &new_h);
++						resize_window(0, 0, new_w, new_h);
+ 					}
+ 				}
+ 			}

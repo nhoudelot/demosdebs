@@ -1,38 +1,63 @@
-% bluecubes-by-yorhel(6) Blue Cubes User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),YorHel
-% 2024-03-19
+% bluecubes-by-yorhel(6) Blue Cubes | Games Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,YorHel
+% 2026-11-25
 
 # NAME
-bluecubes-by-yorhel - is the command to run Blue Cubes 
+
+bluecubes-by-yorhel - Blue Cubes, a 64k intro by YorHel
 
 # SYNOPSIS
-bluecubes-by-yorhel [*options*]
+
+**bluecubes-by-yorhel** [**-r** *1*|*2*|*3*] [**-w**]
 
 # DESCRIPTION
-Blue Cubes  is a 64k intro released by YorHel released in august 2006
-It ended 4th combined 64k at  Evoke 2006
+
+**Blue Cubes** is a 64k intro by YorHel (Yoran Heling), released in August
+2006 at Evoke, where it ranked 4th in the combined 64k competition.
+
+The intro starts fullscreen at the desktop resolution. The picture keeps its
+4:3 ratio, with black borders if needed, and the window can be resized.
+The intro quits by itself at the end, after about 55 seconds.
 
 # OPTIONS
-\-1
-:   for 800x600
 
-\-2
-:   for 1024x768
+**-r** *1*
+:   Open an 800x600 window.
 
-\-3
-:   for 1280x960
+**-r** *2*
+:   Open a 1024x768 window.
 
-\-w
-:   for window mode
+**-r** *3*
+:   Open a 1280x960 window (the default size in window mode).
+
+**-w**
+:   Start in a window instead of fullscreen.
+
+The size given with **-r** is used in window mode. In fullscreen mode, the
+intro always uses the desktop resolution.
 
 # KEYS
-ESC / Q
-:	to quit
-F
-:	toggle fullscreen
 
-# INFOS
-https://www.pouet.net/prod.php?which=25866
+**F**
+:   Toggle fullscreen.
+
+**Esc**, **Q**
+:   Quit.
 
 # BUGS
-No known bugs.
+
+The intro has no known bugs. Its timing follows the system clock, so the
+display and the music stay synchronised whatever the refresh rate.
+
+# SEE ALSO
+
+https://www.pouet.net/prod.php?which=25866
+
+# AUTHORS
+
+Blue Cubes was written by Yoran Heling (YorHel) and is distributed under the
+terms of the GNU General Public License, version 2 or later.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

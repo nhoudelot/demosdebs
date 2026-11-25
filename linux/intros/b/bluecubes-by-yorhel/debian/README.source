@@ -1,7 +1,20 @@
 bluecubes-by-yorhel for Debian
 ------------------------------
 
-source have been repackaged
+The upstream archive (yorhel_bluecubes.zip, released at Evoke 2006) has
+been repackaged as a tar.xz without top-level directory, hence the "+1" in
+the version:
+ - the Windows port and the UPX-packed Linux binary have been removed;
+ - the files of source/ have been moved to the top level, and bluecubes.c
+   and data.c have been reindented with uncrustify;
+ - data.h is a copy of the reindented data.c, and is not used;
+ - "Ma" is an old Makefile of the package, no longer used: the Makefile
+   used for the build is created by debian/patches/01_adapt_makefile.patch.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 06 May 2016 14:42:37 +0200
+bluecubes.c includes data.c, which contains the samples and the tables of
+the intro. upstream generated it from the data/ directory with makedata.pl;
+it is used as shipped and is not regenerated at build time.
 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 12:00:00 +0100

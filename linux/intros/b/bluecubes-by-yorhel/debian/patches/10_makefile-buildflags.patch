@@ -1,0 +1,29 @@
+Description: use the build flags and do not regenerate an unused data.h
+ Pass CPPFLAGS to the compiler (needed by _FORTIFY_SOURCE), and declare the
+ real dependencies of the target. makedata.pl wrote data.h, which is never
+ included (bluecubes.c includes the shipped data.c), and "make clean" then
+ deleted the data.h of the upstream archive.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/Makefile
++++ b/Makefile
+@@ -18,10 +18,9 @@
+ bindir          := $(prefix)/bin
+ 
+ all: $(TARGET)
+-	./makedata.pl
+-	$(CC) $(CFLAGS) bluecubes.c -o $(TARGET) $(LDFLAGS)
+ 
+-$(TARGET):
++$(TARGET): bluecubes.c data.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) bluecubes.c -o $(TARGET) $(LDFLAGS)
+ 
+ install: $(TARGET)
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)
+@@ -30,4 +29,3 @@
+ 
+ clean:
+ 	$(RM_F) $(TARGET)
+-	$(RM_F) data.h
