@@ -4,14 +4,19 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- cmake(>=3.1),
+ cmake (>= 3.16),
+ pkgconf,
  libsdl2-dev,
  libfreetype-dev,
+ libpng-dev,
+ libgl-dev,
+ libglew-dev,
+ libsndfile1-dev,
  libboost-filesystem-dev,
  libboost-program-options-dev,
  libboost-thread-dev,
- libboost-wave-dev,
- libglew-dev,
+ libboost-wave-dev
+Build-Depends-Indep:
  sox
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=77364
@@ -24,16 +29,27 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- cassini-by-faemiyah-data,
- common-install-function-ddebs(>=1.61)
+ cassini-by-faemiyah-data (>= 1.0+git20190703-0ddebs5~),
+ fonts-dejavu-extra
 Description: 40k intro by Faemiyah, released in 2018
- 40k intro by Faemiyah, released in 2018
+ Cassini is a 40k intro by the Finnish group Faemiyah, released at
+ Assembly 2018, where it ranked 3rd in the 40k intro competition.
+ .
+ It is a tribute to the Cassini-Huygens mission to Saturn: Saturn and its
+ rings, Enceladus and the descent of the Huygens probe on Titan, rendered
+ with signed distance fields and a fluid simulation.
+ .
+ This is the regular (non size-optimised) version of the intro, built from
+ the sources. It needs OpenGL 4.3.
 
 Package: cassini-by-faemiyah-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends},
- sox
-Description: Data files for cassini-by-faemiyah
- cassini-by-faemiyah data files
+ ${misc:Depends}
+Description: 40k intro by Faemiyah, released in 2018 - data files
+ Cassini is a 40k intro by the Finnish group Faemiyah, released at
+ Assembly 2018, where it ranked 3rd in the 40k intro competition.
+ .
+ This package contains the GLSL shaders and the precalculated music
+ (FLAC) used by the cassini-by-faemiyah package.

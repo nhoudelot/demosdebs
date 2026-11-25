@@ -1,0 +1,19 @@
+Description: enable V-Sync
+ Request a swap interval of 1 right after the OpenGL context is created, so
+ the frames are synchronised with the display refresh.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/src/intro.cpp
++++ b/src/intro.cpp
+@@ -1885,6 +1885,9 @@
+       (flag_fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0));
+   g_fullscreen = flag_fullscreen;
+   dnload_SDL_GL_CreateContext(g_sdl_window);
++#if defined(USE_LD)
++  SDL_GL_SetSwapInterval(1);
++#endif
+   dnload_SDL_ShowCursor(g_flag_developer);
+ 
+ #if defined(USE_LD)

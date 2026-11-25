@@ -1,9 +1,24 @@
 cassini-by-faemiyah for Debian
 ------------------------------
 
-This is the regular version of this intro
-not the minimified intro version
+This is the regular version of the intro, built from the sources, not the
+size-optimised compo version.
 
-wav file included, to build the intro on several architectures
+The music is not synthesised at run time: the synth is written in x86
+assembly, which does not build on the other architectures. The package uses
+the precalculated music shipped by upstream (rel/cassini.wav), converted to
+FLAC at build time to keep the data package small. Since 1.0+git20190703-0ddebs5
+the intro reads the FLAC file directly with libsndfile; it is no longer
+decoded to a WAV file by the maintainer scripts at install time.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 17 Feb 2025 22:56:50 +0100
+The texts are drawn with DejaVu Serif Italic, taken from fonts-dejavu-extra.
+
+Changes from upstream:
+ - the data files are read from /usr/share/cassini-by-faemiyah;
+ - the F key toggles fullscreen, and the window is resizable (the aspect
+   ratio is kept);
+ - V-Sync is enabled.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 12:00:00 +0100

@@ -1,3 +1,32 @@
+cassini-by-faemiyah (1.0+git20190703-0ddebs5) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Read the music directly from the FLAC file with libsndfile
+    (07_load-flac-music.patch): the data package no longer decodes it to a
+    59 MB WAV file in postinst, removed the postinst/prerm and the sox
+    dependency of cassini-by-faemiyah-data
+  * Enable V-Sync (08_enable-vsync.patch)
+  * 06_add-fullscreen-and-resizable.patch : the F key toggle now starts from
+    the real fullscreen state (the first press did nothing in fullscreen)
+  * Normalised the DEP-3 headers of the patches
+  * debian/control :
+    - depend on fonts-dejavu-extra, the intro needs DejaVuSerif-Italic.ttf
+    - dropped the unused common-install-function-ddebs dependency
+    - versioned dependency on the data package
+    - added libsndfile1-dev, libpng-dev, libgl-dev and pkgconf to
+      Build-Depends, sox moved to Build-Depends-Indep
+    - wrote real descriptions (fixes description-synopsis-is-duplicated)
+  * debian/rules : use optimize=+lto, removed the PKG_CONFIG_PATH export
+    (broke cross-building) and the duplicated -DUSE_LD, FLAC conversion done
+    only for the indep build
+  * debian/clean : remove the generated rel/cassini.flac
+  * debian/copyright : upstream BSD-3-Clause text, added the DejaVu font
+  * Rewrote the manual page, added a French translation
+  * desktop file : added Keywords and a French comment
+  * lintian-overrides : groff-message, older-debian-watch-file-standard
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 12:00:00 +0100
+
 cassini-by-faemiyah (1.0+git20190703-0ddebs4) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

@@ -1,0 +1,88 @@
+Description: load the music from the FLAC file with libsndfile
+ The Debian package ships the precalculated music as FLAC to keep the data
+ package small. Read it directly with libsndfile (as float samples) instead
+ of SDL_LoadWAV, so the maintainer scripts no longer need to decode it to a
+ 59 MB WAV file at install time.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -10,6 +10,8 @@
+ find_package(OpenGL REQUIRED)
+ find_package(PNG REQUIRED)
+ find_package(SDL2 REQUIRED)
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(SNDFILE REQUIRED IMPORTED_TARGET sndfile)
+ 
+ set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -DDEBUG")
+ 
+@@ -114,6 +116,7 @@
+     GLEW::GLEW
+     PNG::PNG
+     SDL2::SDL2
++    PkgConfig::SNDFILE
+ )
+ endif()
+ 
+--- a/src/intro.cpp
++++ b/src/intro.cpp
+@@ -17,6 +17,7 @@
+ #include <boost/scoped_array.hpp>
+ #include <boost/tuple/tuple.hpp>
+ #include <boost/filesystem.hpp>
++#include <sndfile.h>
+ namespace fs = boost::filesystem;
+ namespace po = boost::program_options;
+ #endif
+@@ -93,7 +94,7 @@
+ #define INTRO_START 0
+ 
+ /// Precalculated file to load if synth cannot be ran.
+-#define SYNTH_TEST_INPUT_FILE "cassini.wav"
++#define SYNTH_TEST_INPUT_FILE "cassini.flac"
+ #if 0 // Change to 1 to enable writing synth output.
+ /// Output file to write for synth test.
+ #define SYNTH_TEST_OUTPUT_FILE SYNTH_TEST_INPUT_FILE
+@@ -503,28 +504,23 @@
+ #if defined(SYNTH_TEST_INPUT_FILE)
+   const fs::path REL_PATH("/usr/share/cassini-by-faemiyah");
+   const fs::path SYNTH_TEST_INPUT_FILE_PATH(SYNTH_TEST_INPUT_FILE);
+-  SDL_AudioSpec wav_spec;
+-  SDL_AudioSpec* wav_found;
+-  Uint32 wav_length;
+-  Uint8 *wav_buffer;
+-
+-  wav_found = SDL_LoadWAV(SYNTH_TEST_INPUT_FILE_PATH.string().c_str(), &wav_spec, &wav_buffer, &wav_length);
+-  if(!wav_found)
+-  {
+-    fs::path fname = REL_PATH / SYNTH_TEST_INPUT_FILE_PATH;
+-    wav_found = SDL_LoadWAV(fname.string().c_str(), &wav_spec, &wav_buffer, &wav_length);
+-  }
+-  if(!wav_found)
++  // Read the precalculated music (FLAC) with libsndfile, converted to float samples.
++  SF_INFO wav_info = {};
++  const fs::path fname = REL_PATH / SYNTH_TEST_INPUT_FILE_PATH;
++  SNDFILE* wav_file = sf_open(fname.string().c_str(), SFM_READ, &wav_info);
++  if(wav_file && (AUDIO_CHANNELS != wav_info.channels))
+   {
+-    fs::path fname = fs::path("..") / REL_PATH / SYNTH_TEST_INPUT_FILE_PATH;
+-    wav_found = SDL_LoadWAV(fname.string().c_str(), &wav_spec, &wav_buffer, &wav_length);
++    std::cerr << "WARNING: " << fname.string() << ": unexpected channel count " << wav_info.channels << std::endl;
++    sf_close(wav_file);
++    wav_file = NULL;
+   }
+ 
+   // If successful, read floating-point data from file.
+-  if(wav_found)
++  if(wav_file)
+   {
+-    memcpy(data, wav_buffer, std::min(wav_length, static_cast<Uint32>(INTRO_LENGTH_BYTES)));
+-    SDL_FreeWAV(wav_buffer);
++    const sf_count_t max_frames = static_cast<sf_count_t>(INTRO_LENGTH_BYTES / (AUDIO_CHANNELS * sizeof(float)));
++    sf_readf_float(wav_file, static_cast<float*>(data), max_frames);
++    sf_close(wav_file);
+   }
+   // No no audio data available, fill data with 0.
+   else

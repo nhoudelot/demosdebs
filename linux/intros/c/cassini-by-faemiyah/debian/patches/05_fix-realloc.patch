@@ -1,8 +1,9 @@
-Description: Fix [-Wclass-memaccess] and [-Wsized-deallocation] warnings on GCC13+
- this time, it's mostly vibe coding
-Author: Claude Sonnet 4.6
-Assisted-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Description: fix -Wclass-memaccess and -Wsized-deallocation warnings (GCC 13+)
+ Add a sized delete operator, and resize the seq<T> buffers of non-trivially
+ copyable types by moving the elements instead of calling realloc().
+Author: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Forwarded: not-needed
 Last-Update: 2026-04-12
 --- a/src/verbatim_realloc.hpp
 +++ b/src/verbatim_realloc.hpp
