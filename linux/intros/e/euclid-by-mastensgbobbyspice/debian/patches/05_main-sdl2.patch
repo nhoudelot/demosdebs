@@ -1,9 +1,12 @@
-Description: Migrate glut to SDL2 with FBO
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Description: migrate from GLUT to SDL2, render in a FBO
+ The window, the events and the OpenGL context are created with SDL2. The
+ demo is rendered in a FBO at the resolution given on the command line,
+ then blitted to the resizable window keeping the aspect ratio. The F key
+ toggles full screen, and the V-Sync is enabled.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-13
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/main.c
 +++ b/main.c
 @@ -7,8 +7,10 @@

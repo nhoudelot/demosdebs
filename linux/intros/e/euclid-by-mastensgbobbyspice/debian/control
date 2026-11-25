@@ -5,7 +5,7 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  libgl-dev,
- freeglut3-dev|libglut-dev,
+ libglu1-mesa-dev,
  libsdl2-dev,
  libsdl2-mixer-dev,
  pkgconf
@@ -19,14 +19,23 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  euclid-by-mastensgbobbyspice-data
-Description: Intro for Linux, released in 2013
- Intro by mastensg+Bobby Spice, released in 2013
+Description: euclid, demo by mastensg and Bobby Spice, released in 2013
+ euclid is a Linux demo by mastensg and Bobby Spice, ranked 5th in the
+ combined demo competition at The Gathering 2013. Fractals (Mandelbrot
+ set, Koch curves) and fire effects are computed by the CPU and shown with
+ OpenGL.
+ .
+ This package builds the demo from its sources, ported from GLUT and ALSA
+ to SDL2 and SDL2_mixer: it runs in a resizable window or in full screen,
+ with the V-Sync.
 
 Package: euclid-by-mastensgbobbyspice-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: Data files for euclid-by-mastensgbobbyspice
- euclid-by-mastensgbobbyspice data files
-
+Description: euclid, demo by mastensg and Bobby Spice (data)
+ euclid is a Linux demo by mastensg and Bobby Spice, ranked 5th in the
+ combined demo competition at The Gathering 2013.
+ .
+ This package contains the music of the demo.

@@ -1,11 +1,10 @@
-Description: migrate audio to SDL2
- Migrate from alsa to SDL2.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Description: migrate the audio from ALSA and libvorbisfile to SDL2_mixer
+ The Ogg Vorbis music is played with SDL2_mixer, and the position used to
+ synchronise the visuals is read with Mix_GetMusicPosition().
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-13
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/audio.h
 +++ b/audio.h
 @@ -1,9 +1,3 @@
