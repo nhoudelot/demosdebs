@@ -1,3 +1,25 @@
+cenotaphforsoda-by-suricrasiaonline (1.0+git20180404-0ddebs5) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/resources : added the icon (the PNG file was empty), made from
+    the upstream screenshot, added Keywords to the desktop file
+  * debian/control : Homepage now points to Pouët, longer description,
+    removed the unused dependency on common-install-function-ddebs,
+    replaced t1-cyrillic by fonts-urw-base35 (URW Chancery L), added
+    Multi-Arch: foreign
+  * debian/copyright : filled in Upstream-Contact
+  * debian/patches/01_adapt_makefile.patch : pass CPPFLAGS to the compiler
+    (_FORTIFY_SOURCE)
+  * debian/patches : completed the DEP-3 headers
+  * debian/patches/04_restore-screen-mode.patch : restore the video mode
+    when quitting, and don't crash without an X display
+  * debian/*.6.md : rewrote the manual page, added a French translation
+  * debian/README.Debian : rewritten
+  * debian/*.lintian-overrides : override the groff-message false positive
+    of pandoc manual pages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 11:53:04 +0100
+
 cenotaphforsoda-by-suricrasiaonline (1.0+git20180404-0ddebs4) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

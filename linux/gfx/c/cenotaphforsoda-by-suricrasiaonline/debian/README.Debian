@@ -1,13 +1,31 @@
 cenotaphforsoda-by-suricrasiaonline for Debian
----------------------------------------------
+----------------------------------------------
 
-I  used only the Makefile in main/
-as it's easier, and I only need it to compile
+The party version is a 4k executable for amd64, packed with a small
+self-written packer and stripped by hand. This package only uses the
+Makefile in main/ and builds a normal executable from main/main.c, with
+the Debian hardening flags. It is therefore not 4k any more, but it
+builds on every architecture (the x86-64 assembly was replaced by C).
 
-also, didn't compile it until having the 4k part version, to have the 
-dependencies.
+The shader is still minified at build time, with the shader_minifier
+from the shader-minifier package instead of the upstream copy.
 
-it's also a 64 bit version, not a 32 bit, like the party version
+The prebuilt party executables (cenotaph, cenotaph_safe) are left in the
+source package but are not installed.
 
+Changes compared to the party version:
+ - the text is drawn with the public Cairo API, the private backend
+   functions used upstream no longer work with recent Cairo versions;
+ - the demo switches the screen to 1920x1080 when this mode exists, and
+   now restores the previous mode when Escape is pressed;
+ - an error is printed instead of a crash when no X display is available.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 Mar 2024 01:22:52 +0100
+The epitaphs use the "FreeSerif", "FreeSans" and "URW Chancery L" fonts,
+provided by fonts-freefont-ttf and fonts-urw-base35 (Z003, with a
+fontconfig alias for "URW Chancery L").
+
+The shader needs OpenGL 4.5.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 12:00:00 +0100

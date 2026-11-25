@@ -1,10 +1,11 @@
-Description: fix text display
-fixed to make it work on more recent version of cairo
+Description: Fix the text display with recent Cairo versions
+ Use the public Cairo API (cairo_set_source_rgba, cairo_set_font_matrix,
+ cairo_move_to) instead of calling the private backend functions, and swap
+ the xy/yx members of the font matrices accordingly.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2025-02-08
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
 --- a/main/main.c
 +++ b/main/main.c
 @@ -105,21 +105,21 @@

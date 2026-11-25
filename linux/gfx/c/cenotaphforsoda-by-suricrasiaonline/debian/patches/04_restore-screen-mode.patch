@@ -1,0 +1,58 @@
+Description: Restore the video mode on exit and check the X display
+ The demo switches the screen to 1920x1080 with XRandR but never restores
+ the previous mode, so the desktop stays in 1920x1080 after quitting.
+ Remember the current mode, only switch when needed, and restore it when
+ Escape is pressed. Also print an error instead of crashing when no X
+ display can be opened.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/main/main.c
++++ b/main/main.c
+@@ -33,15 +33,27 @@
+ int main() {
+   //initialize the window
+   Display* dpy = XOpenDisplay(NULL);
++  if (dpy == NULL) {
++    fprintf(stderr, "cannot open the X display\n");
++    return 1;
++  }
+ 
+   Window root = DefaultRootWindow(dpy);
+ 
++  //remember the current video mode, to restore it when quitting
++  XRRScreenConfiguration* conf = XRRGetScreenInfo(dpy, root);
++  Rotation orig_rotation = RR_Rotate_0;
++  SizeID orig_size = conf ? XRRConfigCurrentConfiguration(conf, &orig_rotation) : 0;
++  bool mode_changed = false;
++
+   int num_sizes;
+   XRRScreenSize* sizes = XRRSizes(dpy, 0, &num_sizes);
+   for (int i = 0; i < num_sizes; i++) {
+     if (sizes[i].width == 1920 && sizes[i].height == 1080) {
+-      XRRScreenConfiguration* conf = XRRGetScreenInfo(dpy, root);
+-      XRRSetScreenConfig(dpy, conf, root, i, RR_Rotate_0, CurrentTime);
++      if (conf && i != orig_size) {
++        XRRSetScreenConfig(dpy, conf, root, i, RR_Rotate_0, CurrentTime);
++        mode_changed = true;
++      }
+       break;
+     }
+   }
+@@ -273,7 +285,14 @@
+ 
+     //wait for escape key, then exit without glib :3
+     if(xev.type == KeyPress && xev.xkey.keycode == 0x09) {
+-      // exit the program
++      // restore the original video mode and exit the program
++      if (mode_changed) {
++        //get a fresh configuration, the timestamps of the old one are outdated
++        XRRScreenConfiguration* cur = XRRGetScreenInfo(dpy, root);
++        if (cur)
++          XRRSetScreenConfig(dpy, cur, root, orig_size, orig_rotation, CurrentTime);
++        XSync(dpy, False);
++      }
+       exit(0);
+     }
+   }

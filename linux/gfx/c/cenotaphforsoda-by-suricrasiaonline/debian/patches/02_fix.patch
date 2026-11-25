@@ -1,9 +1,11 @@
-Description: fix main function and replace ASM by C
+Description: Use a standard main() and exit() instead of _start and asm
+ The upstream entry point is _start with an x86-64 exit syscall written in
+ assembly, which only works on amd64 and without the C runtime. Use main()
+ and exit() so that the demo builds on every architecture.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2024-04-24
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
 --- a/main/main.c
 +++ b/main/main.c
 @@ -30,7 +30,7 @@

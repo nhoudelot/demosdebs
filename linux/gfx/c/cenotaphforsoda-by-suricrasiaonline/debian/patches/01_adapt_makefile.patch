@@ -1,10 +1,12 @@
-Description: updating makefile
- updating makefile to make it more compatible with packaging and crossbuilding
+Description: Adapt the Makefiles for packaging and cross-building
+ Build a normal executable with $(CC), honour CPPFLAGS, CFLAGS and LDFLAGS
+ (hardening), use pkg-config for the libraries, use the system
+ shader_minifier, and add clean and install targets. The 4k packer and
+ the hand-stripping of the ELF file are not used.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2024-04-24
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
 --- a/main/Makefile
 +++ b/main/Makefile
 @@ -1,5 +1,28 @@
@@ -77,7 +79,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 -	lzma --format=lzma -9 --extreme --lzma1=preset=9,lc=1,lp=0,pb=0 --keep --stdout main > main.xz
 -	wc -c main.xz
 +$(TARGET): main.c shader.h Makefile
-+	$(CC) $(CFLAGS) -o $(TARGET) main.c $(LDFLAGS)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -o $(TARGET) main.c $(LDFLAGS)
 +
 +clean:
 +	$(RM_F) $(TARGET) shader.frag.min shader.h
