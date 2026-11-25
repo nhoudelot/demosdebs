@@ -1,3 +1,22 @@
+electromagnetic-by-hackers (1.0-0ddebs6) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts : enabled the V-Sync of sdl12-compat
+    (SDL12COMPAT_SYNC_TO_VBLANK=1), the launcher now uses exec
+  * debian/install : no longer install player.packxz, the original
+    self-extracting dropper that wrote and ran /tmp/I; removed its
+    lintian override
+  * debian/resources : added the missing icon (the PNG was empty), from
+    the pouet.net screenshot; added Keywords to the desktop file
+  * debian/control : longer description
+  * debian/electromagnetic-by-hackers.6.md : updated, added a French
+    translation of the manual
+  * debian/electromagnetic-by-hackers.lintian-overrides : override the
+    groff-message of the pandoc preamble and hardening-no-bindnow of the
+    precompiled executable
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 22:30:00 +0100
+
 electromagnetic-by-hackers (1.0-0ddebs5) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

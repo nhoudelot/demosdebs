@@ -12,10 +12,11 @@ APP_EXE="player"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd  /usr/lib/i386-linux-gnu/${domain}
-	SDL_VIDEODRIVER=x11 SDL12COMPAT_OPENGL_SCALING=0 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE}
-	cd $backuppwd
+	cd /usr/lib/i386-linux-gnu/${domain}
+	# SDL12COMPAT_OPENGL_SCALING=0 is needed, otherwise the window stays black
+	# SDL12COMPAT_SYNC_TO_VBLANK=1 enables the V-Sync, the intro never asks for it
+	SDL_VIDEODRIVER=x11 SDL12COMPAT_OPENGL_SCALING=0 SDL12COMPAT_SYNC_TO_VBLANK=1 \
+		LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ exec ./${APP_EXE}
 }
 
 
