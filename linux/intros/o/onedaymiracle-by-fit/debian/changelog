@@ -1,3 +1,22 @@
+onedaymiracle-by-fit (1.0+1-0ddebs13) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/14_use-cppflags.patch : pass CPPFLAGS to the compiler
+    (-D_FORTIFY_SOURCE was ignored)
+  * debian/patches/15_fix-window-events.patch : only handle window events
+    as resizes, and keep the ratio after a fullscreen toggle too
+  * debian/patches : completed the DEP-3 headers of patches 09 to 13
+  * debian/rules : enabled all hardening flags
+  * debian/control : longer description
+  * debian/copyright : removed the template comment, full GPL-2+ text
+  * debian/resources : Keywords and French comment in the .desktop file
+  * debian/onedaymiracle-by-fit.6.md : rewritten (the -w option did not
+    exist, keys documented), added a French manual page
+  * debian/onedaymiracle-by-fit.lintian-overrides : groff-message for the
+    pandoc manual pages, removed the Keywords override
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 27 Nov 2026 00:15:26 +0100
+
 onedaymiracle-by-fit (1.0+1-0ddebs12) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

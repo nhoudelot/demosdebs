@@ -1,0 +1,88 @@
+Description: pass CPPFLAGS to the compiler and CFLAGS to the linker
+ The Makefiles ignored CPPFLAGS, so the -D_FORTIFY_SOURCE hardening flag of
+ dpkg-buildflags was never used.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/Makefile
++++ b/Makefile
+@@ -42,7 +42,7 @@
+ all: $(TARGET)
+ 
+ $(TARGET): $(OBJ) vecsys/vecsys.a $(COOL)
+-	$(CC) -o $@ $(OBJ) vecsys/vecsys.a $(COOL) $(SDL) $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $(OBJ) vecsys/vecsys.a $(COOL) $(SDL) $(LDFLAGS)
+ 
+ vecsys/vecsys.a:
+ 	cd vecsys && $(MAKE) CC=$(DEB_HOST_GNU_TYPE)-gcc
+@@ -54,7 +54,7 @@
+ 	cd cool_gfx  && $(MAKE) CC=$(DEB_HOST_GNU_TYPE)-gcc
+ 
+ %.o: %.c
+-	$(CC) $(CFLAGS) $(INC) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(INC) -c $<
+ 
+ clean:
+ 	-@$(RM_F) *.o $(TARGET)
+--- a/cool_gfx/Makefile
++++ b/cool_gfx/Makefile
+@@ -84,28 +84,28 @@
+ 	$(RANLIB) $(PLUGIN) cool_gfx.a
+ 
+ gfx_x.o: gfx_x.c gfx_x.h
+-	$(CC) $(CFLAGS) -c gfx_x.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c gfx_x.c $(CDEF)
+ 
+ gfx_svga.o: gfx_svga.c gfx_svga.h blit32.o
+-	$(CC) $(CFLAGS) -c gfx_svga.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c gfx_svga.c $(CDEF)
+ 
+ gfx_sdl.o: gfx_sdl.c gfx_sdl.h
+-	$(CC) $(CFLAGS) -c gfx_sdl.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c gfx_sdl.c $(CDEF)
+ 
+ gfx_dos.o: vesa.o gfx_dos.c gfx_dos.h
+-	$(CC) $(CFLAGS) -c gfx_dos.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c gfx_dos.c $(CDEF)
+ 
+ tweak.o: tweak.c tweak.h
+-	$(CC) $(CFLAGS) -c tweak.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c tweak.c $(CDEF)
+ 
+ vesa.o: vesa.c vesa.h
+-	$(CC) $(CFLAGS) -c vesa.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c vesa.c $(CDEF)
+ 
+ blit32.o: blit32.c blit32.h
+-	$(CC) $(CFLAGS) -c blit32.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c blit32.c $(CDEF)
+ 
+ blit32c.o: blit32c.c
+-	$(CC) $(CFLAGS) -c blit32c.c $(CDEF)
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c blit32c.c $(CDEF)
+ 
+ blit32a.o: blit32a.asm
+ 	$(ASM) $(ASMOPT) blit32a.asm
+--- a/cool_mzx/Makefile
++++ b/cool_mzx/Makefile
+@@ -12,7 +12,7 @@
+ 	$(RANLIB) $(PLUGIN) cool_mzx.a
+ 
+ obj:
+-	$(CC) $(CFLAGS) $(INC) -c *.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(INC) -c *.c
+ 
+ clean:
+ 	-@$(RM_F) *.o *.a
+--- a/vecsys/Makefile
++++ b/vecsys/Makefile
+@@ -14,7 +14,7 @@
+ 	$(RANLIB) vecsys.a
+ 
+ %.o: %.c $(INC)
+-	$(CC) $(INCLUDE) $(CFLAGS) -c $<
++	$(CC) $(INCLUDE) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ clean:
+ 	-@$(RM_F) vecsys.a *.o
