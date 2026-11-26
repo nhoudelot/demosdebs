@@ -1,0 +1,122 @@
+Description: V-Sync, q key, window close, letterbox on the real framebuffer, hardening
+ - SDL_GL_SetSwapInterval(1) after the creation of the OpenGL context;
+ - q quits like Escape, closing the window quits;
+ - the 4:3 rectangle is computed from SDL_GL_GetDrawableSize() on every
+   SDL_WINDOWEVENT_SIZE_CHANGED, at start-up and after the fullscreen toggle
+   (before, a desktop-sized fullscreen start was stretched);
+ - the bars are cleared in black and a scissor keeps the clears of the demo
+   inside the rectangle (they were drawn with the checker colour);
+ - CPPFLAGS passed to the compiler (_FORTIFY_SOURCE).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/Makefile
++++ b/Makefile
+@@ -55,13 +55,13 @@
+ ifeq ($(USE_RCS),1)
+ 	$(CI) -l $<
+ endif
+-	$(CC) $(CFLAGS) -o $@ -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ -c $<
+ 
+ %.o: %.c %.h
+ ifeq ($(USE_RCS),1)
+ 	$(CI) -l $<
+ endif
+-	$(CC) $(CFLAGS) -o $@ -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ -c $<
+ 
+ clean:
+ 	-@$(RM_F) *~ *.o *.bak $(TARGET)
+--- a/main.c
++++ b/main.c
+@@ -67,6 +67,9 @@
+ 	return 0;
+ }
+ 
++/* Letterboxed rectangle of the demo in the window framebuffer */
++static int vp_x, vp_y, vp_w = WIDTH, vp_h = HEIGHT;
++
+ void resize(int x, int y, int w, int h)
+ {
+     /* Prevent division by zero */
+@@ -84,9 +87,33 @@
+         y += (h - new_h) / 2;
+         h = new_h;
+     }
++    vp_x = x;
++    vp_y = y;
++    vp_w = w;
++    vp_h = h;
+     glViewport(x, y, w, h);
+ }
+ 
++/* Use the real framebuffer size (it differs from the window size on HiDPI) */
++static void update_viewport(SDL_Window *window)
++{
++    int w, h;
++
++    SDL_GL_GetDrawableSize(window, &w, &h);
++    resize(0, 0, w, h);
++}
++
++/* Black bars outside the 4:3 rectangle; the scissor keeps the demo's own
++ * glClear() inside the rectangle. */
++static void begin_frame(void)
++{
++    glDisable(GL_SCISSOR_TEST);
++    glClearColor(0.0, 0.0, 0.0, 0.0);
++    glClear(GL_COLOR_BUFFER_BIT);
++    glEnable(GL_SCISSOR_TEST);
++    glScissor(vp_x, vp_y, vp_w, vp_h);
++}
++
+ void checker_board() {
+ #define C 0.2
+ #define I 6
+@@ -555,6 +582,10 @@
+ 	sdlWindow = SDL_CreateWindow("Micery by Fit and Bandwagon",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,width,height,flags);
+ 	SDL_GLContext sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
+ 
++	/* V-Sync, once the context exists */
++	SDL_GL_SetSwapInterval(1);
++	update_viewport(sdlWindow);
++
+ 	SDL_ShowCursor(0);
+ 
+ 	init_steer();
+@@ -575,6 +606,7 @@
+ 
+ 		new_frame=(int)((tick/1000.0)*RATE);
+ 		if (new_frame!=old_frame) {
++			begin_frame();
+ 			render_steer(tick-start_tick,cmode);
+ 			old_frame=new_frame;
+ 			SDL_GL_SwapWindow(sdlWindow);
+@@ -587,11 +619,10 @@
+ 			if(e.type == SDL_WINDOWEVENT)
+ 			{
+ 			    if (e.window.windowID == windowID)  {
+-				if (e.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-				    int new_w = e.window.data1;
+-				    int new_h = e.window.data2;
+-				    resize(0,0, new_w,new_h);
+-				}
++				if (e.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
++				    update_viewport(sdlWindow);
++				if (e.window.event == SDL_WINDOWEVENT_CLOSE)
++				    quit=1;
+ 			    }
+ 			}
+ 
+@@ -610,7 +641,9 @@
+ 				switch (keydown) {
+ 					case SDLK_f:
+ 						ToggleFullscreen(sdlWindow);
++						update_viewport(sdlWindow);
+ 						break;
++					case SDLK_q:
+ 					case SDLK_ESCAPE:
+ 						if (quit==2)
+ 							quit=1;

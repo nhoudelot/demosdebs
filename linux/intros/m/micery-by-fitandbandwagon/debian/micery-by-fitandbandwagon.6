@@ -14,43 +14,65 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "micery-by-fitandbandwagon" "6" "2016-03-11" "Micery User Manuals" ""
+.TH "micery-by-fitandbandwagon" "6" "2026-11-26" "Micery User Manuals" ""
 .hy
 .SH NAME
 .PP
-micery-by-fitandbandwagon - is the command to run Micery
+micery-by-fitandbandwagon - run Micery, a demo by Fit and Bandwagon
 .SH SYNOPSIS
 .PP
-micery-by-fitandbandwagon [\f[I]options\f[R]]
+\f[B]micery-by-fitandbandwagon\f[R] [\f[B]-w\f[R]] [\f[I]width\f[R]
+\f[I]height\f[R]]
 .SH DESCRIPTION
 .PP
-Micery is a demonstration released by Fit and Bandwagon in january 2004
-It ended 2nd at The Alternative Party 2004
-.PP
-Marq [Code, Graphics] neckfreak [Code, Music]
-.SH OPTIONS
-.TP
--w
-for window mode
-.SH KEYS
-.TP
-F
-toggle fullscreen ESC / Q
-quit
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=11369
+Micery is a demo released by Fit and Bandwagon in January 2004.
+It ended 2nd in the dynamic demo compo at The Alternative Party 2004.
 .PP
 NF/Bandwagon : 3D code, steering algorithms, music Marq/Fit : wavefront
 loader, soft synth, models
 .PP
+The demo starts in fullscreen, at the resolution of the desktop.
+The 4:3 picture is never stretched: black bars fill the rest of the
+screen or of the window, which can be resized.
+.SH OPTIONS
+.TP
+\f[B]-w\f[R]
+Start in a window instead of fullscreen.
+It must be the first argument.
+.TP
+\f[I]width\f[R] \f[I]height\f[R]
+Size of the window, 800x600 by default (for example \f[B]-w 1024
+768\f[R]).
+In fullscreen, the demo uses the size of the desktop.
+.SH KEYS
+.TP
+\f[B]f\f[R]
+Toggle between fullscreen and window.
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit: the mice leave the screen first; press again to quit at once.
+Closing the window also quits.
+.SH FILES
+.TP
+\f[I]/usr/share/micery-by-fitandbandwagon/data/\f[R]
+Models, font and mouse paths of the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=11369
+.PP
 Created on Linux & Mac OS X using free tools such as GCC, gmake, FTE,
 RCS and Wings 3D.
-Thanks to the authors of these wonderful programs.
-SDL take care of the platform-specific details such as screen and sound
+SDL takes care of the platform-specific details such as screen and sound
 handling.
+The Debian package uses SDL2.
 .SH BUGS
 .PP
 No known bugs.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Fit and Bandwagon.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Claude Opus 5.5,Fit and
+Bandwagon.
