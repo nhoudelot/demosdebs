@@ -9,7 +9,7 @@ export DEB_LDFLAGS_MAINT_APPEND  = -flto
 
 override_dh_auto_configure:
 	./autogen.sh
-	dh_auto_configure
+	dh_auto_configure -- --disable-sdlimage
 
 override_dh_auto_clean:
 

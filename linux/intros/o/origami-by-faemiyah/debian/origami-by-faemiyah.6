@@ -14,38 +14,77 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "origami-by-faemiyah" "6" "2024-04-21" "Origami User Manuals" ""
+.TH "origami-by-faemiyah" "6" "2026-11-27" "Origami User Manuals" ""
 .hy
 .SH NAME
 .PP
-origami-by-faemiyah - is the command to run Origami
+\f[B]origami-by-faemiyah\f[R] - run Origami, a 32k intro by Faemiyah
 .SH SYNOPSIS
 .PP
-origami-by-faemiyah [\f[I]options\f[R]]
+\f[B]origami-by-faemiyah\f[R] [\f[B]-f\f[R]] [\f[B]-d\f[R]]
+[\f[B]-r\f[R] \f[I]WIDTH\f[R]x\f[I]HEIGHT\f[R]] [\f[B]-fr\f[R]
+\f[I]WIDTH\f[R]x\f[I]HEIGHT\f[R]]
 .SH DESCRIPTION
 .PP
-Origami is a 32k intro by Faemiyah released in july 2005 Ended 3rd at
-Assembly 2005
+\f[B]Origami\f[R] is a 32k intro for Linux released by Faemiyah in July
+2005.
+It ranked 3rd in the combined 64k intro competition at Assembly 2005.
 .PP
-Warma [Additional code] Trilkk [Code] Juippi [Music]
+Code by Trilkk, additional code by Warma, music by Juippi.
+.PP
+Started without any option, the intro opens a GTK dialog to choose the
+resolution, the fractal resolution, the fullscreen mode and the debug
+keys.
+With at least one option, the dialog is skipped and the intro starts in
+a window unless \f[B]-f\f[R] is given.
 .SH OPTIONS
 .TP
--f, \[en]fullscreen (off)
-Fullscreen mode
+\f[B]-f\f[R], \f[B]--fullscreen\f[R]
+Start in fullscreen mode (default: window).
 .TP
--d, \[en]debugkeys (off)
-Enable debug keys.
+\f[B]-d\f[R], \f[B]--debugkeys\f[R]
+Enable the debug keys (see \f[B]KEYS\f[R]).
 .TP
--r, \[en]resolution (%ix%i)
-Specify resolution as WIDTHxHEIGHT
+\f[B]-r\f[R], \f[B]--resolution\f[R] \f[I]WIDTH\f[R]x\f[I]HEIGHT\f[R]
+Rendering resolution, from 160x120 to 3840x2160 (default: 800x600).
 .TP
--fr, \[en]fresolution%ix%i)
-Specify fractal resolution as WIDTHxHEIGHT
-.SH INFOS
+\f[B]-fr\f[R], \f[B]--fresolution\f[R] \f[I]WIDTH\f[R]x\f[I]HEIGHT\f[R]
+Resolution of the computed fractals, from 160x120 to 1600x1200 (default:
+512x384).
+It is reduced to fit the rendering resolution and an internal buffer of
+1024x768 pixels.
+.SH KEYS
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit.
+Closing the window quits too.
+.TP
+\f[B]f\f[R]
+Toggle between fullscreen and window.
+The window can be resized: the picture keeps its ratio, with black
+borders.
+.TP
+\f[B]Left\f[R], \f[B]Right\f[R]
+With the debug keys only: rewind or skip forward.
+.TP
+\f[B]Space\f[R]
+With the debug keys only: print the current time on the standard output.
+.SH SEE ALSO
 .PP
 https://www.pouet.net/prod.php?which=18347
 .SH BUGS
 .PP
 No known bugs.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Faemiyah.
+.PP
+Origami was written by Trilkk, Warma and Juippi (Faemiyah).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright (c) 2005, Faemiyah.
+Distributed under the BSD-3-Clause license.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Faemiyah.

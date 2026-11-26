@@ -1,0 +1,240 @@
+Description: port the GTK launcher to GTK 3 and load its images from the data dir
+ The launcher dialog shown when the intro is started without options used
+ GTK 2 widgets (GtkCombo, GtkTable, gtk_[hv]box_new) that do not exist any
+ more in GTK 3. It now uses GtkComboBoxText with an entry, GtkGrid and
+ gtk_box_new. configure looks for gtk+-3.0 with pkg-config, and the
+ "==" tests (bash only) of the GTK macro are replaced with "=".
+ .
+ The banner and the window icon were loaded from ../rel/, relative to the
+ current directory, so they were missing once installed: they are now read
+ from ORIGAMI_DATADIR (/usr/share/origami-by-faemiyah/).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/acinclude.m4
++++ b/acinclude.m4
+@@ -322,7 +322,7 @@
+ # AC_CHECK_GTK([MINIMUM_VERSION], [ENABLED_DEFINE_NAME])
+ AC_DEFUN([AC_CHECK_GTK],
+ [
+-  if test x$2 == xno ; then
++  if test x$2 = xno ; then
+     # Jos GTK:ta ei haluta
+     AC_ARG_ENABLE(
+       [gtk],
+@@ -334,15 +334,15 @@
+   fi
+ 
+   if test x$gtk != xno ; then
+-    AM_PATH_GTK_2_0($1, gtk=[yes], gtk=[no])
++    PKG_CHECK_MODULES([GTK], [gtk+-3.0 >= $1], [gtk=yes], [gtk=no])
+     AC_MSG_CHECKING([if gtk is ok])
+-    if test x$gtk == xyes ; then
++    if test x$gtk = xyes ; then
+       AC_MSG_RESULT([$gtk])
+       AC_VARIABLE_EXPAND(CFLAGS, [$GTK_CFLAGS])
+       AC_VARIABLE_EXPAND(CXXFLAGS, [$GTK_CFLAGS])
+       AC_VARIABLE_EXPAND(LIBS, [$GTK_LIBS])
+     else
+-      if test x$2 == xno ; then
++      if test x$2 = xno ; then
+ 	AC_MSG_RESULT([$gtk])
+       else
+ 	AC_MSG_ERROR([$gtk])
+--- a/configure.ac
++++ b/configure.ac
+@@ -32,7 +32,7 @@
+ AC_CHECK_FUNCS([floor pow sqrt])
+ 
+ AC_CHECK_GL([no])
+-AC_CHECK_GTK([2.4.10], [no])
++AC_CHECK_GTK([3.10], [no])
+ AC_CHECK_SDL2([2.0.0])
+ AC_CHECK_SDL_IMAGE([no])
+ AC_ADD_CCFLAG([-std=gnu90])
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -4,4 +4,6 @@
+ 
+ bin_PROGRAMS = origami-by-faemiyah
+ 
++AM_CPPFLAGS = -DORIGAMI_DATADIR=\"$(datadir)/origami-by-faemiyah/\"
++
+ origami_by_faemiyah_SOURCES = $(SRC)
+--- a/src/origami.c
++++ b/src/origami.c
+@@ -411,9 +411,14 @@
+ // Skippaus ja ikonit vain jos tarvis
+ #ifndef FLAG_NOSTDLIB
+ int var_timer_skip;
++#ifdef ORIGAMI_DATADIR
++char path_icon[] = ORIGAMI_DATADIR "origami_32x32.png",
++		 path_banner[] = ORIGAMI_DATADIR "origami_banner.png";
++#else
+ char path_icon[] = "../rel/origami_32x32.png",
+ 		 path_banner[] = "../rel/origami_banner.png";
+ #endif
++#endif
+ 
+ // Kaikki shapet
+ ShapeDB shape_use, // Yleisshape
+@@ -6526,10 +6531,10 @@
+ {
+ 	// Lue resoluutiot
+ 	sscanf(gtk_entry_get_text(
+-				GTK_ENTRY(GTK_COMBO(combo_res)->entry)), "%ix%i",
++				GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combo_res)))), "%ix%i",
+ 			&screen_w, &screen_h);
+ 	sscanf(gtk_entry_get_text(
+-				GTK_ENTRY(GTK_COMBO(combo_fres)->entry)), "%ix%i",
++				GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combo_fres)))), "%ix%i",
+ 			&fractal_w, &fractal_h);
+ 	// Flagit
+ 	debug_flag = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(check_debug));
+@@ -6557,81 +6562,71 @@
+ void preloader(int argc, char **args)
+ {
+ 	GtkWidget *table_res, *hbox_buttons, *button_read, *button_exit, *vbox_main,
+-						*vbox_opt, *label_res, *label_fres, *frame_opt, *image_banner,
+-						*tmpwidget;
++						*vbox_opt, *label_res, *label_fres, *frame_opt, *image_banner;
+ 	GdkPixbuf *pixbuf_banner, *pixbuf_icon;
+-	GList *resolutions = NULL;
++	static const char *resolutions[] = {
++		"320x240", "400x300", "512x384", "640x480", "960x540", "800x600",
++		"960x720", "1024x576", "1024x768", "1152x864", "1280x720", "1280x960",
++		"1600x900", "1600x1200", "1920x1080", NULL };
++	int i;
+ 
+ 	// GTK-init
+ 	gtk_init(&argc, &args);
+ 
+-	// Resoluutiot
+-	resolutions = g_list_append(resolutions, "320x240");
+-	resolutions = g_list_append(resolutions, "400x300");
+-	resolutions = g_list_append(resolutions, "512x384");
+-	resolutions = g_list_append(resolutions, "640x480");
+-        resolutions = g_list_append(resolutions, "960x540");
+-	resolutions = g_list_append(resolutions, "800x600");
+-	resolutions = g_list_append(resolutions, "960x720");
+-        resolutions = g_list_append(resolutions, "1024x576");
+-	resolutions = g_list_append(resolutions, "1024x768");
+-	resolutions = g_list_append(resolutions, "1152x864");
+-        resolutions = g_list_append(resolutions, "1280x720");
+-	resolutions = g_list_append(resolutions, "1280x960");
+-        resolutions = g_list_append(resolutions, "1600x900");
+-	resolutions = g_list_append(resolutions, "1600x1200");
+-        resolutions = g_list_append(resolutions, "1920x1080");
+-
+ 	// Tee ikkuna
+ 	window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+ 	gtk_window_set_title(GTK_WINDOW(window), "Origami");
++	gtk_window_set_position(GTK_WINDOW(window), GTK_WIN_POS_CENTER);
+ 	pixbuf_icon = gdk_pixbuf_new_from_file(path_icon, NULL);
++#ifndef ORIGAMI_DATADIR
+ 	if(pixbuf_icon == NULL)
+ 		pixbuf_icon = gdk_pixbuf_new_from_file(path_icon + 3, NULL);
+ 	if(pixbuf_icon == NULL)
+ 		pixbuf_icon = gdk_pixbuf_new_from_file(path_icon + 7, NULL);
+-	gtk_window_set_icon(GTK_WINDOW(window), pixbuf_icon);
++#endif
++	if(pixbuf_icon != NULL)
++		gtk_window_set_icon(GTK_WINDOW(window), pixbuf_icon);
+ 	gtk_window_set_resizable(GTK_WINDOW(window), FALSE);
+ 
+ 	// Eventit ikkunaan
+ 	g_signal_connect_swapped(G_OBJECT(window), "destroy",
+ 			G_CALLBACK(preloader_exit), (gpointer)NULL);
+-	g_signal_connect_swapped(G_OBJECT(window), "delete_event",
+-			G_CALLBACK(gtk_widget_destroy), G_OBJECT(window));
+ 
+ 	// Tee banner
+ 	pixbuf_banner = gdk_pixbuf_new_from_file(path_banner, NULL);
++#ifndef ORIGAMI_DATADIR
+ 	if(pixbuf_banner == NULL)
+ 		pixbuf_banner = gdk_pixbuf_new_from_file(path_banner + 3, NULL);
+ 	if(pixbuf_banner == NULL)
+ 		pixbuf_banner = gdk_pixbuf_new_from_file(path_banner + 7, NULL);
++#endif
+ 	image_banner = gtk_image_new_from_pixbuf(pixbuf_banner);
+ 
+ 	// Tee dropboxit
+-	table_res = gtk_table_new(2, 2, FALSE);
+-	gtk_table_set_col_spacing (GTK_TABLE(table_res), 1, ORIGAMI_PADDING);
++	table_res = gtk_grid_new();
++	gtk_grid_set_column_spacing(GTK_GRID(table_res), ORIGAMI_PADDING * 2);
++	gtk_grid_set_row_spacing(GTK_GRID(table_res), ORIGAMI_PADDING);
+ 	label_res = gtk_label_new("Resolution:");
+ 	label_fres = gtk_label_new("Fractal resolution:");
+-	combo_res = gtk_combo_new(); 
+-	combo_fres = gtk_combo_new();
+-	gtk_combo_set_popdown_strings(GTK_COMBO(combo_res), resolutions);
+-	gtk_combo_set_popdown_strings(GTK_COMBO(combo_fres), resolutions);
+-	gtk_entry_set_text(GTK_ENTRY(GTK_COMBO(combo_res)->entry), "800x600");
+-	gtk_entry_set_text(GTK_ENTRY(GTK_COMBO(combo_fres)->entry), "512x384");
+-	//gtk_combo_set_value_in_list(GTK_COMBO(combo_res), TRUE, FALSE);
+-	//gtk_combo_set_value_in_list(GTK_COMBO(combo_fres), TRUE, FALSE);
+-	tmpwidget = gtk_hbox_new(FALSE, 0);
+-	gtk_box_pack_start(GTK_BOX(tmpwidget), label_res, FALSE, FALSE, 0);
+-	gtk_table_attach(GTK_TABLE(table_res), tmpwidget, 0, 1, 0, 1, GTK_FILL,
+-			GTK_FILL, ORIGAMI_PADDING, 0);
+-	gtk_table_attach(GTK_TABLE(table_res), combo_res, 1, 2, 0, 1, GTK_FILL,
+-			GTK_FILL, ORIGAMI_PADDING, 0);
+-	tmpwidget = gtk_hbox_new(FALSE, 0);
+-	gtk_box_pack_start(GTK_BOX(tmpwidget), label_fres, FALSE, FALSE, 0);
+-	gtk_table_attach(GTK_TABLE(table_res), tmpwidget, 0, 1, 1, 2, GTK_FILL,
+-			GTK_FILL, ORIGAMI_PADDING, 0);
+-	gtk_table_attach(GTK_TABLE(table_res), combo_fres, 1, 2, 1, 2, GTK_FILL,
+-			GTK_FILL, ORIGAMI_PADDING, 0);
++	gtk_widget_set_halign(label_res, GTK_ALIGN_START);
++	gtk_widget_set_halign(label_fres, GTK_ALIGN_START);
++	combo_res = gtk_combo_box_text_new_with_entry();
++	combo_fres = gtk_combo_box_text_new_with_entry();
++	for(i = 0; resolutions[i] != NULL; i++)
++	{
++		gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(combo_res),
++				resolutions[i]);
++		gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(combo_fres),
++				resolutions[i]);
++	}
++	gtk_entry_set_text(GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combo_res))),
++			"800x600");
++	gtk_entry_set_text(GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combo_fres))),
++			"512x384");
++	gtk_grid_attach(GTK_GRID(table_res), label_res, 0, 0, 1, 1);
++	gtk_grid_attach(GTK_GRID(table_res), combo_res, 1, 0, 1, 1);
++	gtk_grid_attach(GTK_GRID(table_res), label_fres, 0, 1, 1, 1);
++	gtk_grid_attach(GTK_GRID(table_res), combo_fres, 1, 1, 1, 1);
+ 
+ 	// Tee checkboxit
+ 	check_debug = gtk_check_button_new_with_label("Enable debug keys?");
+@@ -6640,8 +6635,8 @@
+ 
+ 	// Options -frame
+ 	frame_opt = gtk_frame_new("Options");
+-	gtk_frame_set_label_align(GTK_FRAME(frame_opt), 0.0, 0.0);
+-	vbox_opt = gtk_vbox_new(0, 0);
++	gtk_frame_set_label_align(GTK_FRAME(frame_opt), 0.0, 0.5);
++	vbox_opt = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+ 	gtk_box_pack_start(GTK_BOX(vbox_opt), table_res, 0, 0, 0);
+ 	gtk_box_pack_start(GTK_BOX(vbox_opt), check_debug, 0, 0, 0);
+ 	gtk_box_pack_start(GTK_BOX(vbox_opt), check_fs, 0, 0, 0);
+@@ -6650,7 +6645,7 @@
+ 	gtk_container_add(GTK_CONTAINER(frame_opt), vbox_opt);
+ 
+ 	// Napit
+-	hbox_buttons = gtk_hbox_new(0, 0);
++	hbox_buttons = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+ 	button_read = gtk_button_new_with_label("Start");
+ 	button_exit = gtk_button_new_with_label("Exit");
+ 	g_signal_connect_swapped(G_OBJECT(button_read), "clicked",
+@@ -6661,7 +6656,7 @@
+ 	gtk_box_pack_start(GTK_BOX(hbox_buttons), button_exit, TRUE, FALSE, 0);
+ 
+ 	// Loppu
+-	vbox_main = gtk_vbox_new(0, 0);
++	vbox_main = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+ 	gtk_box_pack_start(GTK_BOX(vbox_main), image_banner, TRUE, TRUE, 0);
+ 	gtk_box_pack_start(GTK_BOX(vbox_main), frame_opt, FALSE, FALSE,
+ 			ORIGAMI_PADDING * 2);

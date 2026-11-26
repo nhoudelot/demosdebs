@@ -1,0 +1,34 @@
+Description: accept resolutions up to 3840x2160 and fix a fractal buffer overflow
+ Screen resolutions above 1600x1200 (such as the 1920x1080 entry of the
+ launcher) were silently replaced with 800x600: the limit is now 3840x2160.
+ .
+ The fractals are computed in texture_playground, which holds 1024x768
+ pixels, but fractal resolutions up to 1600x1200 were accepted (1600x1200 is
+ offered by the launcher): their height is now reduced to fit the buffer.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/src/origami.c
++++ b/src/origami.c
+@@ -7097,8 +7097,8 @@
+ 		}
+ 
+ 	// Tarkistetaan että ovat ok
+-	if((screen_w < 160) || (screen_w > 1600) || (screen_h < 120) ||
+-			(screen_h > 1200))
++	if((screen_w < 160) || (screen_w > 3840) || (screen_h < 120) ||
++			(screen_h > 2160))
+ 	{
+ 		screen_w = DEF_SCREEN_W;
+ 		screen_h = DEF_SCREEN_H;
+@@ -7114,6 +7114,9 @@
+ 		fractal_w = screen_w;
+ 	if(fractal_h > screen_h)
+ 		fractal_h = screen_h;
++	// The fractal is computed in texture_playground: never overflow it.
++	if(fractal_w * fractal_h > TEXTURE_PLAYGROUND_SIZE)
++		fractal_h = TEXTURE_PLAYGROUND_SIZE / fractal_w;
+ #endif
+ 
+ 	/*

@@ -1,0 +1,28 @@
+Description: enable V-Sync and quit with the q key
+ SDL_GL_SetSwapInterval(1) was only called in the size-optimised build
+ (FLAG_NOSTDLIB): call it after SDL_GL_CreateContext in the normal build too.
+ The q key now quits like Escape.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/src/origami.c
++++ b/src/origami.c
+@@ -7128,6 +7128,7 @@
+ 			SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+ 			screen_w, screen_h, display_flags);
+ 	sdl_glctx = SDL_GL_CreateContext(sdl_window);
++	SDL_GL_SetSwapInterval(1);
+ #ifndef WIN32
+ #ifdef FLAG_ENABLE_SDL_IMAGE
+ 	sdl_set_icon();
+@@ -7326,7 +7327,8 @@
+ 				loop = 0;
+ 			else if(event.type == SDL_KEYDOWN)
+ 			{
+-				if(event.key.keysym.sym == SDLK_ESCAPE)
++				if((event.key.keysym.sym == SDLK_ESCAPE) ||
++						(event.key.keysym.sym == SDLK_q))
+ 					loop = 0;
+ 				else if(event.key.keysym.sym == SDLK_f)
+ 				{
