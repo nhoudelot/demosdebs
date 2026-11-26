@@ -14,42 +14,91 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "lavos-by-faemiyah" "6" "2024-03-20" "Lavos User Manuals" ""
+.TH "lavos-by-faemiyah" "6" "2026-11-26" "Lavos User Manuals" ""
 .hy
 .SH NAME
 .PP
-lavos-by-faemiyah - the command to run Lavos.
+\f[B]lavos-by-faemiyah\f[R] - the command to run Lavos, a 16k intro by
+Faemiyah
 .SH SYNOPSIS
 .PP
-lavos-by-faemiyah [\f[I]options\f[R]]
+\f[B]lavos-by-faemiyah\f[R] [\f[I]OPTION\f[R]]\&...
 .SH DESCRIPTION
 .PP
-Lavos is a 16k demonstration released by Faemiyah in march 2014 Ended
-1st wild demo at TokyoDemoFest
+Lavos is a 16k intro by Faemiyah, released in March 2014 at Tokyo Demo
+Fest, where it ranked 1st in the wild competition.
+It was made for FreeBSD-ia32; the Linux and Windows ports do not fit
+into 16k.
 .PP
-Warma [Additional code] Trilkk [Code] collateralburger [Music]
+Matti Henttonen (collateralburger): synth and music.
+.PD 0
+.P
+.PD
+Vantte Kilappa (Warma): `Lavos' shape code.
+.PD 0
+.P
+.PD
+Tatu Kilappa (Trilkk): all other code.
+.PP
+This version is built from the sources, with SDL2.
+The picture is rendered at the chosen resolution (1280x720 by default),
+then displayed with its ratio kept, in fullscreen mode and when the
+window is resized, with black borders around it.
+.SH KEYS
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit.
+Closing the window also quits.
+In developer mode, \f[B]q\f[R] moves the camera down instead.
+.TP
+\f[B]f\f[R]
+Switch between fullscreen mode and window.
 .SH OPTIONS
 .TP
--d [ \[en]developer ]
-Developer mode.
+\f[B]-d\f[R], \f[B]--developer\f[R]
+Developer mode: no music, free camera.
+\f[B]w\f[R], \f[B]a\f[R], \f[B]s\f[R], \f[B]d\f[R], \f[B]e\f[R] and
+\f[B]q\f[R] move the camera, the mouse with the left button held turns
+it, \f[B]Shift\f[R] moves faster, \f[B]1\f[R] to \f[B]5\f[R] select the
+effect and \f[B]Alt\f[R] moves in time.
 .TP
--R [ \[en]record ]
-Do not play intro normally, instead save audio as .wav and frames as
-\&.png -files.
+\f[B]-R\f[R], \f[B]--record\f[R]
+Do not play the intro normally: save the audio as raw data and every
+frame as a PNG file, in the current directory.
 .TP
--r [ \[en]resolution ] arg
-Resolution to use, specify as `WIDTHxHEIGHT'
+\f[B]-r\f[R], \f[B]--resolution\f[R] \f[I]WIDTH\f[R]x\f[I]HEIGHT\f[R]
+Render the intro at this resolution, for example \f[B]1920x1080\f[R].
+The default is \f[B]1280x720\f[R].
 .TP
--w [ \[en]window ]
-Start in window instead of full-screen.
+\f[B]-w\f[R], \f[B]--window\f[R]
+Start in a window instead of fullscreen mode.
+The window can be resized.
 .TP
--h [ \[en]help ]
-Print help text.
-.PP
-#INFOS https://www.pouet.net/prod.php?which=62833
-https://github.com/faemiyah/faemiyah-demoscene_2014-03_16k-intro_lavos
+\f[B]-h\f[R], \f[B]--help\f[R]
+Display a short help and exit.
+.SH FILES
+.TP
+\f[I]lavos.raw\f[R], \f[I]lavos_NNNN.png\f[R]
+Audio and frames written in the current directory with
+\f[B]--record\f[R].
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=62833
+.PP
+https://github.com/faemiyah/faemiyah-demoscene_2014-03_16k-intro_lavos
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Faemiyah.
+.PP
+Lavos was written by collateralburger, Warma and Trilkk of Faemiyah.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright (c) 2014, Faemiyah.
+Distributed under the BSD-3-Clause license.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Faemiyah.
