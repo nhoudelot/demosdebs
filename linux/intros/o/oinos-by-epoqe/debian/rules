@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# The executable is packed with the "cold" packer: its ELF header is
+# overlapped with code (file(1) reports it as "ELF 32-bit"), so it must not be
+# stripped nor analysed by dwz or dpkg-shlibdeps. Its runtime libraries are
+# loaded by the unpacker and are listed by hand in debian/control.
+override_dh_strip:
+	dh_strip -Xoionos
+
+override_dh_dwz:
+	dh_dwz -Xoionos
+
+override_dh_shlibdeps:
+	dh_shlibdeps -Xoionos
+
+override_dh_installchangelogs:
+	dh_installchangelogs changelog.txt

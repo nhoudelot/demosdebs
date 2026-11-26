@@ -1,0 +1,16 @@
+oinos-by-epoqe for Debian
+-------------------------
+
+Only the current executable (oionos, rebuild of 2025-02-21 for glibc 2.41
+and later) is installed. The older builds kept upstream in archive/ (party
+version, 2021 final, 2022 and 2023 rebuilds) are not installed.
+
+The libraries loaded by the packed executable (libGL, libX11, libXfixes,
+libasound, libglib-2.0) are declared by hand in the dependencies, as
+dpkg-shlibdeps cannot read its packed ELF header. This list was checked on
+2026-11-27 against the libraries mapped by the running intro
+(/proc/<pid>/maps).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 12 Nov 2026 00:30:10 +0100
