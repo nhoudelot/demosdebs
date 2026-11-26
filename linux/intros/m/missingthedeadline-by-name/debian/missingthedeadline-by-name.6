@@ -14,26 +14,56 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "missingthedeadline-by-name" "6" "2025-01-24" "missing the deadline User Manuals" ""
+.TH "missingthedeadline-by-name" "6" "2026-11-26" "missing the deadline User Manuals" ""
 .hy
 .SH NAME
 .PP
-missingthedeadline-by-name - the command to run missing the deadline.
+missingthedeadline-by-name - run missing the deadline, an intro by name
 .SH SYNOPSIS
 .PP
-missingthedeadline-by-name [\f[I]options\f[R]]
+\f[B]missingthedeadline-by-name\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-missing the deadline is an intro released by name in august 2018.
-ended 19th fast demo at Assembly 2018
-.SH OPTIONS
+missing the deadline is an intro released by name in August 2018.
+It ended 19th in the fast demo (one effect) compo at Assembly 2018.
 .PP
-there is no options to this program
+The intro runs in fullscreen and switches the primary screen to
+1920x1080 while it runs.
+The music is an OpenMPT module played with libopenmpt.
+.SH OPTIONS
+.TP
+\f[B]--help\f[R]
+Display a short help text and exit.
+.SH KEYS
+.TP
+\f[B]Escape\f[R]
+Quit, and restore the resolution of the screen.
+.SH FILES
+.TP
+\f[I]/usr/share/missingthedeadline-by-name/song.mptm\f[R]
+Music of the intro.
 .SH INFOS
 .PP
 https://www.pouet.net/prod.php?which=77431
 .SH BUGS
 .PP
-No known bugs.
+The intro is a prebuilt executable without source code: its behaviour
+cannot be changed.
+.PP
+If the intro is killed instead of being closed with Escape, the screen
+stays at 1920x1080.
+Restore it with \f[B]xrandr\f[R](1) or with the display settings of the
+desktop.
+.PP
+The module asks for a VST plugin (\[lq]4Front Piano\[rq]) that
+libopenmpt cannot load, and prints a warning: this instrument is silent.
+.SH SEE ALSO
+.PP
+\f[B]xrandr\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),name.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Claude Opus 5.5,name.
