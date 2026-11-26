@@ -1,0 +1,822 @@
+Description: Port glRez from Win32 to Linux with SDL2 and libxmp
+ The original code only builds with Visual C++ 6 for Windows: Win32
+ window and WGL context, bitmaps and module stored as resources, minifmod
+ for the music and QueryPerformanceCounter for the timer. This patch:
+  - creates the window and the OpenGL context with SDL2, enables V-Sync,
+    and lets the window be resized;
+  - keeps the 4:3 ratio of the original 800x600 screen in fullscreen mode
+    and in a resized window: the intro is drawn in a centered viewport
+    (glViewport and glScissor), with black borders around it;
+  - replaces the "Run in fullscreen mode ?" message box by the
+    -f/--fullscreen (default) and -w/--window options, -h/--help shows
+    the usage;
+  - Escape, q or closing the window quits, f switches between fullscreen
+    and window;
+  - loads the textures with SDL_LoadBMP and the music from files of
+    GLREZ_DATADIR (set by the Makefile from DATADIR) instead of resources;
+  - plays kenzalol.xm with libxmp through SDL audio, the order and row
+    used for the synchro come from xmp_get_frame_info();
+  - uses SDL_GetPerformanceCounter() for the timer;
+  - adds a Makefile using pkg-config and the CPPFLAGS, CXXFLAGS and
+    LDFLAGS of the environment.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- /dev/null
++++ b/Makefile
+@@ -0,0 +1,22 @@
++# Makefile for the Linux port (SDL2 + libxmp) of glRez.
++# DATADIR is the directory of the textures (*.bmp) and of kenzalol.xm,
++# it must end with a slash.
++# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
++
++PKG_CONFIG ?= pkg-config
++CXXFLAGS ?= -O2
++DATADIR ?= ./
++
++PKGS = sdl2 libxmp gl glu
++CPPFLAGS += -DGLREZ_DATADIR='"$(DATADIR)"' $(shell $(PKG_CONFIG) --cflags $(PKGS))
++LIBS = $(shell $(PKG_CONFIG) --libs $(PKGS)) -lm
++
++all: glrez
++
++glrez: glrez.cpp timer.cpp timer.h resource.h
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -o $@ glrez.cpp timer.cpp $(LDFLAGS) $(LIBS)
++
++clean:
++	rm -f glrez
++
++.PHONY: all clean
+--- a/glrez.cpp
++++ b/glrez.cpp
+@@ -1,12 +1,17 @@
+-#include <windows.h>
++#include <SDL.h>
+ #include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ #include <math.h>
+-#include <gl\gl.h>
+-#include <gl\glu.h>
+-#include <gl\glaux.h>
+-#include "minifmod.h"
++#include <GL/gl.h>
++#include <GL/glu.h>
++#include <xmp.h>
+ #include "resource.h"
+ 
++#ifndef GLREZ_DATADIR
++#define GLREZ_DATADIR "./"	// textures and music directory
++#endif
++
+ #include "timer.h"
+ Timer *timer;
+ GLfloat t_g;
+@@ -16,20 +21,19 @@
+ #define CR 0.00390625		// color ratio
+ #define SNG true				// music flag
+ #ifdef SNG
+-	FMUSIC_MODULE *mod;		// music handle
++	xmp_context mod=NULL;	// music handle
++	int mod_loaded=false;	// music loaded flag
++	SDL_AudioDeviceID audio_dev=0;	// audio device
++	SDL_atomic_t mod_pos;	// order and row played by the audio thread
+ 	int ord=0;						// pattern order
+ 	int row=0;						// row number
+ #endif
+ 
+-HDC				hDC=NULL;			// GDI device context
+-HGLRC			hRC=NULL;			// rendering context
+-HWND			hWnd=NULL;		// window handle
+-HINSTANCE	hInstance;		// instance application
++SDL_Window		*window=NULL;		// window handle
++SDL_GLContext	glcontext=NULL;	// rendering context
+ 
+-int  keys[256];					// keyboard array
+-int	 active=true;				// window active flag
+ int  fullscreen=true;		// fullscreen flag
+-char *name="GLREZ";			// window name
++const char *name="GLREZ";	// window name
+ GLfloat fov=80.0f;			// field of view angle
+ GLfloat nearplane=1.0f;	// nearplane
+ GLfloat farplane=200.0f;// farplane
+@@ -138,120 +142,97 @@
+ GLfloat l_w;			// width
+ GLfloat l_h;			// height
+ GLfloat l_s=0.025f;	// size
+-char *txt="REZ IS PROUD\r TO PRESENT\rA LITTLE 20K\rOPENGL INTRO\r";
++const char *txt="REZ IS PROUD\r TO PRESENT\rA LITTLE 20K\rOPENGL INTRO\r";
+ 
+ int i,j;
+ GLfloat a;
+ 
+-LRESULT	CALLBACK WndProc(HWND,UINT,WPARAM,LPARAM);	// wndProc declaration
+-
+-static PIXELFORMATDESCRIPTOR pfd=
+-	{
+-	sizeof(PIXELFORMATDESCRIPTOR),
+-	1,									// version number
+-	PFD_DRAW_TO_WINDOW|	// format must support window
+-	PFD_SUPPORT_OPENGL|	// format must support openGL
+-	PFD_DOUBLEBUFFER,		// must support double buffering
+-	PFD_TYPE_RGBA,			// request an RGBA format
+-	w_c,								// select our color depth
+-	0,0,0,0,0,0,				// color bits ignored
+-	0,									// no alpha buffer
+-	0,									// shift bit ignored
+-	0,									// no accumulation buffer
+-	0,0,0,0,						// accumulation bits ignored
+-	w_d,								// z-buffer (depth buffer)
+-	0,									// no stencil buffer
+-	0,									// no auxiliary buffer
+-	PFD_MAIN_PLANE,			// main drawing layer
+-	0,									// reserved
+-	0,0,0								// layer masks ignored
+-	};
+-
+ #ifdef SNG
+ 
+-	typedef struct 
+-		{
+-		int length,pos;
+-		void *data;
+-		} MEMFILE;
+-
+-	MEMFILE *memfile;
+-	HRSRC	rec;	
+-
+-	unsigned int memopen(char *name)
+-		{
+-		HGLOBAL	handle;
+-		// added by lightshow
+-		memfile=(MEMFILE *)GlobalAlloc(GMEM_FIXED|GMEM_ZEROINIT,sizeof(MEMFILE));
+-		rec=FindResource(NULL,name,RT_RCDATA);
+-		handle=LoadResource(NULL,rec);
+-		memfile->data=LockResource(handle);
+-		memfile->length=SizeofResource(NULL,rec);
+-		memfile->pos=0;
+-		return (unsigned int)memfile;
+-		}
+-
+-	void memclose(unsigned int handle)
+-		{
+-		MEMFILE *memfile=(MEMFILE *)handle;
+-		// added by lightshow
+-		GlobalFree(memfile);
+-		}
+-
+-	int memread(void *buffer, int size, unsigned int handle)
+-		{
+-		MEMFILE *memfile=(MEMFILE *)handle;
+-		if(memfile->pos+size>=memfile->length) size=memfile->length-memfile->pos;
+-		memcpy(buffer,(char *)memfile->data+memfile->pos,size);
+-		memfile->pos+=size;	
+-		return size;
++	// SDL audio callback: libxmp renders the module (FMUSIC_* in the
++	// original minifmod code) and gives the order and row for the synchro
++	static void audio_callback(void *userdata,Uint8 *stream,int len)
++		{
++		struct xmp_frame_info fi;
++		(void)userdata;
++		if(xmp_play_buffer(mod,stream,len,0)<0) memset(stream,0,len);
++		xmp_get_frame_info(mod,&fi);
++		SDL_AtomicSet(&mod_pos,(fi.pos<<8)|(fi.row&0xff));
+ 		}
+ 
+-	void memseek(unsigned int handle,int pos,signed char mode)
+-		{
+-		MEMFILE *memfile=(MEMFILE *)handle;
+-		if(mode==SEEK_SET) 
+-			memfile->pos=pos;
+-		else if(mode==SEEK_CUR) 
+-			memfile->pos+=pos;
+-		else if(mode==SEEK_END)
+-			memfile->pos=memfile->length+pos;
+-		if(memfile->pos>memfile->length)
+-			memfile->pos=memfile->length;
+-		}
+-
+-	int memtell(unsigned int handle)
++	void load_song()
+ 		{
+-		MEMFILE *memfile=(MEMFILE *)handle;
+-		return memfile->pos;
++		SDL_AudioSpec want,have;
++		mod=xmp_create_context();
++		if(!mod) return;
++		if(xmp_load_module(mod,(char *)GLREZ_DATADIR "kenzalol.xm")<0)
++			{
++			fprintf(stderr,"glrez: cannot load " GLREZ_DATADIR "kenzalol.xm\n");
++			return;
++			}
++		mod_loaded=true;
++		if(xmp_start_player(mod,44100,0)<0) return;
++		SDL_zero(want);
++		want.freq=44100;
++		want.format=AUDIO_S16SYS;
++		want.channels=2;
++		want.samples=1024;
++		want.callback=audio_callback;
++		audio_dev=SDL_OpenAudioDevice(NULL,0,&want,&have,0);
++		if(!audio_dev)
++			{
++			fprintf(stderr,"glrez: cannot open audio device: %s\n",SDL_GetError());
++			return;
++			}
++		SDL_PauseAudioDevice(audio_dev,0);
+ 		}
+ 
+-	void load_song()
++	void free_song()
+ 		{
+-		FSOUND_File_SetCallbacks(memopen,memclose,memread,memseek,memtell);
+-		mod=FMUSIC_LoadSong(MAKEINTRESOURCE(IDR_DATA1),NULL);
+-		FMUSIC_PlaySong(mod);
++		if(audio_dev) SDL_CloseAudioDevice(audio_dev);
++		if(mod_loaded)
++			{
++			xmp_end_player(mod);
++			xmp_release_module(mod);
++			}
++		if(mod) xmp_free_context(mod);
+ 		}
+ 
+ #endif
+ 
+-int load_tex(WORD file,GLint filter,GLint clamp)
++int load_tex(GLuint id,const char *file,GLint filter,GLint clamp)
+ 	{
+-	HBITMAP hBMP;	// bitmap handle
+-	BITMAP BMP;		// bitmap structure
+-	hBMP=(HBITMAP)LoadImage(GetModuleHandle(NULL),MAKEINTRESOURCE(file),IMAGE_BITMAP,0,0,LR_CREATEDIBSECTION);
+-	if(hBMP)
+-		{	
+-		GetObject(hBMP,sizeof(BMP),&BMP);
+-		glPixelStorei(GL_UNPACK_ALIGNMENT,4);
+-		glBindTexture(GL_TEXTURE_2D,file);
+-		glTexImage2D(GL_TEXTURE_2D,0,3,BMP.bmWidth,BMP.bmHeight,0,GL_BGR_EXT,GL_UNSIGNED_BYTE,BMP.bmBits);
+-		gluBuild2DMipmaps(GL_TEXTURE_2D,3,BMP.bmWidth,BMP.bmHeight,GL_BGR_EXT,GL_UNSIGNED_BYTE,BMP.bmBits);
+-		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_NEAREST);
+-		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,filter);
+-		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,clamp);
+-		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,clamp);
+-		DeleteObject(hBMP);
++	char path[512];
++	SDL_Surface *bmp,*img;
++	snprintf(path,sizeof(path),"%s%s",GLREZ_DATADIR,file);
++	if(!(bmp=SDL_LoadBMP(path)))
++		{
++		fprintf(stderr,"glrez: cannot load %s: %s\n",path,SDL_GetError());
++		return 0;
++		}
++	img=SDL_ConvertSurfaceFormat(bmp,SDL_PIXELFORMAT_BGR24,0);
++	SDL_FreeSurface(bmp);
++	if(img)
++		{
++		// SDL_LoadBMP returns the rows top-down, while the Windows DIB
++		// section of the original code is bottom-up: flip the rows
++		int line=img->w*3;
++		unsigned char *bits=(unsigned char *)malloc(line*img->h);
++		if(bits)
++			{
++			for(int y=0;y<img->h;y++)
++				memcpy(bits+(img->h-1-y)*line,(unsigned char *)img->pixels+y*img->pitch,line);
++			glPixelStorei(GL_UNPACK_ALIGNMENT,1);
++			glBindTexture(GL_TEXTURE_2D,id);
++			glTexImage2D(GL_TEXTURE_2D,0,3,img->w,img->h,0,GL_BGR,GL_UNSIGNED_BYTE,bits);
++			gluBuild2DMipmaps(GL_TEXTURE_2D,3,img->w,img->h,GL_BGR,GL_UNSIGNED_BYTE,bits);
++			glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_NEAREST);
++			glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,filter);
++			glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,clamp);
++			glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,clamp);
++			free(bits);
++			}
++		SDL_FreeSurface(img);
+ 		}
+ 	return 0;
+ 	}
+@@ -838,7 +819,7 @@
+ 	l_i=0;
+ 	for(i=0;i<l_t;i++)
+ 		{
+-		if((byte)txt[i]!=13)
++		if((unsigned char)txt[i]!=13)
+ 			{
+ 			l_i+=1;
+ 			}
+@@ -851,9 +832,12 @@
+ 		}
+ 	}
+ 
++GLint v_x=0,v_y=0,v_w=800,v_h=600;	// 4:3 viewport inside the drawable
++GLint d_w=800,d_h=600;	// drawable size
++
+ GLvoid init3d(GLsizei width,GLsizei height)
+ 	{
+-	glViewport(0,0,width,height);	// reset viewport
++	glViewport(v_x,v_y,v_w,v_h);	// reset viewport
+ 	glMatrixMode(GL_PROJECTION);	// select projection matrix
+ 	glLoadIdentity();							// reset projection matrix
+ 	gluPerspective(fov,(GLfloat)((GLfloat)width/(GLfloat)height),nearplane,farplane); // aspect ratio
+@@ -863,7 +847,7 @@
+ 
+ GLvoid init2d(GLsizei width,GLsizei height)
+ 	{
+-	glViewport(0,0,width,height);	// reset viewport
++	glViewport(v_x,v_y,v_w,v_h);	// reset viewport
+ 	glMatrixMode(GL_PROJECTION);	// select projection matrix
+ 	glLoadIdentity();							// reset projection matrix
+ 	gluOrtho2D(0,width,height,0);	// init orthographic mode
+@@ -888,13 +872,13 @@
+ 	glTexGeni(GL_T,GL_TEXTURE_GEN_MODE,GL_SPHERE_MAP);// set mode T to sphere mapping
+ 	glLineWidth(1.0f);																// set line width
+ 	// load texture
+-	load_tex(IDB_POUET,GL_NEAREST,GL_REPEAT);
+-	load_tex(IDB_COEUR,GL_NEAREST,GL_REPEAT);
+-	load_tex(IDB_ENVMAP,GL_LINEAR,GL_CLAMP);
+-	load_tex(IDB_PARTICLE,GL_LINEAR,GL_CLAMP);
+-	load_tex(IDB_SCREEN,GL_NEAREST,GL_REPEAT);
+-	load_tex(IDB_FONT,GL_LINEAR,GL_REPEAT);
+-	load_tex(IDB_TITLE,GL_LINEAR,GL_CLAMP);
++	load_tex(IDB_POUET,"pouet.bmp",GL_NEAREST,GL_REPEAT);
++	load_tex(IDB_COEUR,"coeur.bmp",GL_NEAREST,GL_REPEAT);
++	load_tex(IDB_ENVMAP,"envmap.bmp",GL_LINEAR,GL_CLAMP);
++	load_tex(IDB_PARTICLE,"particle.bmp",GL_LINEAR,GL_CLAMP);
++	load_tex(IDB_SCREEN,"screen.bmp",GL_NEAREST,GL_REPEAT);
++	load_tex(IDB_FONT,"font.bmp",GL_LINEAR,GL_REPEAT);
++	load_tex(IDB_TITLE,"title.bmp",GL_LINEAR,GL_CLAMP);
+ 	// init display list
+ 	gen_rez();
+ 	gen_ring();
+@@ -922,8 +906,9 @@
+ 	t_g=timer->elapsed;
+ 	if(SNG)
+ 		{
+-		ord=FMUSIC_GetOrder(mod);
+-		row=FMUSIC_GetRow(mod);
++		int pos=SDL_AtomicGet(&mod_pos);
++		ord=pos>>8;
++		row=pos&0xff;
+ 		if(row==0)
+ 			{		
+ 			switch(ord)
+@@ -1087,7 +1072,7 @@
+ 		}
+ 	else
+ 		{
+-		glBindTexture(GL_TEXTURE_2D,NULL);
++		glBindTexture(GL_TEXTURE_2D,0);
+ 		glBlendFunc(GL_SRC_ALPHA,GL_DST_COLOR);
+ 		calc_rgb(nr,ng,nb,0.375f);
+ 		}
+@@ -1209,7 +1194,7 @@
+ 		p_y=(GLfloat)(-(c_y+j_y*cos(j_r))*0.2);
+ 		p_z=-2.0f;		
+ 		gen_quad(0.7f,224,224,224,0.5f);
+-		glBindTexture(GL_TEXTURE_2D,NULL);
++		glBindTexture(GL_TEXTURE_2D,0);
+ 		a_x+=30.0f;
+ 		a_y+=30.0f;
+ 		glLoadIdentity();
+@@ -1231,7 +1216,7 @@
+ 		l_i=0;
+ 		for(i=0;i<(int)strlen(txt);i++)
+ 			{
+-			l_c=(byte)txt[i];
++			l_c=(unsigned char)txt[i];
+ 			if(l_c!=13)
+ 				{
+ 				// compute position
+@@ -1307,250 +1292,164 @@
+ 
+ GLvoid KillGLWindow(GLvoid) // kill window
+ 	{
+-	if(fullscreen)
++	if(glcontext)
+ 		{
+-		ChangeDisplaySettings(NULL,0);	// switch back to desktop
+-		ShowCursor(true);								// show mouse pointer
++		SDL_GL_DeleteContext(glcontext);
++		glcontext=NULL;
+ 		}
+-	if(hRC)
++	if(window)
+ 		{
+-		if(!wglMakeCurrent(NULL,NULL)) MessageBox(NULL,"Release Of DC And RC Failed.","SHUTDOWN ERROR",MB_OK|MB_ICONINFORMATION);
+-		if(!wglDeleteContext(hRC)) MessageBox(NULL,"Release Rendering Context Failed.","SHUTDOWN ERROR",MB_OK|MB_ICONINFORMATION);
+-		hRC=NULL;
++		SDL_DestroyWindow(window);
++		window=NULL;
+ 		}
+-	if(hDC && !ReleaseDC(hWnd,hDC)) { MessageBox(NULL,"Release Device Context Failed.","SHUTDOWN ERROR",MB_OK|MB_ICONINFORMATION); hDC=NULL; }
+-	if(hWnd && !DestroyWindow(hWnd)) { MessageBox(NULL,"Could Not Release hWnd.","SHUTDOWN ERROR",MB_OK|MB_ICONINFORMATION); hWnd=NULL; }
+-	if(!UnregisterClass("OpenGL",hInstance)) { MessageBox(NULL,"Could Not Unregister Class.","SHUTDOWN ERROR",MB_OK|MB_ICONINFORMATION); hInstance=NULL; }
+ 	delete timer;
++	timer=NULL;
+ 	}
+ 
+-int CreateGLWindow(char* title,int width,int height,int bits,int fullscreenflag)
++GLvoid UpdateGLSize(GLvoid) // keep the 800x600 ratio inside the drawable, with black borders
+ 	{
+-	GLuint PixelFormat;							// pixel format result
+-	WNDCLASS wc;										// windows class structure
+-	DWORD dwExStyle;								// window extended style
+-	DWORD dwStyle;									// window style
+-	RECT WindowRect;								// upper_left/loweb_right values
+-
+-	WindowRect.left=(long)0;				// set left value
+-	WindowRect.right=(long)width;		// set right value
+-	WindowRect.top=(long)0;					// set top value
+-	WindowRect.bottom=(long)height;	// set bottom value
+-
+-	pfd.cColorBits=bits;            // set color depth
+-
+-	fullscreen=fullscreenflag;			// Set The Global Fullscreen Flag
+-
+-	hInstance=GetModuleHandle(NULL);					// window instance
+-	wc.style=CS_HREDRAW|CS_VREDRAW|CS_OWNDC;	// redraw on size, own DC for window
+-	wc.lpfnWndProc=(WNDPROC) WndProc;					// WndProc handles messages
+-	wc.cbClsExtra=0;													// no extra window data
+-	wc.cbWndExtra=0;													// no extra window data
+-	wc.hInstance=hInstance;										// set the instance
+-	wc.hIcon=LoadIcon(NULL,IDI_WINLOGO);			// load default icon
+-	wc.hCursor=LoadCursor(NULL,IDC_ARROW);		// load arrow pointer
+-	wc.hbrBackground=NULL;										// no background
+-	wc.lpszMenuName=NULL;											// no menu
+-	wc.lpszClassName="OpenGL";								// set class name
+-
+-	if(!RegisterClass(&wc))										// register window class
+-		{
+-		MessageBox(NULL,"Failed To Register The Window Class.","ERROR",MB_OK|MB_ICONEXCLAMATION);
+-		return false;
+-		}
+-	
+-	if(fullscreen)
+-		{
+-		DEVMODE dmScreenSettings;															// device mode
+-		memset(&dmScreenSettings,0,sizeof(dmScreenSettings));	// is memory cleared ?
+-		dmScreenSettings.dmSize=sizeof(dmScreenSettings);			// devmode structure size
+-		dmScreenSettings.dmPelsWidth=width;										// screen width
+-		dmScreenSettings.dmPelsHeight=height;									// screen height
+-		dmScreenSettings.dmBitsPerPel=bits;										// bits per pixel
+-		dmScreenSettings.dmFields=DM_BITSPERPEL|DM_PELSWIDTH|DM_PELSHEIGHT;
+-		// set selected mode
+-		if(ChangeDisplaySettings(&dmScreenSettings,CDS_FULLSCREEN)!=DISP_CHANGE_SUCCESSFUL)
+-			{
+-			if(MessageBox(NULL,"The Requested Fullscreen Mode Is Not Supported By\nYour Video Card. Use Windowed Mode Instead?","rezGL",MB_YESNO|MB_ICONEXCLAMATION)==IDYES)
+-				{
+-				fullscreen=false;
+-				}
+-			else
+-				{
+-				MessageBox(NULL,"Program Will Now Close.","ERROR",MB_OK|MB_ICONSTOP);
+-				return false;
+-				}
+-			}
+-		}
+-
+-	if (fullscreen)
++	SDL_GL_GetDrawableSize(window,&d_w,&d_h);
++	if(d_w<1) d_w=1;
++	if(d_h<1) d_h=1;
++	if((long)d_w*w_h>(long)d_h*w_w)	// wider than 4:3: borders on the left and right
+ 		{
+-		dwExStyle=WS_EX_APPWINDOW;									// window extended style
+-		dwStyle=WS_POPUP;														// windows style
+-		ShowCursor(false);													// hide cursor
++		v_h=d_h;
++		v_w=(GLint)((long)d_h*w_w/w_h);
+ 		}
+-	else
++	else														// higher than 4:3: borders at the top and bottom
+ 		{
+-		dwExStyle=WS_EX_APPWINDOW|WS_EX_WINDOWEDGE;	// window extended style
+-		dwStyle=WS_OVERLAPPEDWINDOW;								// windows style
++		v_w=d_w;
++		v_h=(GLint)((long)d_w*w_h/w_w);
+ 		}
++	if(v_w<1) v_w=1;
++	if(v_h<1) v_h=1;
++	v_x=(d_w-v_w)/2;
++	v_y=(d_h-v_h)/2;
++	glScissor(v_x,v_y,v_w,v_h);			// the intro only draws inside the viewport
++	glEnable(GL_SCISSOR_TEST);
++	ReSizeGLScene(w_w,w_h);
++	}
+ 
+-	AdjustWindowRectEx(&WindowRect,dwStyle,false,dwExStyle);	// adjust window to requested size
++GLvoid ClearBorders(GLvoid) // paint the borders around the viewport in black
++	{
++	GLfloat c[4];
++	glGetFloatv(GL_COLOR_CLEAR_VALUE,c);
++	glDisable(GL_SCISSOR_TEST);
++	glClearColor(0.0f,0.0f,0.0f,1.0f);
++	glClear(GL_COLOR_BUFFER_BIT);
++	glClearColor(c[0],c[1],c[2],c[3]);
++	glEnable(GL_SCISSOR_TEST);
++	}
+ 
+-	// create window
+-	if(!(hWnd=CreateWindowEx(dwExStyle,	// extended style for window
+-		"OpenGL",													// class name
+-		title,														// window title
+-		dwStyle|													// defined window style
+-		WS_CLIPSIBLINGS|									// required window style
+-		WS_CLIPCHILDREN,									// required window style
+-		0,0,															// window position
+-		WindowRect.right-WindowRect.left,	// calculate window width
+-		WindowRect.bottom-WindowRect.top,	// calculate window height
+-		NULL,															// no parent window
+-		NULL,															// no menu
+-		hInstance,												// instance
+-		NULL)))														// don't pass anything to WM_CREATE !
+-		{
+-		KillGLWindow();
+-		MessageBox(NULL,"Window Creation Error.","ERROR",MB_OK|MB_ICONEXCLAMATION);
+-		return false;
+-		}
++GLvoid ToggleFullscreen(GLvoid) // switch between fullscreen and window
++	{
++	fullscreen=!fullscreen;
++	SDL_SetWindowFullscreen(window,fullscreen?SDL_WINDOW_FULLSCREEN_DESKTOP:0);
++	SDL_ShowCursor(fullscreen?SDL_DISABLE:SDL_ENABLE);
++	UpdateGLSize();
++	}
+ 
+-	if(!(hDC=GetDC(hWnd)))	// Did We Get A Device Context?
+-		{
+-		KillGLWindow();
+-		MessageBox(NULL,"Can't Create A GL Device Context.","ERROR",MB_OK|MB_ICONEXCLAMATION);
+-		return false;
+-		}
++int CreateGLWindow(const char* title,int width,int height,int fullscreenflag)
++	{
++	Uint32 flags=SDL_WINDOW_OPENGL|SDL_WINDOW_RESIZABLE|SDL_WINDOW_ALLOW_HIGHDPI;
+ 
+-	if(!(PixelFormat=ChoosePixelFormat(hDC,&pfd)))	// Did Windows Find A Matching Pixel Format?
+-		{
+-		KillGLWindow();
+-		MessageBox(NULL,"Can't Find A Suitable PixelFormat.","ERROR",MB_OK|MB_ICONEXCLAMATION);
+-		return false;
+-		}
++	fullscreen=fullscreenflag;			// Set The Global Fullscreen Flag
++	if(fullscreen) flags|=SDL_WINDOW_FULLSCREEN_DESKTOP;
+ 
+-	if(!SetPixelFormat(hDC,PixelFormat,&pfd))	// Are We Able To Set The Pixel Format?
+-		{
+-		KillGLWindow();
+-		MessageBox(NULL,"Can't Set The PixelFormat.","ERROR",MB_OK|MB_ICONEXCLAMATION);
+-		return false;
+-		}
++	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER,1);
++	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE,w_d);
+ 
+-	if(!(hRC=wglCreateContext(hDC)))	// Are We Able To Get A Rendering Context?
++	if(!(window=SDL_CreateWindow(title,SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,width,height,flags)))
+ 		{
+-		KillGLWindow();
+-		MessageBox(NULL,"Can't Create A GL Rendering Context.","ERROR",MB_OK|MB_ICONEXCLAMATION);
++		fprintf(stderr,"glrez: cannot create the window: %s\n",SDL_GetError());
+ 		return false;
+ 		}
+ 
+-	if(!wglMakeCurrent(hDC,hRC))	// Try To Activate The Rendering Context
++	if(!(glcontext=SDL_GL_CreateContext(window)))
+ 		{
++		fprintf(stderr,"glrez: cannot create the OpenGL context: %s\n",SDL_GetError());
+ 		KillGLWindow();
+-		MessageBox(NULL,"Can't Activate The GL Rendering Context.","ERROR",MB_OK|MB_ICONEXCLAMATION);
+ 		return false;
+ 		}
+ 
+-	ShowWindow(hWnd,SW_SHOW);			// show window
+-	SetForegroundWindow(hWnd);		// set higher priority
+-	SetFocus(hWnd);								// set keyboard focus to window
+-	ReSizeGLScene(width,height);	// set up perspective of GL screen
++	SDL_GL_SetSwapInterval(1);			// V-Sync, once the context exists
++	if(fullscreen) SDL_ShowCursor(SDL_DISABLE);	// hide cursor
++	UpdateGLSize();									// set up perspective of GL screen
+ 
+ 	if(!InitGL())									// initialize GL window
+ 		{
++		fprintf(stderr,"glrez: initialization failed\n");
+ 		KillGLWindow();
+-		MessageBox(NULL,"Initialization Failed.","ERROR",MB_OK|MB_ICONEXCLAMATION);
+ 		return false;
+ 		}
+ 	return true;
+ 	}
+ 
+-// window handle,window message,additional message,additional message
+-LRESULT CALLBACK WndProc(HWND	hWnd,UINT	uMsg,WPARAM	wParam,LPARAM	lParam)
++static void usage(FILE *out)
+ 	{
+-	switch(uMsg)								// check windows messages
+-		{
+-		case WM_ACTIVATE:					// watch for window activate message
+-			{
+-			if(!HIWORD(wParam))			// check minimization state
+-				{
+-				active=true;					// program is active
+-				}
+-			else
+-				{
+-				active=false;					// program is no longer active
+-				}
+-			return 0;								// return to the message loop
+-			}
+-		case WM_SYSCOMMAND:				// intercept system commands
+-			{
+-			switch(wParam)					// check system calls
+-				{
+-				case SC_SCREENSAVE:		// screensaver trying to start ?
+-				case SC_MONITORPOWER:	// monitor trying to enter powersave ?
+-				return 0;							// prevent from happening
+-				}
+-			break;									// exit
+-			}
+-		case WM_CLOSE:						// close message ?
+-			{
+-			PostQuitMessage(0);			// post quit message
+-			return 0;
+-			}
+-		case WM_KEYDOWN:					// key down ?
+-			{
+-			keys[wParam]=true;			// mark key as true
+-			return 0;
+-			}
+-		case WM_KEYUP:						// key released ?
+-			{
+-			keys[wParam]=false;			// mark key as false
+-			return 0;
+-			}
+-	  case WM_SIZE:							// resize openGL window
+-			{
+-			ReSizeGLScene(LOWORD(lParam),HIWORD(lParam));	// loword=width,hiword=height
+-			return 0;
+-			}
+-		}
+-	return DefWindowProc(hWnd,uMsg,wParam,lParam); // pass all unhandled messages to DefWindowProc
++	fprintf(out,
++		"Usage: glrez [OPTION]\n"
++		"glRez, a small 20k OpenGL intro by Rez (Breakpoint 2005).\n"
++		"\n"
++		"  -f, --fullscreen  run in fullscreen mode (default)\n"
++		"  -w, --window      run in a 800x600 window\n"
++		"  -h, --help        display this help and exit\n"
++		"\n"
++		"Press Escape or q to quit, f to switch between fullscreen and window.\n");
+ 	}
+ 
+-// instance,previous instance,command line parameters,window show state
+-int WINAPI WinMain(HINSTANCE hInstance,HINSTANCE hPrevInstance,LPSTR lpCmdLine,int nCmdShow)
++int main(int argc,char *argv[])
+ 	{
+-	MSG msg;						// windows message structure
++	SDL_Event event;		// SDL event
+ 	int done=false;			// exit loop
+-	// ask for fullscreen mode
+-	if(MessageBox(NULL,"Run in fullscreen mode ?","GLREZ",MB_YESNO|MB_ICONQUESTION)==IDNO)
++	// command line instead of the fullscreen question box
++	for(i=1;i<argc;i++)
++		{
++		if(!strcmp(argv[i],"-w")||!strcmp(argv[i],"--window")) fullscreen=false;
++		else if(!strcmp(argv[i],"-f")||!strcmp(argv[i],"--fullscreen")) fullscreen=true;
++		else if(!strcmp(argv[i],"-h")||!strcmp(argv[i],"--help")) { usage(stdout); return 0; }
++		else
++			{
++			fprintf(stderr,"glrez: unknown option '%s'\n",argv[i]);
++			usage(stderr);
++			return 1;
++			}
++		}
++	if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_TIMER)<0)
+ 		{
+-		fullscreen=false;
++		fprintf(stderr,"glrez: cannot initialize SDL: %s\n",SDL_GetError());
++		return 1;
+ 		}
+ 	// create openGL window
+-	if(!CreateGLWindow(name,w_w,w_h,w_c,fullscreen)) return 0;// quit if window not created
++	if(!CreateGLWindow(name,w_w,w_h,fullscreen)) { SDL_Quit(); return 1; }	// quit if window not created
+ 	// load and play music
+ 	if(SNG) load_song();
+ 	// main loop
+ 	while(!done)
+ 		{
+-		if(PeekMessage(&msg,NULL,0,0,PM_REMOVE))	// a message is waiting ?
++		while(SDL_PollEvent(&event))	// a message is waiting ?
+ 			{
+-			if(msg.message==WM_QUIT)								// a quit message ?
+-				{
+-				done=true;														// quit window
+-				}
+-			else																		// a window message ?
++			switch(event.type)
+ 				{
+-				TranslateMessage(&msg);								// translate message
+-				DispatchMessage(&msg);								// dispatch message
++				case SDL_QUIT:						// close message ?
++					done=true;
++					break;
++				case SDL_KEYDOWN:					// escape or q key ?
++					if(event.key.keysym.sym==SDLK_ESCAPE||event.key.keysym.sym==SDLK_q) done=true;
++					else if(event.key.keysym.sym==SDLK_f&&!event.key.repeat) ToggleFullscreen();
++					break;
++				case SDL_WINDOWEVENT:			// resize openGL window
++					if(event.window.event==SDL_WINDOWEVENT_SIZE_CHANGED) UpdateGLSize();
++					else if(event.window.event==SDL_WINDOWEVENT_CLOSE) done=true;
++					break;
+ 				}
+ 			}
+-		else																			// no messages
++		if(!done)
+ 			{
+-			// draw the scene, watch for escape key and quit message from DrawGLScene()
+-			if((active&&!DrawGLScene())||keys[VK_ESCAPE]) done=true; else SwapBuffers(hDC);	// exit or swap buffers
+-		/*if(keys[VK_F1])													// F1 pressed ?
++			ClearBorders();
++			// draw the scene, watch for quit message from DrawGLScene()
++			if(!DrawGLScene()) done=true; else SDL_GL_SwapWindow(window);	// exit or swap buffers
++		/*if(keys[VK_F1])												// F1 pressed ?
+ 				{
+ 				keys[VK_F1]=false;										// make key false again
+ 				KillGLWindow();												// kill current window
+@@ -1622,7 +1521,8 @@
+ 		}
+ 
+ 	// shutdown
+-	if(SNG) FMUSIC_FreeSong(mod);	// stop and kill music
++	if(SNG) free_song();					// stop and kill music
+ 	KillGLWindow();								// kill the window
+-	return (msg.wParam);					// exit the program
++	SDL_Quit();
++	return 0;											// exit the program
+ 	}
+\ No newline at end of file
+--- a/timer.cpp
++++ b/timer.cpp
+@@ -1,14 +1,13 @@
+ #include "timer.h"
+-#include <windows.h>
+ 
+ Timer::Timer()
+ 	{
+-	QueryPerformanceFrequency(&timerFrequency);
+-	tfreq=(double)timerFrequency.QuadPart;	
++	timerFrequency=SDL_GetPerformanceFrequency();
++	tfreq=(double)timerFrequency;
+ 	// calibration
+ 	starttimer();
+ 	stoptimer();
+-	tcorrection=(double)(endCount.QuadPart-startCount.QuadPart);
++	tcorrection=(double)(endCount-startCount);
+ 	tbegin=tstart;
+ 	}
+ 
+@@ -18,14 +17,14 @@
+ void Timer::starttimer(void)
+ 	{
+ 	time=0.0;
+-	QueryPerformanceCounter(&startCount);
+-	tstart=(double)startCount.QuadPart;
++	startCount=SDL_GetPerformanceCounter();
++	tstart=(double)startCount;
+ 	}
+ 
+ void Timer::stoptimer(void)
+ 	{
+-	QueryPerformanceCounter(&endCount);
+-	tstop=(double)endCount.QuadPart;
++	endCount=SDL_GetPerformanceCounter();
++	tstop=(double)endCount;
+ 	}
+ 
+ void Timer::update(void)
+--- a/timer.h
++++ b/timer.h
+@@ -1,17 +1,17 @@
+ #ifndef TIMER_H
+ #define TIMER_H
+ 
+-#include <windows.h>
++#include <SDL.h>
+ 
+ class Timer	// high resolution timer
+ 	{
+ 	protected:
+-		LARGE_INTEGER timerFrequency;
+-		LARGE_INTEGER startCount;
+-		LARGE_INTEGER endCount;
++		Uint64 timerFrequency;
++		Uint64 startCount;
++		Uint64 endCount;
+ 
+-		LARGE_INTEGER beginCount;
+-		LARGE_INTEGER currentCount;
++		Uint64 beginCount;
++		Uint64 currentCount;
+ 		
+ 		double tfreq;
+ 		double time;

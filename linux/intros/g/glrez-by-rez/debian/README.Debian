@@ -1,8 +1,30 @@
 glrez-by-rez for Debian
 -----------------------
 
-libfmodex.so.4.00.37 is NEEDED
-new version of this library don't work with it except libfmodex-4.30.03.so
+Until version 1.0+1, this package installed the precompiled i386 Linux
+port of glRez (from exhouse), with a copy of FMOD Ex 4.30.03.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 14 Nov 2019 23:00:02 +0100
+It is now built from the original Windows sources published by Rez on
+GitHub, ported to Linux by debian/patches/01_port-to-sdl2-and-libxmp.patch:
 
+ - the window, the OpenGL context and the timer use SDL2, and V-Sync is
+   enabled;
+ - kenzalol.xm is played by libxmp (minifmod in the original intro), which
+   also gives the order and row used to synchronize the effects;
+ - the textures and the music are read from /usr/share/glrez-by-rez/
+   (package glrez-by-rez-data) instead of Windows resources;
+ - the "Run in fullscreen mode ?" question is replaced by the
+   --fullscreen (default) and --window options;
+ - Escape, q or closing the window quits, f switches between fullscreen
+   and window.
+
+In fullscreen mode, the intro does not switch the screen to 800x600: it
+uses the desktop resolution and keeps the 4:3 ratio of the original, with
+black borders on a 16:9 screen. The window can be resized, with the same
+black borders when its ratio is not 4:3.
+
+The package is no longer limited to i386.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 03:00:00 +0100

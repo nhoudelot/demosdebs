@@ -1,3 +1,51 @@
+glrez-by-rez (1.0+git20120511-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/01_port-to-sdl2-and-libxmp.patch :
+    - keep the 4:3 ratio of the original in fullscreen mode and in a
+      resized window, with black borders around the picture
+    - q quits like Escape, closing the window quits
+    - f switches between fullscreen mode and window
+  * debian/glrez-by-rez.6.md, debian/glrez-by-rez.fr.6.md,
+    debian/README.Debian : documented the keys and the ratio
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 10:05:00 +0100
+
+glrez-by-rez (1.0+git20120511-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream source: the original Windows sources of
+    https://github.com/chiptune/glrez (commit aef6a1fb, 2012-05-11)
+    replace the precompiled i386 Linux port
+  * debian/patches/01_port-to-sdl2-and-libxmp.patch : port to Linux with
+    SDL2 (window, OpenGL context, V-Sync, timer, BMP textures) and libxmp
+    (music and synchro), --fullscreen/--window/--help options, Makefile
+    using the hardening flags
+  * debian/control : Architecture any, build from sources, new
+    glrez-by-rez-data package (Architecture all) with the textures and the
+    music, Breaks/Replaces on the old glrez-by-rez which shipped
+    kenzalol.xm, dropped libsdl1.2-compat and common-install-function-ddebs
+  * debian/rules : hardening=+all, DATADIR=/usr/share/glrez-by-rez/,
+    removed the dh_dwz workaround for buster and the dh_shlibdeps and
+    dh_strip overrides for the embedded FMOD Ex
+  * Removed the launcher script, the embedded libfmodex-4.30.03.so and
+    debian/resources/libfmodex.so.4.00.37, and their links
+  * debian/glrez-by-rez.install, debian/glrez-by-rez-data.install :
+    replace debian/install, the executable is installed as
+    /usr/bin/glrez-by-rez
+  * debian/glrez-by-rez.6.md : rewritten with the new options, added the
+    French manual page debian/glrez-by-rez.fr.6.md
+  * debian/resources/glrez-by-rez.desktop : intro instead of demo, added
+    Keywords and a French comment
+  * debian/watch : added (uscan git mode)
+  * debian/copyright, README.Debian, README.source : updated for the
+    sources
+  * debian/*lintian-overrides : removed the overrides for the old binary
+    and FMOD Ex, added source-contains-prebuilt-windows-binary for
+    glrez.exe and groff-message for the pandoc manual pages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 03:00:00 +0100
+
 glrez-by-rez (1.0+1-0ddebs6) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

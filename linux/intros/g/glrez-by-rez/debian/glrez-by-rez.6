@@ -14,41 +14,65 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "glrez-by-rez" "6" "2024-03-19" "glRez User Manuals" ""
+.TH "glrez-by-rez" "6" "2026-11-26" "glRez User Manuals" ""
 .hy
 .SH NAME
 .PP
-glrez-by-rez - is the command to run glRez
+\f[B]glrez-by-rez\f[R] - the command to run glRez, a 20k intro by Rez
 .SH SYNOPSIS
 .PP
-glrez-by-rez [\f[I]options\f[R]]
+\f[B]glrez-by-rez\f[R] [\f[I]OPTION\f[R]]
 .SH DESCRIPTION
 .PP
-glRez is a 20k intro released by rez, released in march 2005 Ended 7th
-pc 64k at Breakpoint 2005
+glRez is a small 20k OpenGL intro by Rez, released in March 2005 at
+Breakpoint, where it ranked 7th in the PC 64k competition.
 .PP
-rez [code, graphics, music]
+Code, graphics and music (\f[I]kenzalol.xm\f[R]) by Rez.
+.PP
+This version is built from the original Windows sources, ported to SDL2,
+with libxmp for the music.
+The intro loops until it is closed.
+.PP
+The 4:3 ratio of the original is kept in fullscreen mode and when the
+window is resized, with black borders around the picture.
+.SH KEYS
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit.
+Closing the window also quits.
+.TP
+\f[B]f\f[R]
+Switch between fullscreen mode and window.
 .SH OPTIONS
-.PP
-there is no options to this program
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=16327
-.PP
-a small 20k intro
-.PP
-code,gfx,music by(guess who) REZ !
-.PP
-this is my first C++/openGL intro,hope you like the massive egotrip !
-.PP
-greetings 2 KEOPS for helping me a lot to improve my openGL skills
-\[ha]_\[ha]
-.PP
-thx 2 RYG for his great exe-packer
-.PP
-thx 2 profil,mooz moxica,lightshow for their support
+.TP
+\f[B]-f\f[R], \f[B]--fullscreen\f[R]
+Run in fullscreen mode, at the desktop resolution.
+This is the default.
+.TP
+\f[B]-w\f[R], \f[B]--window\f[R]
+Run in an 800x600 window, which can be resized.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Display a short help and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/glrez-by-rez/\f[R]
+Textures (\f[I].bmp\f[R]) and music (\f[I]kenzalol.xm\f[R]) of the
+intro.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=16327
+.PP
+https://github.com/chiptune/glrez
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),rez.
+.PP
+glRez was written by Rez.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Rez.

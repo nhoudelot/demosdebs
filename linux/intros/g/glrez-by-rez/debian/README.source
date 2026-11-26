@@ -1,25 +1,18 @@
 glrez-by-rez for Debian
 -----------------------
 
-sources have been repackaged
+The orig tarball is a snapshot of https://github.com/chiptune/glrez,
+commit aef6a1fb542253dee423abaf3ed0b8cedf2016f8 (2012-05-11, the only
+commit), repacked as tar.xz without its top directory. Its content is
+unchanged; debian/watch finds it with uscan (git mode).
 
-executable seems to be compiled for Ubuntu Breezy (5.10)
+It also contains Windows-only files which are not used by the build:
+glrez.exe (the original intro packed with kkrunchy), winmm.lib,
+data.rc, data.aps, the Visual C++ 6 project files and nolibc.cpp.
 
-(GNU) 4.0.2 20050808 (prerelease) (Ubuntu 4.0.1-4ubuntu9)
+The Linux port (SDL2 and libxmp) and its Makefile are added by
+debian/patches/01_port-to-sdl2-and-libxmp.patch.
 
-Source files:
-------------- 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
-../sysdeps/i386/elf/start.S
-/build/buildd/glibc-2.3.5/build-tree/i386-libc/csu/crti.S
-/build/buildd/glibc-2.3.5/build-tree/i386-libc/csu/crtn.S
-abi-note.S
-crtstuff.c
-glrez.cpp
-init.c
-initfini.c
-sound.cpp
-timer.cpp
-
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 01 Nov 2016 23:00:02 +0100
-
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 03:00:00 +0100

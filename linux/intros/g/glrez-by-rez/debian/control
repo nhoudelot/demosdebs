@@ -4,20 +4,40 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- libglu-dev,
- libsdl1.2-compat-dev|libsdl1.2-dev
+ dh-exec (>= 0.3),
+ pkgconf,
+ libgl-dev,
+ libglu1-mesa-dev | libglu-dev,
+ libsdl2-dev,
+ libxmp-dev
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=16327
 Rules-Requires-Root: no
 
 Package: glrez-by-rez
-Architecture: i386
+Architecture: any
 Depends:
- libsdl1.2-compat,
+ glrez-by-rez-data (>= ${source:Upstream-Version}),
  ${shlibs:Depends},
- ${misc:Depends},
- common-install-function-ddebs(>=1.18)
-Description: Intro by rez 2005
- Intro by rez, released in 2005
- a small 20k intro
- code,gfx,music by (guess who) REZ !
+ ${misc:Depends}
+Description: Intro by Rez, released in 2005
+ glRez is a small 20k OpenGL intro by Rez, ranked 7th in the PC 64k
+ competition at Breakpoint 2005.
+ .
+ Code, graphics and music (kenzalol.xm) by Rez.
+ .
+ This package is built from the original Windows sources, ported to
+ SDL2, with libxmp for the music.
+
+Package: glrez-by-rez-data
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends}
+Breaks:
+ glrez-by-rez (<< 1.0+git20120511~)
+Replaces:
+ glrez-by-rez (<< 1.0+git20120511~)
+Description: Data files for glrez-by-rez
+ Textures and music (kenzalol.xm) of glRez, a small 20k OpenGL intro
+ by Rez, released at Breakpoint 2005.

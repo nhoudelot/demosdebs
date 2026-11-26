@@ -1,36 +1,57 @@
 % glrez-by-rez(6) glRez User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),rez
-% 2024-03-19
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Rez
+% 2026-11-26
 
 # NAME
-glrez-by-rez - is the command to run glRez 
+**glrez-by-rez** - the command to run glRez, a 20k intro by Rez
 
 # SYNOPSIS
-glrez-by-rez [*options*]
+**glrez-by-rez** [*OPTION*]
 
 # DESCRIPTION
-glRez is a 20k intro released by rez, released in march 2005
-Ended 7th pc 64k at Breakpoint 2005
+glRez is a small 20k OpenGL intro by Rez, released in March 2005 at
+Breakpoint, where it ranked 7th in the PC 64k competition.
 
-rez [code, graphics, music]
+Code, graphics and music (*kenzalol.xm*) by Rez.
+
+This version is built from the original Windows sources, ported to SDL2,
+with libxmp for the music. The intro loops until it is closed.
+
+The 4:3 ratio of the original is kept in fullscreen mode and when the
+window is resized, with black borders around the picture.
+
+# KEYS
+**Escape**, **q**
+:   Quit. Closing the window also quits.
+
+**f**
+:   Switch between fullscreen mode and window.
 
 # OPTIONS
-there is no options to this program
+**-f**, **\-\-fullscreen**
+:   Run in fullscreen mode, at the desktop resolution. This is the default.
 
-# INFOS
-https://www.pouet.net/prod.php?which=16327
+**-w**, **\-\-window**
+:   Run in an 800x600 window, which can be resized.
 
-a small 20k intro
+**-h**, **\-\-help**
+:   Display a short help and exit.
 
-code,gfx,music by(guess who) REZ !
-
-this is my first C++/openGL intro,hope you like the massive egotrip !
-
-greetings 2 KEOPS for helping me a lot to improve my openGL skills ^_^
-
-thx 2 RYG for his great exe-packer 
-
-thx 2 profil,mooz moxica,lightshow for their support
+# FILES
+*/usr/share/glrez-by-rez/*
+:   Textures (*.bmp*) and music (*kenzalol.xm*) of the intro.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+https://www.pouet.net/prod.php?which=16327
+
+https://github.com/chiptune/glrez
+
+# AUTHORS
+glRez was written by Rez.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
