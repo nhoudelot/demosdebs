@@ -1,32 +1,25 @@
 anrufausschweden-by-unik for Debian
 -----------------------------------
 
-The upstream archive is the Linux port of the intro: a precompiled i386
-executable (ikea), with its nfo and file_id.diz. The music is a FastTracker
-v2.00 module embedded in the executable, played on the OSS device /dev/dsp.
-
-The executable was stripped with sstrip (no section header), so neither the
-compiler version nor the list of source files can be read from it anymore.
-It needs GLIBC_2.1 and GLIBCXX_3.4 at most, which points to GCC 3.4 or
-later. The list of source files below was noted in 2016:
-
-BufferObject.cpp
-Import.cpp
-OGLRenderer.cpp
-Vector.cpp
-main.cpp
-
-The sources of the Windows version are available from
+The orig tarball is the content of
 https://ftp.untergrund.net/users/WareNetwork2000/anruf-source.zip
+(the Visual Studio .NET 2003 project of the Windows version, whose most
+recent file is dated 2004-09-17), repacked as tar.xz without top
+directory. Its content is unchanged. The upstream version 1.0+src20040917
+is this date: the zip file has no version, and its name has none either,
+so there is no debian/watch file.
 
-executable seems to be compiled for an unknown distribution (no compiler string)
+The archive also contains files which are not used by the build: the
+Visual Studio files (ikea.sln, ikea.suo, ikea.vcproj), the MiniFMOD
+sources (Source/fmod/, replaced by libxmp) and the sources of the ARB
+programs (Source/Shader/, also stored as C arrays in Data/ps*.h and
+Data/vs*.h, which are the ones used).
 
-<no output: strings -a ikea | grep -i gcc only finds libgcc_s.so.1>
-
-Source files:
--------------
-<no output: elfls -cd ikea finds no symbol table>
+The Linux port (SDL2 and libxmp) and its Makefile are added by
+debian/patches/01_port-to-sdl2-and-libxmp.patch. The sources are in CRLF
+and Windows-1252: the patch keeps CRLF in the lines of the files it only
+changes.
 
 Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 14:45:00 +0100
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 14:00:00 +0100

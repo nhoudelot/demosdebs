@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "anrufausschweden-by-unik" "6" "2026-11-25" "anruf aus schweden" "Manuel de l\[cq]utilisateur"
+.TH "anrufausschweden-by-unik" "6" "2026-11-26" "anruf aus schweden" "Manuel de l\[cq]utilisateur"
 .hy
 .SH NOM
 .PP
@@ -22,7 +22,7 @@ anrufausschweden-by-unik - lance anruf aus schweden, une intro 64k de
 unik
 .SH SYNOPSIS
 .PP
-\f[B]anrufausschweden-by-unik\f[R] [\f[B]--help\f[R]]
+\f[B]anrufausschweden-by-unik\f[R] [\f[I]OPTION\f[R]]
 .SH DESCRIPTION
 .PP
 anruf aus schweden est une intro 64k sortie par unik en septembre 2004.
@@ -30,37 +30,45 @@ Elle a terminé 1re de la compétition pc 64k à l\[cq]Evoke 2004.
 .PP
 Crédits : warp (code), tomic (graphismes 3D), dhg (musique).
 .PP
-L\[cq]intro tourne dans une fenêtre.
-Elle joue sa musique sur le périphérique OSS \f[I]/dev/dsp\f[R] : sur un
-système qui utilise PulseAudio ou PipeWire, installez \f[B]osspd\f[R]
-pour l\[cq]entendre.
+Cette version est compilée depuis les sources Windows d\[cq]origine,
+portées vers SDL2, avec libxmp pour la musique.
+L\[cq]intro dure environ deux minutes et demie et quitte à la fin.
 .PP
-Le nfo d\[cq]origine demande au moins un Pentium III 800, une carte son
-et une carte graphique compatible pixel shaders 2.0 (Radeon 9500 ou
-GeForce FX 5200), et conseille d\[cq]activer l\[cq]antialiasing dans le
-pilote graphique.
+L\[cq]image 16:9 de l\[cq]intro est conservée en plein écran et quand la
+fenêtre est redimensionnée, avec des bandes noires autour.
+.PP
+L\[cq]intro a besoin d\[cq]un pilote OpenGL qui gère les programmes ARB
+de sommets et de fragments (GL_ARB_vertex_program,
+GL_ARB_fragment_program).
+.SH TOUCHES
+.TP
+\f[B]Échap\f[R], \f[B]q\f[R]
+Quitte.
+Fermer la fenêtre quitte aussi.
+.TP
+\f[B]f\f[R]
+Bascule entre le plein écran et la fenêtre.
 .SH OPTIONS
 .TP
-\f[B]--help\f[R]
+\f[B]-f\f[R], \f[B]--fullscreen\f[R]
+Lance l\[cq]intro en plein écran, à la résolution du bureau.
+C\[cq]est le choix par défaut.
+.TP
+\f[B]-w\f[R], \f[B]--window\f[R]
+Lance l\[cq]intro dans une fenêtre de 1024x576, redimensionnable.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
 Affiche une aide courte et quitte.
-.SH FICHIERS
-.TP
-\f[I]/usr/lib/i386-linux-gnu/anrufausschweden-by-unik/ikea\f[R]
-L\[cq]exécutable précompilé de l\[cq]intro.
-.TP
-\f[I]/dev/dsp\f[R]
-Le périphérique son OSS utilisé pour la musique.
 .SH BOGUES
 .PP
-Sans \f[I]/dev/dsp\f[R], l\[cq]intro tourne sans le son.
-Avec osspd, le son peut hacher sur certains systèmes.
+Aucun bogue connu.
 .SH VOIR AUSSI
 .PP
-\f[B]osspd\f[R](8), https://www.pouet.net/prod.php?which=13621
+https://www.pouet.net/prod.php?which=13621
 .SH AUTEURS
 .PP
-anruf aus schweden a été réalisée par unik : warp (code), tomic
-(graphismes 3D) et dhg (musique).
+anruf aus schweden a été réalisée par unik : warp (Markus Gnauck, code),
+tomic (graphismes 3D) et dhg (musique).
 .PP
 Cette page de manuel a été écrite par Claude Opus 5.5
 <noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas

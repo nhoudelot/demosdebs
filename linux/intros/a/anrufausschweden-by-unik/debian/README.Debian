@@ -1,30 +1,38 @@
 anrufausschweden-by-unik for Debian
 -----------------------------------
 
-Sound
------
+Until version 1.0+3, this package installed the precompiled i386 Linux
+port of the intro, which played its music on the OSS device /dev/dsp.
 
-The Linux port of the intro plays its music directly on the OSS device
-/dev/dsp. Recent systems no longer have this device: without it, the intro
-runs silently. The osspd package (with osspd-pulseaudio or osspd-alsa)
-emulates /dev/dsp and makes the music audible. The result is not always
-good: the sound may stutter on some systems.
+It is now built from the original Windows sources published by unik,
+ported to Linux by debian/patches/01_port-to-sdl2-and-libxmp.patch:
 
-Screen resolution
------------------
+ - the window, the OpenGL context and the timer use SDL2, and V-Sync is
+   enabled;
+ - the FastTracker 2 module of the intro is played by libxmp through SDL
+   audio (minifmod in the original intro), so PipeWire, PulseAudio and
+   ALSA work without osspd;
+ - the --fullscreen (default) and --window options replace the fixed
+   1024x768 fullscreen mode of the sources;
+ - Escape, q or closing the window quits, f switches between fullscreen
+   and window.
 
-The Windows version of the intro accepts a resolution on its command line
-(1024, 1280 or 1600). The Linux executable has been patched in version
-1.0+1 of this package to run in a window, and the launcher accepts no
-option except --help.
+The scenes, the ARB vertex and fragment programs, the overlays and the
+music are C arrays in Data/*.h, built into the executable as in the
+original intro: there is no separate data package.
 
-Sources
--------
+The picture of the intro is 16:9: on its 1024x768 screen, the original
+drew black bars above and below it. The port draws the largest 16:9
+picture that fits in the screen or the window, with black borders around
+it: a 16:9 screen is filled, and the default window is 1024x576.
 
-The upstream sources of the Windows version (Visual Studio project, with
-minifmod) are available from the Pouet page of the intro. This package
-installs the precompiled Linux port, as it did before.
+The intro needs an OpenGL driver supporting GL_ARB_vertex_program,
+GL_ARB_fragment_program and GL_ARB_vertex_buffer_object, in a
+compatibility context. Mesa (llvmpipe, radeonsi, iris…) and the NVIDIA
+driver provide them.
+
+The package is no longer limited to i386.
 
 Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 14:45:00 +0100
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 14:00:00 +0100

@@ -1,3 +1,34 @@
+anrufausschweden-by-unik (1.0+src20040917-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream source: the original Windows sources of
+    https://ftp.untergrund.net/users/WareNetwork2000/anruf-source.zip
+    (most recent file dated 2004-09-17) replace the precompiled i386
+    Linux port
+  * debian/patches/01_port-to-sdl2-and-libxmp.patch : port to Linux with
+    SDL2 (window, OpenGL context, V-Sync, timer, events) and libxmp
+    (music), --fullscreen/--window/--help options, Escape, q and f keys,
+    16:9 picture kept with black borders in a resized window, ARB
+    extensions loaded with SDL_GL_GetProcAddress, Makefile using the
+    hardening flags
+  * debian/control : Architecture any, build from sources, dropped the
+    dependencies of the old binary and common-install-function-ddebs
+  * debian/rules : hardening=+all, removed the dh_strip and dh_shlibdeps
+    overrides for the sstripped binary
+  * debian/install : dh-exec, the executable is installed as
+    /usr/bin/anrufausschweden-by-unik
+  * Removed the launcher script, debian/docs (the nfo and file_id.diz are
+    not in the sources archive) and the source lintian override
+  * debian/anrufausschweden-by-unik.6.md,
+    debian/anrufausschweden-by-unik.fr.6.md : rewritten with the new
+    options and keys
+  * debian/copyright, README.Debian, README.source : updated for the
+    sources
+  * debian/anrufausschweden-by-unik.lintian-overrides : removed the
+    overrides for the old binary
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 14:00:00 +0100
+
 anrufausschweden-by-unik (1.0+3-0ddebs3) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5

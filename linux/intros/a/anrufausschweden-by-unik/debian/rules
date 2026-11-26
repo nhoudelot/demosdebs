@@ -1,14 +1,6 @@
 #!/usr/bin/make -f
 
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
 %:
 	dh $@
-
-override_dh_strip:
-	dh_strip -Xikea
-
-# ikea was stripped with sstrip: objdump, and so dpkg-shlibdeps, cannot read
-# it. Its NEEDED libraries are listed in debian/control, and its highest
-# glibc symbol version is GLIBC_2.1.
-override_dh_shlibdeps:
-	dh_shlibdeps
-	echo 'shlibs:Depends=libc6 (>= 2.1)' >> debian/anrufausschweden-by-unik.substvars

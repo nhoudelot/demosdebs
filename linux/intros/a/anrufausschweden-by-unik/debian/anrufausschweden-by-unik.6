@@ -14,14 +14,14 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "anrufausschweden-by-unik" "6" "2026-11-25" "anruf aus schweden User Manuals" ""
+.TH "anrufausschweden-by-unik" "6" "2026-11-26" "anruf aus schweden User Manuals" ""
 .hy
 .SH NAME
 .PP
 anrufausschweden-by-unik - run anruf aus schweden, a 64k intro by unik
 .SH SYNOPSIS
 .PP
-\f[B]anrufausschweden-by-unik\f[R] [\f[B]--help\f[R]]
+\f[B]anrufausschweden-by-unik\f[R] [\f[I]OPTION\f[R]]
 .SH DESCRIPTION
 .PP
 anruf aus schweden is a 64k intro released by unik in September 2004.
@@ -29,35 +29,44 @@ It ended 1st in the pc 64k competition at Evoke 2004.
 .PP
 Credits: warp (code), tomic (3D graphics), dhg (music).
 .PP
-The intro runs in a window.
-It plays its music on the OSS device \f[I]/dev/dsp\f[R]: on a system
-running PulseAudio or PipeWire, install \f[B]osspd\f[R] to hear it.
+This version is built from the original Windows sources, ported to SDL2,
+with libxmp for the music.
+The intro lasts about two and a half minutes and quits at the end.
 .PP
-The original nfo asks for at least a Pentium III 800, a sound card and a
-graphics card supporting pixel shaders 2.0 (Radeon 9500 or GeForce FX
-5200), and recommends enabling antialiasing in the graphics driver.
+The 16:9 picture of the intro is kept in fullscreen mode and when the
+window is resized, with black borders around it.
+.PP
+The intro needs an OpenGL driver supporting the ARB vertex and fragment
+programs (GL_ARB_vertex_program, GL_ARB_fragment_program).
+.SH KEYS
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit.
+Closing the window also quits.
+.TP
+\f[B]f\f[R]
+Switch between fullscreen mode and window.
 .SH OPTIONS
 .TP
-\f[B]--help\f[R]
+\f[B]-f\f[R], \f[B]--fullscreen\f[R]
+Run in fullscreen mode, at the desktop resolution.
+This is the default.
+.TP
+\f[B]-w\f[R], \f[B]--window\f[R]
+Run in a 1024x576 window, which can be resized.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
 Display a short help and exit.
-.SH FILES
-.TP
-\f[I]/usr/lib/i386-linux-gnu/anrufausschweden-by-unik/ikea\f[R]
-The precompiled executable of the intro.
-.TP
-\f[I]/dev/dsp\f[R]
-The OSS sound device used for the music.
 .SH BUGS
 .PP
-Without \f[I]/dev/dsp\f[R], the intro runs silently.
-With osspd, the sound may stutter on some systems.
+No known bugs.
 .SH SEE ALSO
 .PP
-\f[B]osspd\f[R](8), https://www.pouet.net/prod.php?which=13621
+https://www.pouet.net/prod.php?which=13621
 .SH AUTHORS
 .PP
-anruf aus schweden was made by unik: warp (code), tomic (3D graphics)
-and dhg (music).
+anruf aus schweden was made by unik: warp (Markus Gnauck, code), tomic
+(3D graphics) and dhg (music).
 .PP
 This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
 for the Debian package, and reviewed by Nicolas HOUDELOT
