@@ -1,18 +1,17 @@
 #!/usr/bin/make -f
 
+PKG := nevoke2021invitation-by-potcfdk
+EXE := nevoke-linux-x64
+
 export NSHVERFLACLIB
 
 CODENAME := $(shell sed -n 's/^VERSION_CODENAME=//p' /etc/os-release)
 
-ifeq ($(CODENAME),jammy)
-    NSHVERFLACLIB = 8
-else ifeq ($(CODENAME),noble)
+ifeq ($(CODENAME),noble)
     NSHVERFLACLIB = 12
-else ifeq ($(CODENAME),resolute)
-    NSHVERFLACLIB = 14
 else ifeq ($(CODENAME),bookworm)
-    NSHVERFLACLIB = 10
-else ifeq ($(CODENAME),trixie)
+    NSHVERFLACLIB = 12
+else
     NSHVERFLACLIB = 14
 endif
 
@@ -20,4 +19,7 @@ endif
 	dh $@
 
 override_dh_shlibdeps:
-	dh_shlibdeps -- -ldebian/resources/ --ignore-missing-info
+	cp $(EXE) debian/shlibs-check
+	patchelf --remove-needed libFLAC.so.8 debian/shlibs-check
+	dpkg-shlibdeps -Tdebian/$(PKG).substvars -edebian/shlibs-check
+	rm -f debian/shlibs-check

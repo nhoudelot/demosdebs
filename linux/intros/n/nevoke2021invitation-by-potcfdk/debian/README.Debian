@@ -1,6 +1,21 @@
 nevoke2021invitation-by-potcfdk for Debian
------------------------------------------
+------------------------------------------
 
-depend of libFLAC.so.8, so I had to trick dh_helper to compile this source package
+The upstream source code is not available: the package installs the
+original x86-64 Linux binary (nevoke-linux-x64) from scene.org, built in
+2021 on Ubuntu 20.04 with SFML linked statically.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 23 Dec 2025 01:14:37 +0100
+The binary needs libFLAC.so.8 (FLAC 1.3), which no supported distribution
+ships any more. The package provides a link from this old soname to the
+libFLAC of the distribution (libFLAC.so.12 on bookworm and noble,
+libFLAC.so.14 on trixie, resolute and forky), in the private directory
+/usr/lib/x86_64-linux-gnu/nevoke2021invitation-by-potcfdk/. All the FLAC
+symbols used by the binary are still exported by FLAC 1.4 and 1.5.
+
+debian/rules computes the shared library dependencies on a copy of the
+binary without the libFLAC.so.8 entry (patchelf --remove-needed), and
+the libflac package is declared by hand in debian/control.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 23:40:00 +0100

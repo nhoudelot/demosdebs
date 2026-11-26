@@ -5,15 +5,15 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
- libx11-dev,
- libogg-dev,
- libvorbis-dev,
- libflac-dev,
+ dh-exec (>=0.3),
  libfreetype-dev,
- libopenal-dev,
  libgl-dev,
+ libogg-dev,
+ libopenal-dev,
+ libvorbis-dev,
+ libx11-dev,
  libxrandr-dev,
- dh-exec (>=0.3)
+ patchelf,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=89522
 
@@ -22,11 +22,15 @@ Architecture: amd64
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- libflac8 <jammy>,
  libflac12 <bookworm>,
  libflac12t64 <noble>,
  libflac14 <resolute> <trixie> <forky>,
- common-install-function-ddebs(>=1.61),
-Description: Intro Invitation by PotcFdk, released in 2021
- Intro Invitation for Névoke online demoparty 2021
-
+ common-install-function-ddebs (>= 1.61),
+Description: Névoke 2021 Invitation by PotcFdk
+ Invitation demo for the Névoke 2021 online demoparty (14-15 August
+ 2021), released by PotcFdk on 2021-08-01, with code and music by
+ PotcFdk.
+ .
+ This package installs the original precompiled x86-64 Linux binary
+ (built with SFML on Ubuntu 20.04); its old libFLAC.so.8 dependency is
+ satisfied by a link to the libFLAC of the distribution.

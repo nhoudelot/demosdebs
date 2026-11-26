@@ -1,3 +1,22 @@
+nevoke2021invitation-by-potcfdk (1.0-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : fixed the libFLAC link on bookworm (libFLAC.so.12, the
+    link pointed to a missing libFLAC.so.10), dropped jammy, added forky
+  * debian/rules : compute shlibs with patchelf --remove-needed instead of
+    a bundled libFLAC.so.8 binary
+  * debian/resources : removed the bundled libFLAC.so.8, added the missing
+    icon (the PNG file was empty), added Keywords to the desktop file
+  * debian/control : removed libflac-dev, added patchelf, extended the
+    description
+  * debian/*.6.md : rewrote the manual page, added a French translation
+  * debian/README.Debian, debian/README.source : documented the libFLAC
+    link and the missing source code
+  * debian/*lintian-overrides : groff-message and dh-exec-subst-unknown-variable
+  * debian/docs : removed (empty)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 23:40:00 +0100
+
 nevoke2021invitation-by-potcfdk (1.0-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
