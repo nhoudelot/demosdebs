@@ -1,3 +1,22 @@
+neandertaler (1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/09_sdl2-vsync-controls-aspect.patch : enable V-Sync,
+    quit with q and on window close, remove the kill(0, SIGTERM) sent on
+    Escape, keep the 4:3 ratio with black bars, add -w and -h options,
+    pass CPPFLAGS to the compiler
+  * debian/patches : renamed 08_fix-warnings to 08_fix-warnings.patch,
+    fixed the DEP-3 headers of patches 06 to 08
+  * debian/control : removed freeglut from Build-Depends (SDL2 port),
+    extended the descriptions
+  * debian/copyright : use the license statement of the upstream README
+  * debian/resources/neandertaler.desktop : added Keywords
+  * debian/*.6.md : rewrote the manual page, added a French translation
+  * debian/*.lintian-overrides : removed the obsolete desktop override,
+    added groff-message
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 23:45:00 +0100
+
 neandertaler (1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

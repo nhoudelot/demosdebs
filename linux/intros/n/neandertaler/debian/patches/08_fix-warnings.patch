@@ -1,3 +1,9 @@
+Description: check the return value of fread
+ Fixes the -Wunused-result warning raised by _FORTIFY_SOURCE.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
 --- a/main.cc
 +++ b/main.cc
 @@ -249,7 +249,11 @@
