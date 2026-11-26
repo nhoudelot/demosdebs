@@ -1,3 +1,27 @@
+junamatkailuintro-by-faemiyah (1.0+git20170414-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/resources : the icon was an empty file, replaced it with the
+    upstream screenshot; removed the stray "-w" from the Icon key of the
+    desktop file and added Keywords
+  * debian/patches/06_quit-keys-and-drawable-size.patch : quit with q
+    (outside developer mode) and when the window is closed, use
+    SDL_GL_GetDrawableSize for the letterbox viewport
+  * debian/patches/05_resizable-window.patch : fixed the DEP-3 header
+    (Author, Assisted-By, Forwarded)
+  * debian/control : extended description, added dh-exec
+  * debian/install, debian/rules : install the executable under the
+    package name with dh-exec instead of renaming it in
+    override_dh_install
+  * debian/copyright : BSD-3-Clause text now matches the upstream
+    LICENSE, listed the authors
+  * debian/*.6.md : rewrote the manual page (options, keys, record
+    files) and added a French translation
+  * debian/*lintian-overrides : groff-message for the pandoc pages,
+    older-debian-watch-file-standard
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 14:36:33 +0100
+
 junamatkailuintro-by-faemiyah (1.0+git20170414-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

@@ -106,6 +106,15 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  #endif
  
  //######################################
+@@ -330,7 +334,7 @@
+ static SDL_AudioSpec audio_spec =
+ {
+   AUDIO_SAMPLERATE,
+-  AUDIO_S16,
++  AUDIO_S16SYS,
+   AUDIO_CHANNELS,
+   0,
+   4096, // Not syncing to audio, can safely use high value.
 @@ -4060,7 +4064,7 @@
  #if defined(DNLOAD_GLESV2)
    dnload_eglSwapBuffers(g_egl_display, g_egl_surface);
@@ -123,7 +132,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  #if defined(USE_LD)
  int intro(unsigned screen_w, unsigned screen_h, bool flag_fullscreen, bool flag_record)
  {
-@@ -4142,8 +4147,8 @@
+@@ -4142,8 +4147,9 @@
  #endif
  #else
    dnload_SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
@@ -131,10 +140,11 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 -      SDL_OPENGL | (flag_fullscreen ? SDL_FULLSCREEN : 0));
 +  sdlWindow = dnload_SDL_CreateWindow("junamatkailuintro by Faemiyah",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,static_cast<int>(screen_w),static_cast<int>(screen_h),SDL_WINDOW_OPENGL | (flag_fullscreen ? SDL_WINDOW_FULLSCREEN : 0));
 +  sdlGlcontext = dnload_SDL_GL_CreateContext(sdlWindow);
++  SDL_GL_SetSwapInterval(1);
    dnload_SDL_ShowCursor(g_flag_developer);
  #if defined(USE_LD)
    {
-@@ -4259,8 +4264,10 @@
+@@ -4259,8 +4265,10 @@
    if(!g_flag_developer)
  #endif
    {
@@ -147,7 +157,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
    }
  
    // Scope will ensure destruction of threading.
-@@ -4510,6 +4517,8 @@
+@@ -4510,6 +4518,8 @@
  #if defined(DNLOAD_GLESV2)
    egl_quit(g_egl_display);
  #endif

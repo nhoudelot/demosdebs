@@ -5,6 +5,7 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  cmake,
+ dh-exec,
  libboost-program-options-dev,
  libglew-dev,
  libpng-dev,
@@ -20,5 +21,14 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends}
-Description: 64k Intro for Linux, released in 2015
- Intro by Faemiyah, released in 2015
+Description: 64k intro by Faemiyah (Revision 2015)
+ Junamatkailuintro is a 64k intro written by Faemiyah (code: TheFlash and
+ Trilkk, music and synthesizer: collateralburger) for the Raspberry Pi. It
+ was released at the Revision 2015 demoparty, where it took 11th place in
+ the wild compo. The intro is a train trip through a "Casio toytown"
+ landscape.
+ .
+ This package builds the intro from its sources with SDL2. It runs
+ fullscreen at desktop resolution by default; the window is resizable and
+ keeps the original aspect ratio. Press f to toggle fullscreen, and Escape,
+ q or close the window to quit.

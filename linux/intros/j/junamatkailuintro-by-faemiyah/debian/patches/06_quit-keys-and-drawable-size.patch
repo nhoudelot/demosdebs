@@ -1,0 +1,58 @@
+Description: quit with q and on window close, use the drawable size
+ Pressing q now quits the intro (it still moves the camera down in developer
+ mode), and closing the window (SDL_WINDOWEVENT_CLOSE) quits as well.
+ The letterbox computation now uses SDL_GL_GetDrawableSize() instead of
+ SDL_GetWindowSize(), so the viewport stays correct on HiDPI displays.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/src/intro.cpp
++++ b/src/intro.cpp
+@@ -3156,7 +3156,7 @@
+     Uint32 isFullscreen = SDL_GetWindowFlags(Window) & SDL_WINDOW_FULLSCREEN_DESKTOP;
+     SDL_SetWindowFullscreen(Window, isFullscreen ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
+     SDL_ShowCursor(isFullscreen ? 1 : 0);
+-    SDL_GetWindowSize(Window, &g_window_w, &g_window_h);
++    SDL_GL_GetDrawableSize(Window, &g_window_w, &g_window_h);
+ }
+ 
+ void GlobalContainer::fillState(State *op) const
+@@ -4205,7 +4205,7 @@
+   }
+   sdlGlcontext = dnload_SDL_GL_CreateContext(sdlWindow);
+   SDL_GL_SetSwapInterval(1);
+-  SDL_GetWindowSize(sdlWindow, &g_window_w, &g_window_h);
++  SDL_GL_GetDrawableSize(sdlWindow, &g_window_w, &g_window_h);
+   dnload_SDL_ShowCursor(g_flag_developer);
+ #if defined(USE_LD)
+   {
+@@ -4376,7 +4376,14 @@
+               break;
+ 
+             case SDLK_q:
+-              move_down = 1;
++              if(g_flag_developer)
++              {
++                move_down = 1;
++              }
++              else
++              {
++                queue->terminate();
++              }
+               break;
+ 
+             case SDLK_s:
+@@ -4487,7 +4494,11 @@
+           if((SDL_WINDOWEVENT_RESIZED == event.window.event) ||
+              (SDL_WINDOWEVENT_SIZE_CHANGED == event.window.event))
+           {
+-            SDL_GetWindowSize(sdlWindow, &g_window_w, &g_window_h);
++            SDL_GL_GetDrawableSize(sdlWindow, &g_window_w, &g_window_h);
++          }
++          else if(SDL_WINDOWEVENT_CLOSE == event.window.event)
++          {
++            queue->terminate();
+           }
+         }
+       }

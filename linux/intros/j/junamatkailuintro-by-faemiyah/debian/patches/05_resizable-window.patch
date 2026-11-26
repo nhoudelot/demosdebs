@@ -1,11 +1,10 @@
 Description: make window resizable and fullscreen at desktop resolution
- make window resizable with correct aspect ratio
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+ Make the window resizable, keep the original aspect ratio with black bars,
+ and use SDL_WINDOW_FULLSCREEN_DESKTOP for fullscreen.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-16
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/src/intro.cpp
 +++ b/src/intro.cpp
 @@ -305,6 +305,8 @@
@@ -68,7 +67,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
    }
  
    if((-1666.0f >= pos) && (-2060.0f <= pos))
-@@ -4154,8 +4185,26 @@
+@@ -4154,9 +4185,27 @@
  #endif
  #else
    dnload_SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
@@ -92,11 +91,12 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +        (flag_fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0));
 +  }
    sdlGlcontext = dnload_SDL_GL_CreateContext(sdlWindow);
+   SDL_GL_SetSwapInterval(1);
 +  SDL_GetWindowSize(sdlWindow, &g_window_w, &g_window_h);
    dnload_SDL_ShowCursor(g_flag_developer);
  #if defined(USE_LD)
    {
-@@ -4432,6 +4481,14 @@
+@@ -4433,6 +4482,14 @@
              mouse_look_y += event.motion.yrel;
            }
          }
@@ -111,7 +111,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
        }
  
        if(g_flag_developer)
-@@ -4542,4 +4599,3 @@
+@@ -4543,4 +4600,3 @@
  //######################################
  // End #################################
  //######################################
