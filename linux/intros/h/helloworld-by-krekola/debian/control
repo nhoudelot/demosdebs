@@ -4,7 +4,9 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- libsdl1.2-dev,
+ libgl-dev,
+ libglu1-mesa-dev,
+ libsdl1.2-compat-dev | libsdl1.2-dev,
  libmikmod2-dev
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=28018
@@ -15,6 +17,11 @@ Architecture: i386
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- common-install-function-ddebs(>=1.18)
-Description: Linux demo from krekola
- Demo by krekola, released in 2006
+ common-install-function-ddebs (>= 1.18)
+Description: Hello World, 64k intro by krekola, released in 2006
+ Hello World is a Linux 64k intro by krekola, ended 3rd in the combined
+ demo competition at Dreamhack Winter 2006. Code by krekola, music
+ "A really sad day" by fsfreak.
+ .
+ This package contains the precompiled i386 executable of the intro. It
+ uses SDL 1.2, OpenGL and MikMod (libmikmod2) for the music.

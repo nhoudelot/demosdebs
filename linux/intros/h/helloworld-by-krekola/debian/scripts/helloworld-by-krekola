@@ -6,15 +6,13 @@ domain=helloworld-by-krekola
 
 APP_FULLNAME="Hello World"
 APP_COPYRIGHT="krekola"
-APP_DESC="demo by krekola released in 2006"
+APP_DESC="64k intro by krekola, released in 2006"
 APP_EXE="fs_k-hello_world"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/i386-linux-gnu/${domain}
-	./${APP_EXE}
-	cd $backuppwd
+	cd "/usr/lib/i386-linux-gnu/${domain}"
+	exec "./${APP_EXE}"
 }
 
 
