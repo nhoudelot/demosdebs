@@ -4,8 +4,9 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- libglu-dev,
- libsdl1.2-compat-dev|libsdl1.2-dev,
+ libgl-dev,
+ libglu1-mesa-dev,
+ libsdl1.2-compat-dev | libsdl1.2-dev,
  libsdl-mixer1.2-dev,
  libstdc++5
 Standards-Version: 4.7.3
@@ -15,18 +16,26 @@ Rules-Requires-Root: no
 Package: halvdemo-by-kakmonsterklubben
 Architecture: i386
 Depends:
- halvdemo-by-kakmonsterklubben-data,
- libsdl1.2-compat,
- common-install-function-ddebs(>=1.61),
+ halvdemo-by-kakmonsterklubben-data (>= ${source:Upstream-Version}),
+ libsdl1.2debian (>= 1.2.60) | libsdl1.2-compat,
+ common-install-function-ddebs (>= 1.61),
  ${shlibs:Depends},
  ${misc:Depends}
-Description: Intro by kakmonsterklubben released in 2004
- kakmonsterklubben intro, released in 2004
+Description: Halvdemo, intro by kakmonsterklubben, released in 2004
+ Halvdemo is a small Linux demo by kakmonsterklubben, ended 3rd in the
+ combined demo competition at Dreamhack 2004. Code by p0rrit, music by
+ fegolhuzz, made with Sk@letracker.
+ .
+ This package contains the precompiled i386 executable of the intro. It
+ uses SDL 1.2 (through sdl12-compat), SDL_mixer and OpenGL.
 
 Package: halvdemo-by-kakmonsterklubben-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Data files for halvdemo-by-kakmonsterklubben
- halvdemo-by-kakmonsterklubben data files
+Description: Halvdemo, intro by kakmonsterklubben - data files
+ Halvdemo is a small Linux demo by kakmonsterklubben, ended 3rd in the
+ combined demo competition at Dreamhack 2004.
+ .
+ This package contains the music module of the intro.

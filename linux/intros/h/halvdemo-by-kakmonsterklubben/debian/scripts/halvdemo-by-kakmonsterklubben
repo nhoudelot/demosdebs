@@ -6,16 +6,14 @@ domain=halvdemo-by-kakmonsterklubben
 
 APP_FULLNAME="Halvdemo"
 APP_COPYRIGHT="kakmonsterklubben"
-APP_DESC="demo by kakmonsterklubben released the 2004"
+APP_DESC="intro by kakmonsterklubben, released in 2004"
 
 APP_EXE="kakmonsterdemo"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd  /usr/lib/i386-linux-gnu/${domain}
-	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE}
-	cd $backuppwd
+	cd "/usr/lib/i386-linux-gnu/${domain}"
+	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ exec "./${APP_EXE}"
 }
 
 

@@ -1,3 +1,23 @@
+halvdemo-by-kakmonsterklubben (1.0+1-0ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : depends on libsdl1.2debian (>= 1.2.60), the
+    sdl12-compat library, or libsdl1.2-compat : libsdl1.2-compat no
+    longer exists on Ubuntu 26.04 and Debian forky, so the package was
+    not installable there; versioned dependency on the data package;
+    build depends on libgl-dev and libglu1-mesa-dev instead of the
+    virtual libglu-dev; longer descriptions
+  * debian/halvdemo-by-kakmonsterklubben.6.md : rewritten (keys, files,
+    authors), added a French manual page
+  * debian/resources : added Keywords and a French comment to the desktop
+    file, removed the desktop-entry-lacks-keywords-entry override
+  * lintian overrides : added hardening-no-bindnow, groff-message and the
+    unknown-section override of the data package
+  * debian/patches/01_convert_to_utf8.patch : added a DEP-3 header
+  * debian/scripts : the launcher now uses exec
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 10:44:26 +0100
+
 halvdemo-by-kakmonsterklubben (1.0+1-0ddebs6) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

@@ -1,38 +1,51 @@
 % halvdemo-by-kakmonsterklubben(6) Halvdemo User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),kakmonsterklubben
-% 2024-03-19
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,kakmonsterklubben
+% 2026-11-26
 
 # NAME
-halvdemo-by-kakmonsterklubben - is the command to run Halvdemo 
+halvdemo-by-kakmonsterklubben - run Halvdemo, an intro by kakmonsterklubben
 
 # SYNOPSIS
-halvdemo-by-kakmonsterklubben [*options*]
+**halvdemo-by-kakmonsterklubben** [**\-\-help**]
 
 # DESCRIPTION
-Halvdemo  is a demonstration released by kakmonsterklubben released in november 2004
-Ended 3rd at Dreamhack 2004
+Halvdemo is a Linux intro released by kakmonsterklubben in November 2004.
+It ended 3rd in the combined demo competition at Dreamhack 2004. It was
+the first demo of its authors.
+
+The intro starts in full screen. It was coded on GNU/Linux (kernel
+2.6.9, Slackware 10.0) with gcc and Anjuta, using SDL and OpenGL (Mesa3D)
+for the graphics and SDL_mixer for the music, which was made with
+Sk@letracker.
 
 # OPTIONS
-there is no options to this program
+**\-\-help**
+:   Display a short help and exit.
 
 # KEYS
-F
-:    to toggle fullscreen
-ESC 
-:    to quit
+**f**
+:   Toggle between full screen and window.
 
-# INFOS
-https://www.pouet.net/prod.php?which=14700
+**Escape**
+:   Quit.
 
-Coded on GNU / Linux (kernel 2.6.9), SDL_mixer for music and openGL (Mesa3D)
- + SDL for graphics. Compiler: Gcc. IDE: Anjuta.
-The music is made by Sk@letracker by fegolhuzz.
+# FILES
+*/usr/lib/i386-linux-gnu/halvdemo-by-kakmonsterklubben/kakmonsterdemo*
+:   The precompiled executable of the intro.
 
-Coded on a Dell Inspiron 5100, 2.4 GHz with 256 in memory and an ATI mobility 
-radeon 7500 running Slackware 10.0. Tested on Gentoo 2004.1 with "correct"
-openGL :)
-
-kiss on Christmas day
+*/usr/share/halvdemo-by-kakmonsterklubben/demo.xm*
+:   The music module, read from the directory of the executable.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+https://www.pouet.net/prod.php?which=14700
+
+# AUTHORS
+Halvdemo was made by kakmonsterklubben: p0rrit (code) and fegolhuzz
+(music).
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
