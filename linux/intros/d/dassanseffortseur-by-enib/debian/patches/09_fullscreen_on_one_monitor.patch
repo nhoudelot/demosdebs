@@ -1,0 +1,117 @@
+Description: fullscreen on one monitor, with _NET_WM_STATE_FULLSCREEN
+ The fullscreen window was a borderless window as large as the whole X
+ screen, which covers all the monitors, and placed by the window manager:
+ it spread over two monitors, and the panels could stay above it (on
+ Wayland through XWayland too). Use the size and position of the primary
+ monitor (XRandR 1.5, the X screen as a fallback) and ask for a real
+ fullscreen window with _NET_WM_STATE_FULLSCREEN. Also update the
+ viewport when only one dimension of the window changes.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/src/makefile
++++ b/src/makefile
+@@ -4,11 +4,11 @@
+ PKG_CONFIG ?= pkg-config
+ EXTRA_INCLUDE=
+ #LDFLAGS += -L. -lsfml-graphics -lsfml-window -lsfml-system -lrtaudio_static -lpulse -lpulse-simple -lpthread -lGL `pkg-config --libs gtk+-2.0`
+-LDFLAGS += -pthread $(shell $(PKG_CONFIG) --libs x11 rtaudio glu opengl glx gtk+-2.0) -fpie
++LDFLAGS += -pthread $(shell $(PKG_CONFIG) --libs x11 xrandr rtaudio glu opengl glx gtk+-2.0) -fpie
+ DEFINES= -DeRELEASE -DePLAYER -DeGTK
+ 
+ 
+-CXXFLAGS += $(DEFINES) $(EXTRA_INCLUDE) -W -Wall -pipe -std=c++11 $(shell $(PKG_CONFIG) --cflags x11 rtaudio glu opengl glx gtk+-2.0)
++CXXFLAGS += $(DEFINES) $(EXTRA_INCLUDE) -W -Wall -pipe -std=c++11 $(shell $(PKG_CONFIG) --cflags x11 xrandr rtaudio glu opengl glx gtk+-2.0)
+ 
+ # variables d’installation
+ INSTALL := install
+--- a/src/window.cpp
++++ b/src/window.cpp
+@@ -1,5 +1,9 @@
+ #include "window.hpp"
+ #include <cstring>
++#ifdef __linux__
++#include <X11/Xatom.h>
++#include <X11/extensions/Xrandr.h>
++#endif
+ 
+ 
+ #ifdef __WIN32__
+@@ -219,26 +223,62 @@
+ 
+     if (fullscreen)
+     {
++        /* The X screen covers all the monitors: use the primary monitor
++           only (or the first one), as reported by XRandR. */
++        int mon_x = 0, mon_y = 0;
+         width = DisplayWidth(dpy, vi->screen);
+         height = DisplayHeight(dpy, vi->screen);
+-
+-        sh->flags = USPosition | PMinSize;
+-        sh->x = 0;
+-        sh->y = 0;
++        {
++            int nmonitors = 0;
++            XRRMonitorInfo *monitors = XRRGetMonitors(dpy, RootWindow(dpy, vi->screen),
++                                                      True, &nmonitors);
++            if (monitors && nmonitors > 0)
++            {
++                int m = 0;
++                for (int i = 0; i < nmonitors; i++)
++                    if (monitors[i].primary)
++                    {
++                        m = i;
++                        break;
++                    }
++                mon_x = monitors[m].x;
++                mon_y = monitors[m].y;
++                width = monitors[m].width;
++                height = monitors[m].height;
++            }
++            if (monitors)
++                XRRFreeMonitors(monitors);
++        }
++
++        sh->flags = USPosition | USSize | PMinSize;
++        sh->x = mon_x;
++        sh->y = mon_y;
++        sh->width = width;
++        sh->height = height;
+         //if (width < 0) width = -width;
+         //if (height < 0) height = -height;
+         sh->min_width = width;
+         sh->min_height = height;
+ 
+         win = XCreateWindow(dpy, RootWindow(dpy, vi->screen),
+-                            0, 0, width, height,
++                            mon_x, mon_y, width, height,
+                             0,vi->depth,InputOutput,vi->visual,
+                             CWColormap|CWEventMask, &swa);
+ 
++        XSetStandardProperties(dpy,win, title, title, 0,0,0,0);
++
+         _MOTIF_WM_HINTS = XInternAtom(dpy, "_MOTIF_WM_HINTS", False);
+         { long hints[] = { 2, 0, 0, 0 };
+         XChangeProperty(dpy, win, _MOTIF_WM_HINTS, _MOTIF_WM_HINTS, 32,
+                         PropModeReplace, (unsigned char*)&hints, 4); }
++
++        /* Ask the window manager (or the Wayland compositor, through
++           XWayland) for a real fullscreen window, above the panels.
++           Setting _NET_WM_STATE before mapping the window is enough. */
++        { Atom net_wm_state = XInternAtom(dpy, "_NET_WM_STATE", False);
++          Atom net_wm_state_fullscreen = XInternAtom(dpy, "_NET_WM_STATE_FULLSCREEN", False);
++        XChangeProperty(dpy, win, net_wm_state, XA_ATOM, 32,
++                        PropModeReplace, (unsigned char*)&net_wm_state_fullscreen, 1); }
+     }
+     else
+     {
+@@ -330,7 +370,7 @@
+         {
+             case ConfigureNotify:
+             {
+-                if ((event.xconfigure.width != width) &&
++                if ((event.xconfigure.width != width) ||
+                     (event.xconfigure.height != height))
+                 {
+                     width = event.xconfigure.width;

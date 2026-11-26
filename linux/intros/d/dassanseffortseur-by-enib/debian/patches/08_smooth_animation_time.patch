@@ -1,0 +1,86 @@
+Description: smooth the animation time
+ The animation followed player.time, which only moves when the audio thread
+ renders a buffer. The audio server asks for several buffers at once (about
+ every 35-40 ms), so the demo rendered 120 frames per second but the picture
+ only changed about 25 times per second. Remember the time of the last
+ audio buffer and when it was rendered, and interpolate it with a monotonic
+ clock in the main loop (never backwards, at most 100 ms ahead).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -13,6 +13,8 @@
+ #include "fbo.hpp"
+ #include "texture.hpp"
+ 
++#include <chrono>
++#include <mutex>
+ #include <cstdlib>
+ #include <cstring>
+ #include <iostream>
+@@ -379,6 +381,37 @@
+ 
+ 
+ 
++/* The music time only moves when the audio thread renders a buffer, and the
++   audio server asks for several buffers at once (about every 35-40 ms): the
++   animation must not follow it directly. Remember the time of the last
++   buffer and when it was rendered, and interpolate with a monotonic clock. */
++static std::mutex audioClockMutex;
++static float audioClockTime = 0.f;
++static std::chrono::steady_clock::time_point audioClockStamp;
++static bool audioClockValid = false;
++
++static float smoothTrackTime()
++{
++  static float lastTime = 0.f;
++  float base;
++  std::chrono::steady_clock::time_point stamp;
++  {
++    std::lock_guard<std::mutex> lock(audioClockMutex);
++    if (!audioClockValid)
++      return lastTime;
++    base = audioClockTime;
++    stamp = audioClockStamp;
++  }
++  float elapsed = std::chrono::duration<float>(std::chrono::steady_clock::now() - stamp).count();
++  if (elapsed > 0.1f)   /* audio stalled: do not run away from the music */
++    elapsed = 0.1f;
++  float t = base + elapsed;
++  if (t < lastTime)     /* never go backwards */
++    t = lastTime;
++  lastTime = t;
++  return t;
++}
++
+ int audioCallback( void *outputBuffer, void *, unsigned int ,
+                    double , RtAudioStreamStatus , void *userData )
+ {
+@@ -387,8 +420,16 @@
+   eTfPlayer* player = (eTfPlayer*) userData;
+   eASSERT(nBufferFrames == TF_FRAMESIZE);
+   const eU8* data;
++  /* time at the start of this buffer */
++  float bufferTime = player->time;
+   eTfPlayerProcess(*player,&data);
+   eMemCopy(outputBuffer,data, size);
++  {
++    std::lock_guard<std::mutex> lock(audioClockMutex);
++    audioClockTime = bufferTime;
++    audioClockStamp = std::chrono::steady_clock::now();
++    audioClockValid = true;
++  }
+   return 0;
+ }
+ 
+@@ -933,7 +974,7 @@
+ 
+ */
+ 
+-    float track_time = player.time;
++    float track_time = smoothTrackTime();
+     unsigned short current_frame = (unsigned short)(track_time*FRAMERATE);
+     float sequence_time = (float)(current_frame - seq_start_frame[current_seq])/(float)FRAMERATE;
+     //float xy_scale_factor = (float)render.getSize().x/(float)render.getSize().y;

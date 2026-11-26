@@ -16,7 +16,19 @@ Changes from the upstream sources:
  * the SSE intrinsics go through SIMDe (SIMD Everywhere), so the demo is
    also built for ARM and the other non-x86 architectures;
  * V-Sync is enabled (glXSwapIntervalEXT). The animation follows the
-   music time, so its speed does not change.
+   music time, so its speed does not change;
+ * the music time is interpolated with a monotonic clock between two
+   audio buffers: it only moved when the audio server asked for new
+   buffers (by bursts, every 35-40 ms), so the picture only changed about
+   25 times per second;
+ * in fullscreen, the window covers the primary monitor only (XRandR) and
+   asks the window manager for a real fullscreen window
+   (_NET_WM_STATE_FULLSCREEN); it used to spread over all the monitors.
+   This also works on Wayland, through XWayland: the demo is an X11/GLX
+   program and has no native Wayland support.
+
+The launcher starts in a 426x240 window by default: choose a higher
+resolution and "fullscreen" for a sharp picture.
 
 Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 

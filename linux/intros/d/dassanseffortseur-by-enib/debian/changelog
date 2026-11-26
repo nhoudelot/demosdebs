@@ -1,3 +1,18 @@
+dassanseffortseur-by-enib (1.0-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/08_smooth_animation_time.patch : interpolate the
+    animation time between two audio buffers, the picture only changed
+    about 25 times per second (the audio server asks for buffers by bursts)
+  * debian/patches/09_fullscreen_on_one_monitor.patch : fullscreen on the
+    primary monitor (XRandR) with _NET_WM_STATE_FULLSCREEN, instead of a
+    borderless window over the whole X screen (all the monitors)
+  * debian/control : added libxrandr-dev to Build-Depends
+  * debian/README.Debian : described the changes, and the default
+    resolution of the launcher
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 10:00:00 +0100
+
 dassanseffortseur-by-enib (1.0-0ddebs7) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
