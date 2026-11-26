@@ -1,0 +1,57 @@
+Description: use the build flags from the environment
+ Preprocessor flags (_FORTIFY_SOURCE) now reach the compilation, the
+ pkg-config cflags reach the C++ sources, and the libraries are linked
+ through LDLIBS after the objects, with CXXFLAGS and LDFLAGS on the link
+ line (PIE, LTO, RELRO, BIND_NOW). -fpermissive is no longer needed.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/Makefile
++++ b/Makefile
+@@ -25,18 +25,15 @@
+ OBJ = changer.o complex.o filter.o floater.o font.o hermitecurve.o liikkuva.o line.o lista.o main.o matikka.o matrix.o object3d.o path.o primitives.o sound.o stuff.o sync.o tausta.o texture.o timer.o vector.o win32.o alku.o dla.o hila.o kasvi.o kaupunki.o lento.o loppu.o maailma.o runko.o synty.o tunneli.o universumi.o valo.o
+ 
+ TARGET = itsfullofstars-by-traction
+-LDFLAGS += -lm
+-CFLAGS += -Wall -DWINDOW_WIDTH=$(WINDOW_WIDTH) -DWINDOW_HEIGHT=$(WINDOW_HEIGHT) -std=gnu90 -pipe
+-CXXFLAGS += -Wall -DWINDOW_WIDTH=$(WINDOW_WIDTH) -DWINDOW_HEIGHT=$(WINDOW_HEIGHT) -std=c++17 -pipe -fpermissive
+-
+-ifeq ($(FULLSCREEN),TRUE)
+-	CFLAGS += -DFULLSCREEN
+-endif
++LDLIBS += -lm
++CPPFLAGS += -DWINDOW_WIDTH=$(WINDOW_WIDTH) -DWINDOW_HEIGHT=$(WINDOW_HEIGHT)
++CFLAGS += -Wall -std=gnu90 -pipe
++CXXFLAGS += -Wall -std=c++17 -pipe
+ 
+ #linux Makefile setup
+ ifeq ($(PLATFORM), LINUX)
+-	LDFLAGS += -L/usr/lib/  -I./ $(shell $(PKG_CONFIG) glu gl sdl2 libopenmpt --libs)
+-	CFLAGS +=$(shell $(PKG_CONFIG) glu gl sdl2 libopenmpt --cflags) -fpermissive
++	LDLIBS += $(shell $(PKG_CONFIG) glu gl sdl2 libopenmpt --libs)
++	CPPFLAGS += $(shell $(PKG_CONFIG) glu gl sdl2 libopenmpt --cflags)
+ endif
+ 
+ .PHONY: all all-before all-after clean clean-custom
+@@ -72,16 +69,16 @@
+ 	$(RM) $(OBJ) $(TARGET)
+ 
+ %.o: %.c $(HEADERS)
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ %.o: %.cpp $(HEADERS)
+-	$(CXX) $(CXXFLAGS) -c $<
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $<
+ 
+ %.o: ./Effects/%.cpp $(HEADERS)
+-	$(CXX) $(CXXFLAGS) -c $<
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $<
+ 
+ $(TARGET): $(OBJ)
+-	$(CXX) -o $@ $(OBJ) $(LDFLAGS)
++	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $(OBJ) $(LDLIBS)
+ 
+ install: $(TARGET)
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)

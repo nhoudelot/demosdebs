@@ -1,0 +1,196 @@
+Description: fix the SDL2 event loop, enable V-Sync and add command line options
+ - SDL_PollEvent() was called once per frame without a loop: events piled
+   up and the last one was handled again on every frame without new event;
+   the SDL_KEYDOWN case also fell through into SDL_WINDOWEVENT.
+ - V-Sync is requested with SDL_GL_SetSwapInterval(1) once the context
+   exists; the double buffer attribute is now set before the window.
+ - The 4:3 viewport is computed from SDL_GL_GetDrawableSize() at start, on
+   SDL_WINDOWEVENT_SIZE_CHANGED and after toggling fullscreen, so the
+   picture keeps its ratio in fullscreen and on HiDPI screens.
+ - Closing the window quits; the mouse cursor is only hidden in fullscreen.
+ - New options -f/--fullscreen (default), -w/--window and -h/--help: the
+   FULLSCREEN macro of the Makefile only reached the C flags, never the C++
+   sources, so the intro always started in a window.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/main.cpp
++++ b/main.cpp
+@@ -1,4 +1,5 @@
+ #include <stdio.h>
++#include <string.h>
+ 
+ #include "stuff.hpp"
+ #include "misc.hpp"
+@@ -77,22 +78,62 @@
+ }
+ 
+ 
++/* letterbox the 4:3 picture in the real drawable size (HiDPI aware) */
++void update_viewport(SDL_Window* Window)
++{
++	int w, h;
++	SDL_GL_GetDrawableSize(Window, &w, &h);
++	resize_window(0, 0, w, h);
++}
++
+ void ToggleFullscreen(SDL_Window* Window) {
+     int FullscreenFlag = SDL_WINDOW_FULLSCREEN_DESKTOP;
+     int isFullscreen = SDL_GetWindowFlags(Window) & FullscreenFlag;
+     SDL_SetWindowFullscreen(Window, isFullscreen ? 0 : FullscreenFlag);
+-    SDL_ShowCursor(isFullscreen);
++    SDL_ShowCursor(isFullscreen ? SDL_ENABLE : SDL_DISABLE);
++    update_viewport(Window);
++}
++
++static void usage(const char *name)
++{
++	printf("Usage: %s [OPTION]\n"
++	       "It's Full of Stars, 64k intro by Traction (2006)\n\n"
++	       "  -f, --fullscreen  run in fullscreen (default)\n"
++	       "  -w, --window      run in a resizable window\n"
++	       "  -h, --help        display this help and exit\n\n"
++	       "Keys: Escape or q quit, f toggles fullscreen.\n", name);
+ }
+ 
+ int main(int argc, char **argv)
+ {
+ 	bool done = false;
+ 
++	OPENGL_FULLSCREEN = true;
++	for (int i = 1; i < argc; i++)
++	{
++		if (!strcmp(argv[i], "-f") || !strcmp(argv[i], "--fullscreen"))
++			OPENGL_FULLSCREEN = true;
++		else if (!strcmp(argv[i], "-w") || !strcmp(argv[i], "--window"))
++			OPENGL_FULLSCREEN = false;
++		else if (!strcmp(argv[i], "-h") || !strcmp(argv[i], "--help"))
++		{
++			usage(argv[0]);
++			return 0;
++		}
++		else
++		{
++			fprintf(stderr, "%s: unknown option '%s'\n", argv[0], argv[i]);
++			usage(argv[0]);
++			return 1;
++		}
++	}
++
+ 	//if we want to run the intro
+ 	if (runflag==true)
+ 	{
+ 		//create window and sound if necessary
+-		if(!win.create(false)) return 0;
++		if(!win.create(OPENGL_FULLSCREEN)) return 1;
++		update_viewport(win.sdlWindow);
+ 		if (musicflag==true)
+ 		{
+ 			if(!sound.init())
+@@ -153,27 +194,35 @@
+ #if defined(OS_X) && defined(FULLSCREEN)
+ 			SDL_WarpMouse(WINDOW_WIDTH, WINDOW_HEIGHT);
+ #endif
+-			SDL_PollEvent(&event);
+-			switch(event.type)
++			while (SDL_PollEvent(&event))
+ 			{
+-			case SDL_QUIT:done = true;break;
+-			case SDL_KEYDOWN:
+-				switch (event.key.keysym.sym)
++				switch(event.type)
+ 				{
+-				case SDLK_ESCAPE: done = true;break;
+-				case SDLK_q: done = true; break;
+-				case SDLK_f: ToggleFullscreen(win.sdlWindow); break;
++				case SDL_QUIT:done = true;break;
++				case SDL_KEYDOWN:
++					switch (event.key.keysym.sym)
++					{
++					case SDLK_ESCAPE: done = true;break;
++					case SDLK_q: done = true; break;
++					case SDLK_f:
++						if (!event.key.repeat)
++							ToggleFullscreen(win.sdlWindow);
++						break;
++					default:
++						break;
++					}
++					break;
++				case SDL_WINDOWEVENT:
++					if (event.window.windowID == windowID)  {
++						if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
++							update_viewport(win.sdlWindow);
++						else if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++							done = true;
++					}
++					break;
+ 				default:
+ 					break;
+ 				}
+-			case SDL_WINDOWEVENT:
+-				if (event.window.windowID == windowID)  {
+-					if (event.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-						resize_window(0,0, event.window.data1,event.window.data2);
+-						}
+-					}
+-			default:
+-				break;
+ 			}
+ //			else
+ 			{
+--- a/win32.cpp
++++ b/win32.cpp
+@@ -4,6 +4,7 @@
+ #include <SDL.h>
+ #endif
+ 
++#include <stdio.h>
+ #include "win32.hpp"
+ 
+ extern int OPENGL_XRES;
+@@ -20,19 +21,35 @@
+ 
+ bool Window::create(bool bflag)
+ {
+-	SDL_Init(SDL_INIT_VIDEO);
++	if (SDL_Init(SDL_INIT_VIDEO) < 0)
++	{
++		fprintf(stderr, "SDL video initialisation failed: %s\n", SDL_GetError());
++		return false;
++	}
++
++	Uint32 SDL_flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL | SDL_WINDOW_ALLOW_HIGHDPI;
++	if (bflag)
++		SDL_flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
++	SDL_ShowCursor(bflag ? SDL_DISABLE : SDL_ENABLE);
+ 
+-	int SDL_flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL;
+-#ifdef FULLSCREEN
+-	SDL_flags += SDL_WINDOW_FULLSCREEN_DESKTOP;
+-#endif
+-	SDL_ShowCursor(0);
++	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
++	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+ 
+-	
+ 	sdlWindow = SDL_CreateWindow("Traction::It's Full of Stars",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,WINDOW_WIDTH,WINDOW_HEIGHT,SDL_flags);
++	if (sdlWindow == NULL)
++	{
++		fprintf(stderr, "couldn't create the window: %s\n", SDL_GetError());
++		return false;
++	}
+ 	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
++	if (sdlGlcontext == NULL)
++	{
++		fprintf(stderr, "couldn't create the OpenGL context: %s\n", SDL_GetError());
++		return false;
++	}
+ 
+-	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
++	/* V-Sync: must be requested once the context exists */
++	SDL_GL_SetSwapInterval(1);
+ 
+ 	return true;
+ }

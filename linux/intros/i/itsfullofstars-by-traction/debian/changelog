@@ -1,3 +1,32 @@
+itsfullofstars-by-traction (1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/13_audio-callback-and-sync.patch : render the music from
+    an SDL audio callback; the whole song was pre-rendered, so the order and
+    row polled by the music-synced effects (kasvi, hila, maailma) were wrong
+    and these effects never fired. The intro now runs without music instead
+    of quitting when no audio device is available
+  * debian/patches/14_sdl2-events-vsync-options.patch : enable V-Sync, fix
+    the SDL2 event loop, keep the 4:3 ratio from the drawable size (also when
+    toggling fullscreen and on HiDPI screens), quit on window close, and add
+    the -f/--fullscreen (default), -w/--window and -h/--help options
+  * debian/patches/15_hardening-flags.patch : use CPPFLAGS and LDFLAGS from
+    the environment, drop -fpermissive
+  * debian/patches : fixed the Assisted-By lines of patches 11 and 12
+  * debian/rules : enabled PIE and LTO again, the crashes are gone since the
+    64-bit fixes; removed the hardcoded PKG_CONFIG_PATH
+  * debian/control : longer description
+  * debian/resources : added Keywords and a French comment to the desktop
+    file
+  * debian/itsfullofstars-by-traction.6.md : documented the options and keys,
+    added a French manual page
+  * debian/itsfullofstars-by-traction.lintian-overrides : removed the
+    hardening-no-pie and desktop-entry-lacks-keywords-entry overrides, added
+    groff-message overrides for the pandoc manual pages
+  * debian/docs : removed, it was empty
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 14:14:12 +0100
+
 itsfullofstars-by-traction (1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
