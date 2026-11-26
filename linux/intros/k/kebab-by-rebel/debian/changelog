@@ -1,3 +1,31 @@
+kebab-by-rebel (1.0+2-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/07_fix-ending-and-terminal-output.patch :
+    - fixed the crash at the very end (double free of the knark module)
+    - the end screen is shown while the music fades out, as in the
+      original FMOD version
+    - frames are sent with a single write and the cursor goes home: no
+      flickering, the first line is visible in a 24 lines terminal
+    - colours and cursor of the terminal are restored at the end and on
+      Ctrl+C
+    - cleared stale or uninitialised picture buffers, bounded the letter
+      table lookup in puttext()
+    - the Makefile uses CPPFLAGS and the SDL2_mixer cflags
+  * debian/patches : DEP-3 headers of patches 05 and 06 use Author and
+    Assisted-By
+  * debian/control : the data go to the new kebab-by-rebel-data package
+    (Architecture: all), better descriptions
+  * debian/rules : files are installed by the .install files
+  * debian/resources/kebab-by-rebel.desktop : added Terminal=true (the
+    intro runs in a terminal, nothing was shown from the menu), keywords
+    and french comment
+  * debian/kebab-by-rebel.6.md : rewritten, added a french manual page
+  * debian/README.source : describes the repackaging
+  * debian/docs : removed (empty)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 20:10:00 +0100
+
 kebab-by-rebel (1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

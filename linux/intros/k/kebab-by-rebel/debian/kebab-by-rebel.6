@@ -14,26 +14,55 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "kebab-by-rebel" "6" "2024-03-19" "Kebab User Manuals" ""
+.TH "kebab-by-rebel" "6" "2026-11-26" "Version 1.0+2" "Games Manual"
 .hy
 .SH NAME
 .PP
-kebab-by-rebel - is the command to run Kebab
+kebab-by-rebel - Kebab, a text-mode intro by Rebel
 .SH SYNOPSIS
 .PP
-kebab-by-rebel [\f[I]options\f[R]]
+\f[B]kebab-by-rebel\f[R]
 .SH DESCRIPTION
 .PP
-Kebab is a text intro by rebel released in july 2006 it ended 3rd at
-Birdie 2006
+\f[B]Kebab\f[R] is a Linux text-mode intro by Rebel (code) with music by
+Jallabert, released in July 2006.
+It ranked 3rd in the combined demo competition at Birdie 2006 (Sweden).
+.PP
+The whole intro is drawn in the terminal with ANSI colour escape
+sequences: plasmas, fire, fireworks, worms, a moonwalking man and a sine
+scroller, on two XM modules played with SDL2_mixer.
+It lasts about two and a half minutes, then the end screen stays visible
+while the music fades out.
+.PP
+Run it in a colour terminal of at least 80 columns and 24 lines: only
+the top left 80x24 area is used.
+Launched from the desktop menu, it opens in the default terminal
+emulator.
 .SH OPTIONS
 .PP
-there is no options to this program
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=52832
+The program has no options.
+.SH KEYS
+.TP
+\f[B]Ctrl+C\f[R]
+Quit the intro.
+The colours and the cursor of the terminal are restored.
+.SH FILES
+.TP
+\f[I]/usr/share/kebab-by-rebel/\f[R]
+ASCII pictures (\f[I]grafik/\f[R]) and music modules
+(\f[I]kebab.xm\f[R], \f[I]knark.xm\f[R]).
 .SH BUGS
 .PP
-No known bugs.
+A terminal smaller than 80x24 scrolls and garbles the picture.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=52832
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),rebel.
+.PP
+Kebab was written by Rebel, with music by Jallabert.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Rebel.

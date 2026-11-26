@@ -1,7 +1,20 @@
 kebab-by-rebel for Debian
 -------------------------
 
-sources have breen repackaged
+The upstream archive (kebab.tgz, released at Birdie 2006) has been
+repackaged:
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 26 Apr 2016 00:58:11 +0200
+ * the precompiled i386 executable (kebab) and the FMOD 3.75 library
+   (libfmod-3.75.so, libfmod.so) have been removed: the intro is built
+   from its sources and plays the music with SDL2_mixer
+   (04_migrate_to_SDL_mixer.patch);
+ * kebab.c has been converted from Latin-1 to UTF-8 and re-indented
+   (no code change), and the Makefile builds with -m32;
+ * the files are stored without a top-level directory.
 
+Upstream archive:
+https://files.scene.org/view/parties/2006/birdie06/demo/kebab.tgz
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 20:10:00 +0100

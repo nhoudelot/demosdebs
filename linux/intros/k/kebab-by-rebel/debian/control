@@ -13,7 +13,26 @@ Rules-Requires-Root: no
 Package: kebab-by-rebel
 Architecture: any
 Depends:
+ kebab-by-rebel-data (>= ${source:Upstream-Version}),
  ${shlibs:Depends},
  ${misc:Depends}
-Description: Linux text intro by rebel
- Intro by rebel, released in 2006
+Description: Linux text-mode intro by Rebel
+ Kebab is a text-mode intro by Rebel, played in an 80x24 colour terminal
+ with ANSI escape sequences and two XM modules by Jallabert. It ranked
+ 3rd in the combined demo competition at Birdie 2006.
+
+Package: kebab-by-rebel-data
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends}
+Breaks:
+ kebab-by-rebel (<< 1.0+2-0ddebs9~)
+Replaces:
+ kebab-by-rebel (<< 1.0+2-0ddebs9~)
+Description: Linux text-mode intro by Rebel - data
+ Kebab is a text-mode intro by Rebel, played in an 80x24 colour terminal
+ with ANSI escape sequences and two XM modules by Jallabert. It ranked
+ 3rd in the combined demo competition at Birdie 2006.
+ .
+ This package contains the ASCII pictures and the music modules.

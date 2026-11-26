@@ -1,0 +1,230 @@
+Description: fix the ending and the terminal output
+ The end screen is shown again while the music fades out, as in the original
+ FMOD version, instead of quitting at once. The second Mix_FreeMusic() of the
+ already freed "knark" module (a double free at the very end of the intro) is
+ replaced by freeing the "kebab" module.
+ .
+ Each frame is now built in memory and sent with a single write(), with the
+ cursor moved to the top left corner: no more flickering, and the first line is
+ no longer lost in a 24 lines terminal. Colours and cursor are restored when the
+ intro ends or is interrupted (Ctrl+C, closing the terminal).
+ .
+ Uninitialised or stale picture buffers (ching_intro, ching) are cleared, and
+ puttext() no longer reads past the letter table. The Makefile uses CPPFLAGS and
+ the pkg-config cflags of SDL2_mixer.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/Makefile
++++ b/Makefile
+@@ -2,8 +2,9 @@
+ SHELL = /bin/sh
+ CC    ?= gcc
+ PKG_CONFIG ?= pkg-config
+-CFLAGS   += -Wall -pipe -std=gnu90
+-LDFLAGS  += -pthread $(shell $(PKG_CONFIG) SDL2_mixer --libs) -lm
++CFLAGS   += -Wall -pipe -std=gnu90 -pthread
++CPPFLAGS += $(shell $(PKG_CONFIG) SDL2_mixer --cflags)
++LDLIBS   += -pthread $(shell $(PKG_CONFIG) SDL2_mixer --libs) -lm
+ TARGET   = kebab-by-rebel
+ #variable de nettoyage
+ RM_F = rm -f
+@@ -29,7 +30,7 @@
+ export
+ 
+ all:
+-	$(CC) kebab.c $(CFLAGS) -o $(TARGET) $(LDFLAGS)
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) kebab.c -o $(TARGET) $(LDLIBS)
+ 
+ clean:
+ 	-@$(RM_F) *.o $(TARGET)
+--- a/kebab.c
++++ b/kebab.c
+@@ -15,6 +15,8 @@
+ #include <sys/stat.h>
+ #include <fcntl.h>
+ #include <math.h>
++#include <signal.h>
++#include <time.h>
+ #include <SDL2/SDL.h>
+ #include <SDL2/SDL_mixer.h>
+ 
+@@ -316,18 +318,33 @@
+ 
+ }
+ 
++/* reset the colours and show the cursor again (async-signal-safe) */
++static void restore_terminal(void)
++{
++	static const char reset[] = "\033[0m\033[?25h\n";
++	(void)write(1, reset, sizeof(reset) - 1);
++}
++
++static void on_signal(int sig)
++{
++	restore_terminal();
++	_exit(128 + sig);
++}
++
++static volatile int screen_running = 1;
++
+ void *update_screen(void *arg)
+ {
+ 	int x,y,p,xx,yy;
+ 	struct framebuffer_point (*scr)[LINES];
+ 	struct framebuffer_point db[COLUMNS][LINES];
++	struct framebuffer_point *cell;
++	/* one frame: at most "\033[1;37;47mX" (11 bytes) per cell */
++	static char frame[COLUMNS * LINES * 16 + LINES + 16];
++	size_t len, done;
++	ssize_t n;
+ 
+-	for(y=0; y<LINES; y++)
+-	{
+-		for(x=0; x<COLUMNS; x++)
+-			write(1," ",1);
+-		write(1,"\n",1);
+-	}
++	(void)write(1, "\033[2J\033[H", 7);
+ 
+ 	for(p=0; p<6; p++)
+ 	{
+@@ -352,7 +369,7 @@
+ 
+ 
+ 
+-	while(1)
++	while(screen_running)
+ 	{
+ 
+ 		if(update_mode == DB)
+@@ -395,30 +412,43 @@
+ 
+ 
+ 
+-		for(y=0; y<24; y++)
+-			CURSOR(UP);
++		/* build the whole frame, then send it with a single write():
++		   no flickering, and the cursor goes back to the top left corner
++		   instead of moving up 24 lines (the first line was lost in a
++		   24 lines terminal) */
++		len = 0;
++		memcpy(frame, "\033[H", 3);
++		len += 3;
+ 
+ 		for(y=0; y<LINES; y++)
+ 		{
+ 			for(x=0; x<COLUMNS; x++)
+ 			{
+-
+ 				if(update_mode == DB)
+-					printf("%c[%d;%d;%dm%c",0x1B, db[x][y].attr, db[x][y].fg + 30, db[x][y].bg + 40,db[x][y].data);
++					cell = &db[x][y];
+ 				else
+-					printf("%c[%d;%d;%dm%c",0x1B, screen[x][y].attr, screen[x][y].fg + 30, screen[x][y].bg + 40,screen[x][y].data);
+-
++					cell = &screen[x][y];
+ 
++				len += snprintf(frame + len, sizeof(frame) - len, "%c[%d;%d;%dm%c", 0x1B,
++				                cell->attr & 15, (cell->fg & 7) + 30, (cell->bg & 7) + 40,
++				                (cell->data >= ' ' && cell->data < 127) ? cell->data : ' ');
+ 			}
+ 
+-			write(1,"\n",1);
++			if(y < LINES - 1)
++				frame[len++] = '\n';
++		}
+ 
++		for(done = 0; done < len; done += (size_t)n)
++		{
++			n = write(1, frame + done, len - done);
++			if(n <= 0)
++				break;
+ 		}
+ 
+ 
+ 		usleep(UPDATE_INTERVAL_MICROSEC);
+ 	}
+-	return NULL; /* unreachable */
++	return NULL;
+ }
+ 
+ void fillscreen(void)
+@@ -475,6 +505,11 @@
+ 
+ 	setvbuf(stdout, NULL, _IONBF, 0);
+ 
++	signal(SIGINT, on_signal);
++	signal(SIGTERM, on_signal);
++	signal(SIGHUP, on_signal);
++	signal(SIGQUIT, on_signal);
++
+ 	update_mode = NORMAL;
+ 
+ 	srand(time(NULL));
+@@ -777,10 +812,27 @@
+ 	fill(BRIGHT,WHITE,BLUE,' ');
+ 	mutta(20,5,BRIGHT,WHITE,WHITE,ahh);
+ 
+-	Mix_FreeMusic(fsoundknark);
++	/* the original FMOD version faded the music out (about 2.6 s)
++	   on the end screen */
++	if(Mix_PlayingMusic())
++	{
++		Mix_FadeOutMusic(2600);
++		while(Mix_PlayingMusic())
++			usleep(50000);
++	}
++	else
++		usleep(2600000);
++
++	screen_running = 0;
++	pthread_join(thread[0], NULL);
++	restore_terminal();
++
++	/* fsoundknark was already freed after the intro */
++	Mix_FreeMusic(fsoundkebab);
+ 	Mix_CloseAudio();
+ 	Mix_Quit();
+-	exit(0);
++	SDL_Quit();
++	_exit(0);
+ 
+ }
+ 
+@@ -853,9 +905,10 @@
+ 
+ 	for(x=1; x<3; x++)
+ 	{
++		memset(ahem[x],0,5000);
+ 		sprintf(snopp,"/usr/share/kebab-by-rebel/grafik/ching_intro%d",x);
+ 		fd = open(snopp,O_RDONLY);
+-		(void)read(fd,ahem[x],5000);
++		(void)read(fd,ahem[x],4999);
+ 		close(fd);
+ 	}
+ 
+@@ -904,6 +957,11 @@
+ {
+ 	int x;
+ 
++	/* buf3..buf5 still hold the longer intro3..intro5 pictures */
++	memset(buf3,0,sizeof(buf3));
++	memset(buf4,0,sizeof(buf4));
++	memset(buf5,0,sizeof(buf5));
++
+ 	fd = open("/usr/share/kebab-by-rebel/grafik/ching1",O_RDONLY);
+ 	(void)read(fd,buf3,4999);
+ 	close(fd);
+@@ -1889,8 +1947,8 @@
+ 
+ 	for(x=0; x<length; x++)
+ 	{
+-		for(e=0; s[x] != table[e]; e++);
+-		if(s[x] != ' ') mutta((COLUMNS/2)-(length*space/2)+(x*space)-3,7,BRIGHT,WHITE,WHITE,letters[e]);
++		for(e=0; e<66 && s[x] != table[e]; e++);
++		if(s[x] != ' ' && e < 66) mutta((COLUMNS/2)-(length*space/2)+(x*space)-3,7,BRIGHT,WHITE,WHITE,letters[e]);
+ 
+ 
+ 	}

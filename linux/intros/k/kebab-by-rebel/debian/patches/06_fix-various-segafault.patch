@@ -1,10 +1,10 @@
-Description: fix various segfault
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Description: fix various segfaults
+ Bounds checks in draw(), local_draw() and mutta(), no more out of range
+ writes in fireworks() and scrolla(), and valid colour values in worm().
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-16
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/kebab.c
 +++ b/kebab.c
 @@ -239,6 +239,8 @@
