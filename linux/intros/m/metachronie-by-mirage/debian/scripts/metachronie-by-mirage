@@ -6,7 +6,7 @@ domain=metachronie-by-mirage
 
 APP_FULLNAME="Metachronie"
 APP_COPYRIGHT="Mirage"
-APP_DESC="demo by Mirage released in 2012"
+APP_DESC="8k intro by Mirage released in 2013"
 
 APP_EXE="metachronie-linux_x86-64"
 
@@ -14,6 +14,9 @@ function run()
 {
 	backuppwd=$(pwd)
 	cd /usr/lib/x86_64-linux-gnu/${domain}
+	# 320x240 Dingoo screen: let sdl12-compat scale the window, unless the
+	# user chose another factor
+	SDL12COMPAT_WINDOW_SCALING=${SDL12COMPAT_WINDOW_SCALING:-3} \
 	LD_LIBRARY_PATH=. ./${APP_EXE}
 	cd $backuppwd
 }

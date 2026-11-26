@@ -1,0 +1,20 @@
+metachronie-by-mirage for Debian
+-------------------------------
+
+Since Ubuntu 24.04 and Debian 13, SDL 1.2 is provided by sdl12-compat, and
+the intro stayed silent with a black screen. The cause was a bug in the
+intro's audio callback, not in sdl12-compat: it is fixed at build time by
+a two-byte change of the executable (see README.source).
+
+The intro was made for the 320x240 screen of the Dingoo A320. The launcher
+sets SDL12COMPAT_WINDOW_SCALING=3 (960x720 window). Set this variable
+yourself to choose another factor, for example:
+
+  SDL12COMPAT_WINDOW_SCALING=2 metachronie-by-mirage
+
+Press Escape to quit. Space and Backspace jump to the next or previous
+pattern of the music, which also changes the scene.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 23:00:00 +0100

@@ -1,8 +1,26 @@
 #!/usr/bin/make -f
 
+PKG = metachronie-by-mirage
+EXE = metachronie-linux_x86-64
+
+# audio_callback() starts with "jmp 0x400e92" (eb 1f) at file offset 0xe71,
+# which compares the requested length with an uninitialised %rax before the
+# first ModPlug_Read(). With sdl12-compat, %rax is large, the callback never
+# reads the module, the music order stays at 0 and the screen stays black.
+# Replacing the jump with two nops turns the loop into a do/while.
+PATCH_OFFSET = 3697
+
 %:
 	dh $@
 
-override_dh_shlibdeps:
-	dh_shlibdeps -- -ldebian/resources/ --ignore-missing-info
+override_dh_auto_build:
+	cp $(EXE) debian/$(EXE)
+	test "$$(od -An -tx1 -j $(PATCH_OFFSET) -N 2 debian/$(EXE) | tr -d ' ')" = "eb1f"
+	printf '\220\220' | dd of=debian/$(EXE) bs=1 seek=$(PATCH_OFFSET) conv=notrunc status=none
+	test "$$(od -An -tx1 -j $(PATCH_OFFSET) -N 2 debian/$(EXE) | tr -d ' ')" = "9090"
 
+override_dh_shlibdeps:
+	cp debian/$(EXE) debian/shlibs-check
+	patchelf --remove-needed libSDL_gfx.so.13 debian/shlibs-check
+	dpkg-shlibdeps -Tdebian/$(PKG).substvars -edebian/shlibs-check
+	rm -f debian/shlibs-check

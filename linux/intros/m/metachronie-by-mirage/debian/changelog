@@ -1,3 +1,26 @@
+metachronie-by-mirage (1.0-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : fix the intro on sdl12-compat (no sound, black screen):
+    its audio callback tested an uninitialised register before the first
+    ModPlug_Read(); a two-byte change of a copy of the executable turns the
+    loop into a do/while (see README.source)
+  * debian/rules : compute shlibs on a copy without libSDL_gfx.so.13
+    (patchelf) instead of resolving it with a prebuilt fake library
+  * debian/resources/libSDL_gfx.so.13 : removed
+  * debian/control : patchelf in Build-Depends, libsdl-gfx1.2-dev removed,
+    description updated (8k intro, released in 2013)
+  * debian/scripts : scale the 320x240 window 3 times with
+    SDL12COMPAT_WINDOW_SCALING
+  * debian/README.Debian : replaces README.debian, which was not installed
+  * debian/README.source : documented the binary fix
+  * debian/resources/*.desktop : Keywords, French comment, release year
+  * debian/copyright : release year
+  * debian/*.6.md : updated the manual (keys, environment, bugs), and added
+    a French version
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 23:00:00 +0100
+
 metachronie-by-mirage (1.0-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

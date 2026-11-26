@@ -1,15 +1,41 @@
 metachronie-by-mirage for Debian
 -------------------------------
 
+No source code was released: the upstream archive
+(http://urs.nerd2nerd.org/metachronie.tar.gz) only contains the OpenDingux
+build (metachronie.dge), the x86-64 Linux build and a MIPS libmodplug.so.1.
+The orig tarball is identical to that archive.
+
+Binary fix applied at build time
+--------------------------------
+
+audio_callback() (file offset 0xe65) starts with a jump to its loop test,
+which compares the requested length with %rax before %rax has been set (the
+C code reads an uninitialised variable). With SDL 1.2.15 the register
+happened to hold a small value; with sdl12-compat it holds a large one, so
+the callback returns without calling ModPlug_Read(). The music never
+starts, ModPlug_GetCurrentOrder() stays at 0, and the screen stays black.
+
+debian/rules copies the executable to debian/, checks that the two bytes at
+offset 0xe71 are "eb 1f" (jmp), and replaces them with "90 90" (nop nop).
+The loop becomes a do/while: the module is read first, then the length is
+tested. The installed executable is this copy.
+
+libSDL_gfx.so.13 is provided by a link to the system libSDL_gfx.so.15 (only
+stringColor() is used). dpkg-shlibdeps cannot resolve the old soname, so it
+runs on a copy of the executable without this NEEDED entry (patchelf), and
+libsdl-gfx1.2-5 is declared by hand in debian/control.
+
 executable seems to be compiled for Debian 7 wheezy
 
-GCC: (Debian 4.7.2-5) 4.7.2
 GCC: (Debian 4.4.7-3) 4.4.7
+GCC: (Debian 4.7.2-5) 4.7.2
 
 Source files:
 -------------
 
 crtstuff.c dingux-demotest.c
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 09 Apr 2018 17:06:51 +0200
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 23:00:00 +0100
