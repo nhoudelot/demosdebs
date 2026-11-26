@@ -1,3 +1,24 @@
+lightningroadtoliquidradiator-by-theundeadsceners (1.0-0ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : unpack the xz-compressed executable at build time, and
+    add a section header table with debian/add-section-headers.py, so that
+    dpkg-shlibdeps computes the dependencies (see README.source)
+  * debian/scripts : the launcher no longer unpacks the intro into
+    /tmp/d01 at each run, and passes the size and fullscreen arguments
+  * debian/control : dependencies from ${shlibs:Depends} (removed the hand
+    written ones, libxext6 and xz-utils), pipewire-alsa recommended
+    (the intro needs 44100 Hz), longer description
+  * debian/lightningroadtoliquidradiator-by-theundeadsceners.6.md : manual
+    rewritten, added a French translation
+  * debian/*.lintian-overrides : override groff-message (pandoc preamble)
+    and the hardening tags of the precompiled executable, removed
+    shell-script-fails-syntax-check
+  * debian/resources/*.desktop : added Keywords and a French comment
+  * debian/README.source : added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 21:00:00 +0100
+
 lightningroadtoliquidradiator-by-theundeadsceners (1.0-0ddebs6) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

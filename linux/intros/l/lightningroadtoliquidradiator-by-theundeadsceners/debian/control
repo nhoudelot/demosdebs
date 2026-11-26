@@ -4,6 +4,11 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
+ python3:any,
+ xz-utils,
+ libasound2-dev,
+ libgl-dev,
+ libx11-dev,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=61355
 Rules-Requires-Root: no
@@ -13,11 +18,14 @@ Architecture: amd64
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- libasound2,
- libstdc++6,
- libx11-6,
- libxext6,
- xz-utils,
- common-install-function-ddebs(>=1.18)
-Description: Intro for Linux, released in 2013
- Intro by The Undead Sceners, released in 2013
+ common-install-function-ddebs (>= 1.18)
+Recommends:
+ NSHPIPEWIREALSA
+Description: 64k intro by The Undead Sceners, 4th at Outline 2013
+ Lightning Road To Liquid Radiator (lr2lr) is a Linux 64k intro by skypers
+ of The Undead Sceners, released in May 2013 at Outline, where it ranked
+ 4th in the combined demo/intro competition.
+ .
+ This package contains the precompiled x86-64 executable of the intro. It
+ needs OpenGL 3.3 with GL_ARB_tessellation_shader, and plays its music
+ through ALSA at 44100 Hz.

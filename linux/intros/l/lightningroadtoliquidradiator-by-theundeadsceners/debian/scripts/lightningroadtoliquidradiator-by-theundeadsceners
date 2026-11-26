@@ -6,36 +6,40 @@ domain=lightningroadtoliquidradiator-by-theundeadsceners
 
 APP_FULLNAME="Lightning Road To Liquid Radiator"
 APP_COPYRIGHT="The Undead Sceners"
-APP_DESC="demo by The Undead Sceners released in 2013"
+APP_DESC="64k intro by The Undead Sceners released in 2013"
 
 APP_EXE="lr2lr"
 
-function run()
+function usage()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/x86_64-linux-gnu/${domain}
-	tail -n+3 ${APP_EXE} | xzcat > /tmp/d01;chmod +x /tmp/d01
-	/tmp/d01 1280 720
-	rm /tmp/d01
-	cd $backuppwd
+	NSH_std_usage
+	echo "    WIDTH HEIGHT			run in a WIDTHxHEIGHT window (default: 1280 720)"
+	echo "    WIDTH HEIGHT f			run in fullscreen mode at WIDTHxHEIGHT"
 }
 
+function run()
+{
+	cd /usr/lib/x86_64-linux-gnu/${domain}
+	exec ./${APP_EXE} "$@"
+}
 
-if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+case "$#:$1" in
+0:)
+	run 1280 720
+	;;
+1:--help|1:-h)
+	usage
+	;;
+2:*)
+	run "$1" "$2"
+	;;
+3:*)
+	run "$1" "$2" "$3"
+	;;
+*)
+	usage
 	exit 1
-elif [ "$#" -lt "1" ]; then
-	run
-else
-	case "$1" in
-	--help)
-		NSH_std_usage
-		;;
-	*)
-		NSH_std_usage
-		exit 1
-		;;
-	esac
-fi
+	;;
+esac
 
 exit 0

@@ -1,0 +1,44 @@
+lightningroadtoliquidradiator-by-theundeadsceners for Debian
+------------------------------------------------------------
+
+The upstream archive (outline2013_skypers_lr2lr.zip from scene.org)
+contains the precompiled x86-64 executable of the intro, lr2lr, and its
+README. The intro has no published sources.
+
+Unpacked executable
+-------------------
+
+lr2lr is a two-line shell script followed by the xz-compressed
+executable. At each run, the script unpacked it as ./d01 in the current
+directory, ran it, then deleted it: this fails in a read-only directory
+such as /usr/lib, and the package used to unpack it into /tmp/d01, a
+fixed name shared by all users. file(1) and dpkg-shlibdeps saw a shell
+script, so the dependencies were written by hand.
+
+debian/rules now unpacks the executable at build time
+(tail -n+3 lr2lr | xz -dc), and the package installs it directly. The
+executable was linked by hand and stripped of its section header table,
+so objdump fails ("failed to read relocs") and dpkg-shlibdeps finds no
+library. debian/add-section-headers.py appends a minimal section header
+table computed from the program headers and the dynamic section (.interp,
+.note, .gnu.hash, .dynsym, .dynstr, .gnu.version*, .rela.*, .init_array,
+.fini_array, .dynamic, .got.plt). Only the ELF header fields that point
+to this table change; the loaded bytes are not modified.
+
+The result is a dynamically linked x86-64 executable, which needs
+libX11.so.6, libGL.so.1, libasound.so.2, libstdc++.so.6, libm.so.6,
+libgcc_s.so.1, libpthread.so.0 and libc.so.6 (GLIBC_2.15, GLIBCXX_3.4.13
+at most). The original file stays in the orig tarball.
+
+executable seems to be compiled for Arch Linux (according to its README),
+in May 2013, probably with GCC 4.8; it has no compiler string
+
+GCC_3.0
+
+Source files:
+-------------
+<no output: the executable has no symbol table>
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 21:00:00 +0100
