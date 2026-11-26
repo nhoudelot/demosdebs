@@ -1,0 +1,84 @@
+Description: V-Sync, desktop fullscreen at start, q key and window close quit
+ - SDL_GL_SetSwapInterval(1) after the creation of the OpenGL context;
+ - start in SDL_WINDOW_FULLSCREEN_DESKTOP like the f key, instead of
+   SDL_WINDOW_FULLSCREEN, which changed the video mode;
+ - q quits outside developer mode (it still moves the camera down in
+   developer mode), and closing the window quits;
+ - the letterbox uses SDL_GL_GetDrawableSize() (framebuffer size in pixels)
+   instead of the window size.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/src/intro.cpp
++++ b/src/intro.cpp
+@@ -3179,7 +3179,8 @@
+   bool isFullscreen = (SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN_DESKTOP) != 0;
+   SDL_SetWindowFullscreen(window, isFullscreen ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
+   SDL_ShowCursor(isFullscreen ? SDL_ENABLE : SDL_DISABLE);
+-  SDL_GetWindowSize(window, &g_display_w, &g_display_h);
++  // Framebuffer size in pixels (differs from the window size on HiDPI).
++  SDL_GL_GetDrawableSize(window, &g_display_w, &g_display_h);
+ }
+ 
+ /// Set frame jump.
+@@ -3225,7 +3226,7 @@
+ #endif
+   g_sdl_window = dnload_SDL_CreateWindow("My Mistress the Leviathan by Faemiyah", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+       static_cast<int>(screen_w), static_cast<int>(screen_h),
+-      DEFAULT_SDL_WINDOW_FLAGS | (flag_fullscreen ? SDL_WINDOW_FULLSCREEN : 0));
++      DEFAULT_SDL_WINDOW_FLAGS | (flag_fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0));
+ #if defined(DNLOAD_GLESV2) && defined(DNLOAD_VIDEOCORE)
+ #if defined(USE_LD)
+   if(!flag_fullscreen)
+@@ -3250,12 +3251,16 @@
+ #endif
+ #else
+   dnload_SDL_GL_CreateContext(g_sdl_window);
++#if defined(USE_LD)
++  // V-Sync, once the context exists.
++  SDL_GL_SetSwapInterval(1);
++#endif
+ #endif
+   dnload_SDL_ShowCursor(is_developer());
+ 
+-  // Read actual window dimensions (may differ from screen_w/screen_h when
+-  // fullscreen caused a desktop-sized window).
+-  SDL_GetWindowSize(g_sdl_window, &g_display_w, &g_display_h);
++  // Read actual framebuffer dimensions (may differ from screen_w/screen_h when
++  // fullscreen caused a desktop-sized window, and from the window size on HiDPI).
++  SDL_GL_GetDrawableSize(g_sdl_window, &g_display_w, &g_display_h);
+ 
+ #if defined(USE_LD)
+ #if !defined(DNLOAD_GLESV2)
+@@ -3435,7 +3440,15 @@
+               break;
+ 
+             case SDLK_q:
+-              move_down = 1;
++              // q moves the camera down in developer mode, and quits otherwise.
++              if(is_developer())
++              {
++                move_down = 1;
++              }
++              else
++              {
++                gstate.terminate();
++              }
+               break;
+ 
+             case SDLK_s:
+@@ -3578,8 +3591,11 @@
+           if(event.window.event == SDL_WINDOWEVENT_RESIZED ||
+              event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
+           {
+-            g_display_w = event.window.data1;
+-            g_display_h = event.window.data2;
++            SDL_GL_GetDrawableSize(g_sdl_window, &g_display_w, &g_display_h);
++          }
++          else if(event.window.event == SDL_WINDOWEVENT_CLOSE)
++          {
++            gstate.terminate();
+           }
+           if(!flag_fullscreen)
+           {

@@ -1,11 +1,10 @@
-Description: added fullscreen to desktop resolution + resizable window
- added fullscreen function, to go fullscreen and back, with F key
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Description: fullscreen at desktop resolution, resizable window with letterbox
+ The intro is rendered into an offscreen framebuffer at its own resolution,
+ then blitted to the window with black bars to keep the aspect ratio.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-17
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/src/verbatim_frame_buffer.hpp
 +++ b/src/verbatim_frame_buffer.hpp
 @@ -10,6 +10,11 @@

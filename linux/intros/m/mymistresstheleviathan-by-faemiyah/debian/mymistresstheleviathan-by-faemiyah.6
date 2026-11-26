@@ -14,43 +14,79 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "mymistresstheleviathan-by-faemiyah" "6" "2024-03-21" "My Mistress the Leviathan User Manuals" ""
+.TH "mymistresstheleviathan-by-faemiyah" "6" "2026-11-26" "My Mistress the Leviathan User Manuals" ""
 .hy
 .SH NAME
 .PP
-mymistresstheleviathan-by-faemiyah - the command to run My Mistress the
-Leviathan.
+mymistresstheleviathan-by-faemiyah - run My Mistress the Leviathan, a
+80k intro by Faemiyah
 .SH SYNOPSIS
 .PP
-mymistresstheleviathan-by-faemiyah [\f[I]options\f[R]]
+\f[B]mymistresstheleviathan-by-faemiyah\f[R] [\f[I]options\f[R]]
 .SH DESCRIPTION
 .PP
-My Mistress the Leviathan is a 80k intro released by Faemiyah in august
+My Mistress the Leviathan is a 80k intro released by Faemiyah in August
 2016.
-It ended 2nd Wild demo at Assembly 2016
+It ended 2nd in the real wild compo at Assembly 2016.
+It was made for the Odroid C1+ (Linux).
+.PP
+Warma: animation, additional code, direction, graphics, models.
+Trilkk: code.
+Juippi: music, synth.
+.PP
+The intro starts in fullscreen at the resolution of the desktop, without
+changing the video mode.
+It is rendered at its own resolution (1280x720 by default) and scaled to
+the screen or to the window, which can be resized, with black bars that
+keep its aspect ratio.
 .SH OPTIONS
 .TP
--d [ \[en]developer ]
-Developer mode.
+\f[B]-w\f[R], \f[B]--window\f[R]
+Start in a window instead of fullscreen.
 .TP
--R [ \[en]record ]
-Do not play intro normally, instead save audio as .wav and frames as
-\&.png -files.
+\f[B]-r\f[R], \f[B]--resolution\f[R] \f[I]WIDTHxHEIGHT\f[R] | \f[I]HEIGHTp\f[R]
+Rendering resolution, for example \f[B]1920x1080\f[R] or \f[B]1080p\f[R]
+(16:9 width).
 .TP
--r [ \[en]resolution ] arg
-Resolution to use, specify as `WIDTHxHEIGHT'
+\f[B]-d\f[R], \f[B]--developer\f[R]
+Developer mode: no music, free camera, scene selection.
 .TP
--w [ \[en]window ]
-Start in window instead of full-screen.
+\f[B]-R\f[R], \f[B]--record\f[R]
+Do not play the intro normally: save the audio as a .wav file and the
+frames as .png files in the current directory.
 .TP
--h [ \[en]help ]
-Print help text.
+\f[B]-v\f[R], \f[B]--verbose\f[R]
+Display extra debug information.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Print the help text and exit.
 .SH KEYS
+.TP
+\f[B]f\f[R]
+Toggle between fullscreen and window.
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit.
+Closing the window also quits.
+In developer mode, \f[B]q\f[R] moves the camera down instead.
+.PP
+In developer mode, \f[B]1\f[R] to \f[B]8\f[R] select a scene and
+\f[B]0\f[R] goes back to the normal sequence, \f[B]w\f[R], \f[B]a\f[R],
+\f[B]s\f[R], \f[B]d\f[R], \f[B]e\f[R], \f[B]q\f[R] move the camera, the
+left mouse button turns it, \f[B]F1\f[R] and \f[B]F2\f[R] change the
+shadow rendering.
 .SH INFOS
 .PP
 https://www.pouet.net/prod.php?which=67930
+.PP
+https://github.com/faemiyah/faemiyah-demoscene_2016-08_80k-intro_my_mistress_the_leviathan
 .SH BUGS
 .PP
 No known bugs.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Faemiyah.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Claude Opus 5.5,Faemiyah.
