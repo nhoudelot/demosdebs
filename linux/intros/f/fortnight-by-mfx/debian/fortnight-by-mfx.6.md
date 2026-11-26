@@ -1,66 +1,72 @@
-% fortnight-by-mfx(6) Fortnight User Manuals
-% Nicolas HOUDELOT (),mfx
-% 2024-03-19
+% fortnight-by-mfx(6) Version 1.0 | Fortnight User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,mfx
+% 2026-11-25
 
 # NAME
-fortnight-by-mfx_launcher - is the command to run Fortnight 
+fortnight-by-mfx - 64k intro by mfx, ranked 6th at The Party 2001
 
 # SYNOPSIS
-fortnight-by-mfx_launcher [*options*]
+**fortnight-by-mfx** [**-w** | *effects*]
 
 # DESCRIPTION
-Fortnight is a 64 intro released by mfx in december 2001
-Ended 6th combined 64k at The Party 2001
+Fortnight is a Linux 64k intro released by mfx in December 2001, a
+"crap in two weeks" intro that ranked 6th in the combined 64k competition
+at The Party 2001. The source code was released with the intro.
 
-216 [Code]
-uncle-x [Graphics (design)]
-nosfe [Graphics (video)]
-dixan [Music]
+The intro starts in fullscreen mode (640x480) and plays the whole
+production once, then exits.
+
+Credits:
+
+: 216 (code), uncle-x (graphics, design), nosfe (graphics, video),
+  dixan (music)
 
 # OPTIONS
-\-w 
-:    for window mode
+**-w**
+:   Run the intro in a window instead of fullscreen. The intro also starts
+    in a window when the name of the command ends with a **w**.
 
-# INFOS
+*effects*
+:   Debugging option kept from the original source: a number whose bits
+    select the effects to display instead of the normal sequence (1, 2, 4...).
+    It cannot be combined with **-w**.
 
-mfx goes open-source(*):
-'fortnight'
-a 'crap in two weeks' intro
+# KEYS
+**Escape**, **q**
+:   Quit the intro.
 
-requires the following:
+# ENVIRONMENT
+**SDL12COMPAT_SYNC_TO_VBLANK**
+:   The intro sets this variable to **1** (V-Sync enabled) when it is not
+    already defined. Set it to **0** to disable V-Sync.
 
-a linux
-a libmikmod
-a libsdl
-a libbzip2
-a glibc
+# FILES
+*/usr/share/fortnight-by-mfx/dxn-sl2.xm*
+:   Music module played by the intro (package fortnight-by-mfx-data).
 
-(aaand somewhat recent versions of each. i have debian unstable, except fixed
-with some cvs-versions of some libs so it's not very outdated stuff i'm linking
-into... and -dev of each if you want to recompile for some reason or another)
+# NOTES
+Original notes from mfx (*/usr/share/doc/fortnight-by-mfx/infofile*):
 
-code: 216
-music: dixan
-freecell: uncle-x
+    mfx goes open-source(*):
+    'fortnight'
+    a 'crap in two weeks' intro
 
+    greets:
+    phn, kooma, haujobb, exceed, calodox, retro a.c, damage, farb-rausch,
+    byterapers, doomsday, dekadence and all the rest...
 
-greets:
-
-phn, kooma, haujobb, exceed, calodox, retro a.c, damage, farb-rausch,
-byterapers, doomsday, dekadence and all the rest...
-
-
-contact:
-jwuolijo@cs.helsinki.fi (216)
-dixan@spinningkids.org (dixan)
-naleskin@cs.helsinki.fi (uncle-x)
-
-(*) so you want to start making quality linux-demos?
-everything you need is included in the package. the code is conformant 
-to the finest standards and an excellent starting point for newbies to 
-learn what it is all about. in no way it is done tired in 4am with quickly
-copypasted old crap and halfway optimized actually slowing it down or 
-anything like that. enjoy.
+The Debian package replaces libmikmod with SDL_mixer, runs on SDL 1.2
+through sdl12-compat, and is built for every architecture.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+https://www.pouet.net/prod.php?which=4788
+
+# AUTHORS
+Fortnight was written by mfx: 216, uncle-x, nosfe and dixan.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

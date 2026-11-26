@@ -4,7 +4,6 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- yasm,
  libsdl-mixer1.2-dev,
  libsdl1.2-dev,
  pkgconf
@@ -13,23 +12,27 @@ Homepage: https://www.pouet.net/prod.php?which=4788
 Rules-Requires-Root: no
 
 Package: fortnight-by-mfx
-Architecture: amd64 i386
+Architecture: any
 Depends:
- fortnight-by-mfx-data,
+ fortnight-by-mfx-data (>= ${source:Upstream-Version}),
  libsdl1.2-compat,
  ${shlibs:Depends},
  ${misc:Depends}
-Description: 64k intro ranked 6th at The Party 2001
- 64k intro released in december 2001.
-  mfx goes open-source(*):
- 'fortnight'
- a 'crap in two weeks' intro
- 6th place at The party 2001
+Description: 64k intro by mfx, ranked 6th at The Party 2001
+ Fortnight is a Linux 64k intro released by mfx in December 2001, a
+ "crap in two weeks" intro that ranked 6th in the combined 64k
+ competition at The Party 2001. Its source code was released with it.
+ .
+ Code by 216, graphics by uncle-x and nosfe, music by dixan.
+ .
+ Run fortnight-by-mfx -w to start it in a window.
 
 Package: fortnight-by-mfx-data
 Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: data files for fortnight by mfx
- 64k intro ranked 6th at The Party 2001
-
+ Fortnight is a Linux 64k intro released by mfx in December 2001, ranked
+ 6th in the combined 64k competition at The Party 2001.
+ .
+ This package contains the music module played by the intro.

@@ -1,3 +1,24 @@
+fortnight-by-mfx (1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/09_portable-data-embedding.patch : replaced the x86-only
+    datat.asm (yasm) by datat.S built by the C compiler, so the intro is
+    built for every architecture ; pass CPPFLAGS to the compiler
+  * debian/patches/10_enable-vsync.patch : enable V-Sync with sdl12-compat
+  * debian/patches/06_adapt_path.patch : restored the CRLF line endings, the
+    patch did not apply anymore
+  * debian/patches : fixed DEP-3 headers (Author, Assisted-By, Forwarded)
+  * debian/control : Architecture any, removed yasm, longer descriptions
+  * debian/rules : removed the yasm flags and the empty PKG_CONFIG_PATH
+  * debian/scripts : removed the launcher, the intro is run directly
+  * debian/fortnight-by-mfx.6.md : rewritten (options, keys, environment),
+    and added a French manual page
+  * debian/resources/fortnight-by-mfx.desktop : added Keywords
+  * debian/fortnight-by-mfx.lintian-overrides : override the pandoc
+    groff-message
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 23:57:35 +0100
+
 fortnight-by-mfx (1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

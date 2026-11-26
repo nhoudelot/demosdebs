@@ -1,0 +1,56 @@
+Description: build the embedded video data with the GNU assembler
+ The x86-only datat.asm (yasm) is replaced by datat.S, compiled by the C
+ compiler, so the intro can be built on every architecture (arm64, armhf,
+ riscv64...). The unused second copy of the music module is not embedded
+ anymore. char is kept signed (-fsigned-char) as on x86, and CPPFLAGS and
+ CFLAGS are passed to the compiler and the linker (hardening).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/Makefile
++++ b/Makefile
+@@ -1,9 +1,7 @@
+ SHELL = /bin/sh
+ CC ?= gcc
+ PKG_CONFIG ?= pkg-config
+-NASM := yasm
+-NASMFLAGS   ?=-f elf32
+-CFLAGS += -O3 -Wall -ffast-math $(shell $(PKG_CONFIG) sdl SDL_mixer --cflags) -std=gnu90
++CFLAGS += -O3 -Wall -ffast-math -fsigned-char $(shell $(PKG_CONFIG) sdl SDL_mixer --cflags) -std=gnu90
+ LDFLAGS += $(shell $(PKG_CONFIG) sdl SDL_mixer --libs) -lm
+ RM_F = rm -f
+ 
+@@ -33,14 +31,14 @@
+ clean: 
+ 	-@$(RM_F) *.o *.bak fortnight.bz2 $(TARGET) intro || :;
+ 
+-datat.o: datat.asm
+-	$(NASM) $(NASMFLAGS) datat.asm
++datat.o: datat.S video.dat
++	$(CC) $(CPPFLAGS) $(ASFLAGS) -c datat.S -o datat.o
+ 
+ main.o: *.c Makefile
+-	$(CC) -frename-registers $(CFLAGS) -c main.c
++	$(CC) -frename-registers $(CPPFLAGS) $(CFLAGS) -c main.c
+ 
+ $(TARGET): main.o datat.o
+-	$(CC) main.o datat.o -o $(TARGET) $(LDFLAGS)
++	$(CC) $(CFLAGS) main.o datat.o -o $(TARGET) $(LDFLAGS)
+ 	#objcopy -R .note -R .comment -R .note.ABI-tag -R .sbss -R .gnu_version -x -g -S $(TARGET)
+ 
+ install: $(TARGET)
+--- /dev/null
++++ b/datat.S
+@@ -0,0 +1,11 @@
++/* Portable replacement for datat.asm (yasm, x86 only): embeds video.dat
++ * with the GNU assembler, so the intro builds on every architecture.
++ * The unused copy of the music module (musadata) is not embedded anymore:
++ * the module is loaded from /usr/share/fortnight-by-mfx/. */
++	.data
++	.globl	videodata
++	.balign	16
++videodata:
++	.incbin	"video.dat"
++
++	.section .note.GNU-stack,"",%progbits
