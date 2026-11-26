@@ -14,40 +14,67 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "leeko-by-fit" "6" "2024-03-20" "Leeko User Manuals" ""
+.TH "leeko-by-fit" "6" "2026-11-26" "Leeko User Manuals" ""
 .hy
 .SH NAME
 .PP
-leeko-by-fit_launcher - is the command to run Leeko
+\f[B]leeko-by-fit\f[R] - the command to run Leeko, a 64k intro by Fit
 .SH SYNOPSIS
 .PP
-leeko-by-fit_launcher [\f[I]options\f[R]]
+\f[B]leeko-by-fit\f[R] [\f[B]-w\f[R]] [\f[B]-a\f[R]] [\f[I]WIDTH\f[R]
+\f[I]HEIGHT\f[R]]
 .SH DESCRIPTION
 .PP
-Leeko is an intro released by Fit released in august 2003 3rd at
-Assembly 2003
+Leeko is a 64k intro by Fit, released in August 2003 at Assembly, where
+it ranked 3rd in the 64k competition.
+It was originally made for Linux.
 .PP
-Marq [Code, Graphics] roz roz [Music]
-.SH OPTIONS
-.TP
--w
-for window mode
-.TP
--a
-do not set nvidia antialias
-.TP
-X Y
-set resolution (for example 1024 768)
+Code and graphics by Marq, music by Roz.
+.PP
+This version is built from the sources, ported to SDL2.
+The 4:3 ratio of the original is kept in fullscreen mode and when the
+window is resized, with black borders around the picture.
 .SH KEYS
 .TP
-F
-toggle fullscreen ESC
-quit
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=10576
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit.
+Closing the window or clicking a mouse button also quits.
+.TP
+\f[B]f\f[R]
+Switch between fullscreen mode and window.
+.SH OPTIONS
+.TP
+\f[B]-w\f[R]
+Start in a window instead of fullscreen mode.
+The window can be resized.
+.TP
+\f[B]-a\f[R]
+Do not ask the NVIDIA driver for antialiasing (*__GL_FSAA_MODE*).
+.TP
+\f[I]WIDTH\f[R] \f[I]HEIGHT\f[R]
+Size of the window, for example \f[B]1024 768\f[R].
+The default is \f[B]640 480\f[R].
+In fullscreen mode, the desktop resolution is used.
+.SH ENVIRONMENT
+.TP
+**__GL_FSAA_MODE**
+Antialiasing mode of the NVIDIA driver.
+If it is not set, and unless \f[B]-a\f[R] is given, the intro sets it to
+4.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=10576
+.PP
+http://www.kameli.net/fit/
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Fit.
+.PP
+Leeko was written by Marq and Roz of Fit.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit.

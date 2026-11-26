@@ -1,0 +1,99 @@
+Description: fix window option, enable V-Sync, add quit keys
+ The -w option had no effect: the fullscreen flag was set again after the
+ arguments were parsed. Enable V-Sync after the OpenGL context is created.
+ Compute the 4:3 viewport from the drawable size on every frame, after
+ clearing the whole framebuffer, so that the picture is never stretched,
+ even before the first resize event. Q and closing the window quit.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+--- a/main.c
++++ b/main.c
+@@ -66,7 +66,7 @@
+ 
+ int main(int argc, char *argv[])
+ {
+-	int i,quit=0,xs=XS,ys=YS,aa=1,param=0;
++	int i,quit=0,xs=XS,ys=YS,aa=1,param=0,windowed=0,dw,dh;
+ 	Uint32 flagga=0;
+ 	SDL_AudioSpec w;
+ 	SDL_Event e;
+@@ -96,7 +96,7 @@
+ 	{
+ 		if(!strcmp(argv[i],"-w"))
+ 		{
+-			flagga &= ~(Uint32)SDL_WINDOW_FULLSCREEN;
++			windowed=1;
+ 			param++;
+ 		}
+ 		if(!strcmp(argv[i],"-a"))
+@@ -107,7 +107,7 @@
+ 	}
+ 
+ 	if(argv[0][strlen(argv[0])-1]=='w')
+-		flagga &= ~(Uint32)SDL_WINDOW_FULLSCREEN;
++		windowed=1;
+ 
+ 	if(argc>=param+3)
+ 	{
+@@ -119,9 +119,8 @@
+ 	if(aa && !getenv("__GL_FSAA_MODE"))
+ 		putenv("__GL_FSAA_MODE=4");
+ 
+-	flagga |= (Uint32)SDL_WINDOW_FULLSCREEN_DESKTOP;
+-	if(argv[0][strlen(argv[0])-1]=='w')
+-		flagga &= ~(Uint32)SDL_WINDOW_FULLSCREEN_DESKTOP;
++	if(!windowed)
++		flagga |= (Uint32)SDL_WINDOW_FULLSCREEN_DESKTOP;
+ 
+ #ifdef MAC
+ 	SDL_SetVideoMode(xs,ys,32,flagga);
+@@ -131,7 +130,7 @@
+ 	SDL_GLContext sdlGlcontext;
+ 	sdlWindow = SDL_CreateWindow("Leeko by Fit",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,xs,ys,SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL|flagga);
+ 	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
+-	Uint32 windowID = SDL_GetWindowID(sdlWindow);
++	SDL_GL_SetSwapInterval(1);
+ #endif
+ 
+ 	SDL_ShowCursor(0);
+@@ -147,8 +146,11 @@
+ 	SDL_PauseAudio(0);
+ 	while(!quit)
+ 	{
++		SDL_GL_GetDrawableSize(sdlWindow,&dw,&dh);
++		glViewport(0,0,dw,dh);
+ 		glClearColor(0,0,0,0);
+ 		glClear(GL_DEPTH_BUFFER_BIT|GL_COLOR_BUFFER_BIT);
++		resize_window(0,0,dw,dh);
+ 		glMatrixMode(GL_PROJECTION);
+ 		glLoadIdentity();
+ 		glFrustum(-1,1, -0.75,0.75, 1,10000);
+@@ -162,16 +164,8 @@
+ 		SDL_GL_SwapWindow(sdlWindow);
+ 		while(SDL_PollEvent(&e)>0)
+ 		{
+-			if(e.type == SDL_WINDOWEVENT)
+-			{
+-				if (e.window.windowID == windowID)  {
+-				    if (e.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-				        int new_w = e.window.data1;
+-				        int new_h = e.window.data2;
+-				        resize_window(0,0, new_w,new_h);
+-				    }
+-				}
+-			}
++			if(e.type==SDL_WINDOWEVENT && e.window.event==SDL_WINDOWEVENT_CLOSE)
++				quit=1;
+ 			if(e.type==SDL_MOUSEBUTTONDOWN)
+ 				quit=1;
+ 			if(e.type==SDL_QUIT)
+@@ -179,6 +173,7 @@
+ 			if(e.type==SDL_KEYDOWN) {
+ 				switch (e.key.keysym.sym) {
+ 				    case SDLK_f: ToggleFullscreen(sdlWindow); break;
++				    case SDLK_q:
+ 				    case SDLK_ESCAPE: quit=1; break;
+ 				}
+ 			}

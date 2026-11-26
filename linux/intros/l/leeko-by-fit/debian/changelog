@@ -1,3 +1,25 @@
+leeko-by-fit (1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/09_window-option-vsync-and-quit-keys.patch : the -w
+    option works again, V-Sync enabled, 4:3 viewport computed on every
+    frame (no stretched picture before the first resize), Q and closing
+    the window quit the intro
+  * debian/patches/10_use-cppflags.patch : use CPPFLAGS (fortify) when
+    compiling and CFLAGS when linking
+  * debian/patches/07 and 08 : DEP-3 headers completed (Author, Forwarded)
+  * debian/leeko-by-fit.6.md : manual rewritten (command name, keys,
+    options), added a French translation
+  * debian/leeko-by-fit.lintian-overrides : override groff-message (pandoc
+    preamble), removed desktop-entry-lacks-keywords-entry
+  * debian/resources/leeko-by-fit.desktop : added Keywords and a French
+    comment
+  * debian/copyright : complete GPL-2+ paragraph, source archive as Source
+  * debian/control : longer description
+  * debian/docs : README.txt was listed twice
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Nov 2026 21:00:00 +0100
+
 leeko-by-fit (1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
