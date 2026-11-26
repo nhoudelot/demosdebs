@@ -1,0 +1,54 @@
+Description: enable V-Sync and fix the event loop
+ SDL_GL_SetSwapInterval(1) is called after the GL context is created, and
+ the double buffer attribute is now set before the window is created (it
+ had no effect after it).
+ .
+ The return value of SDL_PollEvent() was ignored: when no new event was
+ pending, the last event was handled again on every frame, so a single
+ press on F switched the window several times between fullscreen and
+ windowed mode, until the key was released. All pending events are now
+ read in a loop, the missing break after SDL_KEYDOWN is added, and key
+ repeat no longer toggles fullscreen.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -182,7 +182,7 @@
+ 			glClearColor(clearcolor.x, clearcolor.y, clearcolor.z, 1);
+ 			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+ 			glLoadIdentity();
+-			SDL_PollEvent(&event);
++			while (SDL_PollEvent(&event))
+ 			switch(event.type)
+ 			{
+ 				case SDL_QUIT:done = true;break;
+@@ -191,8 +191,9 @@
+ 					{
+ 						case SDLK_ESCAPE: done = true;break;
+ 						case SDLK_q: done = true; break;
+-						case SDLK_f: ToggleFullscreen(win.sdlWindow); break;
++						case SDLK_f: if (!event.key.repeat) ToggleFullscreen(win.sdlWindow); break;
+ 					}
++					break;
+ 				case SDL_WINDOWEVENT:
+ 				if (event.window.windowID == windowID)  {
+ 					if (event.window.event == SDL_WINDOWEVENT_RESIZED)  {
+--- a/src/win32.cpp
++++ b/src/win32.cpp
+@@ -26,10 +26,13 @@
+ 
+ 	SDL_ShowCursor(0);
+ 
++	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
++
+ 	sdlWindow = SDL_CreateWindow("Fiat Homo by Traction",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,WINDOW_WIDTH,WINDOW_HEIGHT,SDL_flags);
+ 	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
+ 
+-	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
++	/* enable V-Sync, once the GL context exists */
++	SDL_GL_SetSwapInterval(1);
+ 
+ 	return true;
+ }

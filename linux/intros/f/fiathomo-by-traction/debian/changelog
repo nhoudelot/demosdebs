@@ -1,3 +1,25 @@
+fiathomo-by-traction (1.0-0ddebs4) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/12_enable-vsync-and-fix-event-loop.patch : enable V-Sync,
+    and read all pending events (a press on F toggled fullscreen several
+    times)
+  * debian/patches/13_use-cppflags.patch : pass CPPFLAGS to the compiler
+    (_FORTIFY_SOURCE)
+  * debian/patches : fixed DEP-3 headers (Author, Assisted-By, Forwarded)
+  * debian/control : removed the unused dependency on
+    common-install-function-ddebs, longer description
+  * debian/rules : removed the empty PKG_CONFIG_PATH
+  * debian/copyright : license of the source release from readme.txt, and
+    FMOD Ex and SDL files of the original port
+  * debian/fiathomo-by-traction.6.md : rewritten (options, keys), and added
+    a French manual page
+  * debian/resources/fiathomo-by-traction.desktop : added Keywords
+  * debian/fiathomo-by-traction.lintian-overrides : override the pandoc
+    groff-message
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 25 Nov 2026 23:59:53 +0100
+
 fiathomo-by-traction (1.0-0ddebs3) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

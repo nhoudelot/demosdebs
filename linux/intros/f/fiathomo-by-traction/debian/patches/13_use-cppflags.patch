@@ -1,0 +1,30 @@
+Description: pass CPPFLAGS to the compiler
+ CPPFLAGS (_FORTIFY_SOURCE) was not used, and CFLAGS was not passed to
+ the linker.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-25
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -82,16 +82,16 @@
+ 	 $(RM_F) $(OBJ) $(TARGET)
+ 
+ %.o: %.c $(HEADERS)
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ %.o: %.cpp $(HEADERS)
+-	$(CXX) $(CFLAGS) -c $<
++	$(CXX) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ %.o: ./Effects/%.cpp $(HEADERS)
+-	$(CXX) $(CFLAGS) -c $<
++	$(CXX) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ $(TARGET): $(OBJ)
+-	$(CXX) -o $@ $(OBJ) $(LDFLAGS)
++	$(CXX) $(CFLAGS) -o $@ $(OBJ) $(LDFLAGS)
+ 
+ install: $(TARGET)
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)
