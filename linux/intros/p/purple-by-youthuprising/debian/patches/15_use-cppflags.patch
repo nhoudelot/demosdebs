@@ -1,0 +1,35 @@
+Description: use CPPFLAGS when compiling, and fix a heap overflow
+ The preprocessor flags of dpkg-buildflags (-D_FORTIFY_SOURCE) were not
+ used by the Makefile, so the binary was not built with fortified functions.
+ With them, GCC found that text3d() allocated strlen(txt) bytes and copied
+ strlen(txt) + 1 bytes into this buffer: the allocation now includes the
+ terminating null byte.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/Makefile
++++ b/Makefile
+@@ -10,7 +10,7 @@
+ LINKOBJ  = main.o general.o Audio/sound.o Effects/iterator.o font.o Effects/fuzzy.o Effects/dla.o timer.o primitives.o player.o Effects/electro.o Effects/filler.o Effects/start.o Effects/tunnel.o Effects/cred.o $(RES)
+ LDFLAGS += $(shell $(PKG_CONFIG) --libs sdl2 SDL2_ttf gl glu libopenmpt) -LAudio
+ 
+-CXXFLAGS += -Wall -pipe -fno-exceptions -fno-rtti $(CXXINCS) $(shell $(PKG_CONFIG) --cflags sdl2 SDL2_ttf gl glu libopenmpt)
++CXXFLAGS += $(CPPFLAGS) -Wall -pipe -fno-exceptions -fno-rtti $(CXXINCS) $(shell $(PKG_CONFIG) --cflags sdl2 SDL2_ttf gl glu libopenmpt)
+ CFLAGS = $(INCS)
+ RM = rm -f
+ TARGET   := purple-by-youthuprising
+--- a/font.cpp
++++ b/font.cpp
+@@ -233,9 +233,9 @@
+ 	glPushAttrib(GL_LIST_BIT);
+ 
+ 	glScalef(0.2,0.2,0.2);
+-	char *string = (char*)malloc(strlen(txt));
++	char *string = (char*)malloc(strlen(txt) + 1);
+ 	strcpy(string, txt);
+-	for(int i = 0; i < strlen(txt); i++)
++	for(size_t i = 0; i < strlen(txt); i++)
+ 	{
+ 		string[i] -= 10;
+ 	}

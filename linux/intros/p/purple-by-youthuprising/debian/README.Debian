@@ -1,15 +1,29 @@
 purple-by-youthuprising for Debian
----------------------------------
+----------------------------------
 
-Demo could use minifmod and fmodex
-i preferred to use fmodex, that is still in development
+The original Linux version of the intro was an i386 binary, using SDL 1.2,
+minifmod and OSS. This package builds the intro from its sources, for all
+architectures:
 
-originally the demo was only in i386/OSS
-compiling it from source can make it work on 64 bit/ALSA
+ * the window, the OpenGL context and the events use SDL2, with V-Sync.
+   The window is resizable, and the 4:3 ratio is kept with black borders.
+   Keys: Esc or q to quit (closing the window also quits), f to toggle
+   fullscreen. Options: -f/--fullscreen, -w/--window (default), -h/--help;
 
-as always, uncrustify was used on sources to get them more readable
+ * the music (asterisk.xm, installed in /usr/share/purple-by-youthuprising/)
+   is played with libopenmpt in the SDL audio callback, so the effects
+   synchronised on the kick, snare and lead of the music follow it;
 
-migrate to SDL2, add quit with q, and close button.
-added also resizable window, with f to go fullscreen
+ * the texts used the X font Bitstream Charter, loaded with glXUseXFont,
+   which needed X11 and GLX. The same font (xfonts-scalable) is now rendered
+   with SDL2_ttf, so the intro also runs natively under Wayland.
+   xfonts-scalable is only recommended, because a package must not depend on
+   an X font package: without it, DejaVu Sans (fonts-dejavu-core) is used;
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 14 Dec 2019 11:12:08 +0100
+ * the binary is built with the hardening flags of dpkg-buildflags.
+
+The sources were reformatted with uncrustify to make them more readable.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 27 Nov 2026 10:30:00 +0100

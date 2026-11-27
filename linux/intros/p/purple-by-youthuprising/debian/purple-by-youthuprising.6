@@ -14,31 +14,72 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "purple-by-youthuprising" "6" "2024-03-21" "Purple User Manuals" ""
+.TH "purple-by-youthuprising" "6" "2026-11-27" "Version 1.0" "Purple User Manuals"
 .hy
 .SH NAME
 .PP
-purple-by-youthuprising - the command to run Purple.
+purple-by-youthuprising - Purple, a 64k intro by Youth Uprising
 .SH SYNOPSIS
 .PP
-purple-by-youthuprising [\f[I]options\f[R]]
+\f[B]purple-by-youthuprising\f[R] [\f[B]-f\f[R] | \f[B]-w\f[R]]
+.PP
+\f[B]purple-by-youthuprising\f[R] \f[B]-h\f[R]
 .SH DESCRIPTION
 .PP
-Purple is a 40k intro released by Youth Uprising in february 2007.
-Ended 2nd at Icons 2007
+\f[B]Purple\f[R] is an intro released by Youth Uprising at Icons 2007
+(Finland), in February 2007.
+It ranked 2nd in the combined 64k intro compo.
+.PP
+The intro lasts about two minutes, with the music \[lq]asterisk\[rq] by
+Thygrion, then quits by itself.
+It is displayed in its original 4:3 ratio, with black borders when the
+window or the screen has another ratio.
 .SH OPTIONS
-.PP
-there is no options
-.PP
-#KEYS ESC or Q : to quit
 .TP
-F
-to go fullscreen
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=29742
+\f[B]-f\f[R], \f[B]--fullscreen\f[R]
+Run in fullscreen, at the resolution of the desktop.
+.TP
+\f[B]-w\f[R], \f[B]--window\f[R]
+Run in a resizable 1024x768 window.
+This is the default.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Display a short help and exit.
+.SH KEYS
+.TP
+\f[B]Esc\f[R], \f[B]q\f[R]
+Quit the intro.
+Closing the window also quits.
+.TP
+\f[B]f\f[R]
+Toggle between fullscreen and window.
+.SH FILES
+.TP
+\f[I]/usr/share/purple-by-youthuprising/asterisk.xm\f[R]
+The music of the intro, played with libopenmpt.
+.TP
+\f[I]/usr/share/fonts/X11/Type1/c0648bt_.pfb\f[R]
+The Bitstream Charter font (package xfonts-scalable, recommended), used
+for the texts, like in the original intro.
+.TP
+\f[I]/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf\f[R]
+The font used when Bitstream Charter is not installed.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=29742
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Youth Uprising.
+.PP
+Thygrion (code, music) and Waffle (code) from Youth Uprising.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Purple is (C) 2007 Youth Uprising, released under the Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 Unported license.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Youth Uprising.

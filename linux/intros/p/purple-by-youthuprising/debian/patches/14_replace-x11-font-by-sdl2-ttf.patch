@@ -1,0 +1,144 @@
+Description: render the font with SDL2_ttf instead of X11 and GLX
+ The Linux version loaded the X font Bitstream Charter (32 pixels) with
+ XOpenDisplay and glXUseXFont: the intro needed an X11 display and a GLX
+ context, and fell back to the "fixed" font when Charter was not installed.
+ The same Bitstream Charter font (Type1 file of xfonts-scalable) is now
+ rendered with SDL2_ttf into the same kind of glBitmap display lists, so
+ the intro also runs natively under Wayland. DejaVu is used as a fallback.
+ libX11 and GL/glx.h are not used anymore.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/Makefile
++++ b/Makefile
+@@ -8,9 +8,9 @@
+ RES  =
+ OBJ = main.o general.o Audio/sound.o Effects/iterator.o Effects/filler.o font.o Effects/fuzzy.o Effects/dla.o timer.o primitives.o player.o Effects/electro.o Effects/start.o  Effects/tunnel.o Effects/cred.o $(RES)
+ LINKOBJ  = main.o general.o Audio/sound.o Effects/iterator.o font.o Effects/fuzzy.o Effects/dla.o timer.o primitives.o player.o Effects/electro.o Effects/filler.o Effects/start.o Effects/tunnel.o Effects/cred.o $(RES)
+-LDFLAGS += $(shell $(PKG_CONFIG) --libs sdl2 gl glu x11 libopenmpt) -LAudio
++LDFLAGS += $(shell $(PKG_CONFIG) --libs sdl2 SDL2_ttf gl glu libopenmpt) -LAudio
+ 
+-CXXFLAGS += -Wall -pipe -fno-exceptions -fno-rtti $(CXXINCS) $(shell $(PKG_CONFIG) --cflags sdl2 gl glu x11 libopenmpt)
++CXXFLAGS += -Wall -pipe -fno-exceptions -fno-rtti $(CXXINCS) $(shell $(PKG_CONFIG) --cflags sdl2 SDL2_ttf gl glu libopenmpt)
+ CFLAGS = $(INCS)
+ RM = rm -f
+ TARGET   := purple-by-youthuprising
+--- a/font.cpp
++++ b/font.cpp
+@@ -62,32 +62,70 @@
+ 	                    WGL_FONT_POLYGONS, // Use polygons
+ 	                    gmf); // Address of buffer receiving info
+ #else
+-	Display *dpy;          /* Our current X display */
+-	XFontStruct *fontInfo; /* Our font info */
+-
++	(void)hDC;
++	(void)fname;
+ 	/* Sotrage for 96 characters */
+ 	fonthandle = glGenLists( 96 );
+ 
+-	/* Get our current display long enough to get the fonts */
+-	dpy = XOpenDisplay( NULL );
+-
+-	/* Get the font information */
+-	fontInfo = XLoadQueryFont( dpy, "-bitstream-bitstream charter-medium-r-normal--32-*-*-*-p-*-adobe-standard" );
++	/* The X11 version used the X font
++	   "-bitstream-bitstream charter-medium-r-normal--32-*-*-*-p-*-adobe-standard"
++	   with glXUseXFont. The same Bitstream Charter font is rendered here with
++	   SDL2_ttf, without X11 or GLX, into bitmap display lists. */
++	static const char *fontfiles[] = {
++		"/usr/share/fonts/X11/Type1/c0648bt_.pfb",          /* xfonts-scalable */
++		"/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", /* fonts-dejavu-extra */
++		"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",  /* fonts-dejavu-core */
++		NULL
++	};
++	TTF_Font *ttf = NULL;
++
++	if (TTF_Init() < 0) {
++		fprintf( stderr, "TTF_Init failed: %s\n", TTF_GetError() );
++		exit( 1 );
++	}
++	for (int f = 0; fontfiles[f] != NULL && ttf == NULL; f++) {
++		ttf = TTF_OpenFont( fontfiles[f], 32 );
++	}
++	if (ttf == NULL) {
++		fprintf( stderr, "no font available: %s\n", TTF_GetError() );
++		exit( 1 );
++	}
+ 
+-	/* If the above font didn't exist try one that should */
+-	if ( fontInfo == NULL )
+-	{
+-		fontInfo = XLoadQueryFont( dpy, "fixed" );
+-		/* If that font doesn't exist, something is wrong */
+-		if ( fontInfo == NULL )
+-		{
+-			fprintf( stderr, "no X font available?\n" );
+-			exit( 1 );
++	/* generate the list: one glBitmap per character, like glXUseXFont */
++	const int ascent = TTF_FontAscent( ttf );
++	glPixelStorei( GL_UNPACK_ALIGNMENT, 1 );
++	for (int c = 32; c < 128; c++) {
++		int advance = 0;
++		SDL_Surface *glyph = NULL;
++		glNewList( fonthandle + c - 32, GL_COMPILE );
++		if (TTF_GlyphMetrics( ttf, (Uint16)c, NULL, NULL, NULL, NULL, &advance ) == 0) {
++			glyph = TTF_RenderGlyph_Solid( ttf, (Uint16)c, SDL_Color{255, 255, 255, 255} );
++		}
++		if (glyph != NULL && glyph->w > 0 && glyph->h > 0) {
++			/* 8-bit palettized surface (0 = background) to a 1-bit bitmap,
++			   rows from bottom to top */
++			const int pitch = (glyph->w + 7) / 8;
++			unsigned char *bits = (unsigned char *)calloc( pitch * glyph->h, 1 );
++			SDL_LockSurface( glyph );
++			for (int y = 0; y < glyph->h; y++) {
++				const Uint8 *src = (const Uint8 *)glyph->pixels + y * glyph->pitch;
++				unsigned char *dst = bits + (glyph->h - 1 - y) * pitch;
++				for (int x = 0; x < glyph->w; x++) {
++					if (src[x]) dst[x / 8] |= 0x80 >> (x % 8);
++				}
++			}
++			SDL_UnlockSurface( glyph );
++			glBitmap( glyph->w, glyph->h, 0.0f, (float)(glyph->h - ascent), (float)advance, 0.0f, bits );
++			free( bits );
++		} else {
++			glBitmap( 0, 0, 0.0f, 0.0f, (float)advance, 0.0f, NULL );
+ 		}
++		if (glyph != NULL) SDL_FreeSurface( glyph );
++		glEndList();
+ 	}
+-
+-	/* generate the list */
+-	glXUseXFont( fontInfo->fid, 32, 96, fonthandle );
++	glPixelStorei( GL_UNPACK_ALIGNMENT, 4 );
++	TTF_CloseFont( ttf );
++	TTF_Quit();
+ 
+ 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+ 	glViewport(0,0,512,512);
+@@ -163,12 +201,6 @@
+ 	glDisable(GL_TEXTURE_2D);
+ 
+ 	demo_viewport();
+-
+-	/* Recover some memory */
+-	XFreeFont( dpy, fontInfo );
+-
+-	/* close the display now that we're done with it */
+-	XCloseDisplay( dpy );
+ #endif
+ }
+ 
+--- a/general.h
++++ b/general.h
+@@ -11,8 +11,8 @@
+ #define WIN32_LEAN_AND_MEAN
+ #define WIN32_LEANER_AND_MEANER
+ #else
+-#include <GL/glx.h>
+ #include <SDL2/SDL.h>
++#include <SDL2/SDL_ttf.h>
+ typedef int HGLRC;
+ typedef int HDC;
+ typedef int HWND;

@@ -1,0 +1,166 @@
+Description: render the music while it is played, to fix the syncs
+ The libopenmpt port decoded the whole module into SDL_QueueAudio before
+ starting the playback. The module position was then always at the end of the
+ song, so sound_isSync() never matched the order and row of the music, and the
+ decoding time delayed the music after the start of the timer.
+ The module is now rendered in the SDL audio callback, the order and row are
+ stored in atomic variables for the effects, and the music starts before the
+ timer.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/Audio/sound.cpp
++++ b/Audio/sound.cpp
+@@ -1,13 +1,37 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include <fstream>
++#include <iostream>
+ #include "sound.h"
+ //#include "minifmod.h"
+ static int syncaudio = -1;
+ 
+ openmpt::module *mod = nullptr;
+ SDL_AudioSpec spec;
+-SDL_AudioDeviceID device;
++SDL_AudioDeviceID device = 0;
++
++/* position of the module, written by the audio thread, read by the effects */
++static SDL_atomic_t currentOrder;
++static SDL_atomic_t currentRow;
++
++/* the module is rendered while it is played, so that the order and the row
++   used for the syncs follow the music */
++static void sound_callback(void *userdata, Uint8 *stream, int len)
++{
++	(void)userdata;
++	float *out = (float *)stream;
++	const size_t frames = len / (2 * sizeof(float));
++	size_t done = 0;
++
++	if (mod != nullptr) {
++		done = mod->read_interleaved_stereo(spec.freq, frames, out);
++		SDL_AtomicSet(&currentOrder, mod->get_current_order());
++		SDL_AtomicSet(&currentRow, mod->get_current_row());
++	}
++	if (done < frames) {
++		memset(out + done * 2, 0, (frames - done) * 2 * sizeof(float));
++	}
++}
+ 
+ 
+ /*
+@@ -62,12 +86,12 @@
+ 
+ int sound_getOrder(void)
+ {
+-	return mod->get_current_order();
++	return SDL_AtomicGet(&currentOrder);
+ }
+ 
+ int sound_getRow(void)
+ {
+-	return mod->get_current_row();
++	return SDL_AtomicGet(&currentRow);
+ }
+ 
+ int sound_isSync(int instrument)
+@@ -102,47 +126,42 @@
+ 	if (SDL_Init(SDL_INIT_AUDIO) < 0) {
+     		std::cout << "SDL_INIT_AUDIO fail" << std::endl;
+     }
+-    SDL_zero(spec);
+-    spec.freq = 48000;
+-    spec.format = AUDIO_F32SYS;
+-    spec.channels = 2;
+-    spec.samples = 4096;
+-    spec.callback = nullptr;
+-
+-    device = SDL_OpenAudioDevice(nullptr, 0, &spec, nullptr, 0);
+-    if (device == 0) {
+-    	std::cout << "SDL device not found " << std::endl;
+-    }
++	SDL_AtomicSet(&currentOrder, 0);
++	SDL_AtomicSet(&currentRow, 0);
+ 
+-    /* Loading Module */
+-    std::ifstream file("/usr/share/purple-by-youthuprising/asterisk.xm", std::ios::binary );
++	/* Loading Module */
++	std::ifstream file("/usr/share/purple-by-youthuprising/asterisk.xm", std::ios::binary);
+ 	if (!file.is_open()) {
+-		std::cout << "couldn't find music.xm" << std::endl;
+-    }
+-    mod = new openmpt::module(file);
+-    const int numChannels = 2; // Stereo
+-    float* audioBuffer = new float[spec.samples * numChannels];
+-
+-    mod->set_position_seconds(0); // Ensure song starts from the beginning
+-    mod->set_repeat_count(0); // Set repeat count to 0 for playing once
+-
+-    int framesRead;
+-    do {
+-        framesRead = mod->read_interleaved_stereo(spec.freq, spec.samples, audioBuffer);
+-        if (framesRead > 0) {
+-            SDL_QueueAudio(device, audioBuffer, framesRead * numChannels * sizeof(float));
+-        }
+-    } while (framesRead > 0);
+-    SDL_PauseAudioDevice(device, 0);
++		std::cout << "couldn't find /usr/share/purple-by-youthuprising/asterisk.xm" << std::endl;
++		return;
++	}
++	mod = new openmpt::module(file);
++	mod->set_position_seconds(0); // Ensure song starts from the beginning
++	mod->set_repeat_count(0); // Set repeat count to 0 for playing once
++
++	SDL_zero(spec);
++	spec.freq = 48000;
++	spec.format = AUDIO_F32SYS;
++	spec.channels = 2;
++	spec.samples = 1024;
++	spec.callback = sound_callback;
++
++	device = SDL_OpenAudioDevice(nullptr, 0, &spec, nullptr, 0);
++	if (device == 0) {
++		std::cout << "SDL audio device not found: " << SDL_GetError() << std::endl;
++		return;
++	}
++	SDL_PauseAudioDevice(device, 0);
+ }
+ 
+ void sound_close(void)
+ {
++	if (device != 0) {
++		SDL_CloseAudioDevice(device);
++		device = 0;
++	}
+ 	if (mod != nullptr) {
+-        delete mod;
+-        mod = nullptr;
+-    }
+-    if (device != 0) {
+-            SDL_CloseAudioDevice(device);
+-    }
++		delete mod;
++		mod = nullptr;
++	}
+ }
+--- a/main.cpp
++++ b/main.cpp
+@@ -132,9 +132,16 @@
+ 
+ 	playerInit();
+ 	// Other
++#ifndef WIN32
++	// start the music first, so that the timer and the music start together
++	if(getsoundon()) sound_init();
++	timer_init();
++	timer_addtime(playerRewindTime);
++#else
+ 	timer_init();
+ 	timer_addtime(playerRewindTime);
+ 	if(getsoundon()) sound_init();
++#endif
+ }
+ 
+ int dodemo() {

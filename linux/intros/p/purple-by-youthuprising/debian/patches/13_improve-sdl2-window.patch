@@ -1,0 +1,263 @@
+Description: improve the SDL2 window
+ * enable the V-Sync after the creation of the OpenGL context, and only
+   sleep between frames when it is not available;
+ * read all the pending events at each frame, instead of a single one;
+ * quit with Esc, q and the close button of the window;
+ * keep the 4:3 ratio of the intro with black borders after a resize and
+   after toggling fullscreen with f, using the drawable size of the window;
+ * add the -f/--fullscreen, -w/--window (default) and -h/--help options;
+ * initialise the SDL video subsystem and check the errors;
+ * sdlWindow was a static variable defined in player.h, so player.cpp had
+   its own copy, always NULL, and the loading screen was never displayed.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-27
+--- a/font.cpp
++++ b/font.cpp
+@@ -162,7 +162,7 @@
+ 	}
+ 	glDisable(GL_TEXTURE_2D);
+ 
+-	glViewport(0,0,1024,768);
++	demo_viewport();
+ 
+ 	/* Recover some memory */
+ 	XFreeFont( dpy, fontInfo );
+--- a/general.h
++++ b/general.h
+@@ -45,6 +45,9 @@
+ void enddemo();
+ 
+ void viewReset(void);
++#ifndef WIN32
++void demo_viewport(void);
++#endif
+ void perspective2DBegin(const int& w, const int& h);
+ void perspective2DEnd(void);
+ 
+--- a/main.cpp
++++ b/main.cpp
+@@ -4,6 +4,7 @@
+ #include "general.h"
+ #include "player.h"
+ #include "config.h"
++#include <string.h>
+ 
+ #ifdef DEBUG
+ bool debugSyncHit = false;
+@@ -378,81 +379,147 @@
+ }
+ #else
+ 
+-void resize_window(int x, int y, int w, int h)
++SDL_Window *sdlWindow = NULL;
++
++/* largest centered 4:3 rectangle in the drawable area of the window: the
++   original ratio of the intro is kept with black borders */
++void demo_viewport(void)
+ {
+-    /* Prevent division by zero */
+-    if (h == 0) {
+-        h = 1;
+-    }
+-
+-    float aspect = (float)w / (float)h;
+-    if (aspect > DEMO_XASPECT / DEMO_YASPECT) {
+-        int new_w = (int)((float)h * DEMO_XASPECT / DEMO_YASPECT);
+-        x += (w - new_w) / 2;
+-        w = new_w;
+-    } else if (aspect < DEMO_XASPECT / DEMO_YASPECT) {
+-        int new_h = (int)((float)w * DEMO_YASPECT / DEMO_XASPECT);
+-        y += (h - new_h) / 2;
+-        h = new_h;
+-    }
+-    glViewport(x, y, w, h);
++	int w = 0, h = 0, x = 0, y = 0;
++
++	if (sdlWindow == NULL) return;
++	SDL_GL_GetDrawableSize(sdlWindow, &w, &h);
++	/* Prevent division by zero */
++	if (w <= 0) w = 1;
++	if (h <= 0) h = 1;
++
++	float aspect = (float)w / (float)h;
++	if (aspect > DEMO_XASPECT / DEMO_YASPECT) {
++		int new_w = (int)((float)h * DEMO_XASPECT / DEMO_YASPECT);
++		x = (w - new_w) / 2;
++		w = new_w;
++	} else if (aspect < DEMO_XASPECT / DEMO_YASPECT) {
++		int new_h = (int)((float)w * DEMO_YASPECT / DEMO_XASPECT);
++		y = (h - new_h) / 2;
++		h = new_h;
++	}
++	glViewport(x, y, w, h);
+ }
+ 
+-void ToggleFullscreen(SDL_Window* Window) {
+-    int FullscreenFlag = SDL_WINDOW_FULLSCREEN_DESKTOP;
+-    int isFullscreen = SDL_GetWindowFlags(Window) & FullscreenFlag;
+-    SDL_SetWindowFullscreen(Window, isFullscreen ? 0 : FullscreenFlag);
+-    SDL_ShowCursor(isFullscreen);
++static void ToggleFullscreen(SDL_Window* Window) {
++	Uint32 FullscreenFlag = SDL_WINDOW_FULLSCREEN_DESKTOP;
++	bool isFullscreen = (SDL_GetWindowFlags(Window) & FullscreenFlag) != 0;
++	SDL_SetWindowFullscreen(Window, isFullscreen ? 0 : FullscreenFlag);
++	SDL_ShowCursor(isFullscreen ? SDL_ENABLE : SDL_DISABLE);
++	demo_viewport();
++}
++
++static void usage(const char *prog)
++{
++	printf("Usage: %s [OPTION]\n"
++	       "Run \"Purple\", a 64k intro by Youth Uprising (Icons 2007).\n"
++	       "\n"
++	       "  -f, --fullscreen  run in fullscreen\n"
++	       "  -w, --window      run in a window (default)\n"
++	       "  -h, --help        display this help and exit\n"
++	       "\n"
++	       "Keys: Esc or q to quit, f to toggle fullscreen.\n", prog);
+ }
+ 
+ int main(int argc, char **argv)
+ {
++	bool startFullscreen = false;
++
++	for (int i = 1; i < argc; i++) {
++		if (!strcmp(argv[i], "-f") || !strcmp(argv[i], "--fullscreen")) {
++			startFullscreen = true;
++		} else if (!strcmp(argv[i], "-w") || !strcmp(argv[i], "--window")) {
++			startFullscreen = false;
++		} else if (!strcmp(argv[i], "-h") || !strcmp(argv[i], "--help")) {
++			usage(argv[0]);
++			return EXIT_SUCCESS;
++		} else {
++			fprintf(stderr, "%s: unknown option '%s'\n", argv[0], argv[i]);
++			usage(argv[0]);
++			return EXIT_FAILURE;
++		}
++	}
++	setfullscreen(startFullscreen);
++
++	if (SDL_Init(SDL_INIT_VIDEO) < 0) {
++		fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
++		return EXIT_FAILURE;
++	}
++
+ 	SDL_GLContext sdlGlcontext;
+-	sdlWindow = SDL_CreateWindow("Purple by Youth Uprising",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,1024,768,SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
++	Uint32 flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI;
++	if (startFullscreen) flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
++	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
++	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 16);
++	sdlWindow = SDL_CreateWindow("Purple by Youth Uprising",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,1024,768,flags);
++	if (sdlWindow == NULL) {
++		fprintf(stderr, "SDL_CreateWindow failed: %s\n", SDL_GetError());
++		SDL_Quit();
++		return EXIT_FAILURE;
++	}
+ 	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
++	if (sdlGlcontext == NULL) {
++		fprintf(stderr, "SDL_GL_CreateContext failed: %s\n", SDL_GetError());
++		SDL_DestroyWindow(sdlWindow);
++		SDL_Quit();
++		return EXIT_FAILURE;
++	}
++	/* V-Sync, after the creation of the context */
++	bool vsync = (SDL_GL_SetSwapInterval(1) == 0);
+ 	Uint32 windowID = SDL_GetWindowID(sdlWindow);
+-	SDL_ShowCursor(0);
++	SDL_ShowCursor(startFullscreen ? SDL_DISABLE : SDL_ENABLE);
++	demo_viewport();
+ 
+ 	initdemo();
++	demo_viewport();
+ 
+-	while(dodemo()) {
++	bool running = true;
++	while(running && dodemo()) {
+ 		SDL_GL_SwapWindow(sdlWindow);
+-		SDL_Delay(10);
++		if (!vsync) SDL_Delay(10);
+ 		SDL_Event event;
+-		SDL_PollEvent(&event);
+-		if (event.type == SDL_QUIT) {
+-			break;
+-		}
+-		if ((event.type == SDL_KEYDOWN) && (event.key.keysym.sym == SDLK_ESCAPE )) {
+-			break;
+-		}
+-		if ((event.type == SDL_KEYDOWN) && (event.key.keysym.sym == SDLK_q )) {
+-			break;
+-		}
+-		if ((event.type == SDL_KEYDOWN) && (event.key.keysym.sym == SDLK_f )) {
+-			ToggleFullscreen(sdlWindow);
+-		}
+-		if ((event.type == SDL_WINDOWEVENT) && (event.window.windowID == windowID ) && (event.window.event == SDL_WINDOWEVENT_RESIZED)) {
+-			int new_w = event.window.data1;
+-			int new_h = event.window.data2;
+-			resize_window(0,0, new_w,new_h);
+-		}
+-#ifdef DEBUG
+-		if (event.key.keysym.sym == SDLK_SPACE)
+-		{
+-
+-			if ((event.type == SDL_KEYDOWN) && (debugSyncKEYUP == false))
+-			{
+-				debugSyncHit = true;
+-				debugSyncKEYUP = true;
++		while (SDL_PollEvent(&event)) {
++			if (event.type == SDL_QUIT) {
++				running = false;
++			}
++			if ((event.type == SDL_KEYDOWN) && (event.key.keysym.sym == SDLK_ESCAPE )) {
++				running = false;
++			}
++			if ((event.type == SDL_KEYDOWN) && (event.key.keysym.sym == SDLK_q )) {
++				running = false;
++			}
++			if ((event.type == SDL_KEYDOWN) && (event.key.repeat == 0) && (event.key.keysym.sym == SDLK_f )) {
++				ToggleFullscreen(sdlWindow);
+ 			}
+-			else if (event.type == SDL_KEYUP)
++			if ((event.type == SDL_WINDOWEVENT) && (event.window.windowID == windowID )) {
++				if (event.window.event == SDL_WINDOWEVENT_CLOSE) {
++					running = false;
++				} else if ((event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED) || (event.window.event == SDL_WINDOWEVENT_RESIZED)) {
++					demo_viewport();
++				}
++			}
++#ifdef DEBUG
++			if (((event.type == SDL_KEYDOWN) || (event.type == SDL_KEYUP)) && (event.key.keysym.sym == SDLK_SPACE))
+ 			{
+-				debugSyncHit = false;
+-				debugSyncKEYUP = false;
++
++				if ((event.type == SDL_KEYDOWN) && (debugSyncKEYUP == false))
++				{
++					debugSyncHit = true;
++					debugSyncKEYUP = true;
++				}
++				else if (event.type == SDL_KEYUP)
++				{
++					debugSyncHit = false;
++					debugSyncKEYUP = false;
++				}
+ 			}
+-		}
+ #endif
++		}
+ 	}
+ 
+ 	if(getsoundon()) sound_close();
+--- a/player.h
++++ b/player.h
+@@ -3,7 +3,7 @@
+ 
+ #include <SDL2/SDL.h>
+ 
+-static SDL_Window *sdlWindow;
++extern SDL_Window *sdlWindow;
+ 
+ void playerAddScene(const char *name,
+                     float start, float duration,

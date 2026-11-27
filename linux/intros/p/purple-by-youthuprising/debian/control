@@ -6,8 +6,9 @@ Build-Depends:
  debhelper-compat (= 13),
  pkgconf,
  mesa-common-dev,
- libglu-dev,
+ libglu1-mesa-dev | libglu-dev,
  libsdl2-dev,
+ libsdl2-ttf-dev,
  libopenmpt-dev,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=29742
@@ -17,10 +18,13 @@ Package: purple-by-youthuprising
 Architecture: any
 Depends:
  ${shlibs:Depends},
- ${misc:Depends}
+ ${misc:Depends},
+ fonts-dejavu-core,
+Recommends:
+ xfonts-scalable,
 Description: Intro for Linux, released in 2007
  Youth Uprising presents to you an intro in 40k!
  (Sucks to partycode)
  This intro is called:
   - Purple -
- Released at Icons'07.
+ Released at Icons'07, ranked 2nd in the combined 64k compo.
