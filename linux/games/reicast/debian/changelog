@@ -1,3 +1,20 @@
+reicast (20.04-0ddebs5) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Recompile for ubuntu 26.04
+  * debian/control : Updated to standards-version 4.7.3, longer
+    descriptions; reicast-joyconfig depends on python3 and python3-evdev
+    instead of Python 2 (python, python-evdev and python-contextlib2 do not
+    exist any more on trixie and ubuntu 26.04)
+  * debian/rules : Removed xz compression of the package, the
+    reicast-joyconfig script is installed with a python3 shebang
+  * debian/*.fr.6.md : added French translations of the manual pages
+  * debian/completion : added bash completion for reicast-joyconfig
+  * debian/*.lintian-overrides : added groff-message overrides, and the
+    older-debian-watch-file-standard source override
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 00:20:00 +0100
+
 reicast (20.04-0ddebs4) unstable; urgency=medium
 
   * Updated to standards-version 4.6.2

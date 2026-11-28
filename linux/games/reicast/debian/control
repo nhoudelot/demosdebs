@@ -14,7 +14,7 @@ Build-Depends:
  libpulse-dev,
  cmake,
  yasm
-Standards-Version: 4.6.2
+Standards-Version: 4.7.3
 Homepage: https://github.com/reicast/reicast-emulator
 Rules-Requires-Root: no
 
@@ -22,20 +22,27 @@ Package: reicast
 Architecture: any
 Depends:
  ${shlibs:Depends},
- ${misc:Depends}
+ ${misc:Depends},
 Suggests: reicast-joyconfig
-Description: Dreamcast emulator
- Reicast is a Dreamcast emulator, created by the same team of nullDC.
+Description: Sega Dreamcast emulator
+ Reicast is a multi-platform emulator for the Sega Dreamcast, created by
+ the team of nullDC. It runs GDI, CHD and CDI images, with the original BIOS
+ and flash ROMs dumped from a Dreamcast, or with reios, its experimental
+ replacement BIOS.
+ .
+ Input uses the kernel event devices (evdev), with mappings for common
+ game controllers.
 
 Package: reicast-joyconfig
 Architecture: any
-Depends: 
-	python, 
-	python-evdev (>=0.4), 
-	python-contextlib2 (>=0.5),
-	reicast, 
-	${misc:Depends}
-Description: Dreamcast emulator - reicast-joyconfig script
- Reicast is a Dreamcast emulator, created by the same team of nullDC.
+Depends:
+ python3,
+ python3-evdev (>= 0.4),
+ reicast,
+ ${misc:Depends},
+Description: Sega Dreamcast emulator - controller mapping editor
+ Reicast is a multi-platform emulator for the Sega Dreamcast, created by
+ the team of nullDC.
  .
- This package provides the reicast-joyconfig script
+ This package provides reicast-joyconfig, an interactive tool which
+ creates controller mappings (evdev) for reicast.
