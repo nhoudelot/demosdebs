@@ -1,8 +1,13 @@
-Description: fix 64 bit portability
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-04-18
+Description: fix 64-bit portability
+ Use the standard <stdint.h> types instead of a local uint8_t typedef,
+ cast the pointer used by the filter cutoff slide to uintptr_t instead
+ of int, keep the Park-Miller random generator on 32-bit integers, and
+ declare the SDL_GLContext as a value instead of a pointer.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-28
 --- a/src/synth.h
 +++ b/src/synth.h
 @@ -1,6 +1,7 @@

@@ -1,38 +1,55 @@
-% swampfly-by-faemiyah(6) Swamp Fly User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Faemiyah
-% 2024-03-22
+% swampfly-by-faemiyah(6) Version 1.0 | Swamp Fly User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Faemiyah
+% 2026-11-28
 
 # NAME
-swampfly-by-faemiyah - is the command to run Swamp Fly 
+**swampfly-by-faemiyah** - run the Swamp Fly 4k intro by Faemiyah
 
 # SYNOPSIS
-swampfly-by-faemiyah [*options*]
+**swampfly-by-faemiyah** [*options*]
 
 # DESCRIPTION
-Swamp Fly  is a 4k intro released by Faemiyah in august 2009
-Ended 12th combined 4k at Assembly 2009
+**Swamp Fly** is a 4k intro released by Faemiyah at Assembly 2009
+(August 2009), where it ended 12th in the combined 4k competition.
 
-Trilkk [Code]
-Juippi [Music]
+This version is built from the upstream sources and uses SDL2. The
+window can be resized; the 16:9 aspect ratio is always kept, with black
+borders when needed. V-Sync is enabled.
 
 # OPTIONS
-\-d [ --developer ]
-:    Developer mode.
- 
-\-R [ --record ]
-:    Do not play intro normally, instead save audio as .wav and frames as .png -files.
+**-f**, **-\-fullscreen**
+:   Start in fullscreen mode, at the desktop resolution (default).
 
-\-r [ --resolution ] arg
-:    Resolution to use, specify as 'WIDTHxHEIGHT'
+**-w**, **-\-windowed**
+:   Start in a 1280×720 window.
 
-\-w [ --window ]
-:    Start in window instead of full-screen.
-      
-\-h [ --help ] 
-:    Print help text.
+**-h**, **-\-help**
+:   Print the list of options and exit.
 
-# INFOS
-https://www.pouet.net/prod.php?which=53669
+# KEYS
+**F**
+:   Switch between fullscreen and window.
+
+**Esc**, **Q**
+:   Quit. Closing the window also quits.
+
+**Space**
+:   Print the current time position, in milliseconds, on standard output.
+
+# SEE ALSO
+<https://www.pouet.net/prod.php?which=53669>
+
+<https://github.com/faemiyah/faemiyah-demoscene_2009-08_4k-intro_swamp_fly>
 
 # BUGS
 No known bugs.
+
+# AUTHORS
+**Swamp Fly** was made by Faemiyah: Trilkk (code) and Juippi (music).
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+Copyright 2009 Faemiyah. Distributed under the BSD 3-clause license.
