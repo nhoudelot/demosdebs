@@ -1,13 +1,13 @@
 Source: hermes-by-retroguru
 Section: games
 Priority: optional
-Maintainer: Nicolas Houdelot <nicolas.houdelot@free.fr>
+Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  dh-exec (>=0.3),
  libsdl1.2-compat-dev,
- libsdl-mixer1.2-dev
-Standards-Version: 4.6.2
+ libsdl-mixer1.2-dev,
+Standards-Version: 4.7.3
 Homepage: https://www.retroguru.com/hermes/
 Rules-Requires-Root: no
 
@@ -17,15 +17,24 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  libsdl1.2-compat,
- hermes-by-retroguru-data,
- common-install-function-ddebs(>=1.75)
-Description: Game by Retroguru, released in 2017
- Hermes is a Jump'n' Run game with plenty of bad taste humour.
+ hermes-by-retroguru-data (>= ${source:Upstream-Version}),
+ common-install-function-ddebs (>= 1.75),
+Description: Hermes - Run a la carte, platform game by Retroguru
+ Hermes is a jump'n'run game with plenty of bad taste humour, released by
+ Retroguru at Revision 2017. Hermes, who lives in France, wants a grilled
+ chicken, but the farm-raised chicken has escaped: chase it through 32
+ levels to prepare an unforgettable barbecue.
+ .
+ Hand set pixels, 10 Amiga Protracker chiptunes, a top 10 highscore and
+ unlimited continues. Keyboard, joystick and joypad are supported.
 
 Package: hermes-by-retroguru-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Data files for hermes
- hermes data files
+Description: Hermes - Run a la carte, platform game by Retroguru - data files
+ Hermes is a jump'n'run game with plenty of bad taste humour, released by
+ Retroguru at Revision 2017.
+ .
+ This package contains the graphics, maps, music and sounds of the game.
