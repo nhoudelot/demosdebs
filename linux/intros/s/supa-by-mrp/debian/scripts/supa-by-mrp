@@ -4,25 +4,26 @@ source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=supa-by-mrp
 
-APP_FULLNAME="supa"
+APP_FULLNAME="Supa"
 APP_COPYRIGHT="mrp"
-APP_DESC="demo by mrp released in 2008"
+APP_DESC="64k intro by mrp, released in 2009"
 
 APP_EXE="supa"
 
 function run()
 {
-	backuppwd=$(pwd)
-	ln -s /usr/lib/i386-linux-gnu/${domain}/supa /tmp/supa
-	cd /tmp
-	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE}  || true
-	rm /tmp/${APP_EXE}
-	cd $backuppwd
+	# supa unpacks its music and textures (re.xm, t1.bmp, t2.bmp, t3.bmp)
+	# into the current directory: run it from a private temporary one
+	workdir=$(mktemp -d -t ${domain}.XXXXXXXX)
+	trap 'rm -rf "$workdir"' EXIT
+	ln -s /usr/lib/i386-linux-gnu/${domain}/${APP_EXE} "$workdir/${APP_EXE}"
+	cd "$workdir"
+	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE} || true
 }
 
 
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	NSH_std_usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
 	run

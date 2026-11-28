@@ -1,3 +1,22 @@
+supa-by-mrp (1.2-0ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts : run the intro from a private mktemp directory
+    removed on exit, instead of a fixed /tmp/supa symlink (which made
+    the launcher fail after a crash and was unsafe)
+  * debian/control : added missing libgl1 dependency, real alternative
+    for libglu1, better description
+  * debian/source/lintian-overrides : libc6 must stay hardcoded, dpkg-
+    shlibdeps cannot read this executable without section headers
+  * debian/supa-by-mrp-docs.docs : removed, no such binary package
+  * debian/resources : added Keywords and French comment to the desktop
+    file, dropped its override
+  * debian/*.6.md : manual updated, added French manual
+  * debian/supa-by-mrp.lintian-overrides : override pandoc groff-message
+    false positive
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 15:25:34 +0100
+
 supa-by-mrp (1.2-0ddebs6) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
