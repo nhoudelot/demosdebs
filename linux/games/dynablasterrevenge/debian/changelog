@@ -1,3 +1,30 @@
+dynablasterrevenge (1.0.2+git20241130-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Recompile for ubuntu 26.04
+  * debian/control : Updated to standards-version 4.7.3
+  * debian/rules : Removed xz compression of the package, the upstream
+    changelog is installed in all the packages (dynablasterrevenge-data had
+    no changelog)
+  * debian/docs : the doc directory was installed twice
+  * debian/*.6.md : manual pages rewritten for the client and the server,
+    with French versions, each page installed in its own package (the
+    server had none)
+  * debian/resources : added Keywords and French translations to the
+    desktop file
+  * debian/*lintian-overrides : added groff-message and
+    older-debian-watch-file-standard overrides, and overrides for the bot
+    name lists of the data package (read by the game, not documentation)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 23:00:00 +0100
+
+dynablasterrevenge (1.0.2+git20241130-0ddebs2) unstable; urgency=medium
+
+  * replaced gamecontrollerdb.txt file, to  dependency to my gamecontrollerdb 
+    package, so it can use the latest controller definitions
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 24 Mar 2025 00:30:42 +0100
+
 dynablasterrevenge (1.0.2+git20241130-0ddebs1) unstable; urgency=medium
 
   * New upstream release.
