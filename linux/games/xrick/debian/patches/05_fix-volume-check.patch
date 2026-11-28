@@ -1,0 +1,18 @@
+Description: check the value of -vol instead of the submap number
+ The -vol option tested sysarg_args_submap, so any volume was accepted,
+ even outside the 1-10 range.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-28
+--- a/src/sysarg.c
++++ b/src/sysarg.c
+@@ -191,7 +191,7 @@
+     else if (!strcmp(argv[i], "-vol")) {
+       if (++i == argc) sysarg_fail("missing volume");
+       sysarg_args_vol = atoi(argv[i]) - 1;
+-      if (sysarg_args_submap < 0 || sysarg_args_submap >= SYSSND_MAXVOL)
++      if (sysarg_args_vol < 0 || sysarg_args_vol >= SYSSND_MAXVOL)
+ 	sysarg_fail("invalid volume");
+     }
+ 

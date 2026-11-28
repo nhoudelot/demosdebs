@@ -1,10 +1,10 @@
 Description: updating makefile
- updating makefile to make it more compatible with packaging and crossbuilding
+ updating makefile to make it more compatible with packaging and crossbuilding,
+ use CPPFLAGS and CFLAGS of dpkg-buildflags (hardening, fortify)
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2024-04-24
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-28
 --- a/Makefile
 +++ b/Makefile
 @@ -14,19 +14,20 @@
@@ -145,7 +145,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  OBJECTS = unzip.o data.o scr_xrick.o scr_pause.o scr_imain.o scr_imap.o scr_gameover.o scr_getname.o dat_picsPC.o dat_picsST.o dat_screens.o dat_tilesPC.o dat_tilesST.o dat_maps.o dat_ents.o dat_spritesST.o dat_spritesPC.o ents.o e_bullet.o e_bomb.o e_rick.o e_sbonus.o e_them.o e_bonus.o e_box.o rects.o util.o game.o xrick.o draw.o maps.o sysvid.o syskbd.o control.o system.o scroller.o sysevt.o sysarg.o syssnd.o sysjoy.o dat_snd.o
  
  #
-@@ -37,10 +47,11 @@
+@@ -37,27 +47,22 @@
  #
  #
  
@@ -154,11 +154,13 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  
  $(TARGET): $(OBJECTS) $(XOBJ)
 -	$(CC) $(OBJECTS) $(XOBJ) $(LDFLAGS) -o $(TARGET)
-+	$(CC) -flto $(OBJECTS) $(XOBJ) $(LDFLAGS) -o $(TARGET)
++	$(CC) -flto $(CFLAGS) $(OBJECTS) $(XOBJ) $(LDFLAGS) -o $(TARGET)
  
  %.o: %.c
- 	$(CC) $(CFLAGS) -c $< -o $@
-@@ -49,15 +60,9 @@
+-	$(CC) $(CFLAGS) -c $< -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+ 
+ xrick.res: xrick.rc
  	windres $< -O coff -o $@
  
  clean:

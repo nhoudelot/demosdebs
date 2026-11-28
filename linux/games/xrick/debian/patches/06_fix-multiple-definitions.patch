@@ -1,0 +1,43 @@
+Description: fix the variables defined in several files
+ include/img.h defined IMG_SPLASH instead of declaring it: every file
+ including it had its own copy, and only the one of scr_xrick.c
+ (img_splash.e) points to the splash image. With GCC 10 and later
+ (-fno-common) the link needed --allow-multiple-definition, which kept
+ an empty copy: xrick crashed in draw_img() at startup. The sounds
+ defined both in game.c and dat_snd.c are now only defined in game.c.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/include/img.h
++++ b/include/img.h
+@@ -27,7 +27,7 @@
+   U8 *pixels;
+ } img_t;
+ 
+-img_t *IMG_SPLASH;
++extern img_t *IMG_SPLASH;
+ 
+ #endif
+ 
+--- a/src/dat_snd.c
++++ b/src/dat_snd.c
+@@ -17,16 +17,12 @@
+ 
+ #include "system.h"
+ 
++/* WAV_BULLET, WAV_WALK, WAV_JUMP, WAV_BOMBSHHT, WAV_BONUS and WAV_BOX
++   are defined in game.c */
+ sound_t *WAV_WAA;
+ sound_t *WAV_BOMB;
+-sound_t *WAV_BULLET;
+-sound_t *WAV_WALK;
+-sound_t *WAV_JUMP;
+ sound_t *WAV_TING;
+-sound_t *WAV_BOMBSHHT;
+-sound_t *WAV_BONUS;
+ sound_t *WAV_SHHT;
+-sound_t *WAV_BOX;
+ sound_t *WAV_DDDING;
+ 
+ #endif /* ENABLE_SOUND */

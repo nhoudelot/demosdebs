@@ -1,3 +1,36 @@
+xrick (021212+1-0ddebs6) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/06_fix-multiple-definitions.patch : IMG_SPLASH was
+    defined in include/img.h instead of declared, the empty copy kept by
+    --allow-multiple-definition made xrick crash at startup (draw_img);
+    sounds defined twice are now only defined in game.c
+  * debian/rules : removed -Wl,--allow-multiple-definition, which hid
+    these errors
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 01:50:00 +0100
+
+xrick (021212+1-0ddebs5) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Recompile for ubuntu 26.04
+  * debian/control : Updated to standards-version 4.7.3, build depends on
+    libsdl1.2-compat-dev first and on zlib1g-dev (needed by the minizip
+    headers, no longer pulled by SDL on bookworm), longer descriptions,
+    versioned dependency on the data package
+  * debian/rules : Removed xz compression of the package
+  * debian/patches/01_adapt_makefile.patch : use CPPFLAGS (fortify)
+  * debian/patches/05_fix-volume-check.patch : the -vol option checked the
+    submap number instead of the volume
+  * debian/xrick.6.md : manual page rewritten in markdown (UTF-8, real
+    defaults of -speed and -vol), added a French manual page
+  * debian/docs : install KeyCodes, the list of key names for -keys
+  * debian/resources : fixed the Comment and the French name of the
+    desktop file, added Keywords and French translations
+  * debian/xrick.lintian-overrides : added groff-message overrides
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 20:30:00 +0100
+
 xrick (021212+1-0ddebs4) unstable; urgency=medium
 
   * Updated to standards-version 4.6.2

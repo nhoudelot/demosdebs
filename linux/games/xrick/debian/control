@@ -6,8 +6,9 @@ Build-Depends:
  debhelper-compat (= 13),
  p7zip-full,
  libminizip-dev,
- libsdl1.2-dev
-Standards-Version: 4.6.2
+ libsdl1.2-compat-dev | libsdl1.2-dev,
+ zlib1g-dev,
+Standards-Version: 4.7.3
 Homepage: https://www.bigorno.net/xrick/
 Rules-Requires-Root: no
 
@@ -16,17 +17,24 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- xrick-data
-Description: clone of Rick Dangerous
- xrick is a clone of the platform game Rick Dangerous.
- Walk through the maps, avoid traps, kill the Bad Guys... and
- try to stay alive long enough to accomplish your mission!
+ xrick-data (>= ${source:Upstream-Version}),
+Description: clone of the platform game Rick Dangerous
+ xrick is a clone of Rick Dangerous, the platform game released by Core
+ Design in 1989 on Amiga, Atari ST and PC. Walk through the maps of South
+ America, Egypt, Europe and the missile base, avoid traps, kill the Bad
+ Guys... and try to stay alive long enough to accomplish your mission!
+ .
+ Rick can fire bullets, lay sticks of dynamite, crawl, climb and poke walls
+ with his stick. Keys can be redefined on the command line, and the game
+ runs in a window (with zoom) or fullscreen.
 
 Package: xrick-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends}
-Description: Data files for xrick
- xrick data files
-
+ ${misc:Depends},
+Description: clone of the platform game Rick Dangerous - data files
+ xrick is a clone of Rick Dangerous, the platform game released by Core
+ Design in 1989 on Amiga, Atari ST and PC.
+ .
+ This package contains the sound archive (data.zip) used by xrick.
