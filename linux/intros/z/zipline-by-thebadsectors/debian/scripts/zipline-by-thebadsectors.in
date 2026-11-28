@@ -14,23 +14,31 @@ function run()
 {
 	backuppwd=$(pwd)
 	cd /usr/lib/@DEB_HOST_MULTIARCH@/${domain} || exit
-	./${APP_EXE}
+	./${APP_EXE} "$@"
 	cd $backuppwd || exit
 }
 
+function usage()
+{
+	NSH_std_usage
+	echo "  --forcepbo : use pixel buffer objects even with OpenGL < 2.1"
+}
 
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
 	run
 else
 	case "$1" in
 	--help)
-		NSH_std_usage
+		usage
+		;;
+	--forcepbo)
+		run -forcepbo
 		;;
 	*)
-		NSH_std_usage
+		usage
 		exit 1
 		;;
 	esac

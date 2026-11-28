@@ -14,52 +14,85 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "zipline-by-thebadsectors" "6" "2025-04-28" "Zipline User Manuals" ""
+.TH "zipline-by-thebadsectors" "6" "2026-11-28" "Zipline User Manuals" ""
 .hy
 .SH NAME
 .PP
-\f[B]Zipline\f[R] - a short OpenGL 2.0+ demo by The Bad Sectors
+\f[B]zipline-by-thebadsectors\f[R] - the command to run Zipline, a demo
+by The Bad Sectors
 .SH SYNOPSIS
 .PP
-\f[B]zipline-by-thebadsectors\f[R] [\f[I]options\f[R]]
+\f[B]zipline-by-thebadsectors\f[R] [\f[B]--forcepbo\f[R]]
+.PP
+\f[B]zipline-by-thebadsectors\f[R] \f[B]--help\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]Zipline\f[R] is a demo created by The Bad Sectors released on June
-2020.
-.PD 0
-.P
-.PD
-Ranked 2nd at the Just For Fun 30 Seconds Demo Compo
+\f[B]Zipline\f[R] is a short OpenGL demo by Blueghost of The Bad
+Sectors, made with the Enthusiast Engine v1.6.
+It was released in June 2020 and ranked 2nd at the Just For Fun 30
+Seconds Demo Compo organized by scene.hu.
 .PP
-blueghost [Code, Graphics, Music]
-.SH REQUIREMENTS
-.IP \[bu] 2
-64MB free memory
-.IP \[bu] 2
-OpenGL 2.0 compatible graphics card Alternatively, users with very old
-GPUs (e.g., Nvidia GeForce 256) can select \[lq]Texture combiners\[rq]
-in the configuration window, enabling an OpenGL 1.3+ fallback mode (with
-one missing post-processing effect).
+The demo starts with a configuration window:
+.TP
+\f[B]Resolution\f[R]
+from 640x480 to 3840x2160, or the current resolution of the desktop.
+.TP
+\f[B]Aspect ratio\f[R]
+automatic, 4:3, 16:9 or 16:10.
+.TP
+\f[B]Fullscreen\f[R], \f[B]Antialiasing\f[R], \f[B]Music\f[R], \f[B]VBO support\f[R]
+switches that can be turned on or off.
+.TP
+\f[B]GLSL shaders\f[R]
+the default renderer, it needs OpenGL 2.0.
+.TP
+\f[B]Texture combiners\f[R]
+a fallback renderer for very old GPUs (OpenGL 1.3, for example a GeForce
+256).
+One post-processing effect is missing in this mode.
+.PP
+Click \f[B]START DEMO\f[R] to run the demo.
+The average frame rate is printed on the standard output when the demo
+ends.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH AUTHOR
+\f[B]--forcepbo\f[R]
+Use pixel buffer objects even when the OpenGL version is lower than 2.1.
+By default the engine disables them in that case, because they may be
+slow.
+.TP
+\f[B]--help\f[R]
+Display help for the command.
+.SH REQUIREMENTS
 .PP
-Written, composed, and designed by Blueghost of The Bad Sectors.
-.SH SEE ALSO
-.PP
-Pouët page: <https://www.pouet.net/prod.php?which=85913>
-.PD 0
-.P
-.PD
-Demozoo entry: <https://demozoo.org/productions/279433/>
-.PD 0
-.P
-.PD
-The Bad Sectors homepage: <https://tbs.untergrund.net/demos.html>
+64 MB of free memory and an OpenGL 2.0 compatible graphics card (OpenGL
+1.3 with texture combiners).
+.SH FILES
+.TP
+\f[I]/usr/lib/<multiarch>/zipline-by-thebadsectors/\f[R]
+the executable of the demo, run from this directory by the launcher.
+.TP
+\f[I]/usr/share/zipline-by-thebadsectors/tbs-zipline.dpk\f[R], \f[I]/usr/share/zipline-by-thebadsectors/zipline.ogg\f[R]
+the data archive and the music.
 .SH BUGS
 .PP
 No known bugs.
+The upstream executable is prebuilt and does not request vertical
+synchronization itself.
+.SH SEE ALSO
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=85913>
+.PP
+Demozoo entry: <https://demozoo.org/productions/279433/>
+.PP
+The Bad Sectors homepage: <https://tbs.untergrund.net/demos.html>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),The Bad Sectors.
+.PP
+Code, graphics and music by Blueghost of The Bad Sectors.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Bad
+Sectors.

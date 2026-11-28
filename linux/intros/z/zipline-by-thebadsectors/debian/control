@@ -5,8 +5,8 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
- dh-exec (>=0.3),
- libsdl2-dev
+ dh-exec (>= 0.3),
+ libsdl2-dev,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=85913
 
@@ -16,19 +16,25 @@ Multi-Arch: foreign
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- zipline-by-thebadsectors-data,
- common-install-function-ddebs(>=1.61)
-Description: small OpenGL demo by The Bad Sectors, released in 2020
- Short real-time demo by Blueghost of The Bad Sectors, created for the Just For
- Fun 30 Seconds Demo Compo. Rendered using OpenGL 2.0.
+ zipline-by-thebadsectors-data (>= ${source:Upstream-Version}),
+ common-install-function-ddebs (>= 1.61),
+Description: Demo by The Bad Sectors, released in 2020
+ "Zipline" by Blueghost of The Bad Sectors, a short OpenGL demo made with
+ the Enthusiast Engine. Ranked 2nd at the Just For Fun 30 Seconds Demo
+ Compo 2020.
  .
- The demo runs on systems with 64MB memory and supports fallback rendering
- on very old GPUs via texture combiners.
+ A configuration window lets you choose the resolution, the aspect
+ ratio, fullscreen mode, antialiasing and the renderer: GLSL shaders
+ (OpenGL 2.0) or texture combiners (OpenGL 1.3, for very old GPUs).
 
 Package: zipline-by-thebadsectors-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends}
-Description: Data files for zipline-by-thebadsectors
- zipline-by-thebadsectors data files
+ ${misc:Depends},
+Description: Data files for the demo Zipline by The Bad Sectors
+ "Zipline" by Blueghost of The Bad Sectors, a short OpenGL demo made with
+ the Enthusiast Engine. Ranked 2nd at the Just For Fun 30 Seconds Demo
+ Compo 2020.
+ .
+ This package contains the data archive and the music of the demo.

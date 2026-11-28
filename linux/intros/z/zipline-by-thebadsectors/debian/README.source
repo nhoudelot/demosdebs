@@ -1,11 +1,25 @@
 zipline-by-thebadsectors for Debian
 ----------------------------------
 
-Executables has been unpacked (from UPX)
+The upstream archive only contains prebuilt binaries (no source code).
+The Linux executables of the scene.org archive (tbs-zipline.zip) are
+compressed with UPX. The orig tarball contains them decompressed with
+"upx -d", so that dpkg-shlibdeps and lintian can read their dynamic
+section. The data files (tbs-zipline.dpk, zipline.ogg) are identical to
+the upstream ones. The Windows executable is left as shipped.
 
-executables seems to be compiled for Debian 9 stretch
+The x86-64 executable is installed on amd64, the 32-bit one on i386.
+Both only need SDL2, libGL and the libc. The Enthusiast Engine links
+GLEW statically (lintian embedded-library override).
 
-GCC((Debian 6.3.0-18+deb9u1) 6.3.0 20170516)
+executable seems to be compiled for Debian 9 stretch
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 28 Apr 2025 00:38:55 +0200
+GCC: (Debian 6.3.0-18+deb9u1) 6.3.0 20170516
 
+Source files:
+-------------
+(none: the executables have no symbol table)
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 16:30:00 +0100
