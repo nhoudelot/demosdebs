@@ -1,44 +1,19 @@
-#!/bin/bash -e
+#!/bin/sh
+# Launcher for TR1X: the game writes its files in
+# $XDG_DATA_HOME/games/tr1x/ (debian/patches/04_xdg-user-directory.patch).
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+set -e
 
-source /usr/share/common-install-function-ddebs/common-install-function
+userdir="${XDG_DATA_HOME:-$HOME/.local/share}/games/tr1x"
+case "$userdir" in /*) ;; *) userdir="$HOME/.local/share/games/tr1x" ;; esac
 
-domain=tr1x
+# configuration of the packages before 1.0.3-0ddebs2
+olddir="${XDG_CONFIG_HOME:-$HOME/.config}/tr1x"
+for f in TR1X.json5 TR1X_console_history.json5; do
+	if [ -s "$olddir/$f" ] && [ ! -e "$userdir/cfg/$f" ]; then
+		mkdir -p "$userdir/cfg"
+		cp "$olddir/$f" "$userdir/cfg/$f"
+	fi
+done
 
-APP_FULLNAME="tr1x"
-APP_COPYRIGHT="LostArtefacts"
-APP_DESC="Game by LostArtefacts, released in 2025"
-APP_EXE="tr1x"
-
-function run()
-{
-	NSH_SetInstallPath game
-    NSH_CreateTmpDomainDir
-    NSH_CreateConfigDir
-    NSH_LinkConfig "TR1X.json5" "TR1X.json5"
-    NSH_LinkConfig "TR1X_console_history.json5" "TR1X_console_history.json5"
-	backuppwd=$(pwd)
-	cd /usr/lib/@DEB_HOST_MULTIARCH@/tr1x
-	./${APP_EXE}
-	cd $backuppwd
-    NSH_RemoveTmpDomainDir
-}
-
-
-if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
-	exit 1
-elif [ "$#" -lt "1" ]; then
-	run
-else
-	case "$1" in
-	--help)
-		NSH_std_usage
-		;;
-	*)
-		NSH_std_usage
-		exit 1
-		;;
-	esac
-fi
-
-exit 0
+exec /usr/lib/@DEB_HOST_MULTIARCH@/tr1x/tr1x "$@"

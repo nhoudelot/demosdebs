@@ -14,23 +14,88 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "tr2x" "6" "2025-03-15" "tr2x User Manuals" ""
+.TH "tr2x" "6" "2026-11-28" "Version 1.0.3" "TR2X User Manuals"
 .hy
 .SH NAME
 .PP
-tr2x - the command to run tr2x.
+\f[B]tr2x\f[R] - open source reimplementation of Tomb Raider II
 .SH SYNOPSIS
 .PP
-tr2x [\f[I]options\f[R]]
+\f[B]tr2x\f[R] [\f[I]options\f[R]]
 .SH DESCRIPTION
 .PP
-tr2x is a game released by LostArtefacts in 2025.
+\f[B]TR2X\f[R] is an open source reimplementation of \f[I]Tomb Raider
+II\f[R] (1997), made by LostArtefacts with the TRX engine.
+It fixes many bugs of the original game and adds a modern renderer,
+widescreen and high resolutions, enhanced graphics, and many options set
+in the game or in the configuration file.
+.PP
+The original game data is needed (Tomb Raider II PC CD-ROM): copy the
+\f[I].tr2\f[R] levels and the other files into
+\f[I]/usr/share/games/tr2x/data/\f[R], the music into
+\f[I]/usr/share/games/tr2x/music/\f[R] and the videos into
+\f[I]/usr/share/games/tr2x/fmv/\f[R], or into the same directories under
+\f[I]\[ti]/.local/share/games/tr2x/\f[R].
+See \f[I]/usr/share/doc/tr2x/README.Debian\f[R].
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]-g\f[R], \f[B]--gold\f[R]
+Launch The Golden Mask expansion pack.
+.TP
+\f[B]-l\f[R], \f[B]--level\f[R] \f[I]path\f[R]
+Launch a specific level file.
+.TP
+\f[B]-s\f[R], \f[B]--save\f[R] \f[I]num\f[R]
+Load the saved game of slot \f[I]num\f[R] (starting at 1).
+.TP
+\f[B]-q\f[R], \f[B]--quiet\f[R]
+Only show the errors in the log.
+.TP
+\f[B]--test-record\f[R] \f[I]path\f[R], \f[B]--test-replay\f[R] \f[I]path\f[R]
+Record the gameplay events to a file, or replay them.
+.TP
+\f[B]--headless\f[R], \f[B]--headless-fps\f[R] \f[I]fps\f[R]
+Replay without showing a game window, at the given frame rate.
+.TP
+\f[B]--debug-render-performance\f[R]
+Print diagnostic information after each frame.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Print the available options and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/<multiarch>/tr2x/\f[R]
+the executable, with links to the data of
+\f[I]/usr/share/games/tr2x/\f[R].
+.TP
+\f[I]/usr/share/games/tr2x/\f[R]
+the free files of TR2X (configuration, game flow, shaders, scripts) and
+the original game data copied by the administrator.
+.TP
+\f[I]$XDG_DATA_HOME/games/tr2x/\f[R]
+the files of the user (default
+\f[I]\[ti]/.local/share/games/tr2x/\f[R]): the configuration
+\f[I]cfg/TR2X.json5\f[R], the console history, the saved games in
+\f[I]saves/\f[R], the screenshots in \f[I]screenshots/\f[R] and the log
+\f[I]TRX.log\f[R].
+Game data put there is read before the system one.
+The configuration of the older packages (\f[I]\[ti]/.config/tr2x/\f[R])
+is copied there on the first run.
 .SH BUGS
 .PP
 No known bugs.
+The original game data is not included.
+.SH SEE ALSO
+.PP
+\f[B]tr1x\f[R](6)
+.PP
+Project page: <https://github.com/LostArtefacts/TRX>
 .SH AUTHORS
-Nicolas HOUDELOT <nicolas@demosdebs.org>,LostArtefacts.
+.PP
+TR2X is developed by LostArtefacts.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,LostArtefacts.

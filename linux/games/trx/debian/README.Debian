@@ -1,6 +1,17 @@
 trx for Debian
 -------------
 
+The games write their files (configuration, console history, saved games,
+screenshots and TRX.log) in $XDG_DATA_HOME/games/tr1x/ and
+$XDG_DATA_HOME/games/tr2x/ (default ~/.local/share/games/tr1x/ and
+~/.local/share/games/tr2x/), see debian/patches/04_xdg-user-directory.patch.
+The configuration of the packages before 1.0.3-0ddebs2, in ~/.config/tr1x/
+and ~/.config/tr2x/, is copied there by the launchers on the first run.
+
+The game files below can be put in /usr/share/games/tr1x/ (for all users)
+or in ~/.local/share/games/tr1x/ (for you only, read first); the same for
+tr2x.
+
 To play TombRaider 1, copy assets from the game in : /usr/share/games/tr1x/data/
 
 phd/ files should come from a TombRaider 1 PC CDROM
@@ -9,7 +20,7 @@ music/ files can be ".flac", ".ogg", ".mp3", ".wav"
 
 
 ├── cfg
-│   ├── TR1X.json5 *
+│   ├── TR1X.json5 (written in the user directory)
 │   ├── TR1X_gameflow.json5
 │   ├── TR1X_gameflow_demo_pc.json5
 │   └── TR1X_gameflow_ub.json5

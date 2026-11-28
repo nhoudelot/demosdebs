@@ -1,3 +1,35 @@
+trx (1.0.3-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Recompile for ubuntu 26.04
+  * debian/patches/03_ffmpeg7-side-data.patch : do not call
+    av_format_inject_global_side_data, removed in FFmpeg 7 (the build
+    failed on ubuntu 26.04)
+  * debian/patches/04_xdg-user-directory.patch : the configuration, saved
+    games, screenshots and log are written in $XDG_DATA_HOME/games/tr1x/
+    (or tr2x/) instead of the read-only directory of the executable, where
+    saving failed
+  * debian/scripts : simple launchers, which copy the configuration of the
+    older packages from ~/.config/ and pass the options to the game; no
+    more links to /tmp nor dependency on common-install-function-ddebs
+  * debian/*.links, debian/*-data.install : removed the links of the
+    configuration files to /tmp and the empty .init files
+  * debian/control : Updated to standards-version 4.7.3, descriptions of
+    tr2x and of the data packages, versioned dependencies on the data
+    packages, build depends on python3:native (the arm64 cross build could
+    not resolve the build dependencies)
+  * debian/tr1x.6.md, debian/tr2x.6.md : manual pages rewritten with the
+    real options and files, added French versions, each page installed in
+    its own package (tr2x had none)
+  * debian/tr1x.docs, debian/tr2x.docs : documentation installed in both
+    packages, without the duplicated licence file
+  * debian/resources : desktop files with Keywords and French translations
+  * debian/README.Debian : documented the user directory
+  * debian/*lintian-overrides : added groff-message and
+    older-debian-watch-file-standard overrides
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 22:30:00 +0100
+
 trx (1.0.3-0ddebs1) unstable; urgency=medium
 
   * New upstream release.

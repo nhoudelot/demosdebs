@@ -1,44 +1,19 @@
-#!/bin/bash -e
+#!/bin/sh
+# Launcher for TR2X: the game writes its files in
+# $XDG_DATA_HOME/games/tr2x/ (debian/patches/04_xdg-user-directory.patch).
+# Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+set -e
 
-source /usr/share/common-install-function-ddebs/common-install-function
+userdir="${XDG_DATA_HOME:-$HOME/.local/share}/games/tr2x"
+case "$userdir" in /*) ;; *) userdir="$HOME/.local/share/games/tr2x" ;; esac
 
-domain=tr2x
+# configuration of the packages before 1.0.3-0ddebs2
+olddir="${XDG_CONFIG_HOME:-$HOME/.config}/tr2x"
+for f in TR2X.json5 TR2X_console_history.json5; do
+	if [ -s "$olddir/$f" ] && [ ! -e "$userdir/cfg/$f" ]; then
+		mkdir -p "$userdir/cfg"
+		cp "$olddir/$f" "$userdir/cfg/$f"
+	fi
+done
 
-APP_FULLNAME="tr2x"
-APP_COPYRIGHT="LostArtefacts"
-APP_DESC="Game by LostArtefacts, released in 2025"
-APP_EXE="tr2x"
-
-function run()
-{
-	NSH_SetInstallPath game
-    NSH_CreateTmpDomainDir
-    NSH_CreateConfigDir
-    NSH_LinkConfig "TR2X.json5" "TR2X.json5"
-    NSH_LinkConfig "TR2X_console_history.json5" "TR2X_console_history.json5"
-	backuppwd=$(pwd)
-	cd /usr/lib/@DEB_HOST_MULTIARCH@/tr2x
-	./${APP_EXE}
-	cd $backuppwd
-    NSH_RemoveTmpDomainDir
-}
-
-
-if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
-	exit 1
-elif [ "$#" -lt "1" ]; then
-	run
-else
-	case "$1" in
-	--help)
-		NSH_std_usage
-		;;
-	*)
-		NSH_std_usage
-		exit 1
-		;;
-	esac
-fi
-
-exit 0
+exec /usr/lib/@DEB_HOST_MULTIARCH@/tr2x/tr2x "$@"
