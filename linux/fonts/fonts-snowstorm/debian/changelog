@@ -1,3 +1,17 @@
+fonts-snowstorm (1.0-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : removed the override renaming *.otf files, the package
+    only contains TrueType fonts
+  * debian/install : install the fonts in a lowercase snowstorm directory,
+    like the other font packages
+  * debian/control : removed the rename build dependency, added Homepage,
+    rewrote the description
+  * debian/fonts-snowstorm.lintian-overrides : override
+    truetype-font-prohibits-installable-embedding (upstream fsType)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 19:44:22 +0100
+
 fonts-snowstorm (1.0-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
