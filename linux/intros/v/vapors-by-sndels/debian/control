@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
+ chrpath,
  libbass-dev,
  libx11-dev,
  libxrandr-dev,
@@ -20,11 +21,20 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  libbass2,
- vapors-by-sndels-data,
- common-install-function-ddebs(>=1.61)
-Description: Demo by sndels, released in 2017
- Demo by sndels, 2nd in combined demo at Graffathon 2017
- Released in 2017
+ vapors-by-sndels-data (>= ${source:Upstream-Version}),
+ common-install-function-ddebs (>= 1.61)
+Description: Vapors, demo by sndels, released in 2017
+ Vapors is a Linux demo by sndels, ended 2nd in the combined demo
+ competition at Graffathon 2017. Code and graphics by sndels, music
+ "Dimension" by Creo.
+ .
+ The scenes are ray marched in fragment shaders, with physically based
+ shading, reflections, bloom and chromatic aberration. They are
+ synchronised to the music with GNU Rocket tracks.
+ .
+ This package contains the precompiled x86-64 executable of the demo. It
+ needs OpenGL 4.1 (core profile), through a GLFW copy linked in the
+ executable, and uses BASS for the music.
 
 Package: vapors-by-sndels-data
 Architecture: all
@@ -32,5 +42,9 @@ Multi-Arch: foreign
 Depends:
  ${misc:Depends},
  sox
-Description: Data files for vapors-by-sndels
- vapors-by-sndels data files
+Description: Vapors, demo by sndels - data files
+ Vapors is a Linux demo by sndels, ended 2nd in the combined demo
+ competition at Graffathon 2017.
+ .
+ This package contains the GLSL shaders of the demo and its music,
+ stored in FLAC format and converted to WAV at installation time.

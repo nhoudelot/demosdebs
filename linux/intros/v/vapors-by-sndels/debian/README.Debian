@@ -1,6 +1,21 @@
 vapors-by-sndels for Debian
---------------------------
+---------------------------
 
-files have been repackaged
+The demo reads its shaders, its music and its GNU Rocket tracks from the
+current directory, so the launcher /usr/bin/vapors-by-sndels starts it from
+/usr/lib/x86_64-linux-gnu/vapors-by-sndels/, where res/ is a link to
+/usr/share/vapors-by-sndels/res/.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 13 Feb 2024 23:43:26 +0100
+The demo runs in fullscreen on the primary monitor, with V-Sync, and needs
+OpenGL 4.1 (core profile). Press Escape to quit. Its GLFW copy is linked in
+the executable and only supports X11: under Wayland, it runs through
+XWayland.
+
+The music is shipped in FLAC format to reduce the size of the package. The
+postinst script converts it back to the original 16-bit PCM WAV file read
+by the demo (about 17.5 MB in /usr/share/vapors-by-sndels/res/music/);
+versions up to 1.0-0ddebs4 created a 32-bit float WAV file, twice as big.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 16:10:00 +0100

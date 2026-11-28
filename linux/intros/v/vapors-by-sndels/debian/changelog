@@ -1,3 +1,31 @@
+vapors-by-sndels (1.0-0ddebs5) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : removed the RPATH of the executable
+    (/home/dot/graffathon2017/ext/bass/lib, a directory of the upstream
+    build machine) with chrpath, which fixes the lintian error
+    custom-library-search-path; the FLAC file is now made in
+    dh_auto_build and listed in debian/clean
+  * debian/vapors-by-sndels-data.postinst : the music is converted back to
+    the original 16-bit PCM WAV file (17.5 MB) instead of a 32-bit float
+    one (35 MB); removed template leftovers in the maintainer scripts
+  * debian/control : build depends on chrpath, longer descriptions,
+    versioned dependency on the data package
+  * debian/copyright : documented the licences of the music (CC BY, Creo),
+    of hg_sdf.glsl (CC BY-NC, Mercury) and of the upstream libbass.so
+  * debian/*.install : simplified with wildcards
+  * debian/scripts/vapors-by-sndels : the launcher now uses exec
+  * debian/resources : added Keywords and a French comment in the desktop
+    file
+  * debian/vapors-by-sndels.lintian-overrides : added overrides for the
+    hardening tags of the precompiled executable and for the groff
+    messages of the pandoc manual pages
+  * debian/README.Debian, debian/README.source : rewritten
+  * debian/vapors-by-sndels.6.md : updated, added a French translation of
+    the manual
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 16:10:00 +0100
+
 vapors-by-sndels (1.0-0ddebs4) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

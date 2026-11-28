@@ -1,14 +1,28 @@
 vapors-by-sndels for Debian
---------------------------
+---------------------------
+
+The upstream archive (sndels-vapor.zip from scene.org) contains the
+precompiled x86-64 executable of the demo, sndels_vapor, its GLSL shaders,
+its GNU Rocket tracks (sync_*.track), the music in WAV format and a copy of
+libbass.so. The demo has no published sources: it was built on sndels'
+skunkwork framework (https://github.com/sndels/skunkwork), but the code of
+the demo itself (scenes, tracks, release mode) is not in that repository.
+
+The executable is linked against libbass.so, without soname: it is found
+in the libbass2 package, so the upstream copy is not installed. Its RPATH
+(/home/dot/graffathon2017/ext/bass/lib, a directory of the upstream build
+machine) is removed with chrpath at build time.
+
+The music is compressed to FLAC at build time (debian/rules), and
+converted back to WAV by the postinst script of vapors-by-sndels-data.
 
 executable seems to be compiled for Ubuntu Xenial (16.04)
 
-Ubuntu Linux(16.04.4,ABI: 2.6.32)[AMD64, 64 bits, EXEC]
-GCC(5.4.0)
+GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.4) 5.4.0 20160609
 
 Source files:
-------------- 
-glx_context.c     posix_thread.c    vulkan.c
+-------------
+                  glx_context.c     posix_thread.c    vulkan.c
 audioStream.cpp   gpuProfiler.cpp   posix_time.c      window.c
 context.c         init.c            quad.cpp          x11_init.c
 crtstuff.c        input.c           scene.cpp         x11_monitor.c
@@ -17,6 +31,6 @@ egl_context.c     main.cpp          texture.cpp       xkb_unicode.c
 frameBuffer.cpp   monitor.c         timer.cpp
 gl3w.c            osmesa_context.c  track.c
 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 13 Feb 2024 23:43:26 +0100
-
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 16:10:00 +0100

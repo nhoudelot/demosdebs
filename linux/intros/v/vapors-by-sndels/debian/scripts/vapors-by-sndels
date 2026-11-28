@@ -9,18 +9,17 @@ APP_COPYRIGHT="sndels"
 APP_DESC="Demo by sndels, released in 2017"
 
 APP_EXE="sndels_vapor"
+APP_DIR="/usr/lib/x86_64-linux-gnu/${domain}"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	./${APP_EXE}
-	cd $backuppwd || exit
+	# the demo reads ./res/ and ./sync_*.track from the current directory
+	cd "${APP_DIR}"
+	exec "./${APP_EXE}"
 }
 
-
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	NSH_std_usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
 	run

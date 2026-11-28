@@ -1,9 +1,14 @@
 #!/usr/bin/make -f
 
+EXE = debian/vapors-by-sndels/usr/lib/x86_64-linux-gnu/vapors-by-sndels/sndels_vapor
+
 %:
 	dh $@
 
-override_dh_install:
+override_dh_auto_build:
 	sox res/music/creo_dimension.wav res/music/creo_dimension.flac
-	dh_install
-	find debian -type f -name 'sndels_vapor' -exec chmod 0755 {} +
+
+override_dh_install-arch:
+	dh_install -a
+	chmod 0755 $(EXE)
+	chrpath -d $(EXE)
