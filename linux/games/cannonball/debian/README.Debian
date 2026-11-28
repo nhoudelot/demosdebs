@@ -1,14 +1,28 @@
 cannonball for Debian
 -------------------------------------------
 
-Differences between the Debian based distribution, and the upstream version
+Differences between the Debian package and the upstream version:
 
-To run this program, use : cannonballdebian
+ * The game is started with the command cannonball. The old launcher
+   cannonballdebian is now a link to it.
 
-user config files are in your : $HOME/.config/cannonball/
-user data files are in your : $HOME/.local/share/cannonball/
+ * The configuration is read from $XDG_CONFIG_HOME/cannonball/config.xml
+   (default ~/.config/cannonball/config.xml). It is created from
+   /etc/cannonball/config.xml on the first run.
 
-removing user config files, will recreate new ones, based on /etc/cannonball/
-removing user data, will lost your data
+ * The hiscores are written in $XDG_DATA_HOME/cannonball/ (default
+   ~/.local/share/cannonball/) when savepath is "./", the default.
+   Before version 0.34+git20220130-0ddebs4 of the package, they were
+   written in the directory where the game was started (often your home
+   directory): move the hiscores*.xml files from there to
+   ~/.local/share/cannonball/ to keep them.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 22 Apr 2023 12:04:57 +0200
+ * The OutRun revision B ROMs go into /usr/share/games/cannonball/rom/,
+   or into the directory set by rompath in your config.xml.
+
+Removing the user configuration recreates it from /etc/cannonball/.
+Removing the user data deletes your hiscores.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 21:00:00 +0100

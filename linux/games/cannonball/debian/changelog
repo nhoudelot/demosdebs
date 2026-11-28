@@ -1,3 +1,31 @@
+cannonball (0.34+git20220130-0ddebs4) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Recompile for ubuntu 26.04
+  * debian/patches/06_xdg-base-directory.patch : the configuration goes to
+    $XDG_CONFIG_HOME/cannonball/ (copied from /etc/cannonball/ on the first
+    run) and the hiscores to $XDG_DATA_HOME/cannonball/ instead of the
+    current directory
+  * debian/scripts/cannonballdebian : removed, the launcher made symbolic
+    links in a fixed /tmp/cannonball directory that the game never used;
+    cannonballdebian is now a link to cannonball, with links to the manual
+    pages
+  * debian/rules : Removed xz compression of the package, pass
+    CMAKE_POLICY_VERSION_MINIMUM=3.5 (CMake 4) and CMAKE_SKIP_RPATH
+    properly (the old "-CMAKE_SKIP_RPATH" was read by cmake as -C)
+  * debian/control : Updated to standards-version 4.7.3, build depends on
+    dh-exec, longer description
+  * debian/resources : added a desktop file, with the upstream icon
+  * debian/cannonball.6.md : manual page rewritten for Debian (options,
+    keys, files), added a French manual page
+  * debian/README.Debian : updated for the new paths
+  * debian/cannonball.lintian-overrides : added groff-message and
+    gamecontrollerdb.txt overrides
+  * debian/source/lintian-overrides : added older-debian-watch-file-standard
+    (the watch file stays in version 4 for now)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 21:00:00 +0100
+
 cannonball (0.34+git20220130-0ddebs3) unstable; urgency=medium
 
   * Updated to standards-version 4.6.2

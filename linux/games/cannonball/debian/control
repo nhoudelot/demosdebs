@@ -3,19 +3,28 @@ Section: games
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- cmake(>=2.6.2),
+ debhelper-compat (= 13),
+ dh-exec,
+ cmake,
  libsdl2-dev,
- libboost-dev (>=1.54),
- debhelper-compat (= 13)
-Standards-Version: 4.6.2
-Homepage: https://reassembler.blogspot.de/
-Vcs-Browser: https://github.com/djyt/cannonball.git
+ libboost-dev,
+Standards-Version: 4.7.3
+Homepage: https://reassembler.blogspot.com/
+Vcs-Browser: https://github.com/djyt/cannonball
+Vcs-Git: https://github.com/djyt/cannonball.git
 Rules-Requires-Root: no
 
 Package: cannonball
 Architecture: any
 Depends:
  ${shlibs:Depends},
- ${misc:Depends}
-Description: Enhanced OutRun Engine
- Engine for the game OutRun
+ ${misc:Depends},
+Description: enhanced engine for the arcade racing game OutRun
+ CannonBall is a reimplementation of the engine of OutRun, the arcade
+ racing game by Yu Suzuki and Sega (1986). It adds widescreen and high
+ resolution modes, 60 fps gameplay, time trial and continuous modes,
+ custom music and support for tracks made with the LayOut editor.
+ .
+ The OutRun revision B ROM set is needed: it goes into
+ /usr/share/games/cannonball/rom/, or into any directory set by
+ rompath in ~/.config/cannonball/config.xml.

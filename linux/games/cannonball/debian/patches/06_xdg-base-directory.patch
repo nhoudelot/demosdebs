@@ -1,0 +1,92 @@
+Description: store the configuration and the scores in the XDG directories
+ The default configuration file is $XDG_CONFIG_HOME/cannonball/config.xml
+ (default ~/.config/cannonball/config.xml), created from
+ /etc/cannonball/config.xml on the first run. The default save path "./"
+ becomes $XDG_DATA_HOME/cannonball/ (default ~/.local/share/cannonball/),
+ so the hiscores are no longer written in the current directory.
+ The -cfgfile option still selects another configuration file.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-28
+--- a/src/main/frontend/config.cpp
++++ b/src/main/frontend/config.cpp
+@@ -32,11 +32,41 @@
+ typedef boost::property_tree::xml_writer_settings<char> xml_writer_settings;
+ #endif
+ 
++#include <cstdlib>
++#include <fstream>
++#include <sys/stat.h>
++
+ Config config;
+ 
++// XDG Base Directory: $XDG_<name>_HOME/cannonball/, or $HOME/<fallback>/cannonball/
++static std::string xdg_dir(const char* var, const char* fallback)
++{
++    std::string dir;
++    const char* env = getenv(var);
++    if (env != NULL && env[0] != '\0')
++        dir = env;
++    else
++    {
++        const char* home = getenv("HOME");
++        if (home == NULL || home[0] == '\0')
++            return "./";
++        dir = std::string(home) + "/" + fallback;
++    }
++    // create every missing component
++    for (size_t pos = 1; pos != std::string::npos; pos = dir.find('/', pos + 1))
++        mkdir(dir.substr(0, pos).c_str(), 0755);
++    mkdir(dir.c_str(), 0755);
++    dir += "/cannonball";
++    mkdir(dir.c_str(), 0755);
++    return dir + "/";
++}
++
++static const char SYSTEM_CONFIG[] = "/etc/cannonball/config.xml";
++
+ Config::Config(void)
+ {
+-    data.cfg_file = "./config.xml";
++    // empty: $XDG_CONFIG_HOME/cannonball/config.xml, set by load()
++    data.cfg_file = "";
+     
+     // Setup default sounds
+     music_t magical, breeze, splash;
+@@ -71,7 +101,21 @@
+ 
+ void Config::load()
+ {
+-    // Load XML file and put its contents in property tree. 
++    // Debian: per-user configuration, created from the system one
++    if (data.cfg_file.empty())
++    {
++        data.cfg_file = xdg_dir("XDG_CONFIG_HOME", ".config") + "config.xml";
++        std::ifstream user_cfg(data.cfg_file.c_str());
++        if (!user_cfg.good())
++        {
++            std::ifstream src(SYSTEM_CONFIG, std::ios::binary);
++            std::ofstream dst(data.cfg_file.c_str(), std::ios::binary);
++            if (src.good() && dst.good())
++                dst << src.rdbuf();
++        }
++    }
++
++    // Load XML file and put its contents in property tree.
+     // No namespace qualification is needed, because of Koenig 
+     // lookup on the second argument. If reading fails, exception
+     // is thrown.
+@@ -92,6 +136,12 @@
+     data.save_path        = pt_config.get("data.savepath", "./");    // Path to Save Data
+     data.crc32            = pt_config.get("data.crc32", 1);
+ 
++    // Debian: the default "./" goes to $XDG_DATA_HOME/cannonball/
++    if (data.save_path == "./" || data.save_path.empty())
++        data.save_path = xdg_dir("XDG_DATA_HOME", ".local/share");
++    else if (data.save_path[data.save_path.size() - 1] != '/')
++        data.save_path += "/";
++
+     data.file_scores      = data.save_path + "hiscores.xml";
+     data.file_scores_jap  = data.save_path + "hiscores_jap.xml";
+     data.file_ttrial      = data.save_path + "hiscores_timetrial.xml";
