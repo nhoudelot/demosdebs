@@ -1,3 +1,25 @@
+ssri-by-traction (1.0+2-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/10_vsync-aspect-ratio-events-options.patch : enable
+    V-Sync, keep the original 4:3 ratio with black borders, read all
+    pending SDL events (one F press toggled fullscreen several times),
+    quit on window close, start fullscreen with -w/--window and -h/--
+    help options, no more debug dump in a fixed /tmp file, CPPFLAGS used
+    by the Makefile
+  * debian/patches/09_fix-64bit-portability.patch : DEP-3 header
+    completed
+  * debian/rules : PIE enabled again
+  * debian/control : longer description
+  * debian/*.6.md : manual rewritten with the real options and keys,
+    added French manual
+  * debian/resources : added Keywords and French comment to the desktop
+    file, dropped its override
+  * debian/ssri-by-traction.lintian-overrides : override pandoc groff-
+    message false positive
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 15:31:01 +0100
+
 ssri-by-traction (1.0+2-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

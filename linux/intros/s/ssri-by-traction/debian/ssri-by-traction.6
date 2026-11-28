@@ -14,32 +14,60 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "ssri-by-traction" "6" "2024-03-22" "SSRI User Manuals" ""
+.TH "ssri-by-traction" "6" "2026-11-28" "Version 1.0" "SSRI User Manuals"
 .hy
 .SH NAME
 .PP
-ssri-by-traction - is the command to run SSRI
+\f[B]ssri-by-traction\f[R] - run the SSRI 64k intro by Traction
 .SH SYNOPSIS
 .PP
-ssri-by-traction [\f[I]options\f[R]]
+\f[B]ssri-by-traction\f[R] [\f[I]options\f[R]]
 .SH DESCRIPTION
 .PP
-SSRI is a 64k intro released by Traction in october 2005 ended 1st
-combined 64k at Function 2005
+\f[B]SSRI\f[R] is a 64k intro released by Traction in October 2005 at
+Function 2005, where it won the combined 64k competition.
+.PP
+This version is built from the sources of the Linux/OS X port by
+Waffle/ExHouse, moved to SDL2 and libopenmpt.
+The window can be resized; the original 4:3 aspect ratio is always kept,
+with black borders when needed.
+V-Sync is enabled.
 .SH OPTIONS
 .TP
--w
-for window mode
+\f[B]-f\f[R], \f[B]--fullscreen\f[R]
+Start in fullscreen mode, at the desktop resolution (default).
+.TP
+\f[B]-w\f[R], \f[B]--window\f[R]
+Start in a 1024×768 window.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Print the list of options and exit.
 .SH KEYS
 .TP
-F
-toggle fullscreen ESC / Q
-quit
-.SH INFOS
+\f[B]F\f[R]
+Switch between fullscreen and window.
+.TP
+\f[B]Esc\f[R], \f[B]Q\f[R]
+Quit.
+Closing the window also quits.
+.SH FILES
+.TP
+\f[I]/usr/share/ssri-by-traction/music.xm\f[R]
+The music of the intro.
+.SH SEE ALSO
 .PP
-https://www.pouet.net/prod.php?which=19434
+<https://www.pouet.net/prod.php?which=19434>
 .SH BUGS
 .PP
-No known bugs.
+The glow filter works on a 512×512 area of the screen: in a window
+smaller than 512 pixels high, some scenes are drawn incorrectly.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Traction.
+.PP
+\f[B]SSRI\f[R] was made by Traction; Linux and OS X port by
+Waffle/ExHouse.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Traction.

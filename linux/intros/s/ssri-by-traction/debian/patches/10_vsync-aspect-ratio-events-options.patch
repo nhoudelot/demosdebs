@@ -1,0 +1,366 @@
+Description: enable V-Sync, keep the 4:3 ratio, fix the event loop, add options
+ The SDL2 port polled only one event per frame and processed the last
+ event again when the queue was empty, so a single F key press toggled
+ fullscreen several times. All pending events are now read, each case
+ ends with a break, and closing the window quits.
+ .
+ SDL_GL_SetSwapInterval(1) is called once the OpenGL context exists
+ (V-Sync), and the double buffer attribute is set before the window is
+ created.
+ .
+ The picture keeps the original 1024x768 (4:3) ratio: the viewport is
+ the largest centered 4:3 rectangle of the drawable, recomputed on
+ SDL_WINDOWEVENT_SIZE_CHANGED and after a fullscreen toggle, and the
+ borders are cleared in black (scissor test). The glow filter renders
+ and copies its 512x512 texture at the offset of this rectangle.
+ .
+ The intro starts in fullscreen, as the original did; -w/--window starts
+ it in a 1024x768 window, -h/--help prints the options.
+ .
+ The debug dump of Object::calculateNormals() into the fixed file
+ /tmp/debug_object3d.txt is disabled, and the Makefile now passes
+ CPPFLAGS to the compiler and CFLAGS to the linker (hardening).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-28
+--- a/Makefile
++++ b/Makefile
+@@ -14,8 +14,8 @@
+ endif
+ 
+ FULLSCREEN = FALSE
+-WINDOW_WIDTH = 1280
+-WINDOW_HEIGHT = 720
++WINDOW_WIDTH = 1024
++WINDOW_HEIGHT = 768
+ 
+ #compiler we're using
+ CC ?= gcc
+@@ -71,16 +71,16 @@
+ 	 $(RM) $(OBJ) $(TARGET)
+ 
+ %.o: %.c $(HEADERS)
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ %.o: %.cpp $(HEADERS)
+-	$(CXX) $(CFLAGS) -c $<
++	$(CXX) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ %.o: ./Effects/%.cpp $(HEADERS)
+-	$(CXX) $(CFLAGS) -c $<
++	$(CXX) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ $(TARGET): $(OBJ)
+-	$(CXX) -o $@ $(OBJ) $(LDFLAGS)
++	$(CXX) $(CFLAGS) -o $@ $(OBJ) $(LDFLAGS)
+ 
+ install: $(TARGET)
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)
+--- a/filter.cpp
++++ b/filter.cpp
+@@ -16,7 +16,7 @@
+  */
+ void glowfilter_setup()
+ {
+-	glViewport(0, 0, 512, 512);
++	glViewport(OPENGL_XOFF, OPENGL_YOFF, 512, 512);
+ }
+ 
+ void glowfilter_draw()
+@@ -24,7 +24,7 @@
+ 	int i;
+ 	glEnable(GL_TEXTURE_2D);
+ 	glBindTexture(GL_TEXTURE_2D, render512_0->ID);
+-	glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 0, 0, 512, 512, 0);
++	glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, OPENGL_XOFF, OPENGL_YOFF, 512, 512, 0);
+ 	glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+ 	glDepthMask(0);
+ 
+@@ -86,11 +86,11 @@
+ 
+ 		//kopioidaan se render2:een
+ 		glBindTexture(GL_TEXTURE_2D, t2->ID);
+-		glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 0, 0, 512, 512, 0);
++		glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, OPENGL_XOFF, OPENGL_YOFF, 512, 512, 0);
+ 
+ 		//ja loopin jälkeen render1 ja render2 vaihtavat paikkaa
+ 	}
+-	glViewport(0, 0, OPENGL_XRES, OPENGL_YRES);
++	glViewport(OPENGL_XOFF, OPENGL_YOFF, OPENGL_XRES, OPENGL_YRES);
+ 	glDisable(GL_BLEND);
+ 
+ 	//lopulta piirretään blurrauksen tulos ruudulle
+--- a/main.cpp
++++ b/main.cpp
+@@ -1,4 +1,5 @@
+ #include <stdio.h>
++#include <string.h>
+ 
+ #ifndef OS_X
+ #include <GL/gl.h>
+@@ -35,6 +36,8 @@
+ Window win;
+ int OPENGL_XRES;
+ int OPENGL_YRES;
++int OPENGL_XOFF = 0;
++int OPENGL_YOFF = 0;
+ bool OPENGL_FULLSCREEN;
+ 
+ Vector clearcolor;
+@@ -69,12 +72,33 @@
+         }*/
+ 
+ 	OPENGL_XRES = WINDOW_WIDTH, OPENGL_YRES = WINDOW_HEIGHT;
++	OPENGL_FULLSCREEN = true;
++	for (int i = 1; i < argc; i++)
++	{
++		if (!strcmp(argv[i], "-f") || !strcmp(argv[i], "--fullscreen"))
++			OPENGL_FULLSCREEN = true;
++		else if (!strcmp(argv[i], "-w") || !strcmp(argv[i], "--window"))
++			OPENGL_FULLSCREEN = false;
++		else
++		{
++			bool help = !strcmp(argv[i], "-h") || !strcmp(argv[i], "--help");
++			if (!help)
++				fprintf(stderr, "Unknown option: %s\n", argv[i]);
++			printf("Usage: %s [options]\n"
++			       "  -f, --fullscreen  start in fullscreen mode (default)\n"
++			       "  -w, --window      start in a %dx%d window\n"
++			       "  -h, --help        show this help and exit\n"
++			       "Keys: F toggles fullscreen, Esc or Q quits.\n",
++			       argv[0], WINDOW_WIDTH, WINDOW_HEIGHT);
++			return help ? 0 : 1;
++		}
++	}
+ 	runflag = true;
+ 	//if we want to run the intro
+ 	if (runflag==true)
+ 	{
+ 		//create window and sound if necessary
+-		if(!win.create(false)) return 0;
++		if(!win.create(OPENGL_FULLSCREEN)) return 1;
+ 		if (musicflag==true)
+ 		{
+ 			if(!sound.init())
+@@ -118,28 +142,32 @@
+ #if defined(OS_X) && defined(FULLSCREEN)
+ 			SDL_WarpMouse(WINDOW_WIDTH, WINDOW_HEIGHT);
+ #endif
+-			SDL_PollEvent(&event);
+-			switch(event.type)
++			while (SDL_PollEvent(&event))
+ 			{
+-			case SDL_QUIT:
+-				done = true;
+-				break;
+-			case SDL_KEYDOWN:
+-				switch (event.key.keysym.sym)
++				switch(event.type)
+ 				{
+-				case SDLK_ESCAPE:done = true;break;
+-				case SDLK_q: done = true; break;
+-				case SDLK_f: win.ToggleFullscreen(); break;
+-				}
+-			case SDL_WINDOWEVENT:
+-
+-				if (event.window.windowID == windowID)  {
+-					if (event.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-						OPENGL_XRES = event.window.data1;
+-						OPENGL_YRES = event.window.data2;
++				case SDL_QUIT:
++					done = true;
++					break;
++				case SDL_KEYDOWN:
++					if (event.key.repeat)
++						break;
++					switch (event.key.keysym.sym)
++					{
++					case SDLK_ESCAPE:done = true;break;
++					case SDLK_q: done = true; break;
++					case SDLK_f: win.ToggleFullscreen(); break;
++					}
++					break;
++				case SDL_WINDOWEVENT:
++					if (event.window.windowID == windowID)  {
++						if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
++							win.UpdateViewport();
++						else if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++							done = true;
+ 					}
++					break;
+ 				}
+-				break;
+ 			}
+ 
+ 			glEnable(GL_POINT_SMOOTH);
+@@ -147,11 +175,18 @@
+ 			glEnable(GL_LINE_SMOOTH);
+ 			glHint(GL_LINE_SMOOTH_HINT, GL_NICEST);
+ 
++			/* black borders around the 4:3 picture */
++			glDisable(GL_SCISSOR_TEST);
++			glClearColor(0, 0, 0, 1);
++			glClear(GL_COLOR_BUFFER_BIT);
++			glScissor(OPENGL_XOFF, OPENGL_YOFF, OPENGL_XRES, OPENGL_YRES);
++			glEnable(GL_SCISSOR_TEST);
++
+ 			glClearColor(clearcolor.x, clearcolor.y, clearcolor.z, 1);
+ 			glLineWidth(1.0f);
+ 			glDepthMask(1);
+ 			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+-			glViewport(0, 0, OPENGL_XRES, OPENGL_YRES);
++			glViewport(OPENGL_XOFF, OPENGL_YOFF, OPENGL_XRES, OPENGL_YRES);
+ 
+ 			glMatrixMode(GL_PROJECTION);
+ 			glLoadIdentity();
+--- a/object3d.cpp
++++ b/object3d.cpp
+@@ -37,10 +37,11 @@
+ 	int i;
+ 	FILE *fp;
+ 
+-#ifdef _WIN32
++#if defined(_WIN32) && defined(OBJECT3D_DEBUG)
+ 	fp = fopen("C:\\debug.txt", "wt");
+ #else
+-	fp = fopen("/tmp/debug_object3d.txt", "w");
++	/* no debug dump: a fixed name in /tmp is unsafe */
++	fp = NULL;
+ #endif
+ 	char string[256];
+ 
+@@ -50,7 +51,8 @@
+ 	for (i=0; i<vertexcount; i++)
+ 	{
+ 		snprintf(string, sizeof(string), "i = %d, v = %f %f %f\n", i, vertices[i].position.x, vertices[i].position.y, vertices[i].position.z);
+-		fputs(string, fp);
++		if (fp)
++			fputs(string, fp);
+ 	}
+ 
+ 
+@@ -68,7 +70,8 @@
+ 		snprintf(string, sizeof(string), "i=%d\nindeksit = %d %d %d\nv1 = %f,%f,%f\n, v2 = %f,%f,%f\n, v3 = %f,%f,%f\n, normal = %f,%f,%f\n,normalisoitu=%f,%f,%f\n\n",
+ 		        i, faces[i].v1, faces[i].v2, faces[i].v3, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, v3.x, v3.y, v3.z, normal.x, normal.y, normal.z, faces[i].normal.x, faces[i].normal.y,
+ 		        faces[i].normal.z);
+-		fputs(string, fp);
++		if (fp)
++			fputs(string, fp);
+ 	}
+ 	//verteksinormaalit (samaan looppiin?)
+ 
+@@ -87,7 +90,8 @@
+ 	{
+ 		vertices[i].normal.normalize();
+ 	}
+-	fclose(fp);
++	if (fp)
++		fclose(fp);
+ }
+ 
+ void Object::buildSphere(float radius, int xres, int yres, Vector color)
+--- a/stuff.hpp
++++ b/stuff.hpp
+@@ -38,6 +38,8 @@
+ extern Window win;
+ extern int OPENGL_XRES;
+ extern int OPENGL_YRES;
++extern int OPENGL_XOFF;
++extern int OPENGL_YOFF;
+ extern bool OPENGL_FULLSCREEN;
+ extern bool runflag;
+ extern bool musicflag;
+--- a/win32.cpp
++++ b/win32.cpp
+@@ -4,10 +4,14 @@
+ #include <SDL.h>
+ #endif
+ 
++#include <cstdio>
++
+ #include "win32.hpp"
+ 
+ extern int OPENGL_XRES;
+ extern int OPENGL_YRES;
++extern int OPENGL_XOFF;
++extern int OPENGL_YOFF;
+ extern bool OPENGL_FULLSCREEN;
+ 
+ 
+@@ -24,23 +28,57 @@
+     int isFullscreen = SDL_GetWindowFlags(sdlWindow) & FullscreenFlag;
+     SDL_SetWindowFullscreen(sdlWindow, isFullscreen ? 0 : FullscreenFlag);
+     SDL_ShowCursor(isFullscreen);
++    UpdateViewport();
+ }
+ 
+-bool Window::create(bool bflag)
++/* Largest rectangle with the original 4:3 ratio (WINDOW_WIDTH x
++   WINDOW_HEIGHT), centered in the drawable: the rest is left black. */
++void Window::UpdateViewport()
+ {
+-	SDL_Init(SDL_INIT_VIDEO);
++	int w, h;
++	SDL_GL_GetDrawableSize(sdlWindow, &w, &h);
++	if (w <= 0 || h <= 0)
++		return;
++	if ((long)w * WINDOW_HEIGHT > (long)h * WINDOW_WIDTH) {
++		OPENGL_YRES = h;
++		OPENGL_XRES = (int)((long)h * WINDOW_WIDTH / WINDOW_HEIGHT);
++	} else {
++		OPENGL_XRES = w;
++		OPENGL_YRES = (int)((long)w * WINDOW_HEIGHT / WINDOW_WIDTH);
++	}
++	OPENGL_XOFF = (w - OPENGL_XRES) / 2;
++	OPENGL_YOFF = (h - OPENGL_YRES) / 2;
++}
++
++bool Window::create(bool fullscreen)
++{
++	if (SDL_Init(SDL_INIT_VIDEO) != 0) {
++		fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
++		return false;
++	}
+ 
+ 	int SDL_flags =  SDL_WINDOW_OPENGL+SDL_WINDOW_RESIZABLE;
+-#ifdef FULLSCREEN
+-	SDL_flags += SDL_WINDOW_FULLSCREEN_DESKTOP;
+-#endif
++	if (fullscreen)
++		SDL_flags += SDL_WINDOW_FULLSCREEN_DESKTOP;
+ 	SDL_ShowCursor(0);
+ 
+-	
++	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
++
+ 	sdlWindow = SDL_CreateWindow("Traction::SSRI",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,WINDOW_WIDTH,WINDOW_HEIGHT,SDL_flags);
++	if (!sdlWindow) {
++		fprintf(stderr, "SDL_CreateWindow: %s\n", SDL_GetError());
++		return false;
++	}
+ 	SDL_GLContext sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
++	if (!sdlGlcontext) {
++		fprintf(stderr, "SDL_GL_CreateContext: %s\n", SDL_GetError());
++		return false;
++	}
+ 
+-	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
++	/* V-Sync, once the context exists */
++	SDL_GL_SetSwapInterval(1);
++
++	UpdateViewport();
+ 
+ 	return true;
+ }
+--- a/win32.hpp
++++ b/win32.hpp
+@@ -12,6 +12,7 @@
+ bool create(bool bflag);
+ void shut();
+ void ToggleFullscreen();
++void UpdateViewport();
+ 
+ //		HDC getDC();
+ 

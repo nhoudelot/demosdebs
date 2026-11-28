@@ -1,8 +1,13 @@
-Description: fix 64 bit portability
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-04-18
+Description: fix 64-bit portability
+ Store the 32-bit RGBA texture pixels in uint32_t instead of unsigned
+ long (64 bits on LP64), use snprintf for the debug strings, give the
+ non-Windows build a debug file path, and compute the FPS from the
+ millisecond timer without dividing by zero.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-28
 --- a/texture.hpp
 +++ b/texture.hpp
 @@ -1,6 +1,8 @@
