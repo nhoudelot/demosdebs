@@ -1,3 +1,21 @@
+fonts-commodore64 (6.3-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream version number : the main font is Commodore-64-v6.3.TTF
+    ("Version 6.3" in READ ME!.txt), the orig tarball is unchanged
+  * debian/docs : replaces debian/fonts-commodore64-docs.docs, which was
+    meant for a non-existent binary package, so READ ME!.txt is now
+    really installed
+  * debian/install : removed (empty file)
+  * debian/rules : use install -D instead of mkdir and cp
+  * debian/control : rewrote the description, fixed Homepage
+  * debian/copyright : freeware statement from the font, GPL-3.0+ text
+    for debian/*
+  * debian/fonts-commodore64.lintian-overrides : override
+    truetype-font-prohibits-installable-embedding (upstream fsType)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 19:44:22 +0100
+
 fonts-commodore64 (1.0-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
