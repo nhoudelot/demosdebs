@@ -4,9 +4,19 @@ rotistmeinekugel-by-rtificial for Debian
 binary have been uncompressed and hacked, to remove fullscreen, as it's annoying
  when you have dualscreen
 
+The executable needs libGLEW.so.1.6, but only calls glewInit(): it is linked
+to the GLEW library of the system (debian/links, NSHGLEWVERSION replaced by
+autopdebuild). The ABI was checked with objdump/nm, and the intro behaves the
+same with GLEW 1.5 and GLEW 2.2. dpkg-shlibdeps runs on a copy of the
+executable without the libGLEW.so.1.6 NEEDED entry (patchelf), and the GLEW
+and sdl12-compat dependencies are written by hand in debian/control.
+
 executable seems to be compiled for Ubuntu Precise (12.04)
 
 GCC: (Ubuntu/Linaro 4.6.3-1ubuntu5) 4.6.3
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 12 Nov 2019 13:03:19 +0100
+Source files:
+-------------
+<none : the executable is stripped, elfls -cd lists no source file>
 
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 12 Nov 2019 13:03:19 +0100

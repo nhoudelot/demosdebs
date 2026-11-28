@@ -1,3 +1,22 @@
+rotistmeinekugel-by-rtificial (1.0-0ddebs7) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/links, debian/control : libGLEW.so.1.6 is now linked to the GLEW
+    of the system (libglewNSHGLEWVERSION) instead of libglew1.5 from the
+    compatibility repository: the intro only calls glewInit()
+  * debian/rules : dpkg-shlibdeps runs on a copy without the libGLEW.so.1.6
+    NEEDED entry (patchelf), removed debian/resources/libGLEW.so.1.6
+  * debian/control : 64k intro (not 40k), rewrote the description
+  * debian/rotistmeinekugel-by-rtificial.6.md : completed, added the French
+    manual page, documented the shader error with the NVIDIA drivers
+  * debian/resources/rotistmeinekugel-by-rtificial.desktop : added Keywords
+    and a French comment
+  * debian/rotistmeinekugel-by-rtificial.lintian-overrides : overrides for
+    the hardening of the prebuilt executable and the pandoc groff warnings
+  * debian/README.source : explained the GLEW link
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 14:07:26 +0100
+
 rotistmeinekugel-by-rtificial (1.0-0ddebs6) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

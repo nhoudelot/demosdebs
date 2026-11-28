@@ -14,28 +14,63 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "rotistmeinekugel-by-rtificial" "6" "2024-03-22" "rot! ist meine kugel User Manuals" ""
+.TH "rotistmeinekugel-by-rtificial" "6" "2026-11-28" "Version 1.0" "rot! ist meine kugel User Manuals"
 .hy
 .SH NAME
 .PP
-rotistmeinekugel-by-rtificial - the command to run rot!
-ist meine kugel.
+\f[B]rotistmeinekugel-by-rtificial\f[R] - run the rot!
+ist meine kugel intro by Rtificial
 .SH SYNOPSIS
 .PP
-rotistmeinekugel-by-rtificial [\f[I]options\f[R]]
+\f[B]rotistmeinekugel-by-rtificial\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-rot!
-ist meine kugel is a 40k intro released by Rtificial in april 2014.
-Ended 5th pc 64k at Revision 2014
+\f[B]rot!
+ist meine kugel\f[R] (rmk) is a PC 64k intro released by Rtificial at
+Revision 2014, in April 2014, where it ranked 5th in the PC 64k intro
+competition.
+It is the first demo of the group, made for Linux.
+.PP
+This package contains the final Linux version (1920x1080), which
+includes some fixes over the party version.
+It uses SDL 1.2, provided by sdl12-compat on top of SDL2, OpenGL and
+GLEW.
+The intro runs in a window: the original fullscreen mode has been
+removed from the executable, as it is annoying with several screens.
 .SH OPTIONS
-.PP
-there is no options to this program
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=62936
+.TP
+\f[B]--help\f[R]
+Display a short help and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/i386-linux-gnu/rotistmeinekugel-by-rtificial/rtificial-rmk-linux_1920_1080\f[R]
+The intro itself (32-bit executable).
+.TP
+\f[I]/usr/lib/i386-linux-gnu/rotistmeinekugel-by-rtificial/libGLEW.so.1.6\f[R]
+Link to the GLEW library of the system.
 .SH BUGS
 .PP
-No known bugs.
+This is a 32-bit (i386) executable: it needs the i386 architecture and
+the 32-bit OpenGL driver of your graphics card.
+The launcher forces the X11 video driver of SDL (XWayland under
+Wayland).
+.PP
+With the recent NVIDIA proprietary drivers, the \[lq]bloom1\[rq] shader
+of the intro does not compile any more (\f[I]error C7623: implicit
+narrowing of type from \[lq]vec2\[rq] to \[lq]float\[rq]\f[R]), and the
+intro stays on its screen of ten grey squares.
+This cannot be fixed without the source code.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=62936
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Rtificial.
+.PP
+rot!
+ist meine kugel was made by Rtificial: code by _vincent, ro0mquy and
+Ps0ke, music by Dr.\ B.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Rtificial.
