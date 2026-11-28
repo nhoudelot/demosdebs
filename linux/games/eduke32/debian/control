@@ -7,8 +7,6 @@ Build-Depends:
  nasm,
  libgl-dev,
  libglu1-mesa-dev,
- libsdl1.2-dev,
- libsdl-mixer1.2-dev,
  libsdl2-dev,
  libsdl2-mixer-dev,
  flac,
@@ -17,8 +15,8 @@ Build-Depends:
  libpng-dev,
  libvpx-dev,
  libgtk2.0-dev,
- freepats
-Standards-Version: 4.6.2
+ freepats,
+Standards-Version: 4.7.3
 Homepage: https://www.eduke32.com/
 Rules-Requires-Root: no
 
@@ -26,6 +24,14 @@ Package: eduke32
 Architecture: any
 Depends:
  ${shlibs:Depends},
- ${misc:Depends}
-Description: duke nukem Game/2016/Linux
- Game by eduke32, released in 2016
+ ${misc:Depends},
+Description: source port of the first-person shooter Duke Nukem 3D
+ EDuke32 is an enhanced source port of Duke Nukem 3D, the game released
+ by 3D Realms in 1996 on the Build engine. It adds an OpenGL renderer
+ with high resolution textures and models (Polymost), widescreen modes,
+ mouse look, a scripting system extended for mods, and compatibility
+ modes for NAM, NAPALM and WWII GI.
+ .
+ The game data (DUKE3D.GRP, from the registered, Atomic or shareware
+ version) is not included. The package also contains Mapster32, the map
+ editor.

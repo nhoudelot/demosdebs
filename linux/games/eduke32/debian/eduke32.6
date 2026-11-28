@@ -14,22 +14,158 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "eduke32" "6" "2016-05-31" "eduke32 User Manuals" ""
+.TH "eduke32" "6" "2026-11-28" "Version 20250704" "EDuke32 User Manuals"
 .hy
 .SH NAME
 .PP
-eduke32 - is the command to run eduke32
+\f[B]eduke32\f[R] - source port of the first-person shooter Duke Nukem
+3D
 .SH SYNOPSIS
 .PP
-eduke32 [\f[I]options\f[R]]
+\f[B]eduke32\f[R] [\f[I]files\f[R]] [\f[I]options\f[R]]
 .SH DESCRIPTION
 .PP
-eduke32 is a game released by eduke32 Game by eduke32, released in 2016
-.SH OPTIONS
+\f[B]EDuke32\f[R] is an enhanced source port of \f[I]Duke Nukem 3D\f[R],
+released by 3D Realms in 1996 on the Build engine.
+It adds an OpenGL renderer (Polymost) with high resolution textures and
+models, widescreen modes, mouse look, an extended scripting system for
+mods, and compatibility modes for NAM, NAPALM and WWII GI.
 .PP
-there is no options to this program
+The game data (\f[I]DUKE3D.GRP\f[R] of the registered, Atomic or
+shareware version) is not included.
+Put it in \f[I]\[ti]/.config/eduke32/\f[R] or in
+\f[I]/usr/share/games/eduke32/\f[R].
+A startup window lets you choose the data and the video settings.
+.PP
+Files given on the command line can be of type \f[I]grp\f[R],
+\f[I]zip\f[R], \f[I]map\f[R], \f[I]con\f[R] or \f[I]def\f[R].
+.SH OPTIONS
+.TP
+\f[B]-cfg\f[R] \f[I]file.cfg\f[R]
+Use an alternate configuration file.
+.TP
+\f[B]-connect\f[R] \f[I]host\f[R], \f[B]-server\f[R]
+Connect to, or start, a multiplayer game.
+.TP
+\f[B]-c\f[R]\f[I]N\f[R]
+Multiplayer mode: 1 = deathmatch, 2 = co-op, 3 = deathmatch without
+spawn.
+.TP
+\f[B]-d\f[R] \f[I]file.edm\f[R]|\f[I]N\f[R]
+Play a demo.
+.TP
+\f[B]-g\f[R] \f[I]file.grp\f[R]
+Load additional game data.
+.TP
+\f[B]-game_dir\f[R] \f[I]dir\f[R]
+Specify the game data directory.
+.TP
+\f[B]-gamegrp\f[R] \f[I]file.grp\f[R]
+Select the main grp file.
+.TP
+\f[B]-h\f[R] \f[I]file.def\f[R]
+Load an alternate definitions file.
+.TP
+\f[B]-j\f[R] \f[I]dir\f[R]
+Add a directory to the search list.
+.TP
+\f[B]-l\f[R]\f[I]N\f[R], \f[B]-v\f[R]\f[I]N\f[R], \f[B]-s\f[R]\f[I]N\f[R]
+Start the game on level \f[I]N\f[R], episode \f[I]N\f[R], skill
+\f[I]N\f[R].
+.TP
+\f[B]-map\f[R] \f[I]file.map\f[R]
+Load an external map file.
+.TP
+\f[B]-mh\f[R] \f[I]file.def\f[R], \f[B]-mx\f[R] \f[I]file.con\f[R]
+Include an additional definitions module, or CON script module.
+.TP
+\f[B]-x\f[R] \f[I]game.con\f[R]
+Load a custom CON script.
+.TP
+\f[B]-m\f[R]
+Disable enemies.
+.TP
+\f[B]-noffire\f[R]
+Disable friendly fire.
+.TP
+\f[B]-nam\f[R], \f[B]-napalm\f[R], \f[B]-ww2gi\f[R]
+Run in NAM, NAPALM or WWII GI compatibility mode.
+.TP
+\f[B]-name\f[R] \f[I]name\f[R]
+Player name in multiplayer.
+.TP
+\f[B]-noautoload\f[R]
+Disable loading from the autoload directory.
+.TP
+\f[B]-nologo\f[R]
+Skip the intro animation.
+.TP
+\f[B]-ns\f[R], \f[B]-nm\f[R]
+Disable sound, disable music.
+.TP
+\f[B]-q\f[R]\f[I]N\f[R]
+Fake multiplayer with \f[I]N\f[R] players (\f[B]-a\f[R]: fake player
+AI).
+.TP
+\f[B]-r\f[R]
+Record a demo.
+.TP
+\f[B]-rts\f[R] \f[I]file.rts\f[R]
+Load a custom Remote Ridicule sound bank.
+.TP
+\f[B]-setup\f[R], \f[B]-nosetup\f[R]
+Enable or disable the startup window.
+.TP
+\f[B]-t\f[R]\f[I]N\f[R]
+Respawn mode: 1 = enemies, 2 = weapons, 3 = items, x = all.
+.TP
+\f[B]-u\f[R]\f[I]#########\f[R]
+Favorite weapon order (default 3425689071).
+.TP
+\f[B]-usecwd\f[R]
+Read the data and the configuration from the current directory.
+.TP
+\f[B]-cachesize\f[R] \f[I]N\f[R]
+Set the cache size in kB.
+.TP
+\f[B]-conversion\f[R] \f[I]YYYYMMDD\f[R]
+Select the CON script version, for compatibility with older mods.
+.TP
+\f[B]-rotatesprite-no-widescreen\f[R]
+Stretch the screen drawing from scripts to fullscreen.
+.TP
+\f[B]-z\f[R]\f[I]N\f[R], \f[B]-condebug\f[R]
+Enable line-by-line CON compile debugging at level \f[I]N\f[R].
+.TP
+\f[B]-?\f[R], \f[B]-help\f[R], \f[B]--help\f[R]
+Print the help.
+\f[B]-debughelp\f[R] prints the debugging options.
+.SH FILES
+.TP
+\f[I]\[ti]/.config/eduke32/\f[R]
+the configuration (\f[I]eduke32.cfg\f[R], \f[I]settings.cfg\f[R]), the
+saved games, the screenshots, and the game data of the user.
+This directory is created on the first run, unless \f[B]-usecwd\f[R] is
+used.
+.TP
+\f[I]/usr/share/games/eduke32/\f[R], \f[I]/usr/local/share/games/eduke32/\f[R]
+system-wide game data.
 .SH BUGS
 .PP
 No known bugs.
+The game data is not included.
+.SH SEE ALSO
+.PP
+\f[B]mapster32\f[R](6)
+.PP
+EDuke32 wiki: <https://wiki.eduke32.com/>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),eduke32.
+.PP
+EDuke32 is developed by the EDuke32 team, from the Build engine by Ken
+Silverman and the Duke Nukem 3D source code by 3D Realms.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,EDuke32 team.

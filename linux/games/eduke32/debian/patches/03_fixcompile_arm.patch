@@ -1,3 +1,10 @@
+Description: set the architecture from DEB_HOST_MULTIARCH
+ Use the Debian host architecture instead of the upstream detection, so
+ that the ARM, ARM64 and RISC-V cross builds select the right code.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-28
 --- a/Common.mak
 +++ b/Common.mak
 @@ -306,6 +306,34 @@
