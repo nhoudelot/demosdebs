@@ -1,3 +1,25 @@
+retrovibes-by-noxwings (1.0-0ddebs4) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : compute ${shlibs:Depends} on a stub linked with the same
+    libraries, because objdump cannot read retro-vibes.out (no section
+    header table): fixes missing-dependency-on-libc
+  * debian/control : removed the hand-written libsdl2-2.0-0 dependency, added
+    libgl-dev and libsdl2-dev to Build-Depends, Homepage points to Pouët,
+    completed the description
+  * debian/scripts : the launcher honours XDG_CONFIG_HOME, launches the
+    resolution shown even when it was never changed, and accepts
+    WIDTH HEIGHT [SCALING [fullscreen]] and --help to run the intro directly
+  * debian/retrovibes-by-noxwings.6.md : rewritten with the real options,
+    added the French manual page
+  * debian/resources/retrovibes-by-noxwings.desktop : added Keywords and a
+    French comment
+  * debian/retrovibes-by-noxwings.lintian-overrides : overrides for the
+    hardening of the prebuilt executable and the pandoc groff warnings
+  * debian/README.source : explained the unpacked dropper and the stub
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 14:06:05 +0100
+
 retrovibes-by-noxwings (1.0-0ddebs3) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

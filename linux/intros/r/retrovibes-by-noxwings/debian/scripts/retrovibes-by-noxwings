@@ -4,6 +4,7 @@ import locale
 import subprocess
 import json
 import os
+import re
 from PyQt6.QtWidgets import (
     QApplication, QWidget, QLabel, QComboBox, QLineEdit,
     QPushButton, QFormLayout, QVBoxLayout, QMessageBox, QCheckBox, QFrame
@@ -14,7 +15,10 @@ from PyQt6.QtCore import Qt
 # ================================
 #  CONFIG PATH
 # ================================
-CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "retrovibes-by-noxwings")
+DEMO_EXE = "/usr/lib/x86_64-linux-gnu/retrovibes-by-noxwings/retro-vibes.out"
+
+CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
+CONFIG_DIR = os.path.join(CONFIG_HOME, "retrovibes-by-noxwings")
 CONFIG_FILE = os.path.join(CONFIG_DIR, "settings.json")
 
 # ================================
@@ -39,13 +43,6 @@ def save_settings(settings):
 # =========================
 # Detect available resolutions
 # =========================
-import subprocess
-import re
-
-import subprocess
-import re
-from PyQt6.QtGui import QGuiApplication
-
 def get_available_resolutions():
     resolutions = set()
 
@@ -177,7 +174,7 @@ class Launcher(QWidget):
 
         self.setLayout(main_layout)
 
- 	# ================================
+    # ================================
     #  SAVE SETTING WHEN CHANGED
     # ================================
     def update_setting(self, key, value):
@@ -190,13 +187,13 @@ class Launcher(QWidget):
     # ================================
 
     def launch_demo(self):
-        window = self.settings.get("window", "640x400")
+        # Read the widgets, not only the saved settings: an untouched
+        # combo box is never written to the settings file.
+        window = self.window_box.currentText()
         width, height = map(int, window.split("x"))
-        fullscreen = self.settings.get("display_mode")
+        fullscreen = self.fullscreen_box.currentText()
 
-        cmd = [
-            "/usr/lib/x86_64-linux-gnu/retrovibes-by-noxwings/retro-vibes.out",
-        ]
+        cmd = [DEMO_EXE]
 
         cmd.append(str(width))
         cmd.append(str(height))
@@ -215,7 +212,46 @@ class Launcher(QWidget):
             QMessageBox.critical(self, "Error", f"Failed to launch:\n{e}")
 
 
+USAGE = """Usage: retrovibes-by-noxwings [WIDTH HEIGHT [SCALING [fullscreen]]]
+
+Without argument, open the launcher to choose the resolution and the
+display mode. With arguments, run the intro directly:
+  WIDTH HEIGHT  window size in pixels (integers)
+  SCALING       render target scaling (float, default 1.0)
+  fullscreen    any fourth argument runs the intro in fullscreen
+
+  -h, --help    show this help and exit"""
+
+
+def run_direct(args):
+    if len(args) not in (2, 3, 4):
+        print(USAGE, file=sys.stderr)
+        return 1
+    if not (re.fullmatch(r"[1-9]\d*", args[0]) and re.fullmatch(r"[1-9]\d*", args[1])):
+        print("retrovibes-by-noxwings: WIDTH and HEIGHT must be positive integers",
+              file=sys.stderr)
+        return 1
+    scaling = args[2] if len(args) >= 3 else "1.0"
+    try:
+        if float(scaling) <= 0:
+            raise ValueError
+    except ValueError:
+        print("retrovibes-by-noxwings: SCALING must be a positive number",
+              file=sys.stderr)
+        return 1
+    cmd = [DEMO_EXE, args[0], args[1], scaling]
+    if len(args) == 4:
+        cmd.append("true")
+    os.execv(DEMO_EXE, cmd)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        if sys.argv[1] in ("-h", "--help"):
+            print(USAGE)
+            sys.exit(0)
+        sys.exit(run_direct(sys.argv[1:]))
+
     app = QApplication(sys.argv)
     launcher = Launcher()
     launcher.show()

@@ -1,7 +1,27 @@
 retrovibes-by-noxwings for Debian
 --------------------------------
 
-binary has been unpacked
+The upstream release (retro-vibes.zip) is a self-extracting shell dropper:
+a script that decompresses the executable with lzcat/xz into /tmp and runs
+it. The orig tarball contains the unpacked executable, retro-vibes.out.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 17 Dec 2025 23:41:42 +0100
+The executable has no section header table, so objdump cannot read its
+dynamic section and dpkg-shlibdeps finds no library. debian/rules computes
+the dependencies on a stub linked with the same NEEDED libraries
+(libGL.so.1, libSDL2-2.0.so.0, libm.so.6, libc.so.6). For the same reason
+dh_strip is disabled.
 
+No source code has been published by the author.
+
+executable seems to be compiled for Ubuntu Focal (20.04), according to the
+upstream README (no compiler string left, only GLIBC_2.2.5 symbols)
+
+<no output from : strings -a retro-vibes.out | grep -i gcc | sort -u>
+
+Source files:
+-------------
+<none : elfls -cd finds no section and no symbol table>
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 14:30:00 +0100

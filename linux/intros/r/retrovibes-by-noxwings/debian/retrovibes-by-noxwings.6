@@ -14,31 +14,84 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "retrovibes-by-noxwings" "6" "2025-12-17" "Retro-Vibes User Manuals" ""
+.TH "retrovibes-by-noxwings" "6" "2026-11-28" "Version 1.0" "Retro-Vibes User Manuals"
 .hy
 .SH NAME
 .PP
-\f[B]retrovibes-by-noxwings\f[R] - the command to run Retro-Vibes.
+\f[B]retrovibes-by-noxwings\f[R] - run the Retro-Vibes intro by NoxWings
 .SH SYNOPSIS
 .PP
-\f[B]retrovibes-by-noxwings\f[R] [\f[I]options\f[R]]
+\f[B]retrovibes-by-noxwings\f[R]
+.PP
+\f[B]retrovibes-by-noxwings\f[R] \f[I]WIDTH\f[R] \f[I]HEIGHT\f[R]
+[\f[I]SCALING\f[R] [\f[B]fullscreen\f[R]]]
+.PP
+\f[B]retrovibes-by-noxwings\f[R] \f[B]-h\f[R]|\f[B]--help\f[R]
 .SH DESCRIPTION
 .PP
-\f[B]Retro-Vibes\f[R] is an intro released by NoxWings in july 2020.
-Ranked 2nd combined intro at Euskal 2020
+\f[B]Retro-Vibes\f[R] is a 21-kilobyte Linux x86-64 intro released by
+NoxWings in July 2020.
+It ranked 2nd in the combined intro competition at Euskal 2020.
+This is the first production of its author.
 .PP
-NoxWings [Code, Graphics, Music]
+Everything is drawn procedurally with OpenGL 3.3 shaders (signed
+distance fields and raymarching), and the music is played by a small
+real-time synthesizer.
+The window and the audio use SDL2.
+.PP
+Without argument, a launcher opens: choose the window size among the
+resolutions of your screens, the display mode (windowed or fullscreen),
+then click \f[B]Launch Intro\f[R].
+The choices are saved for the next run.
+.PP
+With arguments, the intro starts directly, without the launcher.
 .SH OPTIONS
-.PP
-there is no options to this program
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=86467
+\f[I]WIDTH\f[R] \f[I]HEIGHT\f[R]
+Size of the window in pixels (positive integers).
+.TP
+\f[I]SCALING\f[R]
+Scaling of the render target, as a positive floating-point number
+(default: 1.0).
+A value below 1.0 renders fewer pixels, which is faster on a slow
+graphics card.
+.TP
+\f[B]fullscreen\f[R]
+Any fourth argument runs the intro in fullscreen.
+.TP
+\f[B]-h\f[R], \f[B]--help\f[R]
+Display a short help and exit.
+.SH FILES
+.TP
+\f[I]$XDG_CONFIG_HOME/retrovibes-by-noxwings/settings.json\f[R]
+Settings saved by the launcher (default:
+\f[I]\[ti]/.config/retrovibes-by-noxwings/settings.json\f[R]).
+.TP
+\f[I]/usr/lib/x86_64-linux-gnu/retrovibes-by-noxwings/retro-vibes.out\f[R]
+The intro itself, unpacked from its self-extracting shell dropper.
+.SH EXAMPLES
+.TP
+\f[B]retrovibes-by-noxwings 1920 1080 1.0 fullscreen\f[R]
+Run the intro in fullscreen at 1920x1080.
+.TP
+\f[B]retrovibes-by-noxwings 1280 720 0.5\f[R]
+Run the intro in a 1280x720 window, rendered at half resolution.
 .SH BUGS
 .PP
-No known bugs.
+The intro needs OpenGL 3.3.
+The resolution list of the launcher comes from Qt (6.7 or later) or from
+\f[B]xrandr\f[R](1); under Wayland with an older Qt, only the current
+resolution of each screen may be listed.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=86467,
+https://github.com/NoxWings/retro-vibes-executable
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),NoxWings.
+.PP
+Retro-Vibes was made by NoxWings (code, graphics and music).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,NoxWings.
