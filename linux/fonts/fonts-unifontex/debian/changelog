@@ -1,3 +1,22 @@
+fonts-unifontex (16.0-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/copyright : the font is dual licensed GPL-2+ with font
+    embedding exception or OFL-1.1, like GNU Unifont (README.md and name
+    table), added both license texts, fixed the spelling of Roman Czyborra
+    and the list of authors
+  * debian/install, debian/rules : install the font with debian/install
+    instead of an override
+  * debian/docs : install FONTLOG.txt and README.md
+  * debian/control : extended description
+  * debian/watch : removed pgpmode=auto, upstream does not sign its
+    releases
+  * debian/source/lintian-overrides : override
+    older-debian-watch-file-standard, the build host cannot read the
+    version 5 format yet
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 28 Nov 2026 19:44:22 +0100
+
 fonts-unifontex (16.0-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
