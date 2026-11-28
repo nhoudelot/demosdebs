@@ -14,46 +14,70 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "stash-by-theblacklotus" "6" "2026-06-13" "Manuels utilisateur de Stash" ""
+.TH "stash-by-theblacklotus" "6" "2026-11-28" "Version 1.0" "Manuels utilisateur de Stash"
 .hy
 .SH NOM
 .PP
-\f[B]stash-by-theblacklotus\f[R] - lancer l\[cq]intro 64\ Ko Stash de
-The Black Lotus
+\f[B]stash-by-theblacklotus\f[R] - lancer l\[cq]intro 64k Stash de The
+Black Lotus
 .SH SYNOPSIS
 .PP
-\f[B]stash-by-theblacklotus\f[R] [\f[B]\[en]help\f[R]]
+\f[B]stash-by-theblacklotus\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
 \f[B]Stash\f[R] est une intro 64\ Ko publiée par \f[B]The Black
-Lotus\f[R] lors d\[cq]une demoparty en 1997.
+Lotus\f[R] à The Party 1997, où elle a remporté la compétition PC 64k.
 Elle propose 3,5\ Mo de graphismes en couleurs et 4\ Mo de musique
 échantillonnée en 16\ bits/44\ kHz, le tout contenu dans un exécutable
 de 64\ Ko.
 .PP
-La production a été réalisée par probe, jace, nix, balance, danny et
-sick1/trp.
-L\[cq]exécution du programme nécessite un processeur de classe Pentium
-ou supérieur, une carte VGA et une Gravis UltraSound avec au moins 1\ Mo
-de RAM d\[cq]échantillons.
+Ce paquet joue la version iXalance de l\[cq]intro (\f[I]STASH.IXA\f[R])
+avec \f[B]ixalance\f[R](1), qui affiche avec SDL2 et joue la musique
+avec libopenmpt.
+L\[cq]intro démarre dans une fenêtre redimensionnable ; les proportions
+de l\[cq]image sont conservées, avec des bandes noires si nécessaire.
 .SH OPTIONS
 .TP
-\f[B]\[en]help\f[R]
+\f[B]--fullscreen\f[R]
+Démarrer en plein écran.
+.TP
+\f[B]--help\f[R]
 Afficher les informations d\[cq]utilisation et quitter.
+.SH TOUCHES
+.TP
+\f[B]F\f[R]
+Basculer entre plein écran et fenêtre.
+.TP
+\f[B]Échap\f[R]
+Quitter.
+.SH FICHIERS
+.TP
+\f[I]/usr/share/stash-by-theblacklotus/STASH.IXA\f[R]
+L\[cq]intro, au format d\[cq]archive iXalance.
 .SH VOIR AUSSI
 .PP
-Page de la version originale : <https://www.pouet.net/prod.php?which=3>
+\f[B]ixalance\f[R](1)
+.PP
+<https://www.pouet.net/prod.php?which=3>
 .SH BOGUES
 .PP
 Aucun bogue connu.
-Signalez les problèmes d\[cq]empaquetage au système de suivi des bogues
-Debian.
-.SH AUTEUR
+.SH AUTEURS
 .PP
-\f[B]Stash\f[R] a été créé par The Black Lotus (probe, jace, nix,
-balance, danny, sick1/trp).
+\f[B]Stash\f[R] a été créée par The Black Lotus : Jace et Balance
+(code), Nix (code, mode protégé et VESA), Probe (musique), Danny
+(graphismes) et Sjaak/Trepaan (logos).
 .PP
-Empaquetage pour Debian/Ubuntu par Nicolas HOUDELOT
-<nicolas@demosdebs.org>.
+Cette page de manuel a été écrite par Claude Opus 5.5
+<noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas
+HOUDELOT <nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright 1997 The Black Lotus.
+The intro may be copied in its original, complete form, for
+non-commercial use only.
+Voir \f[I]/usr/share/doc/stash-by-theblacklotus/copyright\f[R].
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Black
+Lotus.

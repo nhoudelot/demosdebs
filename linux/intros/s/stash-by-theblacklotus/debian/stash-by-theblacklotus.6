@@ -14,42 +14,69 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "stash-by-theblacklotus" "6" "2026-06-13" "Stash User Manuals" ""
+.TH "stash-by-theblacklotus" "6" "2026-11-28" "Version 1.0" "Stash User Manuals"
 .hy
 .SH NAME
 .PP
-\f[B]stash-by-theblacklotus\f[R] - run the Stash 64Kb intro by The Black
+\f[B]stash-by-theblacklotus\f[R] - run the Stash 64k intro by The Black
 Lotus
 .SH SYNOPSIS
 .PP
-\f[B]stash-by-theblacklotus\f[R] [\f[B]\[en]help\f[R]]
+\f[B]stash-by-theblacklotus\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]Stash\f[R] is a 64\ Kb intro released by \f[B]The Black Lotus\f[R]
-at a demoparty in 1997.
+\f[B]Stash\f[R] is a 64\ KB intro released by \f[B]The Black Lotus\f[R]
+at The Party 1997, where it won the PC 64k competition.
 It features 3.5\ MB of full-colour graphics and 4\ MB of music sampled
-at 16-bit/44\ kHz, all packed into a 64\ Kb executable.
+at 16-bit/44\ kHz, all packed into a 64\ KB executable.
 .PP
-The production was created by probe, jace, nix, balance, danny, and
-sick1/trp.
-Running the program requires a Pentium-class CPU or better, a VGA card,
-and a Gravis UltraSound with at least 1\ MB of sample RAM.
+This package plays the iXalance version of the intro
+(\f[I]STASH.IXA\f[R]) with \f[B]ixalance\f[R](1), which renders with
+SDL2 and plays the music with libopenmpt.
+The intro starts in a resizable window; the aspect ratio is kept, with
+black borders when needed.
 .SH OPTIONS
 .TP
-\f[B]\[en]help\f[R]
+\f[B]--fullscreen\f[R]
+Start in fullscreen mode.
+.TP
+\f[B]--help\f[R]
 Display usage information and exit.
+.SH KEYS
+.TP
+\f[B]F\f[R]
+Switch between fullscreen and window.
+.TP
+\f[B]Esc\f[R]
+Quit.
+.SH FILES
+.TP
+\f[I]/usr/share/stash-by-theblacklotus/STASH.IXA\f[R]
+The intro, in the iXalance archive format.
 .SH SEE ALSO
 .PP
-Original release page: <https://www.pouet.net/prod.php?which=3>
+\f[B]ixalance\f[R](1)
+.PP
+<https://www.pouet.net/prod.php?which=3>
 .SH BUGS
 .PP
 No known bugs.
-Report packaging issues to the Debian Bug Tracking System.
-.SH AUTHOR
-.PP
-\f[B]Stash\f[R] was created by The Black Lotus (probe, jace, nix,
-balance, danny, sick1/trp).
-.PP
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
 .SH AUTHORS
-Packaged for Debian/Ubuntu by Nicolas HOUDELOT <nicolas@demosdebs.org>.
+.PP
+\f[B]Stash\f[R] was created by The Black Lotus: Jace and Balance (code),
+Nix (code, protected mode and VESA), Probe (music), Danny (graphics) and
+Sjaak/Trepaan (logos).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Copyright 1997 The Black Lotus.
+The intro may be copied in its original, complete form, for
+non-commercial use only.
+See \f[I]/usr/share/doc/stash-by-theblacklotus/copyright\f[R].
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Black
+Lotus.

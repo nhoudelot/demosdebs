@@ -6,19 +6,17 @@ domain=stash-by-theblacklotus
 
 APP_FULLNAME="Stash"
 APP_COPYRIGHT="The Black Lotus"
-APP_DESC="Demo by The Black Lotus, released in 1997"
+APP_DESC="64k intro by The Black Lotus, released in 1997"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/share/${domain} || exit
-	ixalance STASH.IXA
-	cd $backuppwd || exit
+	cd /usr/share/${domain} || exit 1
+	ixalance "$@" STASH.IXA
 }
 
 
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	NSH_std_usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
 	run
@@ -26,6 +24,10 @@ else
 	case "$1" in
 	--help)
 		NSH_std_usage
+		echo "  --fullscreen : start in fullscreen mode"
+		;;
+	--fullscreen)
+		run -F
 		;;
 	*)
 		NSH_std_usage
