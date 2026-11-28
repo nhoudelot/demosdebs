@@ -6,8 +6,8 @@ Build-Depends:
  debhelper-compat (= 13),
  libgl-dev,
  libxrandr-dev,
- libgtk2.0-dev
-Standards-Version: 4.6.2
+ libgtk2.0-dev,
+Standards-Version: 4.7.3
 Homepage: https://www.jco.de/
 Rules-Requires-Root: no
 
@@ -15,22 +15,25 @@ Package: safetyfirst
 Architecture: amd64
 Depends:
  ${shlibs:Depends},
- safetyfirst-data,
  ${misc:Depends},
- common-install-function-ddebs(>=1.18)
-Description: Game by JCO, released in 2015
- Safety First!
- An innovative physics puzzler with focus on sound and game design.
- First presented at Revision 2015, Game Competition
+ safetyfirst-data (>= ${source:Upstream-Version}),
+ common-install-function-ddebs (>= 1.18),
+Description: Safety First!, physics puzzle game by JCO
+ Safety First! is an innovative physics puzzler with focus on sound and
+ game design, made with Unity 5 by Jan C. Obergfell (JCO) and first
+ presented at the game competition of Revision 2015.
  .
- About the game:
- Safety First! is a physics puzzler in which you have to fix broken electric
- wires using your magical yellow repair liquid (myrl).
+ Fix broken electric wires using your magical yellow repair liquid (myrl),
+ controlling the feet of your character with the two thumb sticks of a
+ gamepad. New game modes are unlocked after 10 and 20 levels.
 
 Package: safetyfirst-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Data files for safetyfirst
- safetyfirst data files
+Description: Safety First!, physics puzzle game by JCO - data files
+ Safety First! is an innovative physics puzzler with focus on sound and
+ game design, made with Unity 5 by Jan C. Obergfell (JCO).
+ .
+ This package contains the Unity data files of the game.
