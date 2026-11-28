@@ -4,10 +4,10 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- libglu-dev,
+ libgl-dev,
  libx11-dev,
- libopenal-dev
-Standards-Version: 4.6.2
+ libopenal-dev,
+Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=67197
 Rules-Requires-Root: no
 
@@ -16,6 +16,13 @@ Architecture: i386
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- common-install-function-ddebs(>=1.18)
-Description: Game for Linux, released in 2016
- Game by Roman Shuvalov, released in 2016
+ common-install-function-ddebs (>= 1.18),
+Description: 32 kilobytes of Forkle, strategy game by Roman Shuvalov
+ 32 kilobytes of Forkle is a 32 KB version of Forkle, a real-time strategy
+ game by Roman Shuvalov, released in 2016 for the 32k game competition of
+ Gamedev.ru (ranked 4th).
+ .
+ Build towers in the right places and at the right time: basic towers push
+ the crystal and attacking towers fight the enemy towers. Towers can only
+ be built inside the visible area, and the goal is to take the crystal to
+ the enemy base. Press F5 to watch a bot-versus-bot fight.
