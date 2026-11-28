@@ -1,75 +1,22 @@
 amirun-by-thesolarisagency for Debian
 ------------------------------------
 
-executable seems using Godot Engine v3.2.3, and compiled for Ubuntu Disco (19.04)
+The upstream archive is the Linux release of AmiRun 1.1.5: a prebuilt
+Godot Engine v3.2.3 executable (AmiRun_v1.1.5_Linux.x86_64, compiled for
+Ubuntu Disco 19.04) and the game data (AmiRun_v1.1.5_Linux.pck).
 
-Source files:
-------------- 
-basic_file.o
-c++locale.o
-codecvt.o
-compatibility.o
-cow-stdexcept.o
-cp-demangle.o
-crtstuff.c
-ctype.o
-ctype_configure_char.o
-ctype_members.o
-eh_alloc.o
-eh_globals.o
-eh_personality.o
-eh_terminate.o
-eh_throw.o
-functexcept.o
-ios.o
-ios_failure.o
-ios_init.o
-istream-string.o
-istream.o
-locale-inst.o
-locale.o
-locale_facets.o
-locale_init.o
-lt1-codecvt.o
-messages_members.o
-monetary_members.o
-new_handler.o
-new_opnt.o
-numeric_members.o
-sstream-inst.o
-stdexcept.o
-string-inst.o
-thirdparty/libvpx/vp8/common/x86/dequantize_mmx.asm
-thirdparty/libvpx/vp8/common/x86/idctllm_mmx.asm
-thirdparty/libvpx/vp8/common/x86/idctllm_sse2.asm
-thirdparty/libvpx/vp8/common/x86/iwalsh_mmx.asm
-thirdparty/libvpx/vp8/common/x86/iwalsh_sse2.asm
-thirdparty/libvpx/vp8/common/x86/loopfilter_block_sse2_x86_64.asm
-thirdparty/libvpx/vp8/common/x86/loopfilter_sse2.asm
-thirdparty/libvpx/vp8/common/x86/recon_mmx.asm
-thirdparty/libvpx/vp8/common/x86/recon_sse2.asm
-thirdparty/libvpx/vp8/common/x86/subpixel_mmx.asm
-thirdparty/libvpx/vp8/common/x86/subpixel_sse2.asm
-thirdparty/libvpx/vp8/common/x86/subpixel_ssse3.asm
-thirdparty/libvpx/vp8/common/x86/vp8_loopfilter_mmx.asm
-thirdparty/libvpx/vpx_dsp/x86/intrapred_sse2.asm
-thirdparty/libvpx/vpx_dsp/x86/intrapred_ssse3.asm
-thirdparty/libvpx/vpx_dsp/x86/inv_wht_sse2.asm
-thirdparty/libvpx/vpx_dsp/x86/vpx_convolve_copy_sse2.asm
-thirdparty/libvpx/vpx_dsp/x86/vpx_subpixel_8t_sse2.asm
-thirdparty/libvpx/vpx_dsp/x86/vpx_subpixel_8t_ssse3.asm
-thirdparty/libvpx/vpx_dsp/x86/vpx_subpixel_bilinear_sse2.asm
-thirdparty/libvpx/vpx_dsp/x86/vpx_subpixel_bilinear_ssse3.asm
-thirdparty/libvpx/vpx_ports/emms.asm
-tree.o
-unwind-c.o
-unwind-dw2-fde-dip.o
-unwind-dw2.o
-vterminate.o
-warning-nop.oS
-wlocale-inst.o
-wstring-inst.o
+Since 1.1.5-0ddebs3, the prebuilt executable is no longer installed: the
+.pck file runs with the Godot 3 engine of the distribution
+(godot3-runner --main-pack, Godot 3.2.3 or later). The packages are
+therefore Architecture: all, and the game runs on every architecture
+where godot3-runner exists. The executable stays in the orig tarball,
+which is not modified.
 
+The .pck file was tested with godot3-runner 3.5.2 (Ubuntu 24.04): the
+game starts without errors. The user data (highscores, settings) stays
+in ~/.local/share/godot/app_userdata/AmiRun/, as with the upstream
+executable.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 20 Dec 2025 01:56:57 +0100
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 01:30:00 +0100

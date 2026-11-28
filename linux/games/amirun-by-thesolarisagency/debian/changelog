@@ -1,3 +1,46 @@
+amirun-by-thesolarisagency (1.1.5-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * The game data (.pck) runs with the Godot 3 engine of the distribution
+    (godot3-runner) instead of the upstream prebuilt executable, which is
+    no longer installed: lighter package (39.5 MB less), and available on
+    every architecture where godot3-runner exists
+  * debian/control : both packages are Architecture: all, depends on
+    godot3-runner (>= 3.2.3), removed the build dependencies used only by
+    dpkg-shlibdeps
+  * debian/scripts : the launcher runs godot3-runner --main-pack
+  * debian/amirun-by-thesolarisagency.install, .links : the executable and
+    the link to the data in /usr/lib/x86_64-linux-gnu are removed
+  * debian/*.6.md : updated for godot3-runner and the user directory
+  * debian/README.source : explained the change
+  * debian/amirun-by-thesolarisagency.lintian-overrides : removed the
+    overrides of the prebuilt executable
+  * ../amirun-by-thesolarisagency.apbuild : current_std (one build, copied
+    to the other distributions)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 01:30:00 +0100
+
+amirun-by-thesolarisagency (1.1.5-0ddebs2) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Recompile for ubuntu 26.04
+  * debian/amirun-by-thesolarisagency.install : the launcher is installed
+    in /usr/games (lintian error package-section-games-but-contains-no-game)
+  * debian/control : Updated to standards-version 4.7.3, longer
+    descriptions (Novoque 2020, Godot engine), versioned dependency on the
+    data package
+  * debian/amirun-by-thesolarisagency.6.md : manual page rewritten, added
+    a French manual page
+  * debian/resources : desktop file launches /usr/games, added Keywords
+    and French translations
+  * debian/scripts : the launcher describes a game, not a demo
+  * debian/*lintian-overrides : added overrides for the prebuilt Godot
+    executable (source-is-missing, embedded-library libpng and freetype,
+    hardening) and
+    groff-message
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 00:00:00 +0100
+
 amirun-by-thesolarisagency (1.1.5-0ddebs1) unstable; urgency=medium
 
   * Initial release.

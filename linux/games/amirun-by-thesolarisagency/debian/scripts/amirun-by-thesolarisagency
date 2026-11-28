@@ -6,16 +6,15 @@ domain=amirun-by-thesolarisagency
 
 APP_FULLNAME="AmiRun"
 APP_COPYRIGHT="The Solaris Agency"
-APP_DESC="Demo by The Solaris Agency, released in 2020"
+APP_DESC="Game by The Solaris Agency, released in 2020"
 
-APP_EXE="AmiRun_v1.1.5_Linux.x86_64"
+APP_EXE="godot3-runner"
+APP_PCK="/usr/share/${domain}/AmiRun_v1.1.5_Linux.pck"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	./${APP_EXE}
-	cd $backuppwd || exit
+	# the game data runs with the Godot 3 engine of the distribution
+	exec ${APP_EXE} --main-pack "${APP_PCK}"
 }
 
 
