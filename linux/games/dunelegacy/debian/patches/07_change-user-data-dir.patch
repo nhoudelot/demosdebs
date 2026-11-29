@@ -1,17 +1,32 @@
 Description: change pak user path, to a more suited place
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Applied-Upstream: no
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
 Last-Update: 2025-12-25
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/src/misc/fnkdat.cpp
 +++ b/src/misc/fnkdat.cpp
-@@ -452,7 +452,7 @@
+@@ -443,19 +443,19 @@
+       FNKDAT_S(strncat(buffer, "/Dune Legacy", len));
+ #else
+       {
+-         char* xdg_config = getenv("XDG_CONFIG_HOME");
++         char* xdg_data = getenv("XDG_DATA_HOME");
+ 
+-         if(xdg_config == NULL) {
++         if(xdg_data == NULL || xdg_data[0] != '/') {
+             struct passwd* pwent = getpwuid(getuid());
+ 
+             if (!pwent)
                 return -1;
  
              strncpy(buffer, pwent->pw_dir, len);
 -            FNKDAT_S(strncat(buffer, "/.config/" PACKAGE, len));
 +            FNKDAT_S(strncat(buffer, "/.local/share/games/" PACKAGE, len));
           } else {
-             FNKDAT_S(strncpy(buffer, xdg_config, len));
-             FNKDAT_S(strncat(buffer, "/" PACKAGE, len));
+-            FNKDAT_S(strncpy(buffer, xdg_config, len));
+-            FNKDAT_S(strncat(buffer, "/" PACKAGE, len));
++            FNKDAT_S(strncpy(buffer, xdg_data, len));
++            FNKDAT_S(strncat(buffer, "/games/" PACKAGE, len));
+          }
+       }
+ #endif

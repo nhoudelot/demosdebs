@@ -1,3 +1,24 @@
+dunelegacy (0.99.5-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Recompile for ubuntu 26.04
+  * debian/patches/07_change-user-data-dir.patch : use $XDG_DATA_HOME
+    (default ~/.local/share/games/dunelegacy) also when the variable is set;
+    before, $XDG_CONFIG_HOME/dunelegacy was used in that case
+  * debian/control : Updated to standards-version 4.7.3, versioned
+    dependency on the data package, description of the data package, fixed
+    the indentation of the description
+  * debian/docs, debian/not-installed : do not install COPYING (already
+    in copyright)
+  * debian/dirs : removed, it only created empty usr/bin and usr/sbin
+  * debian/dunelegacy.6.md : added a manual page (options, user directory),
+    with a French version
+  * debian/*lintian-overrides : added overrides for the html files of the
+    upstream website, the text files read by the game, groff-message and
+    older-debian-watch-file-standard
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 01:00:00 +0100
+
 dunelegacy (0.99.5-0ddebs2) unstable; urgency=medium
 
   * fixed compilation for distributions with miniupnpc < 2.2.8

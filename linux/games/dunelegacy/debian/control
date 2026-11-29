@@ -13,7 +13,7 @@ Build-Depends:
  libminiupnpc-dev,
  libdiscord-rpc-dev,
  pkgconf
-Standards-Version: 4.6.2
+Standards-Version: 4.7.3
 Homepage: https://sourceforge.net/projects/dunelegacy
 Rules-Requires-Root: no
 
@@ -22,13 +22,13 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- dunelegacy-data
+ dunelegacy-data (>= ${source:Upstream-Version}),
 Description: Dune II clone
  Clone of Dune II needs the original Dune II graphics, sounds and scenario
  data (PAK-files in the Dune II installation directory). Dune Legacy tries to be
-  as similar as possible to the original gameplay but to integrate user
-  interface features most modern realtime-strategy games have, e.g. selecting
-  multiple units.
+ as similar as possible to the original gameplay but to integrate user
+ interface features most modern realtime-strategy games have, e.g. selecting
+ multiple units.
  .
  Lead one of three interplanetary houses, Atreides, Harkonnen or Ordos, in an
  attempt to harvest the largest amount of spice from the sand dunes. Exchange
@@ -39,7 +39,12 @@ Package: dunelegacy-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends}
-Description: Data files for dunelegacy
- dunelegacy data files
+ ${misc:Depends},
+Description: Dune II clone - data files
+ Dune Legacy is a reimplementation of Dune II, the first real-time strategy
+ game, with the user interface features of modern strategy games.
+ .
+ This package contains the free data of Dune Legacy (LEGACY.PAK,
+ OPENSD2.PAK, GFXHD.PAK, maps, locales, configuration). The PAK files of
+ the original Dune II are still needed.
 
