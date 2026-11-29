@@ -7,27 +7,68 @@ Build-Depends:
  debhelper-compat (= 13),
  dh-exec (>=0.3),
  python3:native,
- meson(>=1.3.0),
- cmake,
+ meson (>= 1.3.0),
+ pkgconf,
  liblua5.4-dev,
  uthash-dev,
- pkgconf,
  libavcodec-dev,
+ libavfilter-dev,
  libavformat-dev,
- libsdl2-dev (>=2.0.12),
- libglew-dev,
+ libavutil-dev,
+ libswresample-dev,
  libswscale-dev,
- git
+ libsdl2-dev (>= 2.0.12),
+ libglew-dev,
+ libgl-dev,
+ libpcre2-dev,
+ zlib1g-dev,
 Standards-Version: 4.7.3
 Homepage: https://github.com/LostArtefacts/TRX
 
-Package: tr1x
+Package: trx
 Architecture: any
 Multi-Arch: foreign
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- tr1x-data (>= ${source:Upstream-Version}),
+ trx-data (>= ${source:Upstream-Version}),
+Suggests:
+ tr1x,
+ tr2x,
+ tr3x,
+Description: Tomb Raider I-III: Community Edition engine by LostArtefacts
+ TRX is an open source reimplementation of Tomb Raider 1, Tomb Raider 2
+ and Tomb Raider 3, made from the decompilation of the original games. A
+ single engine runs the three games, their expansion packs and custom
+ levels, each with the mechanics of its own classic engine.
+ .
+ It fixes many bugs and adds a modern renderer, widescreen and high
+ resolutions, photo mode, skyboxes, an updated moveset, a developer console,
+ Lua scripting and many options. The original game data (PC CD-ROM, GOG
+ or Steam) is needed.
+ .
+ The tr1x, tr2x and tr3x packages add a launcher and a menu entry for each
+ game.
+
+Package: trx-data
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+Description: Tomb Raider I-III: Community Edition engine - data files
+ TRX is an open source reimplementation of Tomb Raider 1, Tomb Raider 2
+ and Tomb Raider 3.
+ .
+ This package contains the free files of TRX: configuration, shaders,
+ translations, game flows, Lua scripts and level injections of every game.
+ The original game data is not included.
+
+Package: tr1x
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+ trx (>= ${source:Upstream-Version}),
 Description: Reimplementation of Tomb Raider 1 by LostArtefacts
  Released in 1996, Tomb Raider is a groundbreaking action-adventure game
  featuring Lara Croft, a fearless archaeologist on a quest for ancient and
@@ -35,46 +76,59 @@ Description: Reimplementation of Tomb Raider 1 by LostArtefacts
  tombs, solves complex puzzles, and faces deadly enemies, embarking on an
  adventure that has left a lasting mark on video game history.
  .
- TR1X (TRX engine) is an open source reimplementation of the game, with
- bug fixes, a modern renderer and many options. The original game data
- (PC CD-ROM) is needed, and also runs the Unfinished Business expansion.
+ This package contains the launcher and the menu entry which start the game
+ with the TRX engine. The original game data (PC CD-ROM) is needed; the
+ Unfinished Business expansion is also supported.
 
-Package: tr1x-data
+Package: tr2x
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Reimplementation of Tomb Raider 1 by LostArtefacts - data files
- TR1X (TRX engine) is an open source reimplementation of Tomb Raider 1.
- .
- This package contains the free files of TR1X: configuration, game flow,
- shaders, scripts and level injections. The original game data is not
- included.
-
-Package: tr2x
-Architecture: any
-Multi-Arch: foreign
-Depends:
- ${shlibs:Depends},
- ${misc:Depends},
- tr2x-data (>= ${source:Upstream-Version}),
+ trx (>= ${source:Upstream-Version}),
 Description: Reimplementation of Tomb Raider 2 by LostArtefacts
  Released in 1997, Tomb Raider II follows Lara Croft on a hunt for the
  Dagger of Xian, from the Great Wall of China to Venice, an offshore rig,
  a sunken liner and Tibet, with vehicles, new weapons and larger levels.
  .
- TR2X (TRX engine) is an open source reimplementation of the game, with
- bug fixes, a modern renderer and many options. The original game data
- (PC CD-ROM) is needed, and also runs the Golden Mask expansion.
+ This package contains the launcher and the menu entry which start the game
+ with the TRX engine. The original game data (PC CD-ROM) is needed; the
+ Golden Mask expansion is also supported.
 
-Package: tr2x-data
+Package: tr3x
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Reimplementation of Tomb Raider 2 by LostArtefacts - data files
- TR2X (TRX engine) is an open source reimplementation of Tomb Raider II.
+ trx (>= ${source:Upstream-Version}),
+Description: Reimplementation of Tomb Raider 3 by LostArtefacts
+ Released in 1998, Tomb Raider III takes Lara Croft around the world, from
+ the jungles of India to London, Nevada, the South Pacific and Antarctica,
+ in search of the fragments of a meteorite, with non-linear levels, new
+ moves and vehicles.
  .
- This package contains the free files of TR2X: configuration, game flow,
- shaders, scripts and level injections. The original game data is not
- included.
+ This package contains the launcher and the menu entry which start the game
+ with the TRX engine. The original game data (PC CD-ROM) is needed; The
+ Lost Artifact expansion is also supported.
+
+Package: tr1x-data
+Section: oldlibs
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+ trx-data,
+Description: Reimplementation of Tomb Raider 1 - transitional package
+ This is a transitional package: the free files of TR1X are now in
+ trx-data. It can safely be removed.
+
+Package: tr2x-data
+Section: oldlibs
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+ trx-data,
+Description: Reimplementation of Tomb Raider 2 - transitional package
+ This is a transitional package: the free files of TR2X are now in
+ trx-data. It can safely be removed.

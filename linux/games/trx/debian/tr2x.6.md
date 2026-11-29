@@ -1,6 +1,6 @@
-% tr2x(6) Version 1.0.3 | TR2X User Manuals
+% tr2x(6) Version 1.12 | TRX User Manuals
 % Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,LostArtefacts
-% 2026-11-28
+% 2026-11-29
 
 # NAME
 **tr2x** - open source reimplementation of Tomb Raider II
@@ -9,67 +9,30 @@
 **tr2x** [*options*]
 
 # DESCRIPTION
-**TR2X** is an open source reimplementation of *Tomb Raider II* (1997), made
-by LostArtefacts with the TRX engine. It fixes many bugs of the original game
-and adds a modern renderer, widescreen and high resolutions, enhanced
-graphics, and many options set in the game or in the configuration file.
+**tr2x** starts *Tomb Raider II* (1997) with the TRX engine of LostArtefacts:
+it runs **trx \--mod tr2** with the given options. TRX fixes many bugs of the
+original game and adds a modern renderer, widescreen and high resolutions,
+enhanced graphics and many options.
 
-The original game data is needed (Tomb Raider II PC CD-ROM): copy the *.tr2*
-levels and the other files into */usr/share/games/tr2x/data/*, the music into
-*/usr/share/games/tr2x/music/* and the videos into
-*/usr/share/games/tr2x/fmv/*, or into the same directories under
-*~/.local/share/games/tr2x/*. See */usr/share/doc/tr2x/README.Debian*.
+The original game data is needed (Tomb Raider II PC CD-ROM, GOG or Steam):
+copy the *.tr2* files of *data/* into *~/.local/share/trx/games/tr2/levels/*,
+*data/main.sfx* into *~/.local/share/trx/games/tr2/*, and the *fmv/* and
+*music/* directories into *~/.local/share/trx/games/tr2/*. The levels of the
+Golden Mask expansion go into *~/.local/share/trx/games/tr2-gm/levels/* and
+its *main.sfx* into *~/.local/share/trx/games/tr2-gm/*; run **tr2x \--mod tr2-gm** to play it.
 
 # OPTIONS
-**-g**, **\--gold**
-:   Launch The Golden Mask expansion pack.
-
-**-l**, **\--level** *path*
-:   Launch a specific level file.
-
-**-s**, **\--save** *num*
-:   Load the saved game of slot *num* (starting at 1).
-
-**-q**, **\--quiet**
-:   Only show the errors in the log.
-
-**\--test-record** *path*, **\--test-replay** *path*
-:   Record the gameplay events to a file, or replay them.
-
-**\--headless**, **\--headless-fps** *fps*
-:   Replay without showing a game window, at the given frame rate.
-
-**\--debug-render-performance**
-:   Print diagnostic information after each frame.
-
-**-h**, **\--help**
-:   Print the available options and exit.
+The options of **trx**(6). An option **\--mod** given to **tr2x** replaces
+**tr2**.
 
 # FILES
-*/usr/lib/\<multiarch\>/tr2x/*
-:   the executable, with links to the data of */usr/share/games/tr2x/*.
-
-*/usr/share/games/tr2x/*
-:   the free files of TR2X (configuration, game flow, shaders, scripts) and
-    the original game data copied by the administrator.
-
-*$XDG_DATA_HOME/games/tr2x/*
-:   the files of the user (default *~/.local/share/games/tr2x/*): the
-    configuration *cfg/TR2X.json5*, the console history, the saved games in
-    *saves/*, the screenshots in *screenshots/* and the log *TRX.log*. Game
-    data put there is read before the system one. The configuration of the
-    older packages (*~/.config/tr2x/*) is copied there on the first run.
-
-# BUGS
-No known bugs. The original game data is not included.
+See **trx**(6) and */usr/share/doc/trx/README.Debian*.
 
 # SEE ALSO
-**tr1x**(6)
-
-Project page: <https://github.com/LostArtefacts/TRX>
+**trx**(6), **tr1x**(6), **tr3x**(6)
 
 # AUTHORS
-TR2X is developed by LostArtefacts.
+TRX is developed by LostArtefacts.
 
 This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
 for the Debian package, and reviewed by Nicolas HOUDELOT

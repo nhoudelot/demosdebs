@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "tr2x" "6" "2026-11-28" "Version 1.0.3" "Manuel utilisateur de TR2X"
+.TH "tr2x" "6" "2026-11-29" "Version 1.12" "Manuel utilisateur de TRX"
 .hy
 .SH NOM
 .PP
@@ -24,77 +24,38 @@
 \f[B]tr2x\f[R] [\f[I]options\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]TR2X\f[R] est une réimplémentation libre de \f[I]Tomb Raider
-II\f[R] (1997), réalisée par LostArtefacts avec le moteur TRX.
-Elle corrige de nombreux bogues du jeu original et ajoute un rendu
+\f[B]tr2x\f[R] lance \f[I]Tomb Raider II\f[R] (1997) avec le moteur TRX
+de LostArtefacts : il exécute \f[B]trx --mod tr2\f[R] avec les options
+données.
+TRX corrige de nombreux bogues du jeu original et ajoute un rendu
 moderne, l\[cq]écran large et les hautes résolutions, des graphismes
-améliorés et de nombreuses options, réglables dans le jeu ou dans le
-fichier de configuration.
+améliorés et de nombreuses options.
 .PP
 Les données du jeu original sont nécessaires (CD-ROM PC de Tomb Raider
-II) : copiez les niveaux \f[I].tr2\f[R] et les autres fichiers dans
-\f[I]/usr/share/games/tr2x/data/\f[R], la musique dans
-\f[I]/usr/share/games/tr2x/music/\f[R] et les vidéos dans
-\f[I]/usr/share/games/tr2x/fmv/\f[R], ou dans les mêmes dossiers sous
-\f[I]\[ti]/.local/share/games/tr2x/\f[R].
-Voir \f[I]/usr/share/doc/tr2x/README.Debian\f[R].
+II, GOG ou Steam) : copiez les fichiers \f[I].tr2\f[R] de
+\f[I]data/\f[R] dans \f[I]\[ti]/.local/share/trx/games/tr2/levels/\f[R],
+\f[I]data/main.sfx\f[R] dans
+\f[I]\[ti]/.local/share/trx/games/tr2/\f[R], et les dossiers
+\f[I]fmv/\f[R] et \f[I]music/\f[R] dans
+\f[I]~/.local/share/trx/games/tr2/\f[R].
+Les niveaux de l\[cq]extension Golden Mask vont dans
+\f[I]~/.local/share/trx/games/tr2-gm/levels/\f[R] et son
+\f[I]main.sfx\f[R] dans \f[I]\[ti]/.local/share/trx/games/tr2-gm/\f[R] ;
+lancez \f[B]tr2x --mod tr2-gm\f[R] pour y jouer.
 .SH OPTIONS
-.TP
-\f[B]-g\f[R], \f[B]--gold\f[R]
-Lance l\[cq]extension The Golden Mask.
-.TP
-\f[B]-l\f[R], \f[B]--level\f[R] \f[I]chemin\f[R]
-Lance un fichier de niveau précis.
-.TP
-\f[B]-s\f[R], \f[B]--save\f[R] \f[I]num\f[R]
-Charge la sauvegarde de l\[cq]emplacement \f[I]num\f[R] (à partir de 1).
-.TP
-\f[B]-q\f[R], \f[B]--quiet\f[R]
-N\[cq]affiche que les erreurs dans le journal.
-.TP
-\f[B]--test-record\f[R] \f[I]chemin\f[R], \f[B]--test-replay\f[R] \f[I]chemin\f[R]
-Enregistre les actions de jeu dans un fichier, ou les rejoue.
-.TP
-\f[B]--headless\f[R], \f[B]--headless-fps\f[R] \f[I]ips\f[R]
-Rejoue sans afficher de fenêtre, à la fréquence d\[cq]images indiquée.
-.TP
-\f[B]--debug-render-performance\f[R]
-Affiche des informations de diagnostic après chaque image.
-.TP
-\f[B]-h\f[R], \f[B]--help\f[R]
-Affiche les options disponibles et quitte.
-.SH FICHIERS
-.TP
-\f[I]/usr/lib/<multiarch>/tr2x/\f[R]
-l\[cq]exécutable, avec des liens vers les données de
-\f[I]/usr/share/games/tr2x/\f[R].
-.TP
-\f[I]/usr/share/games/tr2x/\f[R]
-les fichiers libres de TR2X (configuration, déroulement du jeu, shaders,
-scripts) et les données du jeu original copiées par
-l\[cq]administrateur.
-.TP
-\f[I]$XDG_DATA_HOME/games/tr2x/\f[R]
-les fichiers de l\[cq]utilisateur (par défaut
-\f[I]\[ti]/.local/share/games/tr2x/\f[R]) : la configuration
-\f[I]cfg/TR2X.json5\f[R], l\[cq]historique de la console, les
-sauvegardes dans \f[I]saves/\f[R], les captures dans
-\f[I]screenshots/\f[R] et le journal \f[I]TRX.log\f[R].
-Les données de jeu placées ici sont lues avant celles du système.
-La configuration des anciens paquets (\f[I]\[ti]/.config/tr2x/\f[R]) y
-est copiée au premier lancement.
-.SH BOGUES
 .PP
-Aucun bogue connu.
-Les données du jeu original ne sont pas fournies.
+Les options de \f[B]trx\f[R](6).
+Une option \f[B]--mod\f[R] donnée à \f[B]tr2x\f[R] remplace
+\f[B]tr2\f[R].
+.SH FICHIERS
+.PP
+Voir \f[B]trx\f[R](6) et \f[I]/usr/share/doc/trx/README.Debian\f[R].
 .SH VOIR AUSSI
 .PP
-\f[B]tr1x\f[R](6)
-.PP
-Page du projet : <https://github.com/LostArtefacts/TRX>
+\f[B]trx\f[R](6), \f[B]tr1x\f[R](6), \f[B]tr3x\f[R](6)
 .SH AUTEURS
 .PP
-TR2X est développé par LostArtefacts.
+TRX est développé par LostArtefacts.
 .PP
 Cette page de manuel a été écrite par Claude Opus 5.5
 <noreply@anthropic.com> pour le paquet Debian, et relue par Nicolas

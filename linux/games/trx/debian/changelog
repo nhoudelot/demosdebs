@@ -1,3 +1,37 @@
+trx (1.12-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release: TRX is now a single engine for Tomb Raider I, II
+    and III, with a new layout of the data (cfg/, games/<game>/, modules/,
+    scripts/)
+  * debian/control : new packages trx (engine), trx-data (free files of
+    all the games) and tr3x (Tomb Raider III launcher); tr1x and tr2x are
+    now launchers of trx (Architecture: all); tr1x-data and tr2x-data are
+    transitional packages; new build dependencies libavfilter-dev,
+    libavutil-dev, libswresample-dev, libpcre2-dev, zlib1g-dev and
+    libgl-dev; removed cmake and git
+  * debian/rules : version given to meson (no git in the sources), Lua found
+    as lua5.4, hardening=+all and optimize=+lto instead of a bare -flto,
+    upstream changelog installed, no executable bit on the data files
+  * debian/patches : removed the old patches. 02 is replaced by an empty
+    dh_auto_install, 03 is fixed upstream, and 04 is replaced by the TRX_*
+    variables of the upstream split install
+  * debian/patches/01_larger-audio-buffer.patch : audio period of 1024
+    samples instead of 500, which forced a small PipeWire quantum and made
+    the sound crackle
+  * debian/scripts/trx : launcher which sets TRX_DIR, TRX_CONFIG_DIR and
+    TRX_CACHE_DIR to the XDG directories, links the files of trx-data
+    there, and migrates the configuration, the saved games and the original
+    game data of the older tr1x and tr2x packages
+  * debian/*.6.md : new manual pages trx(6) and tr3x(6), tr1x(6) and
+    tr2x(6) rewritten for the launchers, with French versions
+  * debian/resources : desktop files for trx and tr3x, icon of trx taken
+    from the upstream sources
+  * debian/README.Debian : rewritten for the new layout
+  * debian/copyright : updated years
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 14:38:29 +0100
+
 trx (1.0.3-0ddebs2) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5

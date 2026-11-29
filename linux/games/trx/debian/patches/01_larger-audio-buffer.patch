@@ -1,0 +1,21 @@
+Description: open the audio device with a period of 1024 samples
+ The mixer asked SDL for 500 samples (11 ms at 44100 Hz). With PipeWire,
+ whose default quantum is 1024 samples at 48000 Hz (21 ms), this forced a
+ smaller quantum for the whole graph, and the sound crackled whenever the
+ mixing callback was a little late. 1024 samples (23 ms) is a power of two
+ and matches the default quantum.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-29
+--- a/src/trx/av/audio_internal.h
++++ b/src/trx/av/audio_internal.h
+@@ -7,7 +7,7 @@
+ 
+ #define AUDIO_WORKING_RATE 44100
+ #define AUDIO_WORKING_FORMAT AUDIO_F32
+-#define AUDIO_SAMPLES 500
++#define AUDIO_SAMPLES 1024
+ #define AUDIO_WORKING_CHANNELS 2
+ #define AUDIO_FILTER_STAGES 2
+ 

@@ -1,168 +1,94 @@
 trx for Debian
--------------
+--------------
 
-The games write their files (configuration, console history, saved games,
-screenshots and TRX.log) in $XDG_DATA_HOME/games/tr1x/ and
-$XDG_DATA_HOME/games/tr2x/ (default ~/.local/share/games/tr1x/ and
-~/.local/share/games/tr2x/), see debian/patches/04_xdg-user-directory.patch.
-The configuration of the packages before 1.0.3-0ddebs2, in ~/.config/tr1x/
-and ~/.config/tr2x/, is copied there by the launchers on the first run.
+Since 1.12, TRX is a single engine for Tomb Raider I, II and III. The
+packages are:
+ * trx       the engine, /usr/games/trx, and a menu entry for all the games;
+ * trx-data  the free files of TRX, in /usr/share/games/trx/;
+ * tr1x, tr2x, tr3x  the launchers /usr/games/tr1x, tr2x and tr3x, which
+             run "trx --mod tr1" (tr2, tr3), and their menu entries;
+ * tr1x-data, tr2x-data  transitional packages, which can be removed.
 
-The game files below can be put in /usr/share/games/tr1x/ (for all users)
-or in ~/.local/share/games/tr1x/ (for you only, read first); the same for
-tr2x.
+Directories of the user
+-----------------------
 
-To play TombRaider 1, copy assets from the game in : /usr/share/games/tr1x/data/
+/usr/share/games/trx/ is read-only. The launcher /usr/games/trx runs the
+engine with the variables of the upstream "split install"
+(docs/trx/INSTALLING.md):
+ * TRX_DIR=$XDG_DATA_HOME/trx (default ~/.local/share/trx/): games/,
+   modules/, scripts/, the saved games in saves/, the screenshots in
+   screenshots/ and the log TRX.log;
+ * TRX_CONFIG_DIR=$XDG_CONFIG_HOME/trx (default ~/.config/trx/): TR1X.json5,
+   TR2X.json5, TR3X.json5, shell.json5 and the console histories;
+ * TRX_CACHE_DIR=$XDG_CACHE_HOME/trx (default ~/.cache/trx/).
 
-phd/ files should come from a TombRaider 1 PC CDROM
-fmv/ files can be ".mp4", ".mkv", ".mpeg", ".avi", ".webm", ".rpl"
-music/ files can be ".flac", ".ogg", ".mp3", ".wav"
+At each start, the launcher links every file of /usr/share/games/trx/cfg/
+into ~/.config/trx/, and the files of games/, modules/ and scripts/ into
+~/.local/share/trx/. Links to removed files are deleted. A real file of the
+user with the same name as a file of trx-data is never replaced: it is used
+instead of the file of the package.
 
+Original game data
+------------------
 
-├── cfg
-│   ├── TR1X.json5 (written in the user directory)
-│   ├── TR1X_gameflow.json5
-│   ├── TR1X_gameflow_demo_pc.json5
-│   └── TR1X_gameflow_ub.json5
-├── data
-│   ├── cat.phd
-│   ├── cred0.pcx
-│   ├── cred1.pcx
-│   ├── cred2.pcx
-│   ├── cred3.pcx
-│   ├── cut1.phd
-│   ├── cut2.phd
-│   ├── cut3.phd
-│   ├── cut4.phd
-│   ├── egypt.phd
-│   ├── eidospc.pcx
-│   ├── end2.phd
-│   ├── end.pcx
-│   ├── end.phd
-│   ├── gym.phd
-│   ├── install.pcx
-│   ├── level10a.phd
-│   ├── level10b.phd
-│   ├── level10c.phd
-│   ├── level1.phd
-│   ├── level2.phd
-│   ├── level3a.phd
-│   ├── level3b.phd
-│   ├── level4.phd
-│   ├── level5.phd
-│   ├── level6.phd
-│   ├── level7a.phd
-│   ├── level7b.phd
-│   ├── level8a.phd
-│   ├── level8b.phd
-│   ├── level8c.phd
-│   ├── titleh.pcx
-│   ├── titleh_ub.pcx
-│   │── title.phd
-│   │── images
-│   │   ├── atlantis.webp
-│   │   ├── credits_1.webp
-│   │   ├── credits_2.webp
-│   │   ├── credits_3.webp
-│   │   ├── credits_3_alt.webp
-│   │   ├── credits_ps1.webp
-│   │   ├── egypt.webp
-│   │   ├── eidos.webp
-│   │   ├── end.webp
-│   │   ├── greece.webp
-│   │   ├── greece_saturn.webp
-│   │   ├── gym.webp
-│   │   ├── install.webp
-│   │   ├── peru.webp
-│   │   ├── title.webp
-│   │   ├── title_og_alt.webp
-│   │   └── title_ub.webp
-│   └── injections
-│       ├── atlantis_fd.bin
-│       ├── atlantis_textures.bin
-│       ├── backpac.bin
-│       └── etc...
-├── fmv (or avi, or mp4)
-│   ├── cafe.rpl
-│   ├── canyon.rpl
-│   ├── core.avi
-│   ├── end.rpl
-│   ├── escape.rpl
-│   ├── lift.rpl
-│   ├── mansion.rpl
-│   ├── prison.rpl
-│   ├── pyramid.rpl
-│   ├── snow.rpl
-│   └── vision.rpl
-├── music
-│   ├── track02.flac
-│   ├── track03.flac
-│   ├── track04.flac
-│   ├── track05.flac
-│   ├── track06.flac
-│   ├── track07.flac
-│   ├── track08.flac
-│   ├── track09.flac
-│   ├── track10.flac
-│   ├── track11.flac
-│   ├── track12.flac
-│   ├── track13.flac
-│   ├── track14.flac
-│   ├── track15.flac
-│   ├── track16.flac
-│   ├── track17.flac
-│   ├── track18.flac
-│   ├── track19.flac
-│   ├── track20.flac
-│   ├── track21.flac
-│   ├── track22.flac
-│   ├── track23.flac
-│   ├── track24.flac
-│   ├── track25.flac
-│   ├── track26.flac
-│   ├── track27.flac
-│   ├── track28.flac
-│   ├── track29.flac
-│   ├── track30.flac
-│   ├── track31.flac
-│   ├── track32.flac
-│   ├── track33.flac
-│   ├── track34.flac
-│   ├── track35.flac
-│   ├── track36.flac
-│   ├── track37.flac
-│   ├── track38.flac
-│   ├── track39.flac
-│   ├── track40.flac
-│   ├── track41.flac
-│   ├── track42.flac
-│   ├── track43.flac
-│   ├── track44.flac
-│   ├── track45.flac
-│   ├── track46.flac
-│   ├── track47.flac
-│   ├── track48.flac
-│   ├── track49.flac
-│   ├── track50.flac
-│   ├── track51.flac
-│   ├── track52.flac
-│   ├── track53.flac
-│   ├── track54.flac
-│   ├── track55.flac
-│   ├── track56.flac
-│   ├── track57.flac
-│   ├── track58.flac
-│   ├── track59.flac
-│   └── track60.flac
-└── shaders
-    ├── 2d.glsl
-    ├── 3d.glsl
-    └── fbo.glsl
+The original game data is not included. Copy it into
+~/.local/share/trx/games/<id>/ (for you only), or into
+/usr/share/games/trx/games/<id>/ (for all the users: the launcher links these
+files too). The upstream layout is:
 
-To play TombRaider 2, copy assets from the game in : /usr/share/games/tr2x/data/
+ Tomb Raider 1                         games/tr1/
+   data/*.phd                            levels/*.phd
+   fmv/*                                 fmv/*
+   music/*                               music/*
+ Tomb Raider 1: Unfinished Business    games/tr1-ub/
+   data/cat.phd, egypt.phd, end.phd,     levels/
+   end2.phd
+ Tomb Raider 2                         games/tr2/
+   data/*.tr2                            levels/*.tr2
+   data/main.sfx                         main.sfx
+   fmv/*                                 fmv/*
+   music/*.mp3                           music/*.mp3
+ Tomb Raider 2: Golden Mask            games/tr2-gm/
+   data/level[1-5].tr2, title.tr2        levels/
+   data/main.sfx                         main.sfx
+ Tomb Raider 3                         games/tr3/
+   data/*.tr2                            levels/*.tr2
+   data/main.sfx                         main.sfx
+   audio/cdaudio.wad                     audio/cdaudio.wad
+   cuts/*.tr2                            cuts/*.tr2
+   fmv/*                                 fmv/*
+ Tomb Raider 3: The Lost Artifact      games/tr3-la/
+   data/*.tr2                            levels/*.tr2
+   data/main.sfx                         main.sfx
 
-phd/ files should come from a TombRaider 2 PC CDROM
-fmv/ files can be ".mp4", ".mkv", ".mpeg", ".avi", ".webm", ".rpl"
-music/ files can be ".flac", ".ogg", ".mp3", ".wav"
+FMVs can be ".mp4", ".mkv", ".mpeg", ".avi", ".webm", ".ogv", ".rpl",
+".fmv" or ".bik", the music ".flac", ".ogg", ".mp3" or ".wav". See
+/usr/share/doc/trx/INSTALLING.md.gz for the complete list of files, and for
+the extraction of the GOG and Steam images.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 15 Mar 2025 01:41:35 +0100
+The pictures of the menus and other large assets are not in the sources.
+LostArtefacts provides them in https://lostartefacts.dev/aux/trx/tr1.zip
+(also tr1-ub, tr1-demo-pc, tr2, tr2-gm, tr3 and tr3-la): extract them into
+~/.local/share/trx/ or /usr/share/games/trx/, they contain games/<id>/.
+
+Upgrade from tr1x and tr2x 1.0.3
+--------------------------------
+
+On the first start, the launcher:
+ * copies the configuration TR1X.json5, TR2X.json5 and the console
+   histories from ~/.local/share/games/tr1x/cfg/ (tr2x), or from
+   ~/.config/tr1x/ (tr2x) for the packages before 1.0.3-0ddebs2, when there
+   is none in ~/.config/trx/;
+ * copies the saved games of ~/.local/share/games/tr1x/saves/ (tr2x) into
+   ~/.local/share/trx/saves/, once;
+ * links the levels, main.sfx, FMVs and music left in
+   /usr/share/games/tr1x/ and ~/.local/share/games/tr1x/ (tr2x) into
+   ~/.local/share/trx/games/tr1/ (tr2/). The levels of the expansions,
+   which were in the same data/ directory, must be moved by hand into
+   games/tr1-ub/ and games/tr2-gm/.
+The old directories are not modified: you can move their content to the
+new layout and remove them afterwards.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 14:38:29 +0100
