@@ -1,0 +1,29 @@
+Description: define boid_array in gfx.c instead of gfx.h
+ The array was defined as static in gfx.h, so derivations.c and seq.c
+ each had their own unused copy (-Wunused-variable). Only gfx.c uses it.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/gfx.c
++++ b/gfx.c
+@@ -14,6 +14,8 @@
+ SDL_Window *sdlWindow;
+ SDL_GLContext sdlGlcontext;
+ 
++static boid boid_array[N_BOIDS];
++
+ float randf()
+ {
+ 	return (float)rand()/(float)RAND_MAX - 0.5;
+--- a/gfx.h
++++ b/gfx.h
+@@ -31,8 +31,6 @@
+ 	float ra;
+ } boid;
+ 
+-static boid boid_array[N_BOIDS];
+-
+ extern SDL_Window *sdlWindow;
+ extern SDL_GLContext sdlGlcontext;
+ 

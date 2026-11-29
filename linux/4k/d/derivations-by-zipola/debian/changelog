@@ -1,3 +1,14 @@
+derivations-by-zipola (1.0+1-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/08_define_boid_array_in_gfx_c.patch : define the boid
+    array in gfx.c instead of gfx.h, where each source file had its own
+    copy; no multiple definitions are left, the build does not need
+    -Wl,--allow-multiple-definition any more
+  * debian/*.lintian-overrides : removed the comments
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 12:40:00 +0100
+
 derivations-by-zipola (1.0+1-0ddebs10) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
