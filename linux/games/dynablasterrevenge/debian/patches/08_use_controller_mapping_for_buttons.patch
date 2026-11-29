@@ -1,0 +1,148 @@
+Description: Translate raw joystick buttons with the SDL controller mapping
+ The game compared the raw SDL joystick button ids with the
+ JoystickConstants::ControllerButton values, which follow the button order
+ of the Windows XInput driver (A = 10, start = 4...). On Linux, the xpad
+ driver of an Xbox 360 controller uses another order (A = 0, start = 7,
+ right stick = 10), so A did not validate the menu entries nor drop a bomb,
+ and the right stick button did. The raw ids are now translated with the
+ button mapping already computed from the SDL game controller database
+ (also used by the options menu). getButtonType() also checks the binding
+ type, so that an unbound button (value 0) is not taken for button 0.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-29
+--- a/client/src/game/gamejoystickintegration.cpp
++++ b/client/src/game/gamejoystickintegration.cpp
+@@ -32,6 +32,7 @@
+    mJoystickHandler = new JoystickHandler(this);
+    mJoystickHandler->setInterface(mJoystickInterface);
+    mJoystickMapping = new GameJoystickMapping(this);
++   mJoystickMapping->setJoystickInterface(mJoystickInterface);
+ }
+ 
+ 
+--- a/client/src/game/gamejoystickmapping.cpp
++++ b/client/src/game/gamejoystickmapping.cpp
+@@ -5,6 +5,9 @@
+ #include "constants.h"
+ #include "gamesettings.h"
+ 
++// joystick
++#include "../joystick/joystickinterface.h"
++
+ 
+ GameJoystickMapping::GameJoystickMapping(QObject *parent)
+    : QObject(parent),
+@@ -17,7 +20,8 @@
+      mAxisXValue(0),
+      mAxisYValue(0),
+      mAxisKeys(0),
+-     mHatKeys(0)
++     mHatKeys(0),
++     mJoystickInterface(0)
+ {
+    setAxisThreshold(
+       GameSettings::getInstance()->getControllerSettings()->getAnalogueThreshold()
+@@ -153,6 +157,16 @@
+ }
+ 
+ 
++//-----------------------------------------------------------------------------
++/*!
++   \param joystickInterface joystick interface providing the button mapping
++*/
++void GameJoystickMapping::setJoystickInterface(JoystickInterface* joystickInterface)
++{
++   mJoystickInterface = joystickInterface;
++}
++
++
+ void GameJoystickMapping::updateKeysPressed()
+ {
+    GameSettings::ControllerSettings* controllerSettings =
+@@ -367,12 +381,37 @@
+       // left stick= 6
+       // right stick= 7
+ 
++      // the values above are the raw button ids of the windows xinput
++      // driver. other drivers (linux xpad, hidapi...) use another order, so
++      // translate the raw button id to the controller button when sdl
++      // knows the controller.
++      JoystickConstants::ControllerButton* mapping = 0;
++      int mappingSize = 0;
++
++      if (mJoystickInterface)
++      {
++         mapping = mJoystickInterface->getButtonMapping();
++
++         if (mapping)
++            mappingSize = mJoystickInterface->getButtonCount(0);
++      }
++
+       int buttonId = 0;
+       foreach(bool val, mJoystickInfo.getButtonValues())
+       {
+-         if (val)
++         int bit = buttonId;
++
++         if (mapping)
++         {
++            bit = JoystickConstants::ControllerButtonInvalid;
++
++            if (buttonId < mappingSize)
++               bit = mapping[buttonId];
++         }
++
++         if (val && bit >= 0 && bit < 31)
+          {
+-            buttons |= 1 << buttonId;
++            buttons |= 1 << bit;
+          }
+ 
+          buttonId++;
+--- a/client/src/game/gamejoystickmapping.h
++++ b/client/src/game/gamejoystickmapping.h
+@@ -7,6 +7,8 @@
+ // joystick
+ #include "../joystick/joystickinfo.h"
+ 
++class JoystickInterface;
++
+ class GameJoystickMapping : public QObject
+ {
+     Q_OBJECT
+@@ -52,6 +54,9 @@
+       void setAxisThreshold(int threshold);
+       int getAxisThreshold();
+ 
++      //! setter for the joystick interface (raw button id to controller button)
++      void setJoystickInterface(JoystickInterface* joystickInterface);
++
+ 
+    signals:
+ 
+@@ -127,6 +132,9 @@
+       int mAxisKeys;
+       int mHatKeys;
+ 
++      //! joystick interface providing the button mapping
++      JoystickInterface* mJoystickInterface;
++
+ };
+ 
+ #endif // GAMEJOYSTICKMAPPING_H
+--- a/client/src/joystick/joystickinterfacesdl.cpp
++++ b/client/src/joystick/joystickinterfacesdl.cpp
+@@ -538,7 +538,10 @@
+          tmpType
+       );
+ 
+-      if (binding.value.button == buttonId)
++      if (
++            binding.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON
++         && binding.value.button == buttonId
++      )
+       {
+          buttonType = tmpType;
+          break;
