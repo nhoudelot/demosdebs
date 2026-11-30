@@ -1,51 +1,48 @@
-% drfungigoesafrica-by-fit(6) Dr Fungi Goes Africa User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Fit
-% 2024-04-18
+% drfungigoesafrica-by-fit(6) Version 1.0 | Dr. Fungi goes Africa User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit
+% 2026-11-30
 
 # NAME
-drfungigoesafrica-by-fit - is the command to run Dr Fungi Goes Africa 
+**drfungigoesafrica-by-fit** - Dr. Fungi goes Africa, a demo by Fit
 
 # SYNOPSIS
-drfungigoesafrica-by-fit [*options*]
+**drfungigoesafrica-by-fit** [*options*]
 
 # DESCRIPTION
-Dr Fungi Goes Africa is a demo released by Fit, released in june 2003
-Ended 3rd at Stream 2003
+**Dr. Fungi goes Africa** is a demo by Fit, released in June 2003. It was
+created in 48 hours for Stream 2003, where it was ranked 3rd in the combined
+demo competition.
 
-Marq [Code]
-manu [Graphics]
-yzi [Music]
-
-After many years of silence... 
-The Fiture Crew is back with a new production
-
-Dr. Fungi goes Africa
-Created in 48h for Stream'03 for Mac OS X
-
-Kode	Marq & Ren/Hlc
-Kfx		Man
-Kusic       Yzi
-
-G3/400 w/ Rage 128 pro an absolute minimum
-G4 w/ Radeon or GeHorse recommended
-
-Get the usual ports (Windoze/Linux/etc.) from:
-http://www.kameli.net/fit/
-
-Hakuna matata! Nipatie kinywaji baridi, tafadhali!
+It runs in a window by default, and needs a sound device.
 
 # OPTIONS
--w for window mode
+**-w**, **\--window**
+:   Run in a resizable window (default).
+
+**-f**, **\--fullscreen**
+:   Run in fullscreen.
+
+**-h**, **\--help**
+:   Display the help and exit.
 
 # KEYS
-ESC
-:	to quit
+**f**
+:   Toggle between fullscreen and window.
 
-F
-:	toggle fullscreen
-
-# INFOS
-https://www.pouet.net/prod.php?which=10043
+**Escape**, **q**
+:   Quit.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+**drfungi-by-fit**(6)
+
+Pouët page: <https://www.pouet.net/prod.php?which=10043>
+
+# AUTHORS
+Code by Marq and Ren/Halcyon, graphics by Man, music by Yzi.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

@@ -1,0 +1,84 @@
+Description: fix the music synchronisation
+ The song position is written by the audio thread and polled by the main
+ thread: make it volatile. Without this, LTO turned the wait for the start of
+ the music into an endless loop. Do not keep a CPU core busy while waiting.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/cool_mzx/cool_mzx.c
++++ b/cool_mzx/cool_mzx.c
+@@ -38,14 +38,16 @@
+            pt_pattloopstart[32],       // ja mille riville loopataan
+            pt_pan[32];                 // kanavan panorointi
+ 
+-extern unsigned int pt_songpos,            // missä ollaan orderissa
+-                    pt_repstart,       // mistä aletaan, kun orderi wrappaa
++/* written by the audio thread, polled by the main thread */
++extern volatile unsigned int pt_songpos,   // missä ollaan orderissa
++                    pt_rowcount;           // millä rivillä ollaan
++
++extern unsigned int pt_repstart,      // mistä aletaan, kun orderi wrappaa
+                     pt_firstline,      // miltä riviltä seuraava patt. alkaa
+                     pt_vbcount,        // lasketaan tickejä (0..vbtempo-1)
+                     pt_curpattern,     // nykyisen patternin numero
+ //                  pt_bpmtempo,         // tempo, (bpmtempo = 2.5 * ticks/sec)
+-                    pt_vbtempo,        // montako tickiä per rivi
+-                    pt_rowcount;       // millä rivillä ollaan
++                    pt_vbtempo;        // montako tickiä per rivi
+ 
+ extern unsigned char *pt_lineptr;        // osoitin riville
+ 
+--- a/cool_mzx/pt.c
++++ b/cool_mzx/pt.c
+@@ -308,14 +308,16 @@
+ 
+ // ------- end-of-channel specific variables --------
+ 
+-unsigned int pt_songpos,               // missä ollaan orderissa
+-             pt_repstart,              // mistä aletaan, kun orderi wrappaa
++/* written by the audio thread, polled by the main thread */
++volatile unsigned int pt_songpos,      // missä ollaan orderissa
++             pt_rowcount;              // millä rivillä ollaan
++
++unsigned int pt_repstart,              // mistä aletaan, kun orderi wrappaa
+              pt_firstline,             // miltä riviltä seuraava patt. alkaa
+              pt_vbcount,               // lasketaan tickejä (0..vbtempo-1)
+              pt_curpattern,            // nykyisen patternin numero
+              pt_bpmtempo,              // tempo, (bpmtempo = 2.5 * ticks/sec)
+-             pt_vbtempo,               // montako tickiä per rivi
+-             pt_rowcount;              // millä rivillä ollaan
++             pt_vbtempo;               // montako tickiä per rivi
+ 
+ unsigned char *pt_lineptr;           // osoitin riville
+ 
+--- a/main.c
++++ b/main.c
+@@ -20,7 +20,6 @@
+ 
+ #define LASTRIG aikaa_siita_kun_viimeksi_tavattu
+ extern volatile int aikaa_siita_kun_viimeksi_tavattu[];
+-extern unsigned int pt_songpos;
+ 
+ /* Didn't bother to write a header... */
+ void piraali(float);
+@@ -35,8 +34,6 @@
+ void resize_window(int x, int y, int w, int h);
+ void ToggleFullscreen(SDL_Window* Window);
+ 
+-extern unsigned int pt_songpos;
+-
+ int main(int argc,char *argv[])
+ {
+ 	int quit=0,finito=0,n;
+@@ -125,8 +122,8 @@
+ 	mzx_start(1);
+ 	/* Wait until the song really starts */
+ 	//pt_songpos=1;
+-	while(mzx_position()<0 || mzx_position()>1500)
+-		;
++	while(mzx_position()>1500)
++		SDL_Delay(1);
+ 
+ 	alku=SDL_GetTicks();
+ 	Uint32 windowID = SDL_GetWindowID(sdlWindow);

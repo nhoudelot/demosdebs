@@ -1,0 +1,153 @@
+Description: fix the viewport and the command line options
+ Compute the 4:3 viewport at each frame from the drawable size, so that the
+ picture is never stretched, even before the first resize event.
+ Add --window, --fullscreen and --help, initialise the variables that could be
+ read before being set, and report errors (no OpenGL context, missing data)
+ instead of crashing.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/jpeg.c
++++ b/jpeg.c
+@@ -12,11 +12,15 @@
+ 	JSAMPARRAY buffer;
+ 	struct  jpeg_decompress_struct cinfo;
+ 	struct  jpeg_error_mgr jerr;
+-	int row_stride;
++	size_t row_stride;
+ 	unsigned char   *pixels;
+ 
++	/* The callers cannot do anything without their texture */
+ 	if((f=fopen(path,"rb"))==NULL)
+-		return(NULL);
++	{
++		fprintf(stderr,"Cannot open %s\n",path);
++		exit(EXIT_FAILURE);
++	}
+ 
+ 	cinfo.err = jpeg_std_error(&jerr);
+ 	jpeg_create_decompress(&cinfo);
+--- a/main.c
++++ b/main.c
+@@ -1,5 +1,6 @@
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ 
+ #include <SDL2/SDL.h>
+ #include <SDL2/SDL_video.h>
+@@ -39,9 +40,10 @@
+ 	int quit=0,finito=0,n;
+ 	SDL_Event e;
+ 	Uint32 alku;
+-	float tid,prev=0,prev2=0,r,d;
+-	float vaihto=1.0f,vaihto_tid,dx,dy;
+-	int hitnum,oldhit;
++	float tid,prev=0,prev2=0,d;
++	float vaihto=1.0f,vaihto_tid=0,dx=0,dy=0;
++	int hitnum=0,oldhit=10;
++	int win_w,win_h,flags=SDL_WINDOW_OPENGL|SDL_WINDOW_RESIZABLE;
+ 	char *swahili[9] = {
+ 		"simba",
+ 		"duma",
+@@ -86,11 +88,40 @@
+ 	static unsigned char moddi[MODSIZE];
+ 	FILE    *fp;
+ 
+-	SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO);
++	for(n=1; n<argc; n++)
++	{
++		if(!strcmp(argv[n],"-w") || !strcmp(argv[n],"--window"))
++			flags&=~SDL_WINDOW_FULLSCREEN_DESKTOP;
++		else if(!strcmp(argv[n],"-f") || !strcmp(argv[n],"--fullscreen"))
++			flags|=SDL_WINDOW_FULLSCREEN_DESKTOP;
++		else
++		{
++			int help=!strcmp(argv[n],"-h") || !strcmp(argv[n],"--help");
++
++			fprintf(help ? stdout : stderr,
++			        "Usage: drfungigoesafrica-by-fit [options]\n"
++			        "  -w, --window      run in a window (default)\n"
++			        "  -f, --fullscreen  run in fullscreen\n"
++			        "  -h, --help        show this help\n");
++			return(help ? EXIT_SUCCESS : EXIT_FAILURE);
++		}
++	}
++
++	if(SDL_Init(SDL_INIT_VIDEO)<0)
++	{
++		fprintf(stderr,"SDL_Init: %s\n",SDL_GetError());
++		return(EXIT_FAILURE);
++	}
+ 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+ 	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+-	SDL_Window *sdlWindow = SDL_CreateWindow("Dr.Fungi goes Africa by Fit",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,800, 600,SDL_WINDOW_OPENGL|SDL_WINDOW_RESIZABLE);
+-	SDL_GLContext glcontext = SDL_GL_CreateContext(sdlWindow);
++	SDL_Window *sdlWindow = SDL_CreateWindow("Dr.Fungi goes Africa by Fit",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,800, 600,flags);
++	SDL_GLContext glcontext = sdlWindow ? SDL_GL_CreateContext(sdlWindow) : NULL;
++	if(!glcontext)
++	{
++		fprintf(stderr,"OpenGL window: %s\n",SDL_GetError());
++		SDL_Quit();
++		return(EXIT_FAILURE);
++	}
+ 	SDL_GL_SetSwapInterval(1);
+ 	SDL_ShowCursor(0);
+ 
+@@ -100,8 +131,8 @@
+ 	if(!mzx_init(44100, BLKSIZE))
+ #endif
+ 	{
++		fprintf(stderr,"No sound: %s\n",SDL_GetError());
+ 		SDL_Quit();
+-		fprintf(stderr,"MZX failure\n");
+ 		return(EXIT_FAILURE);
+ 	}
+ 
+@@ -112,7 +143,12 @@
+ 		fprintf(stderr,"Mod not found\n");
+ 		return(EXIT_FAILURE);
+ 	}
+-	fread(moddi,1,MODSIZE,fp);
++	if(fread(moddi,1,MODSIZE,fp)==0)
++	{
++		SDL_Quit();
++		fprintf(stderr,"Mod not readable\n");
++		return(EXIT_FAILURE);
++	}
+ 	fclose(fp);
+ 	mzx_get(moddi);
+ 
+@@ -126,9 +162,11 @@
+ 		SDL_Delay(1);
+ 
+ 	alku=SDL_GetTicks();
+-	Uint32 windowID = SDL_GetWindowID(sdlWindow);
+ 	while(!quit)
+ 	{
++		SDL_GL_GetDrawableSize(sdlWindow,&win_w,&win_h);
++		resize_window(0,0,win_w,win_h);
++
+ 		tid=SDL_GetTicks()-alku;
+ 		tid/=1000.0;
+ 
+@@ -505,16 +543,8 @@
+ 					case SDLK_f: ToggleFullscreen(sdlWindow); break;
+ 				}
+ 			}
+-			if(e.type == SDL_WINDOWEVENT)
+-			{
+-				if (e.window.windowID == windowID)  {
+-					if (e.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-						int new_w = e.window.data1;
+-						int new_h = e.window.data2;
+-						resize_window(0,0, new_w,new_h);
+-					}
+-				}
+-			}
++			if (e.type == SDL_WINDOWEVENT && e.window.event == SDL_WINDOWEVENT_CLOSE)
++				quit=1;
+ 		}
+ 	}
+ 
