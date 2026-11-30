@@ -1,25 +1,31 @@
-% closetothedestination-by-thebadsectors(6) Close to the destination User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),The Bad Sectors
-% 2024-04-16
+% closetothedestination-by-thebadsectors(6) Version 1.1 | Close to the destination User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Bad Sectors
+% 2026-11-30
 
 # NAME
-closetothedestination-by-thebadsectors - is the command to run Close to the destination 
+**closetothedestination-by-thebadsectors** - Close to the destination, a demo by The Bad Sectors
 
 # SYNOPSIS
-closetothedestination-by-thebadsectors [*options*]
+**closetothedestination-by-thebadsectors** [**\--help**]
 
 # DESCRIPTION
-Close to the destination is a demo released by The Bad Sectors in june 2009
-Ended 3rd at SceneCON 2009
-
-blueghost [code, graphics, music]
+**Close to the destination** is a demo by The Bad Sectors, released in June
+2009 at SceneCON 2009, where it was ranked 3rd in the combined demo
+competition. This is the final version, released on 8 March 2012.
 
 # OPTIONS
-\--help
-:   Display help for the command
-
-# INFOS
-https://www.pouet.net/prod.php?which=53384
+**\--help**
+:   Display the help of the launcher and exit.
 
 # BUGS
-No known bugs.
+The executables are those provided upstream, for amd64 and i386.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=53384>
+
+# AUTHORS
+Code, graphics and music by blueghost.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
