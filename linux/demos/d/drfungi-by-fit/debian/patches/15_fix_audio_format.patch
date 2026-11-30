@@ -1,0 +1,19 @@
+Description: fix the audio format
+ The mixer writes signed 16-bit samples, and upstream asked SDL for AUDIO_S16,
+ but the migration to SDL2 turned it into AUDIO_U16SYS: the sound was very loud
+ and distorted.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/cool_mzx/sd_dsp16.c
++++ b/cool_mzx/sd_dsp16.c
+@@ -37,7 +37,7 @@
+ 	if(freq<44100)
+ 		wanted.format = AUDIO_U8;
+ 	else
+-		wanted.format = AUDIO_U16SYS;
++		wanted.format = AUDIO_S16SYS;
+ 
+ 	wanted.channels = 1;    /* 1 = mono, 2 = stereo */
+ 	wanted.samples = 2048;  /* Good low-latency value for callback */

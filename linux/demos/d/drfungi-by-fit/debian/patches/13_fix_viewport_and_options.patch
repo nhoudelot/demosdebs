@@ -1,0 +1,177 @@
+Description: fix the viewport and the command line options
+ Compute the 4:3 viewport at each frame from the drawable size, so that the
+ picture is never stretched: neither before the first resize event, nor in the
+ final zoom, which used the whole window.
+ Add --window, --fullscreen and --help, and report errors (no OpenGL context,
+ missing data) instead of crashing.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/jpeg.c
++++ b/jpeg.c
+@@ -16,7 +16,10 @@
+ 	unsigned char   *pixels;
+ 
+ 	if((f=fopen(path,"rb"))==NULL)
++	{
++		fprintf(stderr,"Cannot open %s\n",path);
+ 		return(NULL);
++	}
+ 
+ 	cinfo.err = jpeg_std_error(&jerr);
+ 	jpeg_create_decompress(&cinfo);
+--- a/main.c
++++ b/main.c
+@@ -33,28 +33,58 @@
+ 
+ GLint gl_names[TEXTURES];
+ static char moruuli[300000];
++static int view_x,view_y,view_w=XS,view_h=YS; /* 4:3 area of the window */
+ 
+ int main(int argc,char *argv[])
+ {
+ 	int quit=0,flags=SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN_DESKTOP;
+-	int win_w=XS,win_h=YS;
++	int win_w=XS,win_h=YS,n;
+ 	SDL_Event e;
+ 	double mp=0,oldtimer=0.0,oldtimer2=0.0,oldtimer3=0.0,d;
+ 
+-	if(argc==2 && !strcmp(argv[1],"-w"))
+-		flags-=SDL_WINDOW_FULLSCREEN_DESKTOP;
++	for(n=1; n<argc; n++)
++	{
++		if(!strcmp(argv[n],"-w") || !strcmp(argv[n],"--window"))
++			flags&=~SDL_WINDOW_FULLSCREEN_DESKTOP;
++		else if(!strcmp(argv[n],"-f") || !strcmp(argv[n],"--fullscreen"))
++			flags|=SDL_WINDOW_FULLSCREEN_DESKTOP;
++		else
++		{
++			int help=!strcmp(argv[n],"-h") || !strcmp(argv[n],"--help");
++
++			fprintf(help ? stdout : stderr,
++			        "Usage: drfungi-by-fit [options]\n"
++			        "  -f, --fullscreen  run in fullscreen (default)\n"
++			        "  -w, --window      run in a window\n"
++			        "  -h, --help        show this help\n");
++			return(help ? 0 : 1);
++		}
++	}
+ 
+-	SDL_Init(SDL_INIT_VIDEO);
++	if(SDL_Init(SDL_INIT_VIDEO)<0)
++	{
++		fprintf(stderr,"SDL_Init: %s\n",SDL_GetError());
++		return(1);
++	}
+ 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+ 	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+ 	SDL_Window *sdlWindow;
+ 	sdlWindow = SDL_CreateWindow("Dr Fungi by Fit",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,XS,YS,flags);
+-	SDL_GLContext sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
++	SDL_GLContext sdlGlcontext = sdlWindow ? SDL_GL_CreateContext(sdlWindow) : NULL;
++	if(!sdlGlcontext)
++	{
++		fprintf(stderr,"OpenGL window: %s\n",SDL_GetError());
++		SDL_Quit();
++		return(1);
++	}
+ 	SDL_GL_SetSwapInterval(1);
+ 	SDL_ShowCursor(0);
+ 
+ 	if(!init())
++	{
++		SDL_Quit();
+ 		return(1);
++	}
+ 
+ 	glClearColor(0,0,0,0);
+ 	glEnable(GL_TEXTURE_2D);
+@@ -63,9 +93,11 @@
+ 	while(mzx_position()>100) // Skip bug...
+ 		SDL_Delay(1);
+ 	get_time(); /* Start the timer */
+-	Uint32 windowID = SDL_GetWindowID(sdlWindow);
+ 	while(!quit)
+ 	{
++		SDL_GL_GetDrawableSize(sdlWindow,&win_w,&win_h);
++		resize_window(0,0,win_w,win_h);
++
+ 		mp=mzx_position();
+ 		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+ 		glMatrixMode(GL_PROJECTION);
+@@ -81,8 +113,8 @@
+ 				oldtimer=get_time();
+ 			d=get_time()-oldtimer;
+ 			d=1.0/(1+d*d*15);
+-			SDL_GetWindowSize(sdlWindow,&win_w,&win_h);
+-			glViewport(win_w/2-win_w/2.0*d,win_h/2-win_h/2.0*d,win_w*d,win_h*d);
++			glViewport(view_x+view_w/2-view_w/2.0*d,view_y+view_h/2-view_h/2.0*d,
++			           view_w*d,view_h*d);
+ 		}
+ 
+ 		if(mp<400)
+@@ -197,19 +229,12 @@
+ 					case SDLK_f: ToggleFullscreen(sdlWindow); break;
+ 				}
+ 			}
+-			if(e.type == SDL_WINDOWEVENT)
+-			{
+-				if (e.window.windowID == windowID)  {
+-					if (e.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-						int new_w = e.window.data1;
+-						int new_h = e.window.data2;
+-						resize_window(0,0, new_w,new_h);
+-					}
+-				}
+-			}
++			if (e.type == SDL_WINDOWEVENT && e.window.event == SDL_WINDOWEVENT_CLOSE)
++				quit++;
+ 		}
+ 	}
+ 
++	mzx_close();
+ 	SDL_GL_DeleteContext(sdlGlcontext);
+ 	SDL_DestroyWindow(sdlWindow);
+ 	SDL_Quit();
+@@ -233,6 +258,10 @@
+ 		y += (h - new_h) / 2;
+ 		h = new_h;
+ 	}
++	view_x = x;
++	view_y = y;
++	view_w = w;
++	view_h = h;
+ 	glViewport(x, y, w, h);
+ }
+ 
+@@ -263,6 +292,8 @@
+ 		if(n!=TEXTURES-1)
+ 		{
+ 			data=loadJPG(pix[n],&x,&y);
++			if(data==NULL)
++				return(0);
+ 			tyyppo=GL_RGB;
+ 		}
+ 		else
+@@ -315,12 +346,16 @@
+ 	}
+ 
+ 	fp=fopen("/usr/share/drfungi-by-fit/data/funkyfit.mod","rb");
+-	if(fp==NULL)
++	if(fp==NULL || fread(moruuli,1,300000,fp)==0)
++	{
++		fprintf(stderr,"Cannot read funkyfit.mod\n");
++		if(fp!=NULL)
++			fclose(fp);
+ 		return(0);
+-	fread(moruuli,1,300000,fp);
++	}
+ 	fclose(fp);
+-	mzx_init();
+-	mzx_get(moruuli);
++	if(!mzx_init() || !mzx_get(moruuli))
++		return(0);
+ 
+ 	mc_init();
+ 	t_init();

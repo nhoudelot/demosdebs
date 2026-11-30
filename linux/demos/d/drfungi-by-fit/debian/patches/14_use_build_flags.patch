@@ -1,0 +1,46 @@
+Description: use all the build flags
+ Use CPPFLAGS (_FORTIFY_SOURCE) when compiling, CFLAGS (LTO) when linking, and
+ the compiler given by debhelper for cool_mzx.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/Makefile
++++ b/Makefile
+@@ -19,13 +19,13 @@
+ all: $(TARGET)
+ 
+ $(TARGET): $(OBJ) $(MZX)
+-	$(CC) -o $(TARGET) $(OBJ) $(MZX) $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ) $(MZX) $(LDFLAGS)
+ 
+ $(MZX):
+-	cd cool_mzx && $(MAKE) CC=$(DEB_HOST_GNU_TYPE)-gcc
++	$(MAKE) -C cool_mzx
+ 
+ %.o: %.c
+-	$(CC) $(CFLAGS) $(INC) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(INC) -c $<
+ 
+ clean:
+ 	-@$(RM_F) *.o $(TARGET)
+--- a/cool_mzx/Makefile
++++ b/cool_mzx/Makefile
+@@ -1,6 +1,7 @@
+ # A very pathetic makefile...
+ SHELL := /bin/sh
+-CFLAGS :=$(shell dpkg-buildflags --get CFLAGS)
++CPPFLAGS := $(shell dpkg-buildflags --get CPPFLAGS)
++CFLAGS := $(shell dpkg-buildflags --get CFLAGS)
+ CFLAGS += -Wall -ffast-math -funsigned-char -std=gnu90 -pipe
+ RM_F := rm -f
+ 
+@@ -12,7 +13,7 @@
+ 	$(RANLIB) cool_mzx.a
+ 
+ obj:
+-	$(CC) $(CFLAGS) -c *.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c *.c
+ 
+ clean:
+ 	-@$(RM_F)  *.o *.a

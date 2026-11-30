@@ -1,49 +1,48 @@
-% drfungi-by-fit(6) Dr Fungi User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Fit
-% 2024-04-18
+% drfungi-by-fit(6) Version 1.0 | Dr. Fungi User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit
+% 2026-11-30
 
 # NAME
-drfungi-by-fit - is the command to run Dr Fungi 
+**drfungi-by-fit** - Dr. Fungi, a demo by Fit
 
 # SYNOPSIS
-drfungi-by-fit [*options*]
+**drfungi-by-fit** [*options*]
 
 # DESCRIPTION
-Dr Fungi is a demo released by Fit, released in october 2002
-Ended 1st at iQuest 2002
+**Dr. Fungi** is a demo by Fit, released in October 2002. It was ranked 1st at
+iQuest 2002. It was made in less than 60 hours for Mac OS X, and the Linux and
+Windows versions and the sources were released afterwards.
 
-Marq [Code]
-manu [Graphics]
-roz [Music]
-
-A quick funk production for macscene.org's iQuest 2002 compo. Haxored 
-together in less than 60 hours. Originally for Mac OS X, versions for 
-Windoze and Linux plus the source released afterwards.
-
-cde:	Marq
-	Ren/Halcyon
-gfx:	Man
-mzx:	Roz
-
-Requires OpenGL and at least a 300MHz machine. Graphics and sound done
-with SDL by Sam Lantinga (http://www.libsdl.org/). OSX version of the SDL
-together with ATI's drivers may cause sudden system crashes and almost 
-prevented us from entering the compo. Parameter -w from command line will 
-run the demo in window.
-
-http://www.kameli.net/fit/
+It runs in fullscreen by default.
 
 # OPTIONS
--w for window mode
+**-f**, **\--fullscreen**
+:   Run in fullscreen (default).
+
+**-w**, **\--window**
+:   Run in a resizable window.
+
+**-h**, **\--help**
+:   Display the help and exit.
 
 # KEYS
-ESC
-:	to quit
+**f**
+:   Toggle between fullscreen and window.
 
-F
-:	toggle fullscreen
-
-# INFO
+**Escape**, **q**
+:   Quit.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+**drfungigoesafrica-by-fit**(6)
+
+Pouët page: <https://www.pouet.net/prod.php?which=8966>
+
+# AUTHORS
+Code by Marq and Ren/Halcyon, graphics by Man, music by Roz.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

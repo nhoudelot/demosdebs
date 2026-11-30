@@ -1,0 +1,120 @@
+Description: fix the music synchronisation
+ The song position is written by the audio thread and polled by the main
+ thread: make it volatile. Without this, LTO turned the wait for the start of
+ the music into an endless loop. Do not keep a CPU core busy while waiting.
+ Remove the sound device menu, which was answered with ungetc() on stdin, and
+ run without sound when there is no audio device.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/cool_mzx/cool_mzx.c
++++ b/cool_mzx/cool_mzx.c
+@@ -15,6 +15,7 @@
+ #include "sd_ns.h"
+ #include "pt.h"
+ #include <SDL2/SDL.h>
++#include <stdio.h>
+ 
+ extern int pt_curperiod[32],           // kanavan nykyinen periodi
+            pt_curnote[32],             // kanavan nykyinen sävel
+@@ -36,14 +37,16 @@
+            pt_pattloopstart[32],       // ja mille riville loopataan
+            pt_pan[32];                 // kanavan panorointi
+ 
+-extern unsigned int pt_songpos,            // missä ollaan orderissa
+-                    pt_repstart,       // mistä aletaan, kun orderi wrappaa
++/* written by the audio thread, polled by the main thread */
++extern volatile unsigned int pt_songpos,   // missä ollaan orderissa
++                    pt_rowcount;           // millä rivillä ollaan
++
++extern unsigned int pt_repstart,      // mistä aletaan, kun orderi wrappaa
+                     pt_firstline,      // miltä riviltä seuraava patt. alkaa
+                     pt_vbcount,        // lasketaan tickejä (0..vbtempo-1)
+                     pt_curpattern,     // nykyisen patternin numero
+ //                  pt_bpmtempo,         // tempo, (bpmtempo = 2.5 * ticks/sec)
+-                    pt_vbtempo,        // montako tickiä per rivi
+-                    pt_rowcount;       // millä rivillä ollaan
++                    pt_vbtempo;        // montako tickiä per rivi
+ 
+ extern unsigned char *pt_lineptr;        // osoitin riville
+ 
+@@ -150,29 +153,13 @@
+ /*      Alustaa musiikkisysteemin, kyselee laitteet yms.        */
+ int mzx_init(void)
+ {
+-	char pag[100];
+-
+-	puts("Select your sound device:");
+-	puts("0 - None");
+-	puts("1 - 8-bit 22kHz");
+-	puts("2 - 16-bit 44kHz");
+-	scanf("%s",pag);
+-
+-	switch(pag[0])
++	laite=2;
++	if(sd_dsp16_init(44100,0,0)==SD_ERR)
+ 	{
+-	case '0': laite=0;
++		/* No usable sound device: run the player from a timer */
++		fprintf(stderr,"No sound: %s\n",SDL_GetError());
++		laite=0;
+ 		sd_ns_init(0,0,0);
+-		break;
+-	case '1':
+-		laite=1;
+-		if(sd_dsp16_init(22050,0,0)==SD_ERR)
+-			return(0);
+-		break;
+-	case '2': laite=2;
+-		if(sd_dsp16_init(44100,0,0)==SD_ERR)
+-			return(0);
+-		break;
+-	default: return(0);
+ 	}
+ 
+ 	callbackcount = 0;
+--- a/cool_mzx/pt.c
++++ b/cool_mzx/pt.c
+@@ -309,14 +309,16 @@
+ 
+ // ------- end-of-channel specific variables --------
+ 
+-unsigned int pt_songpos,               // missä ollaan orderissa
+-             pt_repstart,              // mistä aletaan, kun orderi wrappaa
++/* written by the audio thread, polled by the main thread */
++volatile unsigned int pt_songpos,      // missä ollaan orderissa
++             pt_rowcount;              // millä rivillä ollaan
++
++unsigned int pt_repstart,              // mistä aletaan, kun orderi wrappaa
+              pt_firstline,             // miltä riviltä seuraava patt. alkaa
+              pt_vbcount,               // lasketaan tickejä (0..vbtempo-1)
+              pt_curpattern,            // nykyisen patternin numero
+              pt_bpmtempo,              // tempo, (bpmtempo = 2.5 * ticks/sec)
+-             pt_vbtempo,               // montako tickiä per rivi
+-             pt_rowcount;              // millä rivillä ollaan
++             pt_vbtempo;               // montako tickiä per rivi
+ 
+ unsigned char *pt_lineptr;           // osoitin riville
+ 
+--- a/main.c
++++ b/main.c
+@@ -53,9 +53,6 @@
+ 	SDL_GL_SetSwapInterval(1);
+ 	SDL_ShowCursor(0);
+ 
+-	/* Skip the music dialog in init */
+-	ungetc('\n',stdin);
+-	ungetc('2',stdin);
+ 	if(!init())
+ 		return(1);
+ 
+@@ -64,7 +61,7 @@
+ 
+ 	mzx_start(50);
+ 	while(mzx_position()>100) // Skip bug...
+-		;
++		SDL_Delay(1);
+ 	get_time(); /* Start the timer */
+ 	Uint32 windowID = SDL_GetWindowID(sdlWindow);
+ 	while(!quit)
