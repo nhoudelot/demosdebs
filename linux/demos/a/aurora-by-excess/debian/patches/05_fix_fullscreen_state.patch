@@ -1,0 +1,39 @@
+Description: Fix the fullscreen state
+ The window is created in fullscreen mode, but the global variable read by
+ ToggleFullscreen() was false, as a local variable of main() hides it: the
+ first press on F did nothing. Also quit with q, and report a missing monitor
+ or a window creation failure instead of crashing.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -461,8 +461,17 @@
+ 		glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
+ 		glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+ 		GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+-		const GLFWvidmode* mode = glfwGetVideoMode(monitor);
++		const GLFWvidmode* mode = monitor ? glfwGetVideoMode(monitor) : nullptr;
++		if (!mode)
++			throw runtime_error("no monitor found!");
++
+ 		win = glfwCreateWindow(mode->width, mode->height, appName, monitor, 0);
++		if (!win)
++			throw runtime_error("glfwCreateWindow failed!");
++
++		// The window is always created in fullscreen mode: tell it to
++		// ToggleFullscreen(), which reads the global variable
++		::fullscreen = true;
+ 		if (fullscreen)
+ 			glfwSetInputMode(win, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+ 
+@@ -476,7 +485,7 @@
+ 		glfwSetKeyCallback(win, [](GLFWwindow* window, int key, int scancode, int action, int mods) {
+ 			if (action == GLFW_PRESS)
+ 			{
+-				if (key == GLFW_KEY_ESCAPE)
++				if (key == GLFW_KEY_ESCAPE || key == GLFW_KEY_Q)
+ 				    glfwSetWindowShouldClose(window, GLFW_TRUE);
+ 
+ 				if (key == GLFW_KEY_F)
