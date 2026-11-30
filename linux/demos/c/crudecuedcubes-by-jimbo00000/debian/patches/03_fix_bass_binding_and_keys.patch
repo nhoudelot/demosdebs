@@ -1,0 +1,42 @@
+Description: fix the BASS binding and add a quit key
+ DWORD is a 32-bit type on every platform, unsigned long is 64-bit wide on
+ amd64 and arm64.
+ .
+ The q key also quits the demo.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-11-30
+--- a/lib/bass.lua
++++ b/lib/bass.lua
+@@ -13,7 +13,7 @@
+ ffi.cdef [[
+     typedef unsigned char BYTE;
+     typedef unsigned short WORD;
+-    typedef unsigned long DWORD;
++    typedef unsigned int DWORD;
+     typedef unsigned __int64 QWORD;
+     typedef unsigned long HWND;
+     typedef unsigned long GUID;
+--- a/main_demo.lua
++++ b/main_demo.lua
+@@ -125,6 +125,11 @@
+     end
+ end
+ 
++-- Characters follow the keyboard layout, key codes do not
++function onchar(window,c)
++    if c == 113 then os.exit(0) end -- 'q'
++end
++
+ function initGL()
+     gfx.initGL()
+ end
+@@ -240,6 +245,7 @@
+     glfw.glfw.MakeContextCurrent(window)
+ 
+     glfw.glfw.SetKeyCallback(window, onkey)
++    glfw.glfw.SetCharCallback(window, onchar)
+     glfw.glfw.SetWindowSizeCallback(window, resize)
+ 
+     if fullscreen then
