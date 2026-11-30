@@ -1,0 +1,18 @@
+Description: Add missing includes
+ BaseFactory.h uses std::unordered_map without including <unordered_map>.
+ It builds with the libraries of the recent distributions, which include it
+ indirectly, but not with GCC 12 and yaml-cpp 0.7 (bookworm).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/torch/src/factories/BaseFactory.h
++++ b/torch/src/factories/BaseFactory.h
+@@ -6,6 +6,7 @@
+ #include <iostream>
+ #include <any>
+ #include <memory>
++#include <unordered_map>
+ #include <vector>
+ #include <string>
+ #include <variant>

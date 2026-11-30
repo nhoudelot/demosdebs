@@ -1,0 +1,33 @@
+Description: Allow building with CMake 3.25 (bookworm)
+ Upstream requires CMake 3.26 only for "cmake -E copy_directory_if_different",
+ used to copy the asset descriptions next to the game after the build.
+ copy_directory gives the same result there.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.26.0 FATAL_ERROR)
++cmake_minimum_required(VERSION 3.25.0 FATAL_ERROR)
+ 
+ set(CMAKE_SYSTEM_VERSION 10.0 CACHE STRING "" FORCE)
+ set(CMAKE_CXX_STANDARD 20 CACHE STRING "The C++ standard to use")
+--- a/soh/CMakeLists.txt
++++ b/soh/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.26.0 FATAL_ERROR)
++cmake_minimum_required(VERSION 3.25.0 FATAL_ERROR)
+ 
+ set(CMAKE_SYSTEM_VERSION 10.0 CACHE STRING "" FORCE)
+ 
+@@ -609,7 +609,7 @@
+     TARGET ${PROJECT_NAME}
+     POST_BUILD
+     COMMENT "Copying asset ymls..."
+-    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${CMAKE_SOURCE_DIR}/soh/assets/yml $<TARGET_FILE_DIR:soh>/assets
++    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/soh/assets/yml $<TARGET_FILE_DIR:soh>/assets
+ )
+ ################################################################################
+ # Dependencies

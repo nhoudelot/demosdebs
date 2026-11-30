@@ -1,0 +1,74 @@
+Description: Keep user data in $XDG_DATA_HOME/shipwright in the non-portable build
+ With NON_PORTABLE, libultraship stores saves, configuration, logs and the
+ extracted oot.o2r in SDL_GetPrefPath(), i.e. $XDG_DATA_HOME/soh. Use
+ $XDG_DATA_HOME/shipwright instead, the directory used by the previous Debian
+ packages, so existing saves are found. On first use, copy
+ shipofharkinian.json and imgui.ini from $XDG_CONFIG_HOME/shipwright, where
+ the old launcher of the 8.0.6-0ddebs2 package kept them, and remove the
+ empty oot.otr placeholder it created.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/libultraship/src/ship/Context.cpp
++++ b/libultraship/src/ship/Context.cpp
+@@ -1,6 +1,8 @@
+ #include "ship/Context.h"
+ #include "ship/controller/controldevice/controller/mapping/keyboard/KeyboardScancodes.h"
+ #include <cstring>
++#include <cstdlib>
++#include <filesystem>
+ #include <iostream>
+ #include <SDL2/SDL.h>
+ #include <spdlog/sinks/rotating_file_sink.h>
+@@ -579,11 +581,49 @@
+ #endif
+ 
+ #ifdef NON_PORTABLE
+-    const std::string& effectiveAppName = appName.empty() ? GetRawInstance()->mShortName : appName;
++    std::string effectiveAppName = appName.empty() ? GetRawInstance()->mShortName : appName;
++#ifdef __linux__
++    // Debian: keep the data directory used by the previous packages
++    // ($XDG_DATA_HOME/shipwright) instead of $XDG_DATA_HOME/soh.
++    if (effectiveAppName == "soh") {
++        effectiveAppName = "shipwright";
++    }
++#endif
+     char* prefpath = SDL_GetPrefPath(NULL, effectiveAppName.c_str());
+     if (prefpath != NULL) {
+         std::string ret(prefpath);
+         SDL_free(prefpath);
++#ifdef __linux__
++        static bool migrated = false;
++        if (!migrated) {
++            migrated = true;
++            std::error_code ec;
++            // Previous packages linked these files from $XDG_CONFIG_HOME/shipwright.
++            const char* xdgConfig = std::getenv("XDG_CONFIG_HOME");
++            const char* home = std::getenv("HOME");
++            std::filesystem::path oldConfig;
++            if (xdgConfig != NULL && xdgConfig[0] != '\0') {
++                oldConfig = std::filesystem::path(xdgConfig) / "shipwright";
++            } else if (home != NULL) {
++                oldConfig = std::filesystem::path(home) / ".config" / "shipwright";
++            }
++            if (!oldConfig.empty()) {
++                for (const char* name : { "shipofharkinian.json", "imgui.ini" }) {
++                    std::filesystem::path from = oldConfig / name;
++                    std::filesystem::path to = std::filesystem::path(ret) / name;
++                    if (std::filesystem::is_regular_file(from, ec) && std::filesystem::file_size(from, ec) > 0 &&
++                        !std::filesystem::exists(to, ec)) {
++                        std::filesystem::copy_file(from, to, ec);
++                    }
++                }
++            }
++            // Previous packages created an empty oot.otr placeholder.
++            std::filesystem::path otr = std::filesystem::path(ret) / "oot.otr";
++            if (std::filesystem::is_regular_file(otr, ec) && std::filesystem::file_size(otr, ec) == 0) {
++                std::filesystem::remove(otr, ec);
++            }
++        }
++#endif
+         return ret;
+     }
+ #endif

@@ -5,28 +5,66 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
- dh-exec (>=0.3),
+ dh-exec (>= 0.3),
  cmake,
  lsb-release,
+ pkgconf,
+ python3:native,
+ libgl-dev,
+ libopengl-dev,
+ libogg-dev,
+ libopus-dev,
+ libopusfile-dev,
  libsdl2-dev,
- libbz2-dev,
- libglew-dev,
- libpng-dev,
- libboost-filesystem-dev,
- libboost-program-options-dev,
- libboost-thread-dev,
- libboost-wave-dev,
- libsdl2-net-dev
-Standards-Version: 4.6.2
+ libsdl2-net-dev,
+ libspdlog-dev,
+ libstb-dev,
+ libstorm-dev,
+ libtinyxml2-dev,
+ libvorbis-dev,
+ libyaml-cpp-dev,
+ libzip-dev,
+ zipcmp,
+ zipmerge,
+ ziptool,
+ nlohmann-json3-dev,
+ zlib1g-dev,
+Standards-Version: 4.7.3
 Homepage: https://github.com/HarbourMasters/Shipwright
 
 Package: shipwright
 Architecture: any
-Multi-Arch: foreign
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
+ shipwright-data (>= ${source:Upstream-Version}),
  gamecontrollerdb,
- common-install-function-ddebs(>=1.78),
-Description: Game by HarbourMasters, released in 2024
- <Insert long description, indented with spaces.>
+Recommends:
+ zenity | kdialog,
+Description: Ship of Harkinian, a PC port of Ocarina of Time
+ Ship of Harkinian (SoH) is a native PC port of The Legend of Zelda:
+ Ocarina of Time, built from the decompilation of the game by
+ HarbourMasters. It adds widescreen and high resolutions, modern
+ controller support, texture packs and mods, many enhancements and a
+ randomizer.
+ .
+ No game data is included: on first launch, the game asks for a ROM of
+ Ocarina of Time (or Master Quest) and extracts its assets into
+ ~/.local/share/shipwright/oot.o2r (or oot-mq.o2r).
+
+Package: shipwright-data
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+Breaks:
+ shipwright (<< 8.0.6-0ddebs3~),
+Replaces:
+ shipwright (<< 8.0.6-0ddebs3~),
+Description: Ship of Harkinian, a PC port of Ocarina of Time - data
+ Ship of Harkinian (SoH) is a native PC port of The Legend of Zelda:
+ Ocarina of Time, built from the decompilation of the game by
+ HarbourMasters.
+ .
+ This package contains soh.o2r, the custom assets of the port, and the
+ asset descriptions used to extract the game assets from a ROM.

@@ -1,0 +1,30 @@
+Description: Keep the build flags when adding -Wno-narrowing
+ torch and prism-processor replace CMAKE_CXX_FLAGS with -Wno-narrowing, which
+ drops the flags given by dpkg-buildflags (hardening, -ffile-prefix-map).
+ Append the option instead.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/libultraship/cmake/dependencies/prism-processor/CMakeLists.txt
++++ b/libultraship/cmake/dependencies/prism-processor/CMakeLists.txt
+@@ -58,7 +58,7 @@
+ if(NOT MSVC)
+     set(CMAKE_CXX_FLAGS_DEBUG "-g")
+     set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+-    set(CMAKE_CXX_FLAGS "-Wno-narrowing")
++    string(APPEND CMAKE_CXX_FLAGS " -Wno-narrowing")
+ else()
+     target_compile_options(${PROJECT_NAME} PRIVATE
+         $<$<CONFIG:Debug>:
+--- a/torch/CMakeLists.txt
++++ b/torch/CMakeLists.txt
+@@ -241,7 +241,7 @@
+ if(NOT MSVC)
+     set(CMAKE_CXX_FLAGS_DEBUG "-g")
+     set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+-    set(CMAKE_CXX_FLAGS "-Wno-narrowing")
++    string(APPEND CMAKE_CXX_FLAGS " -Wno-narrowing")
+ else()
+     target_compile_options(${PROJECT_NAME} PRIVATE
+         $<$<CONFIG:Debug>:

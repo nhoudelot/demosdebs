@@ -1,0 +1,20 @@
+Description: Do not download gamecontrollerdb.txt at build time
+ The build has no network access. The Debian package uses the file shipped by
+ the gamecontrollerdb package instead.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/soh/CMakeLists.txt
++++ b/soh/CMakeLists.txt
+@@ -753,8 +753,8 @@
+ INSTALL(FILES ${CMAKE_BINARY_DIR}/soh/soh.o2r DESTINATION . COMPONENT ship)
+ endif()
+ 
+-find_program(CURL NAMES curl DOC "Path to the curl program.  Used to download files.")
+-execute_process(COMMAND ${CURL} -sSfL https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/master/gamecontrollerdb.txt -o ${CMAKE_BINARY_DIR}/gamecontrollerdb.txt OUTPUT_VARIABLE RESULT)
++# Debian: no download at build time, gamecontrollerdb.txt comes from the
++# gamecontrollerdb package.
+ 
+ if("${CMAKE_SYSTEM_NAME}" STREQUAL "Darwin")
+ configure_file( ${CMAKE_CURRENT_SOURCE_DIR}/macosx/Info.plist.in ${CMAKE_BINARY_DIR}/macosx/Info.plist @ONLY)

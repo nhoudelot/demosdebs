@@ -1,0 +1,57 @@
+shipwright for Debian
+---------------------
+
+Game data
+~~~~~~~~~
+
+The package does not contain any data of Ocarina of Time. On the first
+launch, the game offers to extract it from a ROM that you provide: choose
+the ROM file in the dialog (zenity or kdialog is needed). The supported
+ROMs are listed in /usr/share/doc/shipwright/supportedHashes.json.
+
+User files
+~~~~~~~~~~
+
+Everything the game writes goes to $XDG_DATA_HOME/shipwright
+(~/.local/share/shipwright by default), or to $SHIP_HOME if it is set:
+oot.o2r / oot-mq.o2r, shipofharkinian.json, imgui.ini, Save/, mods/,
+logs/.
+
+The package is built with the upstream NON_PORTABLE option: soh.o2r and
+the extraction assets are read from /usr/share/games/shipwright, and the
+game is started directly as /usr/games/shipwright, without a launcher
+script.
+
+Upgrading from 8.0.6
+~~~~~~~~~~~~~~~~~~~~
+
+Since version 9, the game assets are stored in oot.o2r / oot-mq.o2r
+instead of oot.otr / oot-mq.otr: the game asks again for the ROM on the
+first launch. The old oot.otr files are not used any more and can be
+deleted. Saves and settings are kept.
+
+The launcher of 8.0.6-0ddebs2 and older kept the settings in
+~/.config/shipwright. On the first launch, shipofharkinian.json and
+imgui.ini are copied from ~/.config/shipwright to
+~/.local/share/shipwright if they are not already there, and the empty
+oot.otr created by the old launcher is removed. You can delete
+~/.config/shipwright afterwards.
+
+Controllers
+~~~~~~~~~~~
+
+The controller mappings come from the gamecontrollerdb package
+(/usr/share/gamecontrollerdb/gamecontrollerdb.txt), instead of a copy
+downloaded at build time.
+
+Bundled libraries
+~~~~~~~~~~~~~~~~~
+
+Most libraries come from Debian. ImGui (docking branch, patched by
+libultraship), libgfxd, thread-pool, prism-processor, Monocypher and
+dr_libs have no suitable Debian package and are built from the copies in
+the source package (see README.source).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 20:00:00 +0100

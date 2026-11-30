@@ -1,0 +1,81 @@
+Description: Apply the ImGui patch of libultraship to the bundled ImGui
+ libultraship applies cmake/dependencies/patches/imgui-fixes-and-config.patch
+ with git when FetchContent downloads ImGui. The Debian build uses the copy
+ of ImGui v1.91.9b-docking shipped in the orig tarball, which FetchContent
+ does not patch, so the same changes are applied here.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/libultraship/cmake/dependencies/imgui/backends/imgui_impl_metal.mm
++++ b/libultraship/cmake/dependencies/imgui/backends/imgui_impl_metal.mm
+@@ -18,7 +18,6 @@
+ // (minor and older changes stripped away, please see git history for details)
+ //  2025-XX-XX: Metal: Added support for multiple windows via the ImGuiPlatformIO interface.
+ //  2025-02-03: Metal: Crash fix. (#8367)
+-//  2025-01-08: Metal: Fixed memory leaks when using metal-cpp (#8276, #8166) or when using multiple contexts (#7419).
+ //  2022-08-23: Metal: Update deprecated property 'sampleCount'->'rasterSampleCount'.
+ //  2022-07-05: Metal: Add dispatch synchronization.
+ //  2022-06-30: Metal: Use __bridge for ARC based systems.
+@@ -171,11 +170,7 @@
+ {
+     ImGui_ImplMetal_Data* bd = ImGui_ImplMetal_GetBackendData();
+     IM_ASSERT(bd != nil && "Context or backend not initialized! Did you call ImGui_ImplMetal_Init()?");
+-#ifdef IMGUI_IMPL_METAL_CPP
+-    bd->SharedMetalContext.framebufferDescriptor = [[[FramebufferDescriptor alloc] initWithRenderPassDescriptor:renderPassDescriptor]autorelease];
+-#else
+     bd->SharedMetalContext.framebufferDescriptor = [[FramebufferDescriptor alloc] initWithRenderPassDescriptor:renderPassDescriptor];
+-#endif
+     if (bd->SharedMetalContext.depthStencilState == nil)
+         ImGui_ImplMetal_CreateDeviceObjects(bd->SharedMetalContext.device);
+ }
+@@ -383,9 +378,6 @@
+     depthStencilDescriptor.depthCompareFunction = MTLCompareFunctionAlways;
+     bd->SharedMetalContext.depthStencilState = [device newDepthStencilStateWithDescriptor:depthStencilDescriptor];
+     ImGui_ImplMetal_CreateDeviceObjectsForPlatformWindows();
+-#ifdef IMGUI_IMPL_METAL_CPP
+-    [depthStencilDescriptor release];
+-#endif
+     ImGui_ImplMetal_CreateFontsTexture(device);
+     return true;
+ }
+--- a/libultraship/cmake/dependencies/imgui/backends/imgui_impl_sdl2.cpp
++++ b/libultraship/cmake/dependencies/imgui/backends/imgui_impl_sdl2.cpp
+@@ -845,9 +845,6 @@
+         bd->WantUpdateGamepadsList = false;
+     }
+ 
+-    // FIXME: Technically feeding gamepad shouldn't depend on this now that they are regular inputs.
+-    if ((io.ConfigFlags & ImGuiConfigFlags_NavEnableGamepad) == 0)
+-        return;
+     io.BackendFlags &= ~ImGuiBackendFlags_HasGamepad;
+     if (bd->Gamepads.Size == 0)
+         return;
+--- a/libultraship/cmake/dependencies/imgui/docs/CHANGELOG.txt
++++ b/libultraship/cmake/dependencies/imgui/docs/CHANGELOG.txt
+@@ -355,7 +355,6 @@
+   though it is currently not doing anything particular. (#8163, #7998, #7988)
+ - Backends: Allegro5: Avoid calling al_set_mouse_cursor() repeatedly since it appears
+   to leak on on X11 (#8256). [@Helodity]
+-- Backends: Metal: Fixed leaks when using metal-cpp. (#8276, #8166) [@selimsandal]
+ - Backends: Metal: Fixed resource leak when using multiple contexts. (#7419) [@anszom]
+ - Backends: Vulkan: Fixed setting VkSwapchainCreateInfoKHR::preTransform for
+   platforms not supporting VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR. (#8222) [@Zer0xFF]
+--- a/libultraship/cmake/dependencies/imgui/imconfig.h
++++ b/libultraship/cmake/dependencies/imgui/imconfig.h
+@@ -110,7 +110,7 @@
+         operator MyVec4() const { return MyVec4(x,y,z,w); }
+ */
+ //---- ...Or use Dear ImGui's own very basic math operators.
+-//#define IMGUI_DEFINE_MATH_OPERATORS
++#define IMGUI_DEFINE_MATH_OPERATORS
+ 
+ //---- Use 32-bit vertex indices (default is 16-bit) is one way to allow large meshes with more than 64K vertices.
+ // Your renderer backend will need to support it (most example renderer backends support both 16/32-bit indices).
+@@ -139,3 +139,6 @@
+     void MyFunction(const char* name, MyMatrix44* mtx);
+ }
+ */
++
++// handle https://github.com/ocornut/imgui/issues/1641 the old way
++#define ImTextureID void*

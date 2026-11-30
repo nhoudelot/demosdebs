@@ -1,7 +1,40 @@
 shipwright for Debian
 --------------------
 
-git clone --recurse-submodules  --depth 1 --branch 8.0.6 https://github.com/HarbourMasters/Shipwright.git
+The GitHub tarball does not contain the git submodules (libultraship,
+torch), so the orig tarball was made from a recursive clone:
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 20 Mar 2025 11:26:25 +0100
+git clone --recurse-submodules --depth 1 --shallow-submodules --branch 9.3.1 https://github.com/HarbourMasters/Shipwright.git
 
+The build has no network access, and libultraship, torch and soh download
+their dependencies with FetchContent. The ones packaged in Debian come from
+the system (debian/patches/03_use-system-libraries.patch). The others were
+added to the orig tarball under libultraship/cmake/dependencies/, at the
+version pinned by upstream, and debian/rules gives them to FetchContent
+with FETCHCONTENT_SOURCE_DIR_<NAME>:
+
+cd libultraship/cmake/dependencies
+git clone --depth 1 --branch v1.91.9b-docking https://github.com/ocornut/imgui.git
+git clone --depth 1 --branch v4.1.0 https://github.com/bshoshany/thread-pool.git
+for r in "glankk/libgfxd 008f73dca8ebc9151b205959b17773a19c5bd0da libgfxd" \
+         "KiritoDv/prism-processor 1de054450e7b3c5f777d2e3dfcb228ad120c329d prism-processor" \
+         "LoupVaillant/Monocypher 0d85f98c9d9b0227e42cf795cb527dff372b40a4 monocypher" \
+         "mackron/dr_libs da35f9d6c7374a95353fd1df1d394d44ab66cf01 dr_libs"; do
+    set -- $r; mkdir $3; git -C $3 init -q
+    git -C $3 fetch -q --depth 1 https://github.com/$1.git $2
+    git -C $3 checkout -q FETCH_HEAD
+done
+
+The .git directories and .gitmodules were removed before making the
+tarball. The thread-pool of Debian (libthread-pool-dev) is another library,
+so the one of Barak Shoshany is bundled. ImGui is the docking branch,
+patched by libultraship (debian/patches/04_apply-upstream-imgui-patch.patch).
+
+soh.o2r, the custom assets of the port, is generated during the build by
+soh-o2r-packer. It can't be generated during a cross-build
+(debian/patches/05_no-soh-o2r-when-cross-building.patch), so it goes to the
+Architecture: all package shipwright-data.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 20:00:00 +0100

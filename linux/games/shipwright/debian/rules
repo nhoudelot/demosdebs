@@ -1,20 +1,35 @@
 #!/usr/bin/make -f
 
-export DEB_CPPFLAGS_MAINT_APPEND = -std=c++17 -flto
-export DEB_CFLAGS_MAINT_APPEND = -std=gnu11 -flto
-export DEB_LDFLAGS_MAINT_APPEND  = -flto
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# The decompiled N64 code converts between pointers and uintptr_t (same
+# size, no truncation), an error since GCC 14.
+export DEB_CFLAGS_MAINT_APPEND = -Wno-error=int-conversion
+
+DATADIR = /usr/share/games/shipwright
+DEPS = $(CURDIR)/libultraship/cmake/dependencies
 
 %:
 	dh $@ --builddirectory=build
 
+# NON_PORTABLE: read soh.o2r and the extractor assets from DATADIR (the
+# install prefix compiled into libultraship) and keep user data in
+# $XDG_DATA_HOME/shipwright (debian/patches/02_use-xdg-data-dir.patch).
+# The libraries without a Debian package are bundled in the orig tarball
+# (debian/README.source) and given to FetchContent, which must not download.
 override_dh_auto_configure:
-	dh_auto_configure
-	(cd debian/scripts; \
-	  for i in *.in; do\
-	  o=`basename $$i .in`;\
-	  sed -e 's/@DEB_HOST_MULTIARCH@/$(DEB_HOST_MULTIARCH)/g' "$$i" > "$$o"; \
-	  done )
+	dh_auto_configure -- \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DNON_PORTABLE=ON \
+		-DCMAKE_INSTALL_PREFIX=$(DATADIR) \
+		-DCMAKE_SKIP_INSTALL_RULES=ON \
+		-DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+		-DFETCHCONTENT_SOURCE_DIR_IMGUI=$(DEPS)/imgui \
+		-DFETCHCONTENT_SOURCE_DIR_LIBGFXD=$(DEPS)/libgfxd \
+		-DFETCHCONTENT_SOURCE_DIR_THREADPOOL=$(DEPS)/thread-pool \
+		-DFETCHCONTENT_SOURCE_DIR_PRISM=$(DEPS)/prism-processor \
+		-DFETCHCONTENT_SOURCE_DIR_MONOCYPHER=$(DEPS)/monocypher \
+		-DFETCHCONTENT_SOURCE_DIR_DR_LIBS=$(DEPS)/dr_libs
 
-override_dh_fixperms:
-	dh_fixperms
-	find debian -type f -name 'soh.sh' -exec chmod 0644 {} +
+# The debug information of the game has more DIEs than the limit of dwz
+# ("Too many DIEs, not optimizing"), which then fails.
+override_dh_dwz:

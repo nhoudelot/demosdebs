@@ -1,0 +1,30 @@
+Description: Destroy the context before the spdlog registry at exit
+ The spdlog registry (in the shared libspdlog) is created after the static
+ Context::mContext, so exit() destroys the registry first. The destructors of
+ the context members then log through the destroyed registry, and the game
+ crashes with a segmentation fault every time it exits. When the context is
+ created, create the registry, then register Context::DestroyInstance with
+ atexit(), so the context is destroyed while the registry still exists.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/libultraship/src/ship/Context.cpp
++++ b/libultraship/src/ship/Context.cpp
+@@ -111,6 +111,16 @@
+ 
+ Context::Context(std::string name, std::string shortName, std::string configFilePath)
+     : mConfigFilePath(std::move(configFilePath)), mName(std::move(name)), mShortName(std::move(shortName)) {
++    // Debian: the spdlog registry is created after the static mContext, so
++    // exit() destroys it first, and the destructors of the context then log
++    // through a destroyed registry (segmentation fault). Create the registry
++    // now, then register a handler that runs before it is destroyed.
++    static bool destroyAtExit = false;
++    if (!destroyAtExit) {
++        destroyAtExit = true;
++        spdlog::default_logger_raw();
++        std::atexit(Context::DestroyInstance);
++    }
+ }
+ 
+ bool Context::Init(const std::vector<std::string>& archivePaths, const std::unordered_set<uint32_t>& validHashes,

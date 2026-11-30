@@ -1,3 +1,76 @@
+shipwright (9.3.1-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release (orig tarball from a recursive clone, see
+    README.source)
+  * Bundled in the orig tarball the dependencies without a Debian package
+    (ImGui docking branch, libgfxd, thread-pool, prism-processor, Monocypher,
+    dr_libs), given to FetchContent by debian/rules
+  * debian/patches/03_use-system-libraries.patch : StormLib, stb, yaml-cpp,
+    tinyxml2 and zlib from the system instead of downloads
+  * debian/patches/04_apply-upstream-imgui-patch.patch : apply the ImGui patch
+    of libultraship to the bundled ImGui
+  * debian/patches/05_no-soh-o2r-when-cross-building.patch : soh.o2r is now
+    generated at build time, only when not cross-building
+  * debian/patches/06_keep-build-flags.patch : torch and prism-processor
+    replaced the hardening flags with -Wno-narrowing
+  * debian/patches/07_destroy-context-before-spdlog.patch : fix the crash at
+    exit (the context logged through the already destroyed spdlog registry)
+  * debian/patches/08_allow-cmake-3.25.patch,
+    debian/patches/09_add-missing-includes.patch : build on bookworm
+  * debian/patches : gamecontrollerdb and XDG patches rebased (01, 02),
+    removed the format, prototype and GCC 14 fixes, applied upstream
+  * debian/rules : CMAKE_SKIP_INSTALL_RULES instead of a patch, Release build,
+    removed -std=gnu11 (upstream uses C23) and CMAKE_POLICY_VERSION_MINIMUM,
+    skip dh_dwz (too many DIEs in the debug information)
+  * debian/control : Build-Depends for the system libraries (with
+    libopengl-dev, and zipcmp, zipmerge and ziptool needed by the libzip CMake
+    files of noble and bookworm), dropped
+    libglew-dev, libbz2-dev, libpng-dev, libpulse-dev and libboost-dev
+  * debian/shipwright-data.install : soh.o2r and the torch asset descriptions
+  * debian/copyright : added torch and the bundled libraries, removed ZAPDTR
+    and OTRExporter
+  * debian/README.Debian, debian/shipwright.6.md : oot.o2r replaces oot.otr
+  * debian/shipwright-data.lintian-overrides : removed, the extractor files
+    are gone
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 20:00:00 +0100
+
+shipwright (8.0.6-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/rules : build with the upstream NON_PORTABLE option and
+    CMAKE_INSTALL_PREFIX=/usr/share/games/shipwright, so the game reads its
+    data there and is started directly, without launcher script
+  * debian/rules : added -DCMAKE_POLICY_VERSION_MINIMUM=3.5 (CMake 4) and
+    -Wno-error=int-conversion (GCC 14+), fixing the build on resolute
+  * debian/rules : enabled hardening=+all, removed -std=c++17 from CPPFLAGS
+    (also passed to the C compiler) and the redundant -flto
+  * debian/patches/07_use-xdg-data-dir.patch : keep user data in
+    $XDG_DATA_HOME/shipwright, migrate the settings from ~/.config/shipwright
+    and remove the empty oot.otr left by the old launcher
+  * debian/patches/08_fix-gcc14-errors.patch : return a value from two
+    functions that returned nothing, explicit type for an implicit int
+  * debian/patches : 04_skip_gamecontrollerdb_install.patch back in series
+    (no download at build time), removed the unused 03 and 05 patches,
+    added DEP-3 headers to the existing patches
+  * debian/scripts, debian/*.init : removed the launcher and its /tmp links,
+    dropped the dependency on common-install-function-ddebs
+  * debian/control : new shipwright-data package (Architecture: all) for
+    soh.otr and the extractor files, real descriptions, Recommends zenity or
+    kdialog for the ROM dialog, Build-Depends libboost-dev instead of the
+    unused Boost libraries, added libpulse-dev, Standards-Version 4.7.3
+  * debian/shipwright.links : gamecontrollerdb.txt from the gamecontrollerdb
+    package
+  * debian/copyright : fixed the licenses (no upstream license for soh, MIT
+    for libultraship, OTRExporter, ZAPDTR and the bundled libraries)
+  * debian/shipwright.6.md : rewritten, added the French translation
+  * debian/README.Debian : added
+  * debian/resources/shipwright.desktop : French strings, categories, keywords
+  * debian/watch : added
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 29 Nov 2026 18:00:00 +0100
+
 shipwright (8.0.6-0ddebs2) unstable; urgency=medium
 
   * use of dh-exec to reduce complexity of debian/ files

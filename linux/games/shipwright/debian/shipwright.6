@@ -14,23 +14,85 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "shipwright" "6" "2025-03-20" "Shipwright User Manuals" ""
+.TH "shipwright" "6" "2026-11-29" "Version 9.3.1" "Games Manual"
 .hy
 .SH NAME
 .PP
-shipwright - the command to run Shipwright.
+shipwright - Ship of Harkinian, a PC port of The Legend of Zelda:
+Ocarina of Time
 .SH SYNOPSIS
 .PP
-shipwright [\f[I]options\f[R]]
+\f[B]shipwright\f[R]
 .SH DESCRIPTION
 .PP
-Shipwright is a game released by HarbourMasters in 2024.
+Ship of Harkinian (SoH) is a native PC port of \f[I]The Legend of Zelda:
+Ocarina of Time\f[R], built by HarbourMasters from the decompilation of
+the game.
+It adds high resolutions and widescreen, modern controller support,
+texture packs and mods, many enhancements and a randomizer.
+.PP
+The package does not contain any game data.
+On the first launch, when no \f[B]oot.o2r\f[R] or \f[B]oot-mq.o2r\f[R]
+file is found, the game offers to generate one: choose a ROM of Ocarina
+of Time (or of Master Quest) in the file dialog, and its assets are
+extracted into the data directory.
+Archives made by an older version of the game are removed and extracted
+again.
+The supported ROMs are listed in
+\f[I]/usr/share/doc/shipwright/supportedHashes.json\f[R].
+The file dialog needs \f[B]zenity\f[R](1) or \f[B]kdialog\f[R](1).
 .SH OPTIONS
+.PP
+\f[B]shipwright\f[R] has no command line options.
+All settings are changed in the game menu.
+.SH KEYS
 .TP
---help
-Display help for the command
+\f[B]F1\f[R]
+Show or hide the menu bar.
+.TP
+\f[B]F11\f[R]
+Toggle between fullscreen and window.
+.SH ENVIRONMENT
+.TP
+\f[B]SHIP_HOME\f[R]
+Directory used instead of \f[I]$XDG_DATA_HOME/shipwright\f[R] for the
+user data (see FILES).
+.TP
+\f[B]XDG_DATA_HOME\f[R]
+Base directory of the user data, \f[I]\[ti]/.local/share\f[R] if unset.
+.SH FILES
+.TP
+\f[I]\f[R]X\f[I]\f[R]D\f[I]\f[R]G\f[I]~\f[R]D\f[I]~\f[R]A\f[I]\f[R]T\f[I]\f[R]A\f[I]~\f[R]H\f[I]~\f[R]O\f[I]\f[R]M\f[I]\f[R]E\f[I]/\f[R]s\f[I]\f[R]h\f[I]\f[R]i\f[I]\f[R]p\f[I]\f[R]w\f[I]\f[R]r\f[I]\f[R]i\f[I]\f[R]g\f[I]\f[R]h\f[I]\f[R]t\f[I]/\f[R]o\f[I]\f[R]o\f[I]\f[R]t\f[I].\f[R]o\f[I]2\f[R]r\f[I]*,*XDG_DATA_HOME/shipwright/oot-mq.o2r\f[R]
+Game assets extracted from the ROM.
+.TP
+\f[I]\f[R]X\f[I]\f[R]D\f[I]\f[R]G\f[I]~\f[R]D\f[I]~\f[R]A\f[I]\f[R]T\f[I]\f[R]A\f[I]~\f[R]H\f[I]~\f[R]O\f[I]\f[R]M\f[I]\f[R]E\f[I]/\f[R]s\f[I]\f[R]h\f[I]\f[R]i\f[I]\f[R]p\f[I]\f[R]w\f[I]\f[R]r\f[I]\f[R]i\f[I]\f[R]g\f[I]\f[R]h\f[I]\f[R]t\f[I]/\f[R]s\f[I]\f[R]h\f[I]\f[R]i\f[I]\f[R]p\f[I]\f[R]o\f[I]\f[R]f\f[I]\f[R]h\f[I]\f[R]a\f[I]\f[R]r\f[I]\f[R]k\f[I]\f[R]i\f[I]\f[R]n\f[I]\f[R]i\f[I]\f[R]a\f[I]\f[R]n\f[I].\f[R]j\f[I]\f[R]s\f[I]\f[R]o\f[I]\f[R]n\f[I]*,*XDG_DATA_HOME/shipwright/imgui.ini\f[R]
+Settings.
+.TP
+\f[I]$XDG_DATA_HOME/shipwright/Save/\f[R]
+Saved games.
+.TP
+\f[I]$XDG_DATA_HOME/shipwright/mods/\f[R]
+Mods and texture packs (\f[I].o2r\f[R], \f[I].zip\f[R] or \f[I].otr\f[R]
+files), loaded at start-up.
+.TP
+\f[I]$XDG_DATA_HOME/shipwright/logs/\f[R]
+Log files.
+.TP
+\f[I]/usr/share/games/shipwright/\f[R]
+\f[B]soh.o2r\f[R] (custom assets of the port) and, in \f[I]assets/\f[R],
+the descriptions of the assets to extract from each supported ROM.
 .SH BUGS
 .PP
-No known bugs.
+Report bugs to <https://github.com/HarbourMasters/Shipwright/issues>.
+.SH SEE ALSO
+.PP
+\f[I]/usr/share/doc/shipwright/README.Debian\f[R]
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),HarbourMasters.
+.PP
+Ship of Harkinian is developed by HarbourMasters.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,HarbourMasters.

@@ -1,0 +1,190 @@
+Description: Use the system libraries instead of downloading them
+ The build has no network access. StormLib, stb, yaml-cpp, tinyxml2 and zlib
+ come from the Debian packages (libstorm-dev, libstb-dev, libyaml-cpp-dev,
+ libtinyxml2-dev, zlib1g-dev). The libraries without a Debian package (ImGui
+ docking branch, libgfxd, thread-pool by Barak Shoshany, prism-processor,
+ Monocypher, dr_libs) are shipped in the orig tarball under
+ libultraship/cmake/dependencies and given to FetchContent by debian/rules.
+ The StormLib optimization patch of libultraship only speeds up the creation
+ of MPQ archives, which the game does not need.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/libultraship/cmake/dependencies/common.cmake
++++ b/libultraship/cmake/dependencies/common.cmake
+@@ -37,65 +37,23 @@
+ 
+ # ========= StormLib =============
+ if(INCLUDE_MPQ_SUPPORT)
+-    set(stormlib_patch_file ${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies/patches/stormlib-optimizations.patch)
+-    set(stormlib_apply_patch_command ${CMAKE_COMMAND} -Dpatch_file=${stormlib_patch_file} -Dwith_reset=TRUE -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies/git-patch.cmake)
+-
+-    FetchContent_Declare(
+-        StormLib
+-        GIT_REPOSITORY https://github.com/ladislav-zezula/StormLib.git
+-        GIT_TAG v9.25
+-        PATCH_COMMAND ${stormlib_apply_patch_command}
++    # Debian: use the system StormLib (libstorm-dev)
++    find_path(STORMLIB_INCLUDE_DIR StormLib.h REQUIRED)
++    find_library(STORMLIB_LIBRARY storm REQUIRED)
++    add_library(storm UNKNOWN IMPORTED)
++    set_target_properties(storm PROPERTIES
++        IMPORTED_LOCATION ${STORMLIB_LIBRARY}
++        INTERFACE_INCLUDE_DIRECTORIES ${STORMLIB_INCLUDE_DIR}
+     )
+-    FetchContent_MakeAvailable(StormLib)
+-    list(APPEND ADDITIONAL_LIB_INCLUDES ${stormlib_SOURCE_DIR}/src)
+ endif()
+ 
+ #=================== STB ===================
+-set(STB_DIR ${CMAKE_BINARY_DIR}/_deps/stb)
+-set(stb_url "https://github.com/nothings/stb/raw/0bc88af4de5fb022db643c2d8e549a0927749354/stb_image.h")
+-set(stb_expected_hash c54b15a689e6a1f32c75e2ec23afa442e3e0e37e894b73c1974d08679b20dd5c)
+-
+-# file(DOWNLOAD) does not report error pages or truncated bodies, so verify the hash and retry.
+-set(stb_verified FALSE)
+-if(EXISTS "${STB_DIR}/stb_image.h")
+-    file(SHA256 "${STB_DIR}/stb_image.h" stb_actual_hash)
+-    if(stb_actual_hash STREQUAL "${stb_expected_hash}")
+-        set(stb_verified TRUE)
+-    endif()
+-endif()
+-
+-foreach(stb_attempt RANGE 1 4)
+-    if(stb_verified)
+-        break()
+-    endif()
+-    if(stb_attempt GREATER 1)
+-        message(STATUS "Retrying stb_image.h download (attempt ${stb_attempt})")
+-        execute_process(COMMAND ${CMAKE_COMMAND} -E sleep 3)
+-    endif()
+-    file(DOWNLOAD "${stb_url}" "${STB_DIR}/stb_image.h" STATUS stb_status)
+-    file(SHA256 "${STB_DIR}/stb_image.h" stb_actual_hash)
+-    if(stb_actual_hash STREQUAL "${stb_expected_hash}")
+-        set(stb_verified TRUE)
+-    else()
+-        list(GET stb_status 1 stb_error)
+-        message(STATUS "stb_image.h download failed: ${stb_error}")
+-    endif()
+-endforeach()
+-
+-if(NOT stb_verified)
+-    message(FATAL_ERROR "Failed to download a valid stb_image.h from ${stb_url}")
+-endif()
+-
+-file(WRITE "${STB_DIR}/stb_impl.c" "#define STB_IMAGE_IMPLEMENTATION\n#include \"stb_image.h\"")
+-
+-add_library(stb STATIC)
+-
+-target_sources(stb PRIVATE
+-    ${STB_DIR}/stb_image.h
+-    ${STB_DIR}/stb_impl.c
+-)
+-
+-target_include_directories(stb PUBLIC ${STB_DIR})
++# Debian: use the system stb (libstb-dev), which provides the implementation
++find_path(STB_DIR stb_image.h PATH_SUFFIXES stb REQUIRED)
++find_library(STB_LIBRARY stb REQUIRED)
++add_library(stb INTERFACE)
++target_include_directories(stb INTERFACE ${STB_DIR})
++target_link_libraries(stb INTERFACE ${STB_LIBRARY})
+ list(APPEND ADDITIONAL_LIB_INCLUDES ${STB_DIR})
+ 
+ #=================== libgfxd ===================
+--- a/libultraship/src/CMakeLists.txt
++++ b/libultraship/src/CMakeLists.txt
+@@ -72,11 +72,8 @@
+ 
+ #=================== Linking ===================
+ if(INCLUDE_MPQ_SUPPORT)
+-    if (NOT CMAKE_SYSTEM_NAME STREQUAL "Windows" AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+-        target_link_libraries(libultraship PUBLIC "$<LINK_LIBRARY:WHOLE_ARCHIVE,storm>")
+-    else()
+-        target_link_libraries(libultraship PUBLIC storm)
+-    endif()
++    # Debian: storm is the shared system library, no whole-archive linking
++    target_link_libraries(libultraship PUBLIC storm)
+ endif()
+ 
+ target_link_libraries(libultraship
+--- a/torch/CMakeLists.txt
++++ b/torch/CMakeLists.txt
+@@ -332,22 +332,14 @@
+ endif()
+ 
+ # Link YamlCpp
+-
+-set(YAML_CPP_BUILD_TOOLS OFF)
+-set(YAML_CPP_BUILD_TESTS OFF)
+-set(YAML_CPP_DISABLE_UNINSTALL ON)
+-FetchContent_Declare(
+-    yaml-cpp
+-    GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
+-    GIT_TAG yaml-cpp-0.9.0
+-)
+-set(YAML_CPP_BUILD_TESTS OFF)
+-FetchContent_MakeAvailable(yaml-cpp)
+-
+-target_link_libraries(${PROJECT_NAME} PRIVATE yaml-cpp)
+-if(NOT USE_STANDALONE)
+-	target_compile_definitions(yaml-cpp PRIVATE YAML_CPP_STATIC_DEFINE)
++# Debian: use the system yaml-cpp (yaml-cpp::yaml-cpp since 0.8, yaml-cpp before)
++find_package(yaml-cpp REQUIRED)
++if(TARGET yaml-cpp::yaml-cpp)
++    set(TORCH_YAML_TARGET yaml-cpp::yaml-cpp)
++else()
++    set(TORCH_YAML_TARGET yaml-cpp)
+ endif()
++target_link_libraries(${PROJECT_NAME} PRIVATE ${TORCH_YAML_TARGET})
+ 
+ if(USE_STANDALONE)
+     if(EMSCRIPTEN)
+@@ -399,36 +391,14 @@
+ endif()
+ 
+ # Link TinyXML2
+-set(tinyxml2_BUILD_TESTING OFF)
+-FetchContent_Declare(
+-    tinyxml2
+-    GIT_REPOSITORY https://github.com/leethomason/tinyxml2.git
+-    GIT_TAG 10.0.0
+-    OVERRIDE_FIND_PACKAGE
+-)
+-FetchContent_MakeAvailable(tinyxml2)
++# Debian: use the system tinyxml2 and zlib
++find_package(tinyxml2 REQUIRED)
+ 
+ # Link zlib
+-if(EMSCRIPTEN OR ANDROID)
+-    find_package(ZLIB REQUIRED)
+-    set(TORCH_ZLIB_TARGET ZLIB::ZLIB)
+-else()
+-    set(ZLIB_BUILD_SHARED_LIBS OFF CACHE BOOL "Build zlib as a static library" FORCE)
+-    set(ZLIB_BUILD_TESTS OFF CACHE BOOL "Disable building zlib tests" FORCE)
+-    set(ZLIB_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+-    set(SKIP_INSTALL_ALL ON CACHE BOOL "Skip zlib install targets" FORCE)
+-
+-    FetchContent_Declare(
+-        zlib
+-        GIT_REPOSITORY https://github.com/madler/zlib.git
+-        GIT_TAG v1.3.1
+-        OVERRIDE_FIND_PACKAGE
+-    )
+-    FetchContent_MakeAvailable(zlib)
+-    set(TORCH_ZLIB_TARGET zlibstatic)
+-endif()
++find_package(ZLIB REQUIRED)
++set(TORCH_ZLIB_TARGET ZLIB::ZLIB)
+ 
+-target_link_libraries(${PROJECT_NAME} PRIVATE tinyxml2 ${TORCH_ZLIB_TARGET} yaml-cpp N64Graphics BinaryTools)
++target_link_libraries(${PROJECT_NAME} PRIVATE tinyxml2::tinyxml2 ${TORCH_ZLIB_TARGET} ${TORCH_YAML_TARGET} N64Graphics BinaryTools)
+ 
+ if(BUILD_UI)
+     target_link_libraries(${PROJECT_NAME} PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,libultraship>")
+@@ -439,5 +409,4 @@
+     target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+     target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/lib)
+     target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+-    target_include_directories(${PROJECT_NAME} PUBLIC ${yaml-cpp_SOURCE_DIR}/include)
+ endif()

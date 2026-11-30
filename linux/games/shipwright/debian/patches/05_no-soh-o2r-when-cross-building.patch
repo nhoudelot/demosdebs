@@ -1,0 +1,25 @@
+Description: Do not generate soh.o2r when cross-building
+ soh.o2r is built by soh-o2r-packer, a program compiled during the build,
+ which cannot run on the build machine when cross-building. The file goes to
+ the shipwright-data package (Architecture: all), always built natively.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-29
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -354,7 +354,13 @@
+     BYPRODUCTS ${CMAKE_SOURCE_DIR}/soh.o2r
+     VERBATIM
+ )
+-add_custom_target(GenerateSohOtr ALL DEPENDS ${CMAKE_BINARY_DIR}/soh/soh.o2r)
++# Debian: soh-o2r-packer cannot run on the build machine when cross-building.
++# soh.o2r goes to the Architecture: all package, built natively on amd64.
++if(CMAKE_CROSSCOMPILING)
++    add_custom_target(GenerateSohOtr DEPENDS ${CMAKE_BINARY_DIR}/soh/soh.o2r)
++else()
++    add_custom_target(GenerateSohOtr ALL DEPENDS ${CMAKE_BINARY_DIR}/soh/soh.o2r)
++endif()
+ 
+ # ExtractAssets produced soh.o2r as well as the rom archives, so keep doing that.
+ add_dependencies(ExtractAssets GenerateSohOtr)
