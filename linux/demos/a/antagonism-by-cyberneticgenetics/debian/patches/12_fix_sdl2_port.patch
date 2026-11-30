@@ -1,0 +1,68 @@
+Description: Fix the SDL2 port
+ Quit with q, exit when the window cannot be created, check that the data
+ files can be read, remove the executable in the clean target.
+ Use CPPFLAGS, so that _FORTIFY_SOURCE is enabled.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -2,7 +2,7 @@
+ SHELL := /bin/sh
+ CC    ?= gcc
+ PKG_CONFIG ?= pkg-config
+-CFLAGS += -Wall -pipe -pedantic $(shell $(PKG_CONFIG) --cflags sdl2 SDL2_mixer)
++CFLAGS += $(CPPFLAGS) -Wall -pipe -pedantic $(shell $(PKG_CONFIG) --cflags sdl2 SDL2_mixer)
+ LDFLAGS += $(shell $(PKG_CONFIG) --libs gl libpng sdl2 SDL2_mixer) -lm
+ 
+ TARGET = antagonism-by-cyberneticgenetics
+@@ -56,7 +56,7 @@
+ clean:
+ 	@echo Cleaning up...
+ 	-@$(RM_F) *.o *~ core*
+-	-@$(RM_F) ../TARGET
++	-@$(RM_F) $(TARGET)
+ 	@echo Done.
+ 
+ install: $(TARGET)
+--- a/src/cg_x11.h
++++ b/src/cg_x11.h
+@@ -8,7 +8,8 @@
+         if(cg_event.type == SDL_QUIT) \
+             cg_isrunning = 0; \
+         if(cg_event.type == SDL_KEYDOWN){ \
+-            if(cg_event.key.keysym.sym == SDLK_ESCAPE) \
++            if(cg_event.key.keysym.sym == SDLK_ESCAPE || \
++               cg_event.key.keysym.sym == SDLK_q) \
+                 cg_isrunning = 0; \
+             if(cg_event.key.keysym.sym == SDLK_f) \
+                 ToggleFullscreen(); \
+--- a/src/hardscene.c
++++ b/src/hardscene.c
+@@ -11,7 +11,12 @@
+ 	FILE *rawfile;
+ 
+ 	rawfile = fopen(filename, "rb");
+-	fread(data, sizeof(char), BC_SEGMENTS * BC_SEGMENTS, rawfile);
++	if(rawfile == NULL) {
++		fprintf(stderr, "Cannot open %s\n", filename);
++		return;
++	}
++	if(fread(data, sizeof(char), BC_SEGMENTS * BC_SEGMENTS, rawfile) != BC_SEGMENTS * BC_SEGMENTS)
++		fprintf(stderr, "Cannot read %s\n", filename);
+ 	fclose(rawfile);
+ }
+ 
+--- a/src/main.c
++++ b/src/main.c
+@@ -14,7 +14,8 @@
+         return 0;
+ 
+     setlocale(LC_ALL, "C");
+-    CreateScene(width, height, fullscreen);
++    if(CreateScene(width, height, fullscreen) != 0)
++        return 1;
+     initAntagonism(width, height);
+     InitMusic("/usr/share/antagonism-by-cyberneticgenetics/data/katemix.ogg");
+ 
