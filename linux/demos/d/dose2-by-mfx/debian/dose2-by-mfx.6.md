@@ -1,27 +1,46 @@
-% dose2-by-mfx(6) dose 2 User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),mfx
-% 2024-05-05
+% dose2-by-mfx(6) Version 1.0 | dose 2 User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,mfx
+% 2026-11-30
 
 # NAME
-dose2-by-mfx - the command to run dose 2.
+**dose2-by-mfx** - dose 2, a demo by mfx
 
 # SYNOPSIS
-dose2-by-mfx [*options*]
+**dose2-by-mfx** [*options*]
 
 # DESCRIPTION
-dose 2 is a demo released by mfx in august 2001.
-Ended 5th at Assembly 2001
+**dose 2** is a demo by mfx, released in August 2001. It was ranked 5th at
+Assembly 2001.
 
-216 [Code]
-uncle-x [Graphics (design)]
-el-bee [Music]
+It runs in fullscreen by default.
 
 # OPTIONS
-\-window
-:   run in window mode
+**-f**, **\--fullscreen**
+:   Run in fullscreen (default).
 
-# INFOS
-https://www.pouet.net/prod.php?which=3289
+**-w**, **-window**, **\--window**
+:   Run in a resizable window.
+
+**-h**, **\--help**
+:   Display the help and exit.
+
+# KEYS
+**f**
+:   Toggle between fullscreen and window.
+
+**Escape**, **q**
+:   Quit.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=3289>
+
+# AUTHORS
+Code by 216, design by uncle-x, music by el-bee, drawings by manticore.
+Portability fixes by Marq/Fit.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

@@ -1,0 +1,90 @@
+Description: fix memory errors found with ASan and UBSan
+ - the memory pool was only 4-byte aligned, which is not enough for pointers
+   on 64-bit architectures;
+ - the byte before the frame buffer was read;
+ - the music file was closed twice when leaving the demo (ov_clear() already
+   does it);
+ - the slope of steep lines overflowed an int;
+ - the end of the last audio buffer was not cleared.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/line.c
++++ b/line.c
+@@ -3,6 +3,7 @@
+ //#include <lib2\asm.h>
+ //#include <lib2\fasm.h>
+ #include "line.h"
++#include <stdint.h>
+ #include <sys/types.h>
+ 
+ 
+@@ -56,10 +57,11 @@
+   if (p2->y>480*4096) return;
+   if (p1->x>640*4096) return;
+   if (p1->y>480*4096) return;*/
++  if (p2->x==p1->x) return;
+   kk=(p2->y-p1->y)*4096./(p2->x-p1->x);
+   if (p1->x<0) p1->x=0;
+   if (p2->x>640*4096) p2->x=640*4096;
+-  y=p1->y+((4096-(p1->x&4095))*kk>>12);
++  y=p1->y+(int)((4096-(p1->x&4095))*(int64_t)kk>>12);
+   for (x=p1->x>>12; x<p2->x>>12; x++) {
+     if (y>=4096 && y<480*4096) d[(y>>12)*640+x]^=c;
+     y+=kk;
+--- a/main.c
++++ b/main.c
+@@ -23,7 +23,7 @@
+ char *moduleName="/usr/share/dose2-by-mfx/italo160.ogg";
+ volatile unsigned frame;
+ float fsin2(float);
+-int stopnow=0;
++volatile int stopnow=0; /* also written by the audio thread */
+ extern float con, bri;
+ 
+ /* Change this to standard fread() and behold: it's x86 byte order! */
+@@ -42,12 +42,12 @@
+ }
+ #endif
+ 
+-static unsigned hiippi[HEAPSIZE];
++static unsigned hiippi[HEAPSIZE] __attribute__((aligned(8)));
+ static unsigned *hptrs[4096], hpind=1;
+ void *getmem(int bytes)
+ {
+-    /* Let's keep it aligned */
+-    int wds=(bytes+4)/4;
++    /* Let's keep it aligned, for 64-bit pointers too */
++    int wds=(bytes+8)/8*2;
+     return (hptrs[hpind]+=wds)-wds;
+ }
+ void mark() { hptrs[hpind+1]=hptrs[hpind]; hpind++; }
+@@ -83,6 +83,8 @@
+         skip=0;
+       } */
+       //fread(buffer, 100000, 1, vavi);
++  /* SDL2 does not clear the buffer */
++  memset(stream, 0, len);
+   if (stopnow) return;
+   aikah+=len;
+   while (len>0) {
+@@ -252,7 +254,7 @@
+       int *p32=screen->pixels, *q32=graffa;
+       char *q8=(char*)graffa;
+ //      p8[rand()&32767]=rand();
+-      for (x=0; x<screen->w; x++) q8[x]^=q8[x-1];
++      for (x=1; x<screen->w; x++) q8[x]^=q8[x-1];
+       for (y=0; y<screen->h-1; y++) {
+         for (x=0; x<screen->w>>2; x++) p32[x]=q32[x], q32[x+160]^=q32[x];
+         p32+=screen->pitch>>2;
+@@ -288,8 +290,7 @@
+   SDL_DestroyRenderer(sdlRenderer);
+   SDL_DestroyWindow(sdlWindow);
+ 
+-  ov_clear(&oggi);
+-  fclose(fp);
++  ov_clear(&oggi); /* closes fp too */
+ /*  if ( !MIDASstopStream(stream) )
+     MIDASerror();
+   if ( !MIDAScloseChannels() )

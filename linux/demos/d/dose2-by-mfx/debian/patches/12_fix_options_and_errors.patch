@@ -1,0 +1,127 @@
+Description: add command line options and check errors
+ Add --window, --fullscreen and --help, keeping the original -window option.
+ Stop with a message when the window cannot be created, run without sound when
+ there is no audio device, and remove the debug output.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/main.c
++++ b/main.c
+@@ -107,9 +107,8 @@
+ 
+ void fla(int a) {}
+ int main(int argc, char *argv[]) {
+-  int i,bytesleft;
+-  int fullscreen=1;
+-  float t;
++  int i;
++  int fullscreen=1,sound=1;
+ //  MIDASstreamHandle stream=0;
+   FILE *fp;
+   OggVorbis_File oggi;
+@@ -128,29 +127,38 @@
+     fprintf(stderr, "cant allok mem");
+     return 1;
+   }*/
++  for (i=1; i<argc; i++) {
++    if (!strcmp(argv[i], "-w") || !strcmp(argv[i], "-window") || !strcmp(argv[i], "--window"))
++      fullscreen=0;
++    else if (!strcmp(argv[i], "-f") || !strcmp(argv[i], "--fullscreen"))
++      fullscreen=1;
++    else {
++      int help=!strcmp(argv[i], "-h") || !strcmp(argv[i], "--help");
++      fprintf(help ? stdout : stderr,
++        "Usage: dose2-by-mfx [options]\n"
++        "  -f, --fullscreen       run in fullscreen (default)\n"
++        "  -w, -window, --window  run in a window\n"
++        "  -h, --help             show this help\n");
++      return help ? 0 : 1;
++    }
++  }
++
+   hptrs[0]=hptrs[1]=hiippi;
+   mark();
+ 
+ // This one moved here because of OSX oddities...
+-  fprintf(stderr, "d-1\n");
+-  if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO)<0) {
++  if (SDL_Init(SDL_INIT_VIDEO)<0) {
+     fprintf(stderr, "sdlerror %s\n", SDL_GetError());
+     return 1;
+   }
+ 
+   fp=fopen(moduleName, "rb");
+   if (!fp || ov_open(fp, &oggi, 0, 0)<0) {
+-    fprintf(stderr, "error in %s", moduleName);
++    fprintf(stderr, "error in %s\n", moduleName);
+     return 1;
+   }
+-  fprintf(stderr, "d-2\n");
+-  {
+-    vorbis_info *vi=ov_info(&oggi, -1);
+-    fprintf(stderr,"\n%dchn/%ldHz\n",vi->channels,vi->rate);
+-  }
+ 
+   atexit(SDL_Quit);
+-  fprintf(stderr, "d0\n");
+   aanispex.freq=44100;
+   aanispex.format=AUDIO_S16;
+   aanispex.channels=2;
+@@ -159,13 +167,10 @@
+   aanispex.userdata=&oggi;
+ 
+   if (SDL_OpenAudio(&aanispex, 0)<0) {
+-    fprintf(stderr, "sdlerror %s\n", SDL_GetError());
+-    //return 1;
++    fprintf(stderr, "No sound: %s\n", SDL_GetError());
++    sound=0;
+   }
+-  fprintf(stderr, "d1\n");
+ 
+-  if(argc==2 && !strcmp(argv[1],"-window"))
+-    fullscreen=0;
+ #ifdef OSX
+   /* On OSX we have two different applets with separate names. The one
+      ending with 'w' is widowed */
+@@ -186,21 +191,18 @@
+   screen = SDL_CreateRGBSurfaceWithFormat(0, 640, 480, 8, SDL_PIXELFORMAT_INDEX8);
+   sdlTempSurface = SDL_CreateRGBSurfaceWithFormat(0, 640, 480, 32, SDL_PIXELFORMAT_BGRA32);
+   sdlTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_BGRA32, SDL_TEXTUREACCESS_STREAMING, 640, 480);
+-  fprintf(stderr, "d2\n");
++  if (!sdlWindow || !sdlRenderer || !screen || !sdlTempSurface || !sdlTexture) {
++    fprintf(stderr, "sdlerror %s\n", SDL_GetError());
++    return 1;
++  }
+ //  screen=SDL_SetVideoMode(640, 480, 8, 0);
+   SDL_ShowCursor(0);
+-  fprintf(stderr, "d3\n");
+-
+-  t=0;
+-  bytesleft=0;
+-  fprintf(stderr, "d4\n");
+ 
+   initdemo();
+   time0=SDL_GetTicks();
+-  SDL_PauseAudio(0);
++  if (sound) SDL_PauseAudio(0);
+   SDL_EventState(SDL_KEYDOWN, SDL_ENABLE);
+   SDL_EventState(SDL_QUIT, SDL_ENABLE);
+-  fprintf(stderr, "d5\n");
+ 
+   while (!stopnow) {
+     //char *vm;
+@@ -210,10 +212,13 @@
+     float aikaero=.02;
+     SDL_Event eve;
+     timex=SDL_GetTicks()-time0;
++    /* Without sound, nothing else ends the demo */
++    if (!sound && timex/1000.0>ov_time_total(&oggi, -1)) break;
+ 
+     while (SDL_PollEvent(&eve))
+     {
+       if(eve.type == SDL_QUIT || (eve.type == SDL_KEYUP && (eve.key.keysym.sym == SDLK_ESCAPE || eve.key.keysym.sym == SDLK_q))) { stopnow++;}
++      if (eve.type == SDL_WINDOWEVENT && eve.window.event == SDL_WINDOWEVENT_CLOSE) stopnow++;
+       if (eve.type == SDL_KEYUP) {
+         switch (eve.key.keysym.sym) {
+             case SDLK_f: ToggleFullscreen(sdlWindow); break;

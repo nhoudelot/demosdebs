@@ -1,0 +1,25 @@
+Description: use all the build flags
+ Use CFLAGS (LTO) when linking, and install the data files without the
+ executable permission.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/Makefile
++++ b/Makefile
+@@ -36,8 +36,7 @@
+ all: $(TARGET)
+ 
+ $(TARGET): $(objs)
+-	$(CC) -o $(TARGET) $(objs) $(LDFLAGS)
+-	#strip dose2
++	$(CC) $(CFLAGS) -o $(TARGET) $(objs) $(LDFLAGS)
+ 
+ clean:
+ 	 $(RM_F) *.o $(TARGET)
+@@ -48,4 +47,4 @@
+ 	$(INSTALL_PROGRAM) $(TARGET) $(DESTDIR)$(bindir)
+ 	#data
+ 	$(INSTALL_DIR) $(DESTDIR)$(datadir)
+-	$(INSTALL_DATAR) data/* $(DESTDIR)$(datadir)
++	$(INSTALL_DATA) data/* $(DESTDIR)$(datadir)
