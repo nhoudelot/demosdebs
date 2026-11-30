@@ -1,35 +1,43 @@
-% borntro-by-insolitdust(6) BoRnTrO User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Insolit Dust
-% 2024-03-14
+% borntro-by-insolitdust(6) Version 1.0 | BoRnTrO User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Insolit Dust
+% 2026-11-30
 
 # NAME
-borntro-by-insolitdust_launcher - the command to run BoRnTrO.
+**borntro-by-insolitdust** - BoRnTrO, demo by Insolit Dust
 
 # SYNOPSIS
-borntro-by-insolitdust_launcher [*options*]
+**borntro-by-insolitdust** [**-w**|**\--window**] [**-h**|**\--help**]
 
 # DESCRIPTION
-BoRnTrO is a demo released by Insolit Dust in february 2012.
+**BoRnTrO** is the first production of Insolit Dust, released in February 2012.
+It shows four old school effects in 320x240 with 256 colors, with a module
+music.
 
-Code by Calogiuri Enzo Antonio.
-
-Hello guys, this is the first production of Insolit Dust group called "BoRnTrO".
-Sorry for the lack of fancy name, but needed something that would make the idea.
-
-This small demo uses only 4 old school effects, to let know us and invite you to
-visit our website.
-
-Enjoy and visit insolitdust.sourceforge.net.
+It runs in fullscreen by default. The window can be resized, and the image keeps
+its 4:3 ratio.
 
 # OPTIONS
-\-window
-:   run demo in windowed mode
+**-w**, **-window**, **\--window**
+:   Run in a window.
 
-\-h
-:   Display help for the command
+**-h**, **-help**, **\--help**
+:   Print the help and exit.
 
-# INFOS
-https://www.pouet.net/prod.php?which=58704
+Only the first argument is read.
 
-# BUGS
-No known bugs.
+# KEYS
+**f**
+:   Toggle between fullscreen and window.
+
+**q**, **Escape**
+:   Quit, as well as closing the window.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=58704>
+
+# AUTHORS
+Code by Calogiuri Enzo Antonio. The music is "The Nada One" by Andreas Viklund.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

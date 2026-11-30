@@ -1,0 +1,81 @@
+Description: fix the signed char, the options and the build flags
+ Sin[] holds negative values: declare it as signed char, since char is unsigned
+ on ARM and the title waves were wrong there.
+ Show and hide the mouse cursor when the f key toggles the fullscreen, fall back
+ to the software renderer when no accelerated one is available, and accept
+ -w and --window as well as -window.
+ Use CPPFLAGS and LDFLAGS in the Makefile, so that the hardening flags of
+ dpkg-buildflags are really applied.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/Makefile
++++ b/Makefile
+@@ -29,7 +29,7 @@
+ 
+  $(TARGET): main.cc xmodelib.cc texturelib.cpp idscroller.cc timerlib.cpp
+ 	@echo Compiling Insolit Dust BoRnTrO
+-	$(CXX) -o  $(TARGET) $(CXXFLAGS) main.cc xmodelib.cc texturelib.cpp idscroller.cc timerlib.cpp $(shell $(PKG_CONFIG) sdl2 SDL2_mixer --libs)
++	$(CXX) -o  $(TARGET) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) main.cc xmodelib.cc texturelib.cpp idscroller.cc timerlib.cpp $(shell $(PKG_CONFIG) sdl2 SDL2_mixer --libs)
+ 
+ 	@echo Build finished. Run ./borntro
+ 
+--- a/main.cc
++++ b/main.cc
+@@ -274,13 +274,14 @@
+ 			printf("BoRnTrO - (c) Insolit Dust 2012\n\r");
+ 			printf("Calogiuri Enzo Antonio\n\n");
+ 
+-			printf(" -h : help (this)\n");
+-			printf(" -window : run in window (not fullscreen)\n\n");
++			printf(" -h, --help : help (this)\n");
++			printf(" -w, -window, --window : run in window (not fullscreen)\n\n");
+ 
+ 			exit(0);
+ 		}
+ 
+-		if (!strcmp("-window", argv[1]))
++		if (!strcmp("-window", argv[1]) || !strcmp("--window", argv[1]) ||
++		    !strcmp("-w", argv[1]))
+ 			FULLSCREEN = 0;
+ 	}
+ 
+--- a/unwater.h
++++ b/unwater.h
+@@ -7,7 +7,7 @@
+ unsigned char *pTitle;
+ int tSize;
+ 
+-char Sin[64];
++signed char Sin[64];
+ 
+ ///////////////////////////////////////////////////////////////////////
+ 
+--- a/xmodelib.cc
++++ b/xmodelib.cc
+@@ -53,6 +53,8 @@
+ 
+ 	sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, SDL_RENDERER_PRESENTVSYNC);
+ 	if (sdlRenderer == NULL)
++		sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, SDL_RENDERER_SOFTWARE);
++	if (sdlRenderer == NULL)
+ 		exit(-1);
+ 
+ 	//SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "nearest");
+@@ -482,8 +484,14 @@
+ {
+ 	Uint32 flags = SDL_GetWindowFlags(sdlWindow);
+ 
+-	if (flags & SDL_WINDOW_FULLSCREEN_DESKTOP)
++	if (flags & SDL_WINDOW_FULLSCREEN)
++	{
+ 		SDL_SetWindowFullscreen(sdlWindow, 0);
++		SDL_ShowCursor(SDL_ENABLE);
++	}
+ 	else
++	{
+ 		SDL_SetWindowFullscreen(sdlWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
++		SDL_ShowCursor(SDL_DISABLE);
++	}
+ }
