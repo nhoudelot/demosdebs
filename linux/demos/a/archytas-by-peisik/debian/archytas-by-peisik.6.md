@@ -1,60 +1,35 @@
-% archytas-by-peisik(6) Archytas User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Peisik
-% 2024-04-14
+% archytas-by-peisik(6) Version 1.0 | Archytas User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Peisik
+% 2026-11-30
 
 # NAME
-archytas-by-peisik - the command to run Archytas.
+**archytas-by-peisik** - Archytas, demo by Peisik
 
 # SYNOPSIS
-archytas-by-peisik [*options*]
+**archytas-by-peisik** [**\--help**]
 
 # DESCRIPTION
-Archytas is a demonstration released by Peisik in october 2011.
-Ended 6th at The Alternative Party 2011
+**Archytas** is a demo by Peisik, released in October 2011. It ranked 6th in
+the alternative demo competition of The Alternative Party 2011.
 
-atomim [Code]
-cce [Code, music]
-
-ARCHYTAS
-  by Peisik 
-  at AltParty '11
-
-credits:
-  code:	Atomim & cce
-  music: cce
-
-info:
-  This is our partycoded entry for the AltParty '11 
-  Alternative Demo compo. We ran into some tiny 
-  technical problems close to the deadline, so 
-  some compromises were made. 
-
-  No shaders were harmed in the making of this entry.
-
-technical:
-  This demo uses OpenGL, GLu, SDL, SDL_mixer, SDL_image 
-  and OpenGL, so you need to have the respective 
-  libraries installed to run this demo. Tested on 
-  Ubuntu 10.04 and 11.10.
-
-additional notice: 
-  The demo might (will) end with a segfault, no reason
-  to panic, that's normal behaviour ;) 
-
-greets to:
-  #3ln crowd, #cb2, Alpha_C, Awind, Hymy, Ohjelmointiputka and Strobe^Titan.
-
-  Also, nemo.
-
-contact:
-  peisik.untergrund.net
+The package runs the 1280x720 windowed version. "No shaders were harmed in the
+making of this entry."
 
 # OPTIONS
-\--help
-:   Display help for the command
-
-# INFOS
-https://www.pouet.net/prod.php?which=58031
+**\--help**
+:   Print the help of the launcher and exit.
 
 # BUGS
-No known bugs.
+According to its authors, the demo may end with a segmentation fault.
+
+The executable is the upstream prebuilt one, for i386.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=58031>
+
+# AUTHORS
+Code by Atomim and cce, music by cce.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
