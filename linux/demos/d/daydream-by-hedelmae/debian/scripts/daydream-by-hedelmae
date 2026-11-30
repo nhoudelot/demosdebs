@@ -8,29 +8,42 @@ APP_FULLNAME="Daydream"
 APP_COPYRIGHT="Hedelmae"
 APP_DESC="demo by Hedelmae released in 2008"
 
-APP_EXE="daydream -w"
+APP_EXE="daydream"
+APP_OPTS="-w"
+
+function usage()
+{
+	NSH_std_usage
+	echo "    -w, --window			run in a window (default)"
+	echo "    -f, --fullscreen			run in fullscreen"
+}
 
 function run()
 {
-	backuppwd=$(pwd)
 	cd /usr/lib/i386-linux-gnu/${domain}
-	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE}
-	cd $backuppwd
+	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE} ${APP_OPTS}
 }
 
 
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
 	run
 else
 	case "$1" in
+	-w|--window)
+		run
+		;;
+	-f|--fullscreen)
+		APP_OPTS=""
+		run
+		;;
 	--help)
-		NSH_std_usage
+		usage
 		;;
 	*)
-		NSH_std_usage
+		usage
 		exit 1
 		;;
 	esac

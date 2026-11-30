@@ -1,49 +1,41 @@
-% daydream-by-hedelmae(6) Daydream User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Hedelmae
-% 2024-04-18
+% daydream-by-hedelmae(6) Version 1.0 | Daydream User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Hedelmae
+% 2026-11-30
 
 # NAME
-daydream-by-hedelmae - is the command to run Daydream 
+**daydream-by-hedelmae** - Daydream, a demo by Hedelmae
 
 # SYNOPSIS
-daydream-by-hedelmae [*options*]
+**daydream-by-hedelmae** [**\--help** | **-w** | **-f**]
 
 # DESCRIPTION
-Daydream is a demo released by Hedelmae, released in august 2008
-Ended 2nd at Assembly 2008
+**Daydream** is a demo by Hedelmae, released in August 2008. It was written for
+the GP2X handheld console, and ranked 2nd in the real wild competition of
+Assembly 2008. The Linux port was made by Marq/Fit.
 
-fragment [Code, graphics]
-lphst [Music]
-
-DAYDREAM - a GP2X demo for Assembly 2008 real wild demo competition.
-
-  this is the FINAL version!
-  GP2X version uses ogg940 player by Dzz.
-
-   credits:
-   -------- 
-
-    fragment            programming, effect graphics, 3d models
-    plokk               concept, background graphics, sprites
-    leaphion            music
-
-  extraspecial thanks goes to Marq/Fit and all Hedelmae members who
-  gave help, support and ideas; cyrus, iguchi, mse, zef
-
-  visit us at: http://www.hedelmae.fi/
-  and read about our current projects at: http://blog.hedelmae.fi/
-  or write to <nick> @hedelmae.fi
-
----
-  Quick notes concerning the Linux port by Marq: -w gives you the windowed
-  mode, which is rescaleable.  
+It runs in a 640x480 window by default.
 
 # OPTIONS
-\--help
-:   Display help for the command
+**-w**, **\--window**
+:   Run in a resizable window (default).
 
-# INFOS
-https://www.pouet.net/prod.php?which=51131
+**-f**, **\--fullscreen**
+:   Run in fullscreen.
+
+**\--help**
+:   Display the help of the launcher and exit.
 
 # BUGS
-No known bugs.
+The executable is the one provided upstream, for i386. Its sources were never
+released. It is run with X11, through XWayland on a Wayland desktop.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=51131>
+
+# AUTHORS
+Code, effect graphics and 3D models by fragment, concept, background graphics
+and sprites by plokk, music by leaphion. Linux port by Marq/Fit.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
