@@ -1,36 +1,39 @@
-% aeronautism-by-cyberneticgenetics(6) Aeronautism User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Cybernetic Genetics
-% 2024-04-13
+% aeronautism-by-cyberneticgenetics(6) Version 1.0 | Aeronautism User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Cybernetic Genetics
+% 2026-11-30
 
 # NAME
-aeronautism-by-cyberneticgenetics - the command to run Aeronautism.
+**aeronautism-by-cyberneticgenetics** - Aeronautism, demo by Cybernetic Genetics
 
 # SYNOPSIS
-aeronautism-by-cyberneticgenetics [*options*]
+**aeronautism-by-cyberneticgenetics**
 
 # DESCRIPTION
-Aeronautism is a demonstration released by Cybernetic Genetics in september 2010.
-Ended 4th at Function 2010
+**Aeronautism** is a demo by Cybernetic Genetics, released in September 2010.
+It ranked 4th in the demo competition of Function 2010.
 
-grass666 [3D graphics]
-Travis [Code, 3D model]
-shamen [music]
-
-Inspiration came from a painting of
-Grass titled The Balloonist.
-granite_texture.png,
-forest_texture.png and
-swirlystate_texture.png are part of the
-Genetica Texture Pack from Spiral
-Graphics.
-www.spiralgraphics.biz
-
+Inspiration came from a painting of Grass titled The Balloonist.
 
 # OPTIONS
-there is no options to this program
+This program has no options.
 
-# INFOS
-https://www.pouet.net/prod.php?which=55946
+# KEYS
+**f**
+:   Toggle fullscreen.
+
+**q**, **Escape**
+:   Quit.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=55946>
+
+# AUTHORS
+Code and 3D models by Travis, 3D graphics by grass666, music by shamen.
+Some textures are part of the Genetica Texture Pack from Spiral Graphics.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

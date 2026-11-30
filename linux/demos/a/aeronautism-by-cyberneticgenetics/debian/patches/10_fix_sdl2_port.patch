@@ -1,0 +1,131 @@
+Description: Fix the SDL2 port
+ Copy the viewport instead of the original window size in the film break scene,
+ which was wrong in fullscreen or in a resized window.
+ Quit with q, hide the cursor, exit when the window cannot be created.
+ Do not corrupt the audio buffer on a Vorbis decoding error, and fill the end
+ of the last buffer with silence.
+ Use CPPFLAGS, so that _FORTIFY_SOURCE is enabled.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -2,7 +2,7 @@
+ SHELL	:= /bin/sh
+ CC 		?= gcc
+ PKG_CONFIG ?= pkg-config
+-CFLAGS 	+= -Wall -pipe -pedantic -std=gnu90 $(shell $(PKG_CONFIG) --cflags glu gl sdl2 libpng vorbisfile)
++CFLAGS 	+= $(CPPFLAGS) -Wall -pipe -pedantic -std=gnu90 $(shell $(PKG_CONFIG) --cflags glu gl sdl2 libpng vorbisfile)
+ LDFLAGS += $(shell $(PKG_CONFIG) --libs glu gl sdl2 libpng vorbisfile) -lasound -lm
+ 
+ TARGET = aeronautism-by-cyberneticgenetics# demo name here
+--- a/src/aeronautism.c
++++ b/src/aeronautism.c
+@@ -851,6 +851,7 @@
+ void dramatic_event(float start, float time){
+ 	float pos, rad1 = 0.0, rad2 = 0.0;
+ 	GLuint uni;
++	GLint vp[4];
+ 
+ 	pos = 4.0 - (time - start) * 4.0;
+ 	if(pos < 0.9) {
+@@ -879,7 +880,9 @@
+ 
+ 	glActiveTexture(GL_TEXTURE0);
+ 	glBindTexture(GL_TEXTURE_2D, 0);
+-	glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 0, 0, screenwidth, screenheight, 0);
++	/* The picture may be surrounded by black bars: copy only the viewport */
++	glGetIntegerv(GL_VIEWPORT, vp);
++	glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, vp[0], vp[1], vp[2], vp[3], 0);
+ 
+ 	glUseProgram(fbreak_prg);
+ 	uni = glGetUniformLocation(fbreak_prg, "texture");
+--- a/src/cg_music.c
++++ b/src/cg_music.c
+@@ -74,15 +74,22 @@
+ 	/* Read vorbis file */
+ 	while(bytes_needed > 0) {
+ 		sample_length = ov_read(&cg_music, cg_audio_buffer + pcm_index, bytes_needed, 0, 2, 1, &bitstream);
+-		switch(sample_length) {
+-		case 0:
+-			cg_isrunning = 0;
+-			bytes_needed = 0;
+-			break;
+-		default:
++		if(sample_length > 0) {
+ 			pcm_index    += sample_length;
+ 			bytes_needed -= sample_length;
+ 		}
++		else if(sample_length == 0) {
++			/* End of the music: the rest of the buffer is silent */
++			memset(cg_audio_buffer + pcm_index, 0, bytes_needed);
++			cg_isrunning = 0;
++			bytes_needed = 0;
++		}
++		else if(sample_length != OV_HOLE) {
++			/* Unrecoverable decoding error */
++			memset(cg_audio_buffer + pcm_index, 0, bytes_needed);
++			cg_isrunning = 0;
++			bytes_needed = 0;
++		}
+ 	}
+ 	/* put the data to alsa*/
+ 	ret = snd_pcm_writei(handle, cg_audio_buffer, cg_frames);
+@@ -131,6 +138,7 @@
+ 
+ 	while(avail >= (signed int)cg_frames) {
+ 		PlayingMusic(cg_audio);
++		if(!cg_isrunning) break;
+ 		avail = snd_pcm_avail_update(cg_audio);
+ 	}
+ }
+--- a/src/cg_x11.c
++++ b/src/cg_x11.c
+@@ -1,4 +1,5 @@
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <GL/gl.h>
+ #include "cg_x11.h"
+ 
+@@ -67,7 +68,7 @@
+ void CreateScene(int width, int height){
+ 	if(SDL_Init(SDL_INIT_VIDEO) < 0){
+ 		fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
+-		return;
++		exit(EXIT_FAILURE);
+ 	}
+ 
+ 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+@@ -88,7 +89,7 @@
+ 	if(!cg_window){
+ 		fprintf(stderr, "SDL_CreateWindow: %s\n", SDL_GetError());
+ 		SDL_Quit();
+-		return;
++		exit(EXIT_FAILURE);
+ 	}
+ 
+ 	cg_glcontext = SDL_GL_CreateContext(cg_window);
+@@ -96,10 +97,11 @@
+ 		fprintf(stderr, "SDL_GL_CreateContext: %s\n", SDL_GetError());
+ 		SDL_DestroyWindow(cg_window);
+ 		SDL_Quit();
+-		return;
++		exit(EXIT_FAILURE);
+ 	}
+ 
+ 	SDL_GL_SetSwapInterval(1); /* vsync */
++	SDL_ShowCursor(SDL_DISABLE);
+ 
+ 	glClearColor(0.0, 0.0, 0.0, 0.0);
+ 	glMatrixMode(GL_PROJECTION);
+--- a/src/cg_x11.h
++++ b/src/cg_x11.h
+@@ -6,6 +6,7 @@
+       if(cg_event.type == SDL_QUIT) cg_isrunning = 0;\
+       if(cg_event.type == SDL_KEYDOWN){\
+          if(cg_event.key.keysym.sym == SDLK_ESCAPE) cg_isrunning = 0;\
++         if(cg_event.key.keysym.sym == SDLK_q) cg_isrunning = 0;\
+          if(cg_event.key.keysym.sym == SDLK_f) ToggleFullscreen();\
+       }\
+          if(cg_event.type == SDL_WINDOWEVENT){\
