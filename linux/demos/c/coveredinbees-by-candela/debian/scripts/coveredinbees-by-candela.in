@@ -8,29 +8,36 @@ APP_FULLNAME="Covered in Bees"
 APP_COPYRIGHT="Candela"
 APP_DESC="demo by Candela released in 2012"
 
-APP_EXE="@EXE@ -w 1280 -h 720 -win"
+APP_EXE="@EXE@ -w 1280 -h 720"
+
+function usage()
+{
+	NSH_std_usage
+	echo "    -f, --fullscreen			run in full screen"
+}
 
 function run()
 {
-	backuppwd=$(pwd)
 	cd /usr/lib/@DEB_HOST_MULTIARCH@/${domain}
-	LD_LIBRARY_PATH=./:/usr/lib/@DEB_HOST_MULTIARCH@/sdl12-compat/ ./${APP_EXE}
-	cd $backuppwd
+	LD_LIBRARY_PATH=./:/usr/lib/@DEB_HOST_MULTIARCH@/sdl12-compat/ ./${APP_EXE} "$@"
 }
 
 
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
-	run
+	run -win
 else
 	case "$1" in
 	--help)
-		NSH_std_usage
+		usage
+		;;
+	-f|--fullscreen)
+		run -fs
 		;;
 	*)
-		NSH_std_usage
+		usage
 		exit 1
 		;;
 	esac
