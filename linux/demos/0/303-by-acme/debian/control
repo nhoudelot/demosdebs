@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- libsdl1.2-compat-dev|libsdl1.2-dev,
+ libsdl1.2-compat-dev|libsdl1.2-dev
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=44
 Rules-Requires-Root: no
@@ -14,7 +14,11 @@ Architecture: i386
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
- libsdl1.2-compat|libsdl1.2debian
-Description: Demo : 303 by Acme
- demo ranked 1st at X 1997
- with a Linux wrapper
+ common-install-function-ddebs (>= 1.18),
+ libsdl1.2-compat|libsdl1.2debian (>= 1.2.68~)
+Description: 303, demo by Acme
+ 303 is a demo by Acme, released in April 1997 and ranked 1st in the PC demo
+ competition of X 1997.
+ .
+ This package uses the Linux wrapper (vir303), a 32-bit executable which runs
+ the code of the original MS-DOS demo without any emulator.
