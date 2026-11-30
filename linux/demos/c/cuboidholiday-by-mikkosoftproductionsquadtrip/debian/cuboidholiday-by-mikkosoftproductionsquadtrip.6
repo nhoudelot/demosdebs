@@ -14,31 +14,60 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "cuboidholiday-by-mikkosoftproductionsquadtrip" "6" "2025-02-10" "Cuboid Holiday User Manuals" ""
+.TH "cuboidholiday-by-mikkosoftproductionsquadtrip" "6" "2026-11-30" "Version 1.0" "Cuboid Holiday User Manual"
 .hy
 .SH NAME
 .PP
-cuboidholiday-by-mikkosoftproductionsquadtrip - the command to run
-Cuboid Holiday.
+\f[B]cuboidholiday-by-mikkosoftproductionsquadtrip\f[R] - Cuboid
+Holiday, a demo by Mikkosoft Productions & Quadtrip
 .SH SYNOPSIS
 .PP
-cuboidholiday-by-mikkosoftproductionsquadtrip [\f[I]options\f[R]]
+\f[B]cuboidholiday-by-mikkosoftproductionsquadtrip\f[R]
+[\f[I]options\f[R]]
 .SH DESCRIPTION
 .PP
-Cuboid Holiday is a demo released by Mikkosoft Productions & Quadtrip in
-june 2019.
+\f[B]Cuboid Holiday\f[R] is a demo by Mikkosoft Productions & Quadtrip,
+released in June 2019.
+It was ranked 4th in the combined demo competition of Graffathon 2019.
 .PP
-tdb [code] visy [code, voxels] pumpuli [music]
+Without option, it starts in a window and goes full screen after a short
+delay.
+Press Enter during this delay to remain in the window.
+Press Escape to quit.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=81478
+\f[B]-f\f[R], \f[B]--fullscreen\f[R][=\f[I]SIZE\f[R]]
+Start in fullscreen mode.
+Cannot be used with \f[B]--windowed\f[R].
+.TP
+\f[B]-w\f[R], \f[B]--windowed\f[R][=\f[I]SIZE\f[R]]
+Start in windowed mode, without delay.
+.TP
+\f[B]--no-music\f[R]
+Disable music playback.
+.TP
+\f[B]--fps\f[R]=\f[I]NUM\f[R]
+Run at \f[I]NUM\f[R] frames per second.
+.TP
+\f[B]--no-vsync\f[R]
+Disable vertical sync.
+.TP
+\f[B]--help\f[R]
+Display the help of the launcher and exit.
 .SH BUGS
 .PP
-No known bugs.
+The executable is the one provided upstream, for amd64.
+It uses Xlib and GLX, so it needs XWayland on a Wayland desktop.
+.SH SEE ALSO
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=81478>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Mikkosoft Productions &
-Quadtrip.
+.PP
+Code by tdb and visy, music by pumpuli, voxel models by visy and lilo.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Mikkosoft
+Productions & Quadtrip.

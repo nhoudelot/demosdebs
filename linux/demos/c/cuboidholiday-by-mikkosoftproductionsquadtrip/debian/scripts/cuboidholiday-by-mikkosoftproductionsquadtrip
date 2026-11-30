@@ -9,30 +9,22 @@ APP_COPYRIGHT="Mikkosoft Productions & Quadtrip"
 APP_DESC="Demo by Mikkosoft Productions & Quadtrip, released in 2019"
 APP_EXE="graffathon2019"
 
-function run()
+function usage()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	./${APP_EXE}
-	cd $backuppwd || exit
+	NSH_std_usage
+	echo "    -f, --fullscreen[=SIZE]		start in fullscreen mode"
+	echo "    -w, --windowed[=SIZE]		start in windowed mode without delay"
+	echo "    --no-music				disable music playback"
+	echo "    --fps=NUM				run at NUM fps"
+	echo "    --no-vsync				disable vertical sync"
 }
 
+for arg in "$@"; do
+	if [ "$arg" = "--help" ]; then
+		usage
+		exit 0
+	fi
+done
 
-if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
-	exit 1
-elif [ "$#" -lt "1" ]; then
-	run
-else
-	case "$1" in
-	--help)
-		NSH_std_usage
-		;;
-	*)
-		NSH_std_usage
-		exit 1
-		;;
-	esac
-fi
-
-exit 0
+cd /usr/lib/x86_64-linux-gnu/${domain} || exit
+exec ./${APP_EXE} "$@"
