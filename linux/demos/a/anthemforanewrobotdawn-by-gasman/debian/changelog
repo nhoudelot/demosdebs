@@ -1,3 +1,29 @@
+anthemforanewrobotdawn-by-gasman (1.0-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * ported from GLUT to SDL2 with pygame, which works natively on Wayland
+  * debian/patches/03_port_to_sdl2.patch : replaces 03_fix_keys_and_window.patch
+  * debian/control : removed the dependency on GLUT, added libegl1
+  * updated the manual pages
+  * debian/patches : removed the Origin field from patch 02
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 30 Nov 2026 12:00:00 +0100
+
+anthemforanewrobotdawn-by-gasman (1.0-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/03_fix_keys_and_window.patch : Escape works again (broken by
+    the port to Python 3), q quits, f toggles fullscreen, the window can be
+    resized with the right aspect ratio
+  * debian/control : added the missing dependency on GLUT, better description
+  * debian/resources : the icon was an empty file, added keywords to the
+    desktop file
+  * rewrote the manual page and added its French translation
+  * added DEP-3 origin to patch 02
+  * debian/source/lintian-overrides : removed, unused
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 30 Nov 2026 02:30:00 +0100
+
 anthemforanewrobotdawn-by-gasman (1.0-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

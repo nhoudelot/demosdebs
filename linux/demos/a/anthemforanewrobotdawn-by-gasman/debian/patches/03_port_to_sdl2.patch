@@ -1,0 +1,206 @@
+Description: Port from GLUT to SDL2 (pygame)
+ GLUT only works through XWayland. pygame is already used for the music and
+ the textures, so use it for the window, the OpenGL context and the keyboard
+ too. Escape, q or closing the window quits, f toggles fullscreen, and the
+ original aspect ratio is kept when the window is resized.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/robot.py
++++ b/robot.py
+@@ -67,6 +67,7 @@
+ 			# print repr(pygame.mixer.music.get_busy())
+ 			if not pygame.mixer.music.get_busy():
+ 				self.exit()
++				return
+ 
+ 			# ignore passed time; use timer from music instead
+ 			time = pygame.mixer.music.get_pos() / 1000.0
+@@ -82,4 +83,4 @@
+ 		else:
+ 			self.pan_scene.draw(beat)
+ 
+-RobotDemo().run()
++sys.exit(RobotDemo().run())
+--- a/scenes/horizon.py
++++ b/scenes/horizon.py
+@@ -78,7 +78,7 @@
+ 		self.robot.animate(beat)
+ 		self.robokid.animate(beat)
+ 
+-		glViewport(0, 0, self.app.width, self.app.height)
++		glViewport(*self.app.viewport)
+ 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+ 
+ 		mat4.lookAt(
+--- a/scenes/pan.py
++++ b/scenes/pan.py
+@@ -93,7 +93,7 @@
+ 		self.robot.animate(beat)
+ 		self.robokid.animate(beat)
+ 
+-		glViewport(0, 0, self.app.width, self.app.height)
++		glViewport(*self.app.viewport)
+ 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+ 
+ 		movement = (beat-56) * 0.3
+--- a/scenes/planet.py
++++ b/scenes/planet.py
+@@ -151,7 +151,7 @@
+ 
+ 	def draw(self, beat):
+ 		glClearColor(0, 0, 0, 1.0)
+-		glViewport(0, 0, self.app.width, self.app.height)
++		glViewport(*self.app.viewport)
+ 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+ 
+ 		orig_pos = [0, 0, -6]
+--- a/scenes/sphere.py
++++ b/scenes/sphere.py
+@@ -87,7 +87,7 @@
+     def draw(self, beat):
+         self.robot.animate(beat)
+         self.robokid.animate(beat)
+-        glViewport(0, 0, self.app.width, self.app.height)
++        glViewport(*self.app.viewport)
+         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+         mat4.lookAt([
+          0, 2, -6], [
+--- a/shortcrust/__init__.py
++++ b/shortcrust/__init__.py
+@@ -1,7 +1,9 @@
++import shortcrust.sdl  # must be imported before OpenGL
+ try:
+-	from OpenGL import GLUT
++	import OpenGL.GL
++	# the OpenGL helpers of shortcrust.glut do not need GLUT
+ 	has_glut = True
+-	from shortcrust.glut.basegl import BaseGLApp
++	from shortcrust.sdl.basegl import BaseGLApp
+ except ImportError:
+ 	has_glut = False
+ 	try:
+--- /dev/null
++++ b/shortcrust/sdl/__init__.py
+@@ -0,0 +1,17 @@
++import os
++
++# Prefer native Wayland, SDL2 may choose XWayland otherwise.
++if 'WAYLAND_DISPLAY' in os.environ:
++	os.environ.setdefault('SDL_VIDEODRIVER', 'wayland,x11')
++
++import pygame
++
++pygame.display.init()
++
++# PyOpenGL must use the API which creates the context (EGL or GLX). It reads
++# this variable on the first import, so OpenGL has to be imported after this.
++if 'PYOPENGL_PLATFORM' not in os.environ:
++	if pygame.display.get_driver() == 'wayland' or os.environ.get('SDL_VIDEO_X11_FORCE_EGL') == '1':
++		os.environ['PYOPENGL_PLATFORM'] = 'egl'
++	else:
++		os.environ['PYOPENGL_PLATFORM'] = 'glx'
+--- /dev/null
++++ b/shortcrust/sdl/basegl.py
+@@ -0,0 +1,100 @@
++import time
++import pygame
++from OpenGL.GL import glClear, glClearColor, glViewport, GL_COLOR_BUFFER_BIT, GL_DEPTH_BUFFER_BIT
++
++
++class BaseGLApp():
++	title = "Shortcrust OpenGL framework - Gasman 2012"
++	fullscreen = False
++
++	def __init__(self):
++		self.width = 1024
++		self.height = 768
++		self.aspect_ratio = float(self.width) / float(self.height)
++		# Part of the window where the picture is drawn: (x, y, width, height)
++		self.viewport = (0, 0, self.width, self.height)
++		self.running = False
++
++	def setup(self):
++		pass
++
++	def draw(self, time_ms):
++		pass
++
++	def on_exit(self):
++		pass
++
++	def create_window(self):
++		pygame.display.gl_set_attribute(pygame.GL_DOUBLEBUFFER, 1)
++		pygame.display.gl_set_attribute(pygame.GL_DEPTH_SIZE, 24)
++		size = (self.width, self.height)
++		flags = pygame.OPENGL | pygame.DOUBLEBUF | pygame.RESIZABLE
++		try:
++			pygame.display.set_mode(size, flags, vsync=1)
++		except pygame.error:
++			# vsync is not available
++			pygame.display.set_mode(size, flags)
++		pygame.display.set_caption(self.title)
++		if self.fullscreen:
++			pygame.display.toggle_fullscreen()
++			pygame.mouse.set_visible(False)
++
++	def toggle_fullscreen(self):
++		pygame.display.toggle_fullscreen()
++		self.fullscreen = not self.fullscreen
++		pygame.mouse.set_visible(not self.fullscreen)
++
++	def update_viewport(self):
++		# Keep the original aspect ratio, with black bars around the picture
++		width, height = pygame.display.get_window_size()
++		w, h = width, height
++		if w > h * self.aspect_ratio:
++			w = int(h * self.aspect_ratio)
++		else:
++			h = int(w / self.aspect_ratio)
++		self.viewport = ((width - w) // 2, (height - h) // 2, w, h)
++
++	def handle_events(self):
++		for event in pygame.event.get():
++			if event.type in (pygame.QUIT, pygame.WINDOWCLOSE):
++				self.exit()
++			elif event.type == pygame.KEYDOWN:
++				if event.key in (pygame.K_ESCAPE, pygame.K_q):
++					self.exit()
++				elif event.key == pygame.K_f:
++					self.toggle_fullscreen()
++
++	def run(self):
++		try:
++			self.create_window()
++			error = self.setup()
++			if error:
++				return error
++
++			clock = pygame.time.Clock()
++			start_time = time.time()
++			self.running = True
++			while self.running:
++				self.handle_events()
++				if not self.running:
++					break
++				self.update_viewport()
++				glViewport(*self.viewport)
++				glClearColor(0, 0, 0, 1)
++				glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
++				self.draw(time.time() - start_time)
++				# The music may have ended while drawing
++				if self.running:
++					pygame.display.flip()
++					# Limit the framerate, even without vsync
++					clock.tick(60)
++		except KeyboardInterrupt:
++			pass
++		finally:
++			pygame.quit()
++		return 0
++
++	def exit(self):
++		if self.running:
++			self.running = False
++			self.on_exit()
