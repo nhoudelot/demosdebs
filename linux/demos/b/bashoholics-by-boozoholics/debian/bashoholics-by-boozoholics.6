@@ -14,27 +14,55 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "bashoholics-by-boozoholics" "6" "2024-03-14" "Bashoholics User Manuals" ""
+.TH "bashoholics-by-boozoholics" "6" "2026-11-30" "Version 1.0" "Bashoholics User Manuals"
 .hy
 .SH NAME
 .PP
-bashoholics-by-boozoholics - is the command to run Bashoholics
+\f[B]bashoholics-by-boozoholics\f[R] - Bashoholics, demo by Boozoholics
 .SH SYNOPSIS
 .PP
-bashoholics-by-boozoholics [\f[I]options\f[R]]
+\f[B]bashoholics-by-boozoholics\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Bashoholics is a demonstration released by boozoholics in november 2006
-Ended 3rd at Kindergarden 2006
+\f[B]Bashoholics\f[R] is a demo by Boozoholics, released in November
+2006.
+It ranked 3rd in the combined demo competition of Kindergarden 2006.
+.PP
+The demo is a bash script, which runs in a terminal of at least 60
+columns and 20 rows.
+It is designed for 80x24: it scales to larger sizes, with a different
+look.
+The music is played by \f[B]mpg321\f[R](1), and the computations are
+done by \f[B]bc\f[R](1).
+.PP
+The demo first precomputes its effects, while \[lq]Loading..\[rq] is
+displayed.
+Press Ctrl+C to quit.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=27080
+\f[B]--help\f[R]
+Print the help of the launcher and exit.
+.SH FILES
+.TP
+\f[I]$XDG_RUNTIME_DIR/bashoholics.XXXXXXXXXX\f[R]
+Private temporary directory, removed at the end.
+It is created in \f[I]/tmp\f[R] when \f[B]XDG_RUNTIME_DIR\f[R] is not
+set.
 .SH BUGS
 .PP
-No known bugs.
+The effects are synchronized with the music: they are late on a slow
+computer.
+.SH SEE ALSO
+.PP
+\f[B]bash\f[R](1), \f[B]bc\f[R](1), \f[B]mpg321\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=27080>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),boozoholics.
+.PP
+Boozoholics.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Boozoholics.

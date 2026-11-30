@@ -1,0 +1,29 @@
+Description: use a private temporary directory
+ The script kept its files (FIFOs of bc, synchronization time) in /tmp/demo, a
+ predictable name shared by all the users: another user could create it first,
+ and two copies of the demo could not run at the same time. Create a private
+ directory with mktemp, in XDG_RUNTIME_DIR when it is set.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/bashoholics.sh
++++ b/bashoholics.sh
+@@ -27,7 +27,7 @@
+ DEMOPID=$$
+ export DEMOPID
+ 
+-TEMPDIR="/tmp/demo"
++TEMPDIR=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/bashoholics.XXXXXXXXXX") || exit 1
+ SYNCDATA="${TEMPDIR}/syncdata.inc"
+ MUSIC="./sunshine.mp3"
+ MUSIC_PRECALC="./precalc.mp3"
+@@ -3350,8 +3350,6 @@
+ 
+ # Initialization
+ 
+-rm "${TEMPDIR}/*" 2>/dev/null
+-mkdir -p "$TEMPDIR"
+ touch $SYNCFILE
+ 
+ mkfifo $BCIN $BCOUT || die "Cannot create FIFO's in $TEMPDIR"
