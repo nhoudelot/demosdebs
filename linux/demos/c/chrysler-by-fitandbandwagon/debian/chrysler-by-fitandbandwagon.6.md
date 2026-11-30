@@ -1,49 +1,40 @@
-% chrysler-by-fitandbandwagon(6) Chrystler User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Fit and BandWagon
-% 2024-04-15
+% chrysler-by-fitandbandwagon(6) Version 1.0 | Chrysler User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit and Bandwagon
+% 2026-11-30
 
 # NAME
-chrysler-by-fitandbandwagon - is the command to run Chrystler 
+**chrysler-by-fitandbandwagon** - Chrysler, a demo by Fit and Bandwagon
 
 # SYNOPSIS
-chrysler-by-fitandbandwagon [*options*]
+**chrysler-by-fitandbandwagon** [**-w**]
 
 # DESCRIPTION
-Chrysler  is a demo released by Fit and BandWagon, released in may 2004
-Ended 1st at Motorola Inside 2004
+**Chrysler** is a demo by Fit and Bandwagon, released in May 2004. It was
+ranked 1st in the Amiga demo competition of Motorola Inside 2004. This is the
+source version, ported to SDL2 for this package.
 
-Pete [Add. code]
-Marq [Code]
-neckfreak [Code, Graphics]
-roz [Music]
+The video material is taken from *Days of our Years* (1955), a trilogy of
+accidents and their effects on railroad workers and their families.
 
-Fit & Bandwagon present at MI'04
+The demo runs in full screen by default. The window can be resized, the 4:3
+ratio of the picture is kept.
 
-C H R Y S L E R
+f
+:   Switch between full screen and window.
 
-The source version (originally for AGA+060 Amigas)
-
-Marq, Neckfreak       code
-Yzi, Pete             additional code
-Roz                   music
-
-Thanks to Tohe/Zenon & jPV/RNO
-
-The video material is taken from Days of our Years (1955), a trilogy
-of accidents and their effects on railroad workers and their families.
-Provided by http://www.archive.org/movies/prelinger.php, an Internet
-archive for public domain films. 
-
-See
-http://www.kameli.net/fit/ 
-http://bandwagon.doesntexist.com/
-http://www.anioni.com/pseudotoad/
+Escape, q
+:   Quit. Closing the window also quits.
 
 # OPTIONS
--w for window mode
+**-w**
+:   Run in a window.
 
-# INFOS
-Homepage: https://www.pouet.net/prod.php?which=12391
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=12391>
 
-# BUGS
-No known bugs.
+# AUTHORS
+Code by Marq and Neckfreak, additional code by Yzi and Pete, music by Roz.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
