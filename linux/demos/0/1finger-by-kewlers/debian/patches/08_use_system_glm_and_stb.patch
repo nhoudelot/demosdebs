@@ -1,0 +1,52 @@
+Description: use the system GLM, stb_image and BASS header
+ Use libglm-dev and libstb-dev instead of the embedded GLM 0.9.4 and
+ stb_image 1.33, and the bass.h of libbass-dev everywhere.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+---
+--- a/Makefile
++++ b/Makefile
+@@ -10,7 +10,7 @@
+ CXXFLAGS += -Wall -pipe -Irubber1.0 -std=c++11 $(shell $(PKG_CONFIG) --cflags glu gl sdl2)
+ 
+ # Libraries for linking
+-LDFLAGS += /usr/lib/$(shell dpkg-architecture -qDEB_HOST_MULTIARCH)/libbass.so $(shell $(PKG_CONFIG) --libs glu gl sdl2) -lm
++LDFLAGS += -lbass $(shell $(PKG_CONFIG) --libs glu gl sdl2 stb) -lm
+ 
+ OBJ = test3d.o Kewlmation.o \
+       rubber1.0/Rubber.o rubber1.0/Shader.o rubber1.0/Texture.o \
+--- a/rubber1.0/Rubber.h
++++ b/rubber1.0/Rubber.h
+@@ -16,7 +16,7 @@
+ 
+ #include "BassRocket.h"
+ //#include "Shader.h"
+-#include "../glm/glm.hpp"
++#include <glm/glm.hpp>
+ 
+ namespace RubberSpace
+ {
+--- a/rubber1.0/Texture.cpp
++++ b/rubber1.0/Texture.cpp
+@@ -1,7 +1,7 @@
+ #include "Texture.h"
+ 
+ using namespace RubberSpace;
+-#include "../stb_image/stb_image.c"
++#include <stb/stb_image.h>
+ 
+ Texture::Texture(string fileName)
+ 	: m_file(new Datafile(fileName))
+--- a/rubber1.0/BassRocket.h
++++ b/rubber1.0/BassRocket.h
+@@ -4,7 +4,7 @@
+ #include <cstdio>
+ #include <string.h>
+ #include <map>
+-#include "../bass/bass.h"
++#include <bass.h>
+ #include "../rocket/sync-cpp.h"
+ 
+ namespace RubberSpace

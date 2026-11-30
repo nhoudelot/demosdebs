@@ -1,0 +1,123 @@
+Description: fix the SDL2 port
+ The window is drawn in a 16:9 viewport with black bars, whatever its size, and
+ the effects use the 16:9 ratio too. Use the drawable size, quit with q or when
+ the window is closed, initialize all the members of Rubber, and stop linking
+ to GLUT, which is not used anymore.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+---
+--- a/Makefile
++++ b/Makefile
+@@ -10,7 +10,7 @@
+ CXXFLAGS += -Wall -pipe -Irubber1.0 -std=c++11 $(shell $(PKG_CONFIG) --cflags glu gl sdl2)
+ 
+ # Libraries for linking
+-LDFLAGS += /usr/lib/$(shell dpkg-architecture -qDEB_HOST_MULTIARCH)/libbass.so -lglut $(shell $(PKG_CONFIG) --libs glu gl sdl2) -lm
++LDFLAGS += /usr/lib/$(shell dpkg-architecture -qDEB_HOST_MULTIARCH)/libbass.so $(shell $(PKG_CONFIG) --libs glu gl sdl2) -lm
+ 
+ OBJ = test3d.o Kewlmation.o \
+       rubber1.0/Rubber.o rubber1.0/Shader.o rubber1.0/Texture.o \
+--- a/rubber1.0/Rubber.cpp
++++ b/rubber1.0/Rubber.cpp
+@@ -10,7 +10,14 @@
+ 
+ 
+ Rubber::Rubber()
+-	: m_done(false)
++	: m_pMainLoop(NULL)
++	, m_pBassRocket(NULL)
++	, m_currentBlendMode((BlendMode)-1)
++	, m_currentDepthMode((DepthMode)-1)
++	, m_currentCullMode((CullMode)-1)
++	, m_xRes(0)
++	, m_yRes(0)
++	, m_done(false)
+ 	, m_isFullscreen(false)
+ 	, m_window(NULL)
+ 	, m_glContext(NULL)
+@@ -120,9 +127,8 @@
+ 	if (SDL_GL_SetSwapInterval(1) < 0)
+ 		LOG("Warning: vsync not available: %s\n", SDL_GetError());
+ 
+-	SDL_GetWindowSize(m_window, &w, &h);
+-	m_xRes = w;
+-	m_yRes = h;
++	SDL_GL_GetDrawableSize(m_window, &w, &h);
++	setResolution(w, h);
+ 
+ 	setBlendMode(NO_BLEND);
+ 	setDepthMode(ENABLED);
+@@ -146,7 +152,7 @@
+ 	}
+ 
+ 	int w, h;
+-	SDL_GetWindowSize(m_window, &w, &h);
++	SDL_GL_GetDrawableSize(m_window, &w, &h);
+ 	setResolution(w, h);
+ }
+ 
+@@ -180,6 +186,7 @@
+ 				switch (event.key.keysym.sym)
+ 				{
+ 				case SDLK_ESCAPE:
++				case SDLK_q:
+ 					m_done = true;
+ 					break;
+ 				case SDLK_f:
+@@ -191,10 +198,15 @@
+ 				break;
+ 
+ 			case SDL_WINDOWEVENT:
+-				if (event.window.event == SDL_WINDOWEVENT_RESIZED ||
+-				    event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
++				if (event.window.event == SDL_WINDOWEVENT_CLOSE)
+ 				{
+-					setResolution(event.window.data1, event.window.data2);
++					m_done = true;
++				}
++				else if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
++				{
++					int w, h;
++					SDL_GL_GetDrawableSize(m_window, &w, &h);
++					setResolution(w, h);
+ 				}
+ 				break;
+ 
+@@ -205,6 +217,10 @@
+ 
+ 		if (m_done) break;
+ 
++		/* black bars around the 16:9 picture: glClear ignores the viewport */
++		glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
++		glClear(GL_COLOR_BUFFER_BIT);
++
+ 		/* --- compteur FPS en debug --- */
+ #ifdef DEBUG
+ 		{
+@@ -427,9 +443,10 @@
+ {
+ 	m_xRes = xres;
+ 	m_yRes = yres;
+-	float crop = getAspect() / ASPECTRATIO;
++	float windowAspect = float(m_xRes) / float(m_yRes > 0 ? m_yRes : 1);
++	float crop = windowAspect / ASPECTRATIO;
+ 
+-	if (getAspect() > ASPECTRATIO) // narrowscreen
++	if (windowAspect > ASPECTRATIO) // narrowscreen
+ 	{
+ 		glViewport(int(((m_xRes - (m_xRes / crop)) * 0.5)), 0, int(m_xRes / crop), m_yRes);
+ 	}
+--- a/rubber1.0/Rubber.h
++++ b/rubber1.0/Rubber.h
+@@ -123,7 +123,8 @@
+ void clear();
+ 
+ float getAspect() const {
+-	return float(m_xRes)/float(m_yRes);
++	/* the picture is always drawn in a 16:9 viewport */
++	return ASPECTRATIO;
+ }
+ void quad2D(BlendMode blendMode);
+ void reloadShaders();

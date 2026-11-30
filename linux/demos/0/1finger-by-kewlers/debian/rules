@@ -11,3 +11,6 @@ export DEB_LDFLAGS_MAINT_APPEND  = -flto
 %:
 	dh $@
 
+execute_after_dh_auto_install:
+	perl debian/convert-tracks.pl debian/tmp/usr/share/1finger-by-kewlers/data
+

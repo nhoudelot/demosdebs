@@ -1,0 +1,97 @@
+Description: use the system GNU Rocket
+ Link to librocket-player (librocket-dev) instead of building the embedded
+ copy. The tracks are converted at build time to the format of librocket 0.11
+ by debian/convert-tracks.pl.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+---
+--- a/Makefile
++++ b/Makefile
+@@ -7,16 +7,15 @@
+ 
+ # Flags
+ CFLAGS += -Wall -pipe -Irubber1.0 -std=gnu90 $(shell $(PKG_CONFIG) --cflags glu gl sdl2)
+-CXXFLAGS += -Wall -pipe -Irubber1.0 -std=c++11 $(shell $(PKG_CONFIG) --cflags glu gl sdl2)
++CXXFLAGS += -Wall -pipe -DSYNC_PLAYER -Irubber1.0 -std=c++11 $(shell $(PKG_CONFIG) --cflags glu gl sdl2)
+ 
+ # Libraries for linking
+-LDFLAGS += -lbass $(shell $(PKG_CONFIG) --libs glu gl sdl2 stb) -lm
++LDFLAGS += -lbass -lrocket-player $(shell $(PKG_CONFIG) --libs glu gl sdl2 stb) -lm
+ 
+ OBJ = test3d.o Kewlmation.o \
+       rubber1.0/Rubber.o rubber1.0/Shader.o rubber1.0/Texture.o \
+       rubber1.0/Model.o rubber1.0/Camera.o rubber1.0/Datafile.o \
+-      rubber1.0/Fbo.o rubber1.0/BassRocket.o \
+-      rocket/sync/data.o rocket/sync/device.o rocket/sync/track.o
++      rubber1.0/Fbo.o rubber1.0/BassRocket.o
+ 
+ # Final executable name
+ TARGET=1finger-by-kewlers
+--- a/rocket/sync-cpp.h
++++ b/rocket/sync-cpp.h
+@@ -1,7 +1,7 @@
+ #ifndef SYNC_CPP_H
+ #define SYNC_CPP_H
+ 
+-#include "sync/sync.h"
++#include <librocket/sync.h>
+ #include <math.h>
+ 
+ namespace Sync
+@@ -73,7 +73,9 @@
+ #endif
+ 
+ sync_device *device;
++#ifndef SYNC_PLAYER
+ sync_cb cb;
++#endif
+ };
+ 
+ inline Device *createDevice(const char *prefix, Timer &timer)
+--- a/rubber1.0/BassRocket.cpp
++++ b/rubber1.0/BassRocket.cpp
+@@ -1,10 +1,25 @@
+ #include "Rubber.h"
+ #include "BassRocket.h"
+ #include <bass.h>
+-#include "../rocket/sync/base.h"
+ 
+ using namespace RubberSpace;
+ 
++/* librocket refuses an absolute base path: add the data path here */
++static void* openTrack(const char* filename, const char* mode)
++{
++	return fopen((std::string(DATAPATH) + filename).c_str(), mode);
++}
++
++static size_t readTrack(void* ptr, size_t size, size_t nitems, void* stream)
++{
++	return fread(ptr, size, nitems, (FILE*)stream);
++}
++
++static int closeTrack(void* stream)
++{
++	return fclose((FILE*)stream);
++}
++
+ 
+ BassRocket::BassRocket()
+ 	: m_pDevice(NULL)
+@@ -28,11 +43,12 @@
+ 
+ 	m_pTimer = new BassTimer(stream, bpm, ROWS_PER_BEAT);
+ 
+-	char datafiles[128];
+-	sprintf(datafiles, "%ssync", DATAPATH);
+-	m_pDevice = Sync::createDevice(datafiles, (Sync::Timer&)*m_pTimer);
++	m_pDevice = Sync::createDevice("sync", (Sync::Timer&)*m_pTimer);
+ 	if (!m_pDevice) ERROR("Failed to create sync device\n");
+ 
++	sync_io_cb io = { openTrack, readTrack, closeTrack };
++	sync_set_io_cb(m_pDevice->device, &io);
++
+ #ifndef SYNC_PLAYER
+ 	if (m_pDevice->connect()) ERROR("Error connecting...\n");
+ 	else LOG("Rocket is connected...\n");

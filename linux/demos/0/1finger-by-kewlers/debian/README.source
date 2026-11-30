@@ -1,7 +1,15 @@
 1finger-by-kewlers for Debian
 -----------------------------
 
-libbass.so was originaly a 32 bit lib, replaced by the 64 bit one
+libbass.so was originaly a 32 bit lib, replaced by the one of libbass-dev.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 08 Feb 2016 01:56:42 +0100
+GLM, stb_image and GNU Rocket come from libglm-dev, libstb-dev and
+librocket-dev, the embedded copies are not used.
 
+The tracks of the demo use an old Rocket format (64-bit number of keys, names
+not encoded). debian/convert-tracks.pl converts the installed files to the
+format of librocket 0.11 during the build.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 30 Nov 2026 02:00:00 +0100

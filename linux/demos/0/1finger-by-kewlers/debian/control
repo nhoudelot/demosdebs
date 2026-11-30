@@ -3,12 +3,14 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- libbass-dev,
- libglu-dev,
- libgl-dev,
- libsdl2-dev,
- freeglut3-dev|libglut-dev,
  debhelper-compat (= 13),
+ libbass-dev,
+ libgl-dev,
+ libglm-dev,
+ libglu-dev,
+ librocket-dev,
+ libsdl2-dev,
+ libstb-dev,
  pkgconf
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=61227
@@ -20,14 +22,23 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  libbass2,
- 1finger-by-kewlers-data
-Description: demos by kewlers ranked 5th at Revision 2013
- Linux port of this demo
+ 1finger-by-kewlers-data (>= 1.0+3-0ddebs12~)
+Description: 1 finger, demo by Kewlers
+ 1 finger is a demo by Kewlers, released in March 2013 and ranked 5th in the
+ PC demo competition of Revision 2013.
+ .
+ This package is built from the sources of the Linux port by Marq/Fit, migrated
+ to SDL2.
 
 Package: 1finger-by-kewlers-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: data file for this demos by kewlers
- data file for this Linux port
+Breaks:
+ 1finger-by-kewlers (<< 1.0+3-0ddebs12~)
+Description: data files for the demo 1 finger by Kewlers
+ 1 finger is a demo by Kewlers, released in March 2013.
+ .
+ This package contains the architecture-independent data files: music, models,
+ textures, shaders and synchronization tracks.
