@@ -14,37 +14,64 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "business-by-jumalauta" "6" "2024-04-15" "Business User Manuals" ""
+.TH "business-by-jumalauta" "6" "2026-11-30" "Version 1.0" "Business User Manuals"
 .hy
 .SH NAME
 .PP
-business-by-jumalauta - the command to run Business.
+\f[B]business-by-jumalauta\f[R] - Business, demo by Jumalauta
 .SH SYNOPSIS
 .PP
-business-by-jumalauta [\f[I]options\f[R]]
+\f[B]business-by-jumalauta\f[R] [\f[I]options\f[R]]
 .SH DESCRIPTION
 .PP
-Business is a demo released by jumalauta in march 2012.
-Ended 1st at Instanssi 2012
+\f[B]Business\f[R] is a demo by Jumalauta, released in March 2012.
+It ranked 1st in the combined demo competition of Instanssi 2012.
 .PP
-the preacher man says it\[cq]s the end of time\&...
+\[lq]The preacher man says it\[cq]s the end of time\&...
 he says that america\[cq]s rivers are going dry.
-the interest is up, the stock markets are down.
+The interest is up, the stock markets are down.\[rq]
 .PP
-Code : Haluttu maksullinen bisnesnainen Music : Anteeksi neiti, mutta
-antaisitteko powerpointillisen slidejä?
-.PP
-Linux : Run from shell.
-Requires SDL to be preinstalled in the distribution
+Without \f[B]--noMenu\f[R], a window first asks for the resolution.
+Press Escape to quit the demo.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
+\f[B]--help\f[R]
+Print the help of the launcher and exit.
+It must be the first option.
+.TP
+\f[B]--noMenu\f[R]
+Start the demo without the menu.
+.TP
+\f[B]--resolution\f[R] \f[I]width\f[R]x\f[I]height\f[R]
+Size of the image, for example \f[B]1024x768\f[R].
+The default is 1280x720.
+.TP
+\f[B]--fullscreen\f[R] \f[I]0\f[R]|\f[I]1\f[R]
+Run in a window (0) or in fullscreen (1, the default).
+.TP
+\f[B]--muteSound\f[R]
+Do not play the music.
+.TP
+\f[B]--changePosition\f[R] \f[I]seconds\f[R]
+Start the demo at this position.
 .PP
-https://www.pouet.net/prod.php?which=58845
+\f[B]--resolution\f[R] and \f[B]--fullscreen\f[R] are only meant to be
+used with \f[B]--noMenu\f[R].
 .SH BUGS
 .PP
-No known bugs.
+The executable is the upstream prebuilt one, for i386.
+It does not check that the value of an option is present, and crashes
+when it is missing.
+.SH SEE ALSO
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=58845>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),jumalauta.
+.PP
+Code by Haluttu maksullinen bisnesnainen, music by Anteeksi neiti, mutta
+antaisitteko powerpointillisen slidejä?
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Jumalauta.
