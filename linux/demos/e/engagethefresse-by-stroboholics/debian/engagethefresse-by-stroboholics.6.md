@@ -1,23 +1,25 @@
 % engagethefresse-by-stroboholics(6) ENGAGE THE FRESSE User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),stroboholics
-% 2024-04-18
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Stroboholics
+% 2026-11-30
 
 # NAME
-engagethefresse-by-stroboholics - the command to run ENGAGE THE FRESSE.
+engagethefresse-by-stroboholics - demo by Stroboholics
 
 # SYNOPSIS
-engagethefresse-by-stroboholics [*options*]
+**engagethefresse-by-stroboholics** [**\--help**]
 
 # DESCRIPTION
-ENGAGE THE FRESSE is a demo released by stroboholics in august 2010.
-Ended 5th at Evoke 2010
+ENGAGE THE FRESSE is a demo released by Stroboholics in August 2010.
+It ended 5th at Evoke 2010. This package runs its windowed version.
 
 # OPTIONS
-\--help
+**\--help**
 :   Display help for the command
 
-# INFOS
+# SEE ALSO
 https://www.pouet.net/prod.php?which=55742
 
-# BUGS
-No known bugs.
+# AUTHORS
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
