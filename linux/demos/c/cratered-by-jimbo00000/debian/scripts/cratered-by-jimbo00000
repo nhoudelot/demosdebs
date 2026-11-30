@@ -8,29 +8,36 @@ APP_FULLNAME="Cratered"
 APP_COPYRIGHT="jimbo00000"
 APP_DESC="Demo by jimbo00000, released in 2018"
 
-APP_EXE="luajit main_demo.lua compo"
+APP_EXE="luajit main_demo.lua"
+
+function usage()
+{
+	NSH_std_usage
+	echo "    -w, --window			run in a window"
+}
 
 function run()
 {
-	backuppwd=$(pwd)
 	cd /usr/share/${domain}  || exit
-	${APP_EXE}
-	cd $backuppwd || exit
+	${APP_EXE} "$@"
 }
 
 
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
-	run
+	run compo
 else
 	case "$1" in
 	--help)
-		NSH_std_usage
+		usage
+		;;
+	-w|--window)
+		run
 		;;
 	*)
-		NSH_std_usage
+		usage
 		exit 1
 		;;
 	esac
