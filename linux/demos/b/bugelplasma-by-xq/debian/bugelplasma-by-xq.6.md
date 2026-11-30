@@ -1,23 +1,34 @@
-% bugelplasma-by-xq(6) Bugelplasma User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),xq
-% 2024-06-08
+% bugelplasma-by-xq(6) Version 1.0 | Bügelplasma User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,xq
+% 2026-11-30
 
 # NAME
-bugelplasma-by-xq - the command to run Bugelplasma.
+**bugelplasma-by-xq** - Bügelplasma, demo by xq
 
 # SYNOPSIS
-bugelplasma-by-xq [*options*]
+**bugelplasma-by-xq** [**\--help**]
 
 # DESCRIPTION
-Bugelplasma is a demo released by xq in july 2018.
-Ended 5th at Nordlicht 2018
+**Bügelplasma** is a demo by xq, released in July 2018. It ranked 5th in the
+combined demo competition of Nordlicht 2018.
+
+It runs in a 1920x1080 window and requires OpenGL 3.3 with GLSL 4.40. Press
+Escape or close the window to quit.
 
 # OPTIONS
-\--help
-:   Display help for the command
-
-# INFOS
-https://www.pouet.net/prod.php?which=77103
+**\--help**
+:   Print the help of the launcher and exit.
 
 # BUGS
-No known bugs.
+The executable is the upstream prebuilt one, for amd64. The size of the window
+cannot be changed.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=77103>
+
+# AUTHORS
+Code and graphics by xq.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
