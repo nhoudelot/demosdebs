@@ -1,28 +1,34 @@
-% anataus7(6) anataus 7 User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Fit
-% 2024-03-13
+% ana7(6) Version 1.0 | Anataus 7 User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit
+% 2026-11-30
 
 # NAME
-anataus7 - is the command to run anataus 7
+**ana7** - Anataus 7, demo by Fit
 
 # SYNOPSIS
-anataus7 [*options*]
+**ana7**
 
 # DESCRIPTION
-anataus7 is a demonstration released by Fit at Assembly october 2000
+**Anataus 7** is a demo by Fit, released at Assembly 2000.
 
-This demo use oss sound output, so on pulseaudio system, you better 
-install osspd before running it
-
-Pete [Code]
-Marq [Code]
-yzi [Music]
+The program must be started from a terminal: it first asks for the sound
+device, then for the video mode, on its standard input.
 
 # OPTIONS
-there is no options
-
-# INFOS
-https://www.pouet.net/prod.php?which=992
+This program has no options.
 
 # BUGS
-No known bugs.
+The sound goes through OSS (*/dev/dsp*). When this device does not exist, the
+demo can only be played without sound; the **osspd** package provides it.
+
+The executable is the upstream prebuilt one, for i386.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=992>
+
+# AUTHORS
+Code by Pete and Marq, music by yzi.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

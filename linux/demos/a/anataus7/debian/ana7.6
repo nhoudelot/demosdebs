@@ -14,30 +14,39 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "anataus7" "6" "2024-03-13" "anataus 7 User Manuals" ""
+.TH "ana7" "6" "2026-11-30" "Version 1.0" "Anataus 7 User Manuals"
 .hy
 .SH NAME
 .PP
-anataus7 - is the command to run anataus 7
+\f[B]ana7\f[R] - Anataus 7, demo by Fit
 .SH SYNOPSIS
 .PP
-anataus7 [\f[I]options\f[R]]
+\f[B]ana7\f[R]
 .SH DESCRIPTION
 .PP
-anataus7 is a demonstration released by Fit at Assembly october 2000
+\f[B]Anataus 7\f[R] is a demo by Fit, released at Assembly 2000.
 .PP
-This demo use oss sound output, so on pulseaudio system, you better
-install osspd before running it
-.PP
-Pete [Code] Marq [Code] yzi [Music]
+The program must be started from a terminal: it first asks for the sound
+device, then for the video mode, on its standard input.
 .SH OPTIONS
 .PP
-there is no options
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=992
+This program has no options.
 .SH BUGS
 .PP
-No known bugs.
+The sound goes through OSS (\f[I]/dev/dsp\f[R]).
+When this device does not exist, the demo can only be played without
+sound; the \f[B]osspd\f[R] package provides it.
+.PP
+The executable is the upstream prebuilt one, for i386.
+.SH SEE ALSO
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=992>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Fit.
+.PP
+Code by Pete and Marq, music by yzi.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit.
