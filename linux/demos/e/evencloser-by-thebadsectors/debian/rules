@@ -4,11 +4,9 @@ export EXE
 
 ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),x86_64-linux-gnu)
     EXE=tbs-ec-linux-64bit.lnx
-    RUN_DHSTRIP=dh_strip -Xtbs-ec-linux-64bit.lnx
 endif
 ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),i386-linux-gnu)
     EXE=tbs-ec-linux-32bit.lnx
-    RUN_DHSTRIP=dh_strip -Xtbs-ec-linux-32bit.lnx
 endif
 
 %:
@@ -23,5 +21,7 @@ override_dh_auto_configure:
 	done )
 
 override_dh_strip:
-	$(RUN_DHSTRIP)
+	dh_strip -X$(EXE)
 
+override_dh_shlibdeps:
+	dh_shlibdeps -- -xlibsdl1.2debian
