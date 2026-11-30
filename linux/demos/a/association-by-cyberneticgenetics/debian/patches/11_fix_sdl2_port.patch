@@ -1,0 +1,44 @@
+Description: Small fixes for the SDL2 port
+ Exit when the model cannot be loaded (instead of a crash), keep the cursor
+ hidden when leaving fullscreen, use CPPFLAGS so that _FORTIFY_SOURCE is enabled,
+ and remove a host library path from the link.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-30
+--- a/Makefile
++++ b/Makefile
+@@ -2,8 +2,8 @@
+ SHELL := /bin/sh
+ CC ?= gcc
+ PKG_CONFIG ?= pkg-config
+-CFLAGS += -Wall -pipe -pedantic $(shell $(PKG_CONFIG) gl sdl2 SDL2_mixer --cflags) -std=gnu90
+-LDFLAGS += -L/usr/X11R6/lib $(shell $(PKG_CONFIG) gl sdl2 SDL2_mixer --libs) -lm
++CFLAGS += $(CPPFLAGS) -Wall -pipe -pedantic $(shell $(PKG_CONFIG) gl sdl2 SDL2_mixer --cflags) -std=gnu90
++LDFLAGS +=$(shell $(PKG_CONFIG) gl sdl2 SDL2_mixer --libs) -lm
+ 
+ TARGET   := association-by-cyberneticgenetics
+ #variable de nettoyage
+--- a/main.c
++++ b/main.c
+@@ -19,7 +19,6 @@
+     Uint32 FullscreenFlag = SDL_WINDOW_FULLSCREEN_DESKTOP;
+     Uint32 isFullscreen = SDL_GetWindowFlags(Window) & FullscreenFlag;
+     SDL_SetWindowFullscreen(Window, isFullscreen ? 0 : FullscreenFlag);
+-    SDL_ShowCursor(isFullscreen ? SDL_ENABLE : SDL_DISABLE);
+ }
+ 
+ void resize(int x, int y, int w, int h)
+@@ -62,7 +61,11 @@
+ 	glLoadIdentity();
+ 
+ 	glOrtho(0.0,800.0,600.0,0.0,-10.0,600.0);
+-	if ((movie = load_model("/usr/share/association-by-cyberneticgenetics/model.TVF")) == NULL) printf("Error!\n");
++	if ((movie = load_model("/usr/share/association-by-cyberneticgenetics/model.TVF")) == NULL) {
++		fprintf(stderr, "Cannot load the model\n");
++		SDL_Quit();
++		return(1);
++	}
+ 
+ 	Mix_OpenAudio(48000, AUDIO_S16SYS, 2, 4096);
+ 	music = Mix_LoadMUS("/usr/share/association-by-cyberneticgenetics/the.monotonic.ogg");

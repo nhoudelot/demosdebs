@@ -1,32 +1,40 @@
-% association-by-cyberneticgenetics(6) Association User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Cybernetic Genetics
-% 2024-04-14
+% association-by-cyberneticgenetics(6) Version 1.0 | Association User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Cybernetic Genetics
+% 2026-11-30
 
 # NAME
-association-by-cyberneticgenetics - is the command to run Association 
+**association-by-cyberneticgenetics** - Association, demo by Cybernetic Genetics
 
 # SYNOPSIS
-association-by-cyberneticgenetics [*options*]
+**association-by-cyberneticgenetics**
 
 # DESCRIPTION
-Association is a demonstration released by Cybernetic Genetics in july 2008
-Ended 6th at SceneCON 2008
-
-Code: Travis
-Music: Cardinal
-Graphics: Travis
-
-This is out first release.
-You can use the source under 
-the GNU General Public Licence V3.
-
-SceneCon 2008
+**Association** is a demo by Cybernetic Genetics, released in July 2008. It
+ranked 6th in the demo competition of SceneCON 2008, and it is the first
+release of the group.
 
 # OPTIONS
-there is no options to this program
+This program has no options.
 
-# INFOS
-https://www.pouet.net/prod.php?which=50937
+# KEYS
+**f**
+:   Toggle fullscreen.
+
+**q**, **Escape**
+:   Quit.
+
+**Space**
+:   Print the current position, in milliseconds, on the standard output.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=50937>
+
+# AUTHORS
+Code and graphics by Travis, music by Cardinal.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
