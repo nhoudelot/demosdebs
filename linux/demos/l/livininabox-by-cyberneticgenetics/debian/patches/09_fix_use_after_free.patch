@@ -1,0 +1,49 @@
+Description: fix use after free and out of bounds accesses in outlines
+ Found with AddressSanitizer: earClipping() read the previous element of the
+ list after it was freed, in every scene that draws a filled outline. Also
+ check the size of the OpenGL buffer (MAX_OUTLINE_INDEX floats), and bound the
+ index used to interpolate two outlines.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-01
+--- a/src/outline.c
++++ b/src/outline.c
+@@ -110,7 +110,7 @@
+ 			fprintf(stderr, "Problem with mapping\n");
+ 			continue;
+ 		}
+-		if(outline.frames[frame].contours[i].coordnum > MAX_OUTLINE_POINTS) {
++		if(outline.frames[frame].contours[i].coordnum > MAX_OUTLINE_INDEX) {
+ 			fprintf(stderr, "Too many coordinate in outline!\n");
+ 			glUnmapBuffer(GL_ARRAY_BUFFER);
+ 			continue;
+@@ -191,13 +191,17 @@
+ /* Simple ear clipping triangulation with exploding polygon feature*/
+ void earClipping(TriangleDList *triangles, int *mc, GLfloat *mapped){
+ 	int canTriangulate = 1, inside;
+-	Triangle *iter, *iter2;
++	Triangle *iter, *iter2, *prev;
+ 
+-	if(triangles->count < 3) return;
++	if(mapped == NULL || triangles->count < 3) return;
+ 
+ 	while(canTriangulate) {
+ 		canTriangulate = 0;
+-		for(iter = triangles->tail->prev; iter->prev != NULL; iter = iter->prev) {
++		for(iter = triangles->tail->prev; iter->prev != NULL; iter = prev) {
++			/* iter may be freed below */
++			prev = iter->prev;
++			if(*mc + 6 > MAX_OUTLINE_INDEX) return;
++
+ 			/* Check that any point is inside in triangle */
+ 			inside = 0;
+ 
+@@ -291,6 +295,7 @@
+ 	for(i = 0; i < from.frames[fromf].contours[fromc].coordnum; i+=2) {
+ 		m           = to.frames[tof].contours[toc].coordnum * ((float)i / (float)from.frames[fromf].contours[fromc].coordnum);
+ 		m           = m + m % 2;
++		if(m > to.frames[tof].contours[toc].coordnum - 2) m = to.frames[tof].contours[toc].coordnum - 2;
+ 		interx      = fromcoord[i] + (tocoord[m] - fromcoord[i]) * percent;
+ 		intery      = fromcoord[i+1] + (tocoord[m+1] - fromcoord[i+1]) * percent;
+ 		addElement(&triangles, interx, intery);

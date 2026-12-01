@@ -1,0 +1,179 @@
+Description: command line options, window handling and hardening flags
+ Replace the French message box shown at startup by the options -f, -w and -h,
+ fail cleanly without OpenGL 4.1, quit with q or by closing the window, update
+ the viewport on every size change, set voffset in the right shader, and use
+ CPPFLAGS (hardening).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-01
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -2,7 +2,7 @@
+ SHELL   := /bin/sh
+ CC      := gcc
+ PKG_CONFIG:=pkg-config
+-CFLAGS  += -Wall -pipe $(shell $(PKG_CONFIG) --cflags glew gl sdl2 SDL2_mixer libpng)
++CFLAGS  += $(CPPFLAGS) -Wall -pipe $(shell $(PKG_CONFIG) --cflags glew gl sdl2 SDL2_mixer libpng)
+ LDFLAGS += $(shell $(PKG_CONFIG) --libs glew gl sdl2 SDL2_mixer libpng) -lm
+ TARGET  := livininabox-by-cyberneticgenetics
+ #variable de nettoyage
+@@ -25,7 +25,7 @@
+ export
+ 
+ $(TARGET): main.o texture.o mesh3d.o shader.o cg_music.o cg_sdl.o cg_dialog.o matrix.o cg_time.o depthvideo.o face.o outline.o squares.o explosion.o tridlist.o bigcube.o livin.o
+-	$(CC) *.o $(LDFLAGS) -o $(TARGET)
++	$(CC) $(CFLAGS) *.o $(LDFLAGS) -o $(TARGET)
+ 
+ # Common demo stuff
+ main.o: main.c
+--- a/src/cg_dialog.c
++++ b/src/cg_dialog.c
+@@ -1,43 +1,56 @@
+-#include <SDL2/SDL.h>
++#include <getopt.h>
+ #include <stdio.h>
+-#include <string.h>
+ #include <stdlib.h>
+ #include "cg_dialog.h"
+ #include "cg_constants.h"
+ 
++static void usage(FILE *out, const char *prog){
++	fprintf(out, "Usage: %s [options]\n"
++	        "  -f, --fullscreen  run in fullscreen (default)\n"
++	        "  -w, --window      run in a window\n"
++	        "  -h, --help        display this help and exit\n", prog);
++}
++
+ /*
+- * Affiche une boite de dialogue SDL2 pour choisir de lancer ou quitter.
+- * La resolution peut etre passee en variables d'environnement :
+- *   LIVIN_WIDTH, LIVIN_HEIGHT, LIVIN_FULLSCREEN (0/1)
++ * Command line options, instead of the GTK+ dialog of the original version.
++ * LIVIN_WIDTH and LIVIN_HEIGHT set the size (and the ratio) of the window,
++ * LIVIN_FULLSCREEN (0/1) the default mode.
+  */
+-int cgDialog(int *w, int *h, int *f){
+-	const SDL_MessageBoxButtonData buttons[] = {
+-		{ SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, CG_RUNDEMO, "Demo"  },
+-		{ SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, CG_QUIT,    "Quitter" },
+-	};
+-	const SDL_MessageBoxData msgbox = {
+-		SDL_MESSAGEBOX_INFORMATION,
+-		NULL,
+-		"Cybernetic Genetics - Livin in a Box",
+-		"Appuyez sur Demo pour lancer.\n"
+-		"Touche F pendant la demo : basculer plein ecran / fenetre.\n"
+-		"Touche Echap : quitter.",
+-		2,
+-		buttons,
+-		NULL
++int cgOptions(int argc, char *argv[], int *w, int *h, int *f){
++	static const struct option options[] = {
++		{ "fullscreen", no_argument, NULL, 'f' },
++		{ "window",     no_argument, NULL, 'w' },
++		{ "help",       no_argument, NULL, 'h' },
++		{ NULL, 0, NULL, 0 }
+ 	};
+-	int button_id = CG_QUIT;
+ 	char *env;
++	int opt;
++
++	env = getenv("LIVIN_WIDTH");      if(env && atoi(env) > 0) *w = atoi(env);
++	env = getenv("LIVIN_HEIGHT");     if(env && atoi(env) > 0) *h = atoi(env);
++	env = getenv("LIVIN_FULLSCREEN"); if(env) *f = atoi(env) ? CG_FULLSCREEN : CG_WINDOW;
++
++	while((opt = getopt_long(argc, argv, "fwh", options, NULL)) != -1) {
++		switch(opt) {
++		case 'f':
++			*f = CG_FULLSCREEN;
++			break;
++		case 'w':
++			*f = CG_WINDOW;
++			break;
++		case 'h':
++			usage(stdout, argv[0]);
++			return(CG_QUIT);
++		default:
++			usage(stderr, argv[0]);
++			return(CG_DIALOGERROR);
++		}
++	}
+ 
+-	/* Variables d'environnement pour forcer la resolution */
+-	env = getenv("LIVIN_WIDTH");  if(env) *w = atoi(env);
+-	env = getenv("LIVIN_HEIGHT"); if(env) *h = atoi(env);
+-	env = getenv("LIVIN_FULLSCREEN"); if(env) *f = atoi(env);
+-
+-	if(SDL_ShowMessageBox(&msgbox, &button_id) < 0) {
+-		fprintf(stderr, "SDL_ShowMessageBox error: %s\n", SDL_GetError());
+-		return(CG_QUIT);
++	if(optind < argc) {
++		usage(stderr, argv[0]);
++		return(CG_DIALOGERROR);
+ 	}
+ 
+-	return(button_id == CG_RUNDEMO ? CG_RUNDEMO : CG_QUIT);
++	return(CG_RUNDEMO);
+ }
+--- a/src/cg_dialog.h
++++ b/src/cg_dialog.h
+@@ -1 +1 @@
+-int cgDialog(int *width, int *height, int *fullscreen);
++int cgOptions(int argc, char *argv[], int *width, int *height, int *fullscreen);
+--- a/src/cg_sdl.h
++++ b/src/cg_sdl.h
+@@ -6,10 +6,13 @@
+    SDL_Event cg_event;\
+    while(SDL_PollEvent(&cg_event)){\
+       if(cg_event.type == SDL_QUIT) cg_isrunning = 0;\
+-      if(cg_event.type == SDL_WINDOWEVENT &&\
+-         cg_event.window.event == SDL_WINDOWEVENT_RESIZED) cg_UpdateViewport();\
+-      if(cg_event.type == SDL_KEYDOWN){\
++      if(cg_event.type == SDL_WINDOWEVENT){\
++         if(cg_event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED) cg_UpdateViewport();\
++         if(cg_event.window.event == SDL_WINDOWEVENT_CLOSE) cg_isrunning = 0;\
++      }\
++      if(cg_event.type == SDL_KEYDOWN && !cg_event.key.repeat){\
+          if(cg_event.key.keysym.sym == SDLK_ESCAPE) cg_isrunning = 0;\
++         if(cg_event.key.keysym.sym == SDLK_q) cg_isrunning = 0;\
+          if(cg_event.key.keysym.sym == SDLK_f) ToggleFullscreen();\
+       }\
+    }
+--- a/src/livin.c
++++ b/src/livin.c
+@@ -568,7 +568,7 @@
+ 	glUniform1f(loc, time);
+ 	loc = glGetUniformLocation(scroll_shader, "distfactor");
+ 	glUniform1f(loc, 1.0);
+-	loc = glGetUniformLocation(background_shader, "voffset");
++	loc = glGetUniformLocation(scroll_shader, "voffset");
+ 	glUniform2f(loc, 0.0, 0.0);
+ 
+ 	drawBackground();
+--- a/src/main.c
++++ b/src/main.c
+@@ -9,13 +9,20 @@
+ #include "livin.h"
+ 
+ int main(int argc, char *argv[]){
+-	int width = 1024, height = 768, fullscreen = 0;
++	int width = 1024, height = 768, fullscreen = CG_FULLSCREEN;
+ 
+-	if(cgDialog(&width, &height, &fullscreen) == CG_QUIT) {
++	switch(cgOptions(argc, argv, &width, &height, &fullscreen)) {
++	case CG_QUIT:
+ 		return(EXIT_SUCCESS);
++	case CG_DIALOGERROR:
++		return(EXIT_FAILURE);
+ 	}
+ 	setlocale(LC_ALL, "C");
+-	CreateScene(width, height, fullscreen);
++	if(CreateScene(width, height, fullscreen) < 0) {
++		fprintf(stderr, "This demo needs OpenGL 4.1.\n");
++		SDL_Quit();
++		return(EXIT_FAILURE);
++	}
+ 	InitLivin(width, height);
+ 
+ 	InitMusic("data/dwain.ogg");

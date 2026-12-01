@@ -1,3 +1,19 @@
+livininabox-by-cyberneticgenetics (1.0+1-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches : added 09_fix_use_after_free.patch
+  * debian/patches : added 10_command_line_options_and_window_handling.patch
+    (options instead of the startup message box, fullscreen by default, quit
+    with q or by closing the window)
+  * debian/rules : removed -Wl,--allow-multiple-definition, no longer needed,
+    and do not install the perl script used to prepare the data
+  * debian/control : replaced libgtk-3-dev build dependency by libgl-dev,
+    better descriptions
+  * debian/*.md : rewrote the manual page, added a French translation
+  * added lintian overrides
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 01 Dec 2026 14:00:00 +0100
+
 livininabox-by-cyberneticgenetics (1.0+1-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
