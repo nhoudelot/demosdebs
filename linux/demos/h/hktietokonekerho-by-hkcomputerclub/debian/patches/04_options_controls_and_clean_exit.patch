@@ -1,0 +1,214 @@
+Description: command line options, controls and clean exit
+ - replace the questions asked on the terminal (which looped forever when the
+   demo was started from the desktop menu) by command line options
+ - quit with Esc, q or by closing the window, toggle fullscreen with f,
+   desktop fullscreen, always resizable window, V-Sync
+ - wait for the audio thread before the stream and modules are destroyed, and
+   do not start a running stream nor stop a stopped one (exceptions)
+ - do not destroy textures after their renderer (use after free)
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-01
+--- a/hk.cpp
++++ b/hk.cpp
+@@ -37,6 +37,10 @@
+ #include <fstream>
+ #include <new>
+ #include <stdexcept>
++#include <atomic>
++#include <cstdlib>
++#include <cstring>
++#include <getopt.h>
+ #include <pthread.h>
+ 
+ #include <SDL2/SDL.h>
+@@ -50,9 +54,9 @@
+ const int RUUDUNLEVEYS = 680;
+ const int RUUDUNKORKEUS = 480;
+ const int KNOPEUS = 3; //Kävelynopeuden kerroin
+-bool quit = false;
+-bool fullscreen = false;
+-int kieli = 1; //1 = suomi, 2 = englanti
++atomic<bool> quit(false);
++bool fullscreen = true;
++int kieli = 2; //1 = suomi, 2 = englanti
+ bool kameranollaus = false;
+ int kamerax1 = 0; //Tätä on muutettava (esim. 530 tai 1280), jos aloitetaan debugatessa muualta kuin taustakuvan vasemmasta reunasta
+ int kamerax2 = RUUDUNLEVEYS;
+@@ -219,7 +223,7 @@
+ vector<float> vkanava(aanipuskuri);
+ vector<float> okanava(aanipuskuri);
+ const float *const kpuskurit[2] = {vkanava.data(), okanava.data()};
+-int musiikki = 0; //Automaattiset: 0 = ei musiikkia, 1 = musiikkia. Tarinafunktiosta laitettavat: 2 = musiikki laitetaan päälle, 3 = musiikki sammutetaan
++atomic<int> musiikki(0); //Automaattiset: 0 = ei musiikkia, 1 = musiikkia. Tarinafunktiosta laitettavat: 2 = musiikki laitetaan päälle, 3 = musiikki sammutetaan
+ bool musafeidaus = false;
+ int nextmusa = 0; //Jos feidataan kappaletta ja uusi on valittu, laitetaan valinta talteen tänne feidauksen ajaksi
+ 
+@@ -320,7 +324,7 @@
+   else {
+     SDL_SetColorKey(pinta, SDL_TRUE, SDL_MapRGB(pinta->format, 0, 0xFF, 0xFF));
+     uusitekstuuri = SDL_CreateTextureFromSurface(piirturi, pinta);
+-    if(uusitekstuuri == NULL) cerr << "Texture creation fail - " << SDL_GetError << endl;
++    if(uusitekstuuri == NULL) cerr << "Texture creation fail - " << SDL_GetError() << endl;
+     else {
+       leveys = pinta->w;
+       korkeus = pinta->h;
+@@ -1422,13 +1426,14 @@
+     //Tekstuurien filtteröinti lineaariseksi
+     if(!SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1")) cerr << "Linear filtering failed" << endl;
+ 
+-    ikkuna = SDL_CreateWindow("Hanna-Kaisan tietokonekerho", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, RUUDUNLEVEYS, RUUDUNKORKEUS, SDL_WINDOW_SHOWN | ( fullscreen ? SDL_WINDOW_FULLSCREEN : SDL_WINDOW_RESIZABLE ) );
++    ikkuna = SDL_CreateWindow("Hanna-Kaisan tietokonekerho", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, RUUDUNLEVEYS, RUUDUNKORKEUS, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE | ( fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0 ) );
+     if(ikkuna == NULL) {
+       cerr << "Window creation failed - " << SDL_GetError() << endl;
+       toimiiko = false;
+     }
+     else {
+-      piirturi = SDL_CreateRenderer(ikkuna, -1, SDL_RENDERER_ACCELERATED);
++      piirturi = SDL_CreateRenderer(ikkuna, -1, SDL_RENDERER_PRESENTVSYNC);
++      SDL_ShowCursor(fullscreen ? SDL_DISABLE : SDL_ENABLE);
+       SDL_RenderSetLogicalSize(piirturi, RUUDUNLEVEYS, RUUDUNKORKEUS);
+       SDL_RendererInfo piirturi_info;
+       SDL_GetRendererInfo(piirturi, &piirturi_info);
+@@ -1606,6 +1611,8 @@
+ }
+ 
+ void sammutus() {
++  // taustakuva only borrows the texture of another object
++  taustakuva.tekstuuri = NULL;
+   wc.erase();
+   koti.erase();
+   rappu.erase();
+@@ -1645,10 +1652,6 @@
+   ikkuna = NULL;
+   piirturi = NULL;
+ 
+-  SDL_DestroyTexture(irc_kirjoitus);
+-
+-  tyhjenna_irc();
+-
+   IMG_Quit();
+   int ohjelma_aika = SDL_GetTicks()/1000;
+   cout << "Program running time: " << ohjelma_aika/60 << "m" << ohjelma_aika%60 << "s" << endl;
+@@ -3901,18 +3904,18 @@
+ }
+ 
+ void *MusaSaie(void *saiearg) {
+-  for(;;) {
++  while(!(quit and musiikki == 0)) {
+     if(musiikki != 0) {
+       portaudio::BlockingStream *aanivirta;
+       aanivirta = (portaudio::BlockingStream*) saiearg;
+ 
+       if(musiikki == 3 or quit) {
+-	aanivirta->stop();
++	if(!aanivirta->isStopped()) aanivirta->stop();
+ 	musiikki = 0;
+ 	musafeidaus = false;
+       }
+       else if(musiikki == 2 and musafeidaus == false and musiikki != 1) {
+-	aanivirta->start();
++	if(aanivirta->isStopped()) aanivirta->start();
+ 	musiikki = 1;
+       }
+       if(musiikki == 1 and musafeidaus == false) {
+@@ -3941,23 +3944,62 @@
+     }
+     else SDL_Delay(100);
+   }
++  return NULL;
+ }
+ 
+-int main(int argc, char *args[]) {
++static void usage(const char *name) {
++  cout << "Usage: " << name << " [options]" << endl
++       << "  -f, --fullscreen       start in fullscreen mode (default)" << endl
++       << "  -w, --window           start in a window" << endl
++       << "  -l, --language=LANG    language of the story: fi or en" << endl
++       << "                         (default: from the locale)" << endl
++       << "  -h, --help             display this help" << endl;
++}
+ 
+-  for(;;) {
+-    cout << endl << "Language selection:" << endl << "1) Finnish original" << endl << "2) English translation" << endl << "? ";
+-    cin >> kieli;
+-    if(kieli == 1 or kieli == 2) break;
++// Finnish for Finnish locales, English otherwise
++static int default_language() {
++  const char *names[] = {"LC_ALL", "LC_MESSAGES", "LANG"};
++  for(const char *n : names) {
++    const char *v = getenv(n);
++    if(v != NULL and *v != 0) return strncmp(v, "fi", 2) == 0 ? 1 : 2;
+   }
++  return 2;
++}
++
++static void toggle_fullscreen() {
++  bool full = SDL_GetWindowFlags(ikkuna) & SDL_WINDOW_FULLSCREEN_DESKTOP;
++  SDL_SetWindowFullscreen(ikkuna, full ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
++  SDL_ShowCursor(full ? SDL_ENABLE : SDL_DISABLE);
++}
++
++int main(int argc, char *args[]) {
++
++  kieli = default_language();
+ 
+-  int wsize;
+-  for(;;) {
+-    cout << endl << "Window size:" << endl << "1) Actual pixels" << endl << "2) Fullscreen" << endl << "? ";
+-    cin >> wsize;
+-    if(kieli == 1 or kieli == 2) break;
++  static const struct option long_options[] = {
++    {"fullscreen", no_argument, NULL, 'f'},
++    {"window", no_argument, NULL, 'w'},
++    {"language", required_argument, NULL, 'l'},
++    {"help", no_argument, NULL, 'h'},
++    {NULL, 0, NULL, 0}
++  };
++  int opt;
++  while((opt = getopt_long(argc, args, "fwl:h", long_options, NULL)) != -1) {
++    switch(opt) {
++    case 'f': fullscreen = true; break;
++    case 'w': fullscreen = false; break;
++    case 'l':
++      if(strcmp(optarg, "fi") == 0) kieli = 1;
++      else if(strcmp(optarg, "en") == 0) kieli = 2;
++      else {
++        usage(args[0]);
++        return 1;
++      }
++      break;
++    case 'h': usage(args[0]); return 0;
++    default: usage(args[0]); return 1;
++    }
+   }
+-  if(wsize == 2) fullscreen = true;
+ 
+   srand(static_cast<int>(time(0)));
+   tyhjenna_vektori();
+@@ -4175,6 +4217,14 @@
+ 	  if(tapahtuma.type == SDL_QUIT) {
+ 	    quit = true;
+ 	  }
++	  else if(tapahtuma.type == SDL_WINDOWEVENT and tapahtuma.window.event == SDL_WINDOWEVENT_CLOSE) quit = true;
++	  else if(tapahtuma.type == SDL_KEYDOWN and tapahtuma.key.repeat == 0) {
++	    switch(tapahtuma.key.keysym.sym) {
++	    case SDLK_ESCAPE:
++	    case SDLK_q: quit = true; break;
++	    case SDLK_f: toggle_fullscreen(); break;
++	    }
++	  }
+ 	}
+ 	if(kameranollaus) kamerareset();
+ 
+@@ -4655,6 +4705,9 @@
+     }
+   }
+   //Vapauta resurssit ja sulje SDL
++  // the audio stream is destroyed with main(): wait for its thread
++  quit = true;
++  pthread_join(saie[0], NULL);
+   sammutus();
+   return 0;
+ }
