@@ -1,3 +1,24 @@
+im14andthisiscoolasshit-by-suicidecult (1.0-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/*-data.links : link the Snowstorm font in the data directory. The
+    demo did not start any more since fonts-snowstorm 1.0-0ddebs3 moved it
+  * debian/patches/01 : use CPPFLAGS (_FORTIFY_SOURCE), pass the data directory
+  * debian/patches/02 : load the music and the font from the data directory
+  * debian/patches/03 : fixed uninitialised memory, the 8 MB stack usage, the
+    hang after an initialisation error and the event handling ; request
+    V-Sync, added the -w/--window option
+  * debian/control : moved the fonts-snowstorm dependency to the data package,
+    removed common-install-function-ddebs, rewrote the descriptions
+  * debian/rules : use optimize=+lto instead of hardcoded -flto
+  * debian/copyright : upstream gives no license, added the font
+  * debian/*.6.md : completed the manual page, added a French version
+  * debian/resources : added Keywords to the desktop file
+  * debian/*.lintian-overrides : added groff-message and
+    package-has-long-file-name
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 01 Dec 2026 12:00:00 +0100
+
 im14andthisiscoolasshit-by-suicidecult (1.0-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

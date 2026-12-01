@@ -1,0 +1,134 @@
+Description: fix uninitialised memory, stack usage and event handling
+ - mem.c: zero the pools. The text, anchor and polar fields were read without
+   being set, and a non-zero heap crashed in al_draw_text().
+ - scenes.c: move an 8 MB array off the stack, whose default limit is 8 MB.
+ - demo.c: read the modifiers of keyboard events only, ignore key autorepeat
+   for the fullscreen switch, resize the window only when it is too small,
+   add the -w/--window option.
+ - gfx.c: request V-Sync, check the display before using it, do not hang in
+   exit() after an initialisation error.
+ - demo.h: include string.h.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-01
+--- a/demo.c
++++ b/demo.c
+@@ -33,7 +33,10 @@
+   {
+     if (argv[i][0] == 'f')
+       start_fullscreen = true;
+-    
++
++    if (strcmp(argv[i], "-w") == 0 || strcmp(argv[i], "--window") == 0)
++      start_fullscreen = false;
++
+     if (argv[i][0] == 'r')
+       full_render = true;
+   }
+@@ -167,7 +170,7 @@
+   }
+   else if (ev->type == ALLEGRO_EVENT_DISPLAY_RESIZE)
+   {
+-    if (ev->display.width >= WIN_MIN_W || ev->display.height >= WIN_MIN_H)
++    if (ev->display.width < WIN_MIN_W || ev->display.height < WIN_MIN_H)
+     {
+       al_resize_display(realdisp,
+                         (ev->display.width  >= WIN_MIN_W ? ev->display.width  : WIN_MIN_W),
+@@ -185,9 +188,15 @@
+   {
+     gfx_shutdown();
+   }
+-  else if ((ev->type == ALLEGRO_EVENT_KEY_CHAR && ev->keyboard.keycode == ALLEGRO_KEY_F) ||
+-           (ev->keyboard.modifiers & ALLEGRO_KEYMOD_ALT && ev->keyboard.keycode == ALLEGRO_KEY_ENTER))
++  // The keyboard fields are only valid for keyboard events
++  else if (ev->type == ALLEGRO_EVENT_KEY_CHAR &&
++           (ev->keyboard.keycode == ALLEGRO_KEY_F ||
++            (ev->keyboard.modifiers & ALLEGRO_KEYMOD_ALT && ev->keyboard.keycode == ALLEGRO_KEY_ENTER)))
+   {
++    // Ignore the autorepeat of a held key
++    if (ev->keyboard.repeat)
++      return true;
++
+     if (al_get_display_flags(realdisp) & ALLEGRO_FULLSCREEN_WINDOW)
+       al_toggle_display_flag(realdisp, ALLEGRO_FULLSCREEN_WINDOW, false);
+     else
+--- a/demo.h
++++ b/demo.h
+@@ -1,6 +1,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <stdint.h>
++#include <string.h>
+ #include <math.h>
+ 
+ #include <allegro5/allegro.h>
+--- a/gfx.c
++++ b/gfx.c
+@@ -85,12 +85,13 @@
+   al_set_new_display_flags(ALLEGRO_OPENGL
+                            | ALLEGRO_RESIZABLE
+                            | (start_fullscreen ? ALLEGRO_FULLSCREEN_WINDOW : 0));
++  al_set_new_display_option(ALLEGRO_VSYNC, 1, ALLEGRO_SUGGEST);
+   realdisp = al_create_display(window_w, window_h);
+ 
+-  al_hide_mouse_cursor(realdisp);
+-
+   if (realdisp == NULL) BAIL_OUT("Failed to create display.");
+ 
++  al_hide_mouse_cursor(realdisp);
++
+   al_set_window_title(realdisp, "I'm 14 and this is cool as SHIT");
+ 
+   configure_canvas();
+@@ -114,6 +115,14 @@
+   return 0;
+ 
+ it_broke:
++  // Without this, exit() hangs when the audio stream already exists
++  if (music)
++  {
++    al_detach_audio_stream(music);
++    al_destroy_audio_stream(music);
++  }
++  al_uninstall_system();
++
+   exit(1);
+ 
+   return 1;
+--- a/mem.c
++++ b/mem.c
+@@ -29,16 +29,15 @@
+ 
+ void alloc_all()
+ {
+-  all_verts = malloc(sizeof(vert_t) * max_verts);
+-  all_edges = malloc(sizeof(edge_t) * max_edges);
+-  all_polys = malloc(sizeof(poly_t) * max_polys);
+-  all_trans = malloc(sizeof(trans_t) * max_trans);
++  all_verts = calloc(max_verts, sizeof(vert_t));
++  all_edges = calloc(max_edges, sizeof(edge_t));
++  all_polys = calloc(max_polys, sizeof(poly_t));
++  all_trans = calloc(max_trans, sizeof(trans_t));
+ 
+   if (!all_verts || !all_edges || !all_polys || !all_trans)
+   {
+-    free_all();
+-    
+-    gfx_shutdown();
++    fprintf(stderr, "Out of memory!\n");
++    exit(1);
+   }
+ 
+   return;
+--- a/scenes.c
++++ b/scenes.c
+@@ -1349,7 +1349,7 @@
+     {
+ #define TREE_HEAP 1000000
+       
+-      poly_t * tree[TREE_HEAP];
++      static poly_t * tree[TREE_HEAP]; // 8 MB on 64-bit: too big for the stack
+       
+       tree[0] = make_ngon(make_fixpoint(0, 0), 0, 5, 1);
+ 

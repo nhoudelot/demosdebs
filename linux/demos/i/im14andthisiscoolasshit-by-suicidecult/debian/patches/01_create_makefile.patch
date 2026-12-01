@@ -1,13 +1,13 @@
-Description:creating makefile
- creating makefile to make it more compatible with packaging and crossbuilding
+Description: create a Makefile
+ Use the build flags of dpkg-buildflags (CPPFLAGS included), pkg-config, and
+ pass the data directory to the code. Cross-building works too.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2025-02-12
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-01
 --- /dev/null
 +++ b/Makefile
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,41 @@
 +# compilers and tools
 +SHELL      := /bin/sh
 +CC         ?= gcc
@@ -30,13 +30,16 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +prefix          := /usr
 +exec_prefix     := $(prefix)
 +bindir          := $(prefix)/bin
++datadir         := $(prefix)/share/$(TARGET)
++
++CPPFLAGS += -DDATADIR='"$(datadir)/"'
 +
 +# Default target, builds the final executable
 +all: $(TARGET)
 +
 +# Build the final ELF executable
 +$(TARGET): gfx.c geometry.c trans.c mem.c scenes.c palette.c random.c demo.c
-+	$(CC) $(CFLAGS) $^ $(LDFLAGS) -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) $^ $(LDFLAGS) -o $@
 +
 +clean:
 +	$(RM_F) $(TARGET)
@@ -45,5 +48,4 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 +	$(INSTALL_DIR) $(DESTDIR)$(bindir)
 +	$(RM_F) $(DESTDIR)$(bindir)/$(TARGET)
 +	$(INSTALL_PROGRAM) $(TARGET) $(DESTDIR)$(bindir)
-+
 +
