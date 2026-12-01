@@ -1,12 +1,25 @@
 grandcentral-by-outbreak for Debian
 -----------------------------------
 
+No source code found on Pouët, scene.org, Demozoo, GitHub, the site of the
+group and the Wayback Machine (2026-12-01). The online version of the author
+(http://outbreak.thec.org/grandcentral/) is only available as compiled
+WebAssembly.
+
+The orig tarball differs from the archive of scene.org:
+- setup.xml : 1024x576 window instead of 1024x640 fullscreen
+- data/gc.dat : float constants in face/face.frag and tunnel/tunnel.frag, the
+  integer ones do not compile with the strict GLSL compilers
+
+The 64-bit executable is stripped in the package. The 32-bit one has no
+section header, so dh_strip skips it.
+
 executable seems to be compiled for Ubuntu Hardy (8.04)
 
-4.2.3 (Ubuntu 4.2.3-2ubuntu7)
- 
+GCC: (GNU) 4.2.3 (Ubuntu 4.2.3-2ubuntu7)
+
 Source files:
-------------- 
+-------------
 abc.cpp                      o3d_trackblenderfloat.cpp
 am.cpp                       o3d_trackcolor4f.cpp
 am_archivedirectory.cpp      o3d_trackeulerf.cpp
@@ -80,5 +93,6 @@ o3d_scenenode.cpp            xml_parser.cpp
 o3d_submesh.cpp              xml_tag.cpp
 o3d_texture.cpp              xor.cpp
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 16 Apr 2017 03:23:00 +0200
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 01 Dec 2026 02:15:00 +0100

@@ -7,7 +7,7 @@ ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),x86_64-linux-gnu)
 endif
 ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),i386-linux-gnu)
     EXE=GrandCentral_linux_32bit.elf
-    RUN_DHSTRIP=dh_strip -XGrandCentral_linux_32bit.elf
+    STRIP_OPTIONS=-XGrandCentral_linux_32bit.elf
 endif
 
 %:
@@ -25,4 +25,4 @@ override_dh_shlibdeps:
 	dh_shlibdeps -- -l. --ignore-missing-info
 
 override_dh_strip:
-	$(RUN_DHSTRIP)
+	dh_strip --no-automatic-dbgsym $(STRIP_OPTIONS)
