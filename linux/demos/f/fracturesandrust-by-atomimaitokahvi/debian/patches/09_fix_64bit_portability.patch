@@ -4,9 +4,10 @@ Description: fix 64-bit portability issues
    (int16 overflows at 32767 pixels, too small for multi-monitor or 4K setups)
  - Fix ogg_int64_t truncation to int in decode_ogg
    (ov_pcm_total returns ogg_int64_t; storing in int overflows above ~500 MB PCM)
-Generated-by: Claude Sonnet 4.6
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Forwarded: not-needed
 Last-Update: 2026-04-21
 ---
 This patch header follows DEP-3: http://dep.debian.net/deps/dep3/

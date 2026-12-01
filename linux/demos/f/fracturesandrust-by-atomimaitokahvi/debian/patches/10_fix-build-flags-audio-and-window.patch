@@ -1,0 +1,271 @@
+Description: fix a heap overflow, the audio format and the build flags
+ - script_render(): clear 5 lines, instead of writing 290 KB after the end of
+   the buffer at each frame
+ - the samples given by ov_read() are signed: open the audio device in S16
+ - decode the end of the music, and handle the errors of ov_read()
+ - compile with CPPFLAGS and CFLAGS: the hardening flags were not used
+ - keep the 4:3 ratio with SDL_RenderSetLogicalSize(), also when the demo
+   starts in fullscreen
+ - read the data with absolute paths, so that -render writes the pictures in
+   the current directory instead of /usr/share
+ - remove the debug output, and quit when the window is closed
+ - do not build the tools of the author, which are not installed
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-01
+--- a/Makefile
++++ b/Makefile
+@@ -3,7 +3,7 @@
+ CC	?= gcc
+ PKG_CONFIG ?= pkg-config
+ 
+-CFLAGS	+= -Wall -pipe -I/usr/include $(shell $(PKG_CONFIG) sdl2 vorbisfile --cflags)
++CFLAGS	+= -Wall -pipe $(shell $(PKG_CONFIG) sdl2 vorbisfile --cflags)
+ CFLAGS2	+= -fpeephole2 -fexpensive-optimizations
+ LDFLAGS +=
+ 
+@@ -19,7 +19,7 @@
+ 
+ export
+ 
+-all: main script-buildbg script-filter script-buildcr script-loop script-addtime
++all: main
+ 
+ clean:
+ 	-@$(RM_F) *.o
+@@ -27,7 +27,7 @@
+ 	-@$(RM_F) $(TARGET)
+ 
+ main: attract.o convolve.o filter.o input.o interpolate.o im.o list.o main.o pnm.o script.o util.o xmalloc.o tuherrus.o suodatin.o
+-	$(CC) -o $(TARGET) $^ $(LDFLAGS) $(shell $(PKG_CONFIG) sdl2 vorbisfile --libs ) -lm
++	$(CC) $(CFLAGS) -o $(TARGET) $^ $(LDFLAGS) $(shell $(PKG_CONFIG) sdl2 vorbisfile --libs ) -lm
+ 
+ editor: convolve.o editor.o filter.o input.o interpolate.o im.o list.o pnm.o script.o util.o xmalloc.o
+ 	$(CC) -o $@ $^ $(LDFLAGS) $(shell $(PKG_CONFIG) sdl2 --libs)
+@@ -51,4 +51,4 @@
+ 	$(CC) $(CFLAGS) -o $@ $^
+ 
+ %.o: %.c
+-	$(CC) $(CFLAGS2) -o $@ -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(CFLAGS2) -o $@ -c $<
+--- a/main.c
++++ b/main.c
+@@ -11,6 +11,7 @@
+ #include "attract.h"
+ 
+ #define PICS 14
++#define DATADIR "/usr/share/fracturesandrust-by-atomimaitokahvi/data/"
+ 
+ /* function prototypes */
+ void write_pnm(Uint8 *);
+@@ -23,7 +24,6 @@
+ void shutdown(void);
+ void kyrpele(im_t *);
+ void nothing(im_t *);
+-void resize_window(SDL_Renderer *sdlRenderer,int w, int h);
+ void ToggleFullscreen(SDL_Window* Window);
+ 
+ /* data and variables */
+@@ -50,8 +50,8 @@
+ 	SDL_AudioSpec spec;
+ 	OggVorbis_File vf;
+ 	SDL_Event event;
+-	Uint32 last, t, flags, startticks;
+-	char name[50], *script_path;
++	Uint32 last, t, flags;
++	char name[100];
+ 	FILE *f;
+ 	int i;
+ 
+@@ -63,19 +63,12 @@
+ 	{
+ 		if (!strcmp("-fullscreen",argv[i])) flags|=SDL_WINDOW_FULLSCREEN_DESKTOP;
+ 		else if (!strcmp("-render",argv[i])) renderonly=1;
+-		else script_path = argv[i];
+-	}
+-
+-	char datapath[]="/usr/share/fracturesandrust-by-atomimaitokahvi/";
+-	if (chdir(datapath) == 0) {
+-	}else{
+-	     printf("Error : Could not change directory to %s\n",datapath);
+ 	}
+ 
+ 	/* load pictures */
+ 	for (pics_n=0; pics_n<PICS; pics_n++)
+ 	{
+-		sprintf(name, "data/pic%d.pgm", pics_n);
++		snprintf(name, sizeof(name), DATADIR "pic%d.pgm", pics_n);
+ 		if ((f=fopen(name, "r")) == NULL)
+ 		{
+ 			fprintf(stderr, "error: couldn't open '%s'\n", name);
+@@ -86,13 +79,14 @@
+ 		fprintf(stderr, "%s: %dx%d\n", name, pics[pics_n]->w, pics[pics_n]->h);
+ 	}
+ 
+-	f = fopen("data/pic7.pgm","r");
++	if ((f = fopen(DATADIR "pic7.pgm","r")) == NULL)
++		return 1;
+ 	kyrpe = pnm_read(f);
+ 	fclose(f);
+ 
+ 	/* load music */
+ #if 1
+-	if (ov_fopen("data/musa.ogg", &vf))
++	if (ov_fopen(DATADIR "musa.ogg", &vf))
+ 	{
+ 		fprintf(stderr, "error: couldn't open musa.ogg\n");
+ 		return 1;
+@@ -107,7 +101,7 @@
+ 	/*...*/
+ 	script_init();
+ 	//script_load(script_path);
+-	script_load("data/skripti");
++	script_load(DATADIR "skripti");
+ 	iabuf = im_new(BUF_WIDTH,BUF_HEIGHT,1);
+ 	ibbuf = im_new(BUF_WIDTH,BUF_HEIGHT,1);
+ 	nsbuf = im_new(BUF_WIDTH,BUF_HEIGHT,1);
+@@ -132,14 +126,19 @@
+  	SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+ 	sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, SDL_RENDERER_PRESENTVSYNC);
+ 	if (sdlRenderer == NULL) { SDL_DestroyWindow(sdlWindow); SDL_Quit(); return 1; }
++	/* keep the 4:3 ratio in the window and in fullscreen */
++	SDL_RenderSetLogicalSize(sdlRenderer, SCREEN_WIDTH, SCREEN_HEIGHT);
++	SDL_SetRenderDrawColor(sdlRenderer, 0, 0, 0, 255);
+ 	surface = SDL_CreateRGBSurfaceWithFormat(0, SCREEN_WIDTH, SCREEN_HEIGHT, 24, SDL_PIXELFORMAT_RGB24);
+ 	if (surface == NULL) { SDL_DestroyRenderer(sdlRenderer); SDL_DestroyWindow(sdlWindow); SDL_Quit(); return 1; }
+ 	sdlTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_RGB24, SDL_TEXTUREACCESS_STREAMING, SCREEN_WIDTH, SCREEN_HEIGHT);
+ 	if (sdlTexture == NULL) { SDL_FreeSurface(surface); SDL_DestroyRenderer(sdlRenderer); SDL_DestroyWindow(sdlWindow); SDL_Quit(); return 1; }
+ 	SDL_SetTextureScaleMode(sdlTexture, SDL_ScaleModeLinear);
+ 
++	/* decode_ogg() gives signed samples */
++	SDL_zero(spec);
+ 	spec.freq = 44100;
+-	spec.format = AUDIO_U16SYS;
++	spec.format = AUDIO_S16SYS;
+ 	spec.channels = 2;
+ 	spec.samples = 4096;
+ 	spec.callback = audio_callback;
+@@ -157,7 +156,7 @@
+ #endif
+ 	/* and enter main loop */
+ 	metaframes = 0;
+-	startticks = last = t = SDL_GetTicks();
++	last = t = SDL_GetTicks();
+ 
+ 	script_advance(metaframes);
+ 
+@@ -210,48 +209,23 @@
+ 				}
+ 			}
+ 			if (event.type == SDL_WINDOWEVENT && event.window.windowID == windowID)  {
+-				if (event.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-					resize_window(sdlRenderer,event.window.data1,event.window.data2);
+-				}
++				if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++					goto terminate;
+ 			}
+ 		}
+-
+-		if (!renderonly)
+-			fprintf(stderr, "%d %d %d %f\n", (SDL_GetTicks()-startticks)/1000/60, ((SDL_GetTicks()-startticks)/1000)%60, script_advance(0), input_cur(0));
+ 	}
+ 
+ terminate:
++	SDL_CloseAudio();
+ 	SDL_FreeSurface(surface);
+ 	SDL_DestroyTexture(sdlTexture);
+ 	SDL_DestroyRenderer(sdlRenderer);
+ 	SDL_DestroyWindow(sdlWindow);
+ 	SDL_Quit();
+-	input_save(stdout, "brightness");
+-	fprintf(stderr, "%d\n",script_advance(0));
+ 
+ 	return 0;
+ }
+ 
+-void
+-resize_window(SDL_Renderer *sdlRenderer, int w, int h) {
+-    SDL_Rect newWindowSize;
+-    newWindowSize.x = 0;
+-    newWindowSize.y = 0;
+-
+-    float aspect = (float)w / (float)h;
+-    if (aspect > DEMO_XASPECT / DEMO_YASPECT) {
+-        newWindowSize.w = (int)((float)h * DEMO_XASPECT / DEMO_YASPECT);
+-        newWindowSize.x = (w - newWindowSize.w) / 2;
+-        newWindowSize.h = h;
+-    } else {
+-        newWindowSize.h = (int)((float)w * DEMO_YASPECT / DEMO_XASPECT);
+-        newWindowSize.y = (h - newWindowSize.h) / 2;
+-        newWindowSize.w = w;
+-    }
+-
+-    SDL_RenderSetViewport(sdlRenderer, &newWindowSize);
+-}
+-
+ void ToggleFullscreen(SDL_Window* Window) {
+     Uint32 FullscreenFlag = SDL_WINDOW_FULLSCREEN_DESKTOP;
+     Uint32 isFullscreen = SDL_GetWindowFlags(Window) & FullscreenFlag;
+@@ -277,6 +251,11 @@
+ 
+ 	sprintf(path, "evening-%.5d.ppm", n++);
+ 	f = fopen(path,"w");
++	if (f == NULL)
++	{
++		perror(path);
++		exit(1);
++	}
+ 	pnm_write(f,final);
+ 	fclose(f);
+ }
+@@ -291,11 +270,14 @@
+ 	int64_t total;
+ 
+ 	total = ov_pcm_total(vf,-1)*2*2;
+-	*buf = p = malloc(total);
++	if (total <= 0 || (*buf = p = malloc(total)) == NULL)
++		return -1;
+ 	len = 0;
+ 
+-	while ((n = ov_read(vf,p,CHUNKLEN,0,2,1,&section)) && total>=CHUNKLEN)
++	while (total>0 && (n = ov_read(vf,p,total<CHUNKLEN ? (int)total : CHUNKLEN,SDL_BYTEORDER==SDL_BIG_ENDIAN,2,1,&section)) != 0)
+ 	{
++		if (n == OV_HOLE) continue;
++		if (n < 0) break;
+ 		total -= n;
+ 		len += n;
+ 		p += n;
+@@ -489,7 +471,6 @@
+ 	else
+ 	{
+ 		SDL_Quit();
+-		input_save(stdout, "brightness");
+ 		exit(0);
+ //      nothing(iabuf);
+ //      script_render(iabuf,surface->pixels);
+--- a/script.c
++++ b/script.c
+@@ -328,8 +328,9 @@
+ 		}
+ 	}
+ 
+-	n = (src->h-5)*src->w;
+-	q = src->data+n;
++	/* clear the last 5 lines only: do not write after the end of the buffer */
++	q = src->data+(src->h-5)*src->w;
++	n = 5*src->w;
+ 	while (n--)
+ 		*q++ = 0;
+ 
+--- a/util.c
++++ b/util.c
+@@ -8,7 +8,7 @@
+ int
+ myrand (void)
+ {
+-	myrand_seed = ((myrand_seed * 1103515245) + 12345) & MYRAND_MAX;
++	myrand_seed = (((unsigned int)myrand_seed * 1103515245u) + 12345u) & MYRAND_MAX;
+ 	return myrand_seed;
+ }
+ 
