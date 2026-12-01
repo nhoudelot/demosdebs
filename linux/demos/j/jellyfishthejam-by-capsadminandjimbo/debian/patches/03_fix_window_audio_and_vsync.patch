@@ -1,0 +1,264 @@
+Description: fix the window, audio and vsync handling
+ - appconfig.lua: enable V-Sync in a window too.
+ - bass.lua: DWORD is a 32-bit type on every platform.
+ - rocket.lua: load lua-socket only if it is installed, the demo does not
+   need it outside of the sync mode.
+ - graphics.lua: use wall time rather than CPU time for the IIR filter.
+ - shaderfunctions.lua: a driver warning is not a compilation failure.
+ - jellyfish_demo.lua: never call GLFW callbacks from JIT-compiled code, use
+   the framebuffer size, add the q (quit) and f (full screen) keys, report
+   GLFW and BASS errors, and run without sound if there is no audio device.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-01
+--- a/standalone/appconfig.lua
++++ b/standalone/appconfig.lua
+@@ -2,5 +2,5 @@
+ 
+ window_w, window_h = 1920/2,1080/2
+ fullscreen = false
+-vsync = false
++vsync = true
+ showfps = true
+--- a/standalone/bass.lua
++++ b/standalone/bass.lua
+@@ -13,7 +13,7 @@
+ ffi.cdef [[
+     typedef unsigned char BYTE;
+     typedef unsigned short WORD;
+-    typedef unsigned long DWORD;
++    typedef unsigned int DWORD;
+     typedef unsigned __int64 QWORD;
+     typedef unsigned long HWND;
+     typedef unsigned long GUID;
+--- a/standalone/glfw.lua
++++ b/standalone/glfw.lua
+@@ -349,6 +349,7 @@
+ void glfwShowWindow(GLFWwindow* window);
+ void glfwHideWindow(GLFWwindow* window);
+ GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* window);
++void glfwSetWindowMonitor(GLFWwindow* window, GLFWmonitor* monitor, int xpos, int ypos, int width, int height, int refreshRate);
+ int glfwGetWindowAttrib(GLFWwindow* window, int attrib);
+ void glfwSetWindowUserPointer(GLFWwindow* window, void* pointer);
+ void* glfwGetWindowUserPointer(GLFWwindow* window);
+--- a/standalone/jellyfish_demo.lua
++++ b/standalone/jellyfish_demo.lua
+@@ -90,11 +90,43 @@
+ 
+ function onkey(window,k,code,action,mods)
+     if action == glfw.GLFW.PRESS or action == glfw.GLFW.REPEAT then
+-        if k == glfw.GLFW.KEY_ESCAPE then os.exit(0)
++        if k == glfw.GLFW.KEY_ESCAPE then glfw.glfw.SetWindowShouldClose(window, 1)
+         end
+     end
+ end
+ 
++-- Characters follow the keyboard layout, key codes do not
++local toggle_requested = false
++function onchar(window,c)
++    if c == 113 then glfw.glfw.SetWindowShouldClose(window, 1) end -- 'q'
++    if c == 102 then toggle_requested = true end -- 'f'
++end
++
++local saved_x, saved_y = nil, nil
++local saved_w, saved_h = 1920/2, 1080/2
++local is_fullscreen = false
++
++function toggle_fullscreen(window)
++    if is_fullscreen then
++        glfw.glfw.SetWindowMonitor(window, nil, saved_x or 100, saved_y or 100, saved_w, saved_h, -1)
++        glfw.glfw.SetInputMode(window, glfw.GLFW.CURSOR, glfw.GLFW.CURSOR_NORMAL)
++        is_fullscreen = false
++    else
++        local monitor = glfw.glfw.GetPrimaryMonitor()
++        if monitor == nil then return end
++        local a, b = ffi.new("int[1]"), ffi.new("int[1]")
++        glfw.glfw.GetWindowPos(window, a, b)
++        saved_x, saved_y = a[0], b[0]
++        glfw.glfw.GetWindowSize(window, a, b)
++        saved_w, saved_h = a[0], b[0]
++        local mode = glfw.glfw.GetVideoMode(monitor)
++        glfw.glfw.SetWindowMonitor(window, monitor, 0, 0, mode.width, mode.height, mode.refreshRate)
++        glfw.glfw.SetInputMode(window, glfw.GLFW.CURSOR, glfw.GLFW.CURSOR_HIDDEN)
++        is_fullscreen = true
++    end
++    if vsync then glfw.glfw.SwapInterval(1) end
++end
++
+ function init_gl()
+     gfx.init_gl()
+ end
+@@ -106,6 +138,7 @@
+ end
+ 
+ function resize(window, w, h)
++    if w < 1 or h < 1 then return end -- minimised
+     win_w = w
+     win_h = h
+     gl.Viewport(0,0, win_w, win_h)
+@@ -174,7 +207,10 @@
+         win_w, win_h = window_w, window_h
+     end
+ 
+-    glfw.glfw.Init()
++    if glfw.glfw.Init() == 0 then
++        io.stderr:write("Cannot initialise GLFW\n")
++        os.exit(1)
++    end
+ 
+     local windowTitle = "Jellyfish: The Jam"
+     local monitor = nil
+@@ -192,10 +228,17 @@
+     glfw.glfw.WindowHint(glfw.GLFW.OPENGL_PROFILE, glfw.GLFW.OPENGL_CORE_PROFILE)
+     
+     window = glfw.glfw.CreateWindow(win_w,win_h,windowTitle,monitor,nil)
++    if window == nil then
++        io.stderr:write("Cannot create an OpenGL 4.1 window\n")
++        glfw.glfw.Terminate()
++        os.exit(1)
++    end
+     glfw.glfw.MakeContextCurrent(window)
++    is_fullscreen = (fullscreen == true)
+ 
+     glfw.glfw.SetKeyCallback(window, onkey)
+-    glfw.glfw.SetWindowSizeCallback(window, resize)
++    glfw.glfw.SetCharCallback(window, onchar)
++    glfw.glfw.SetFramebufferSizeCallback(window, resize)
+ 
+     if fullscreen then
+         glfw.glfw.SetInputMode(window, glfw.GLFW.CURSOR, glfw.GLFW.CURSOR_HIDDEN)
+@@ -208,10 +251,23 @@
+     end
+ 
+     init_gl()
+-    resize(window, win_w, win_h)
++    -- The framebuffer may be larger than the window (HiDPI, Wayland)
++    local fb_w, fb_h = ffi.new("int[1]"), ffi.new("int[1]")
++    glfw.glfw.GetFramebufferSize(window, fb_w, fb_h)
++    resize(window, fb_w[0], fb_h[0])
+ 
+     local init_ret = bass.BASS_Init(-1, 44100, 0, 0, nil)
++    if init_ret == 0 then
++        -- The music is the clock: fall back to the "no sound" device
++        print("No audio device, running without sound")
++        bass.BASS_Init(0, 44100, 0, 0, nil)
++    end
+     stream = bass.BASS_StreamCreateFile(false, "data/oh2.mp3", 0, 0, bass.BASS_STREAM_PRESCAN)
++    if stream == 0 then
++        io.stderr:write("Cannot play data/oh2.mp3\n")
++        glfw.glfw.Terminate()
++        os.exit(1)
++    end
+     --[[
+         oh2.mp3 is 2:32 @ 124 BPM == 153 seconds == 2.55 min == 316.2 beats ~= 316
+         316 beats * 8 rows/beat == 2528 rows
+@@ -242,6 +298,10 @@
+         end
+ 
+         glfw.glfw.PollEvents()
++        if toggle_requested then
++            toggle_requested = false
++            toggle_fullscreen(window)
++        end
+         g_ft:onFrame()
+         display()
+ 
+@@ -252,7 +312,7 @@
+         if not SYNC_PLAYER then
+             -- Quit at the end of the song
+             if now > song_end then
+-                glfw.glfw.SetWindowShouldClose(window, true)
++                glfw.glfw.SetWindowShouldClose(window, 1)
+             end
+         end
+ 
+@@ -274,6 +334,12 @@
+ 
+     bass.BASS_StreamFree(stream)
+     bass.BASS_Free()
++    glfw.glfw.Terminate()
+ end
+ 
++-- A C function that calls back into Lua (PollEvents, SetWindowMonitor...) must
++-- not be called from JIT-compiled code ("bad callback" panic).
++jit.off(main)
++jit.off(toggle_fullscreen)
++
+ main()
+--- a/standalone/rocket.lua
++++ b/standalone/rocket.lua
+@@ -1,14 +1,14 @@
+ -- rocket.lua
+ 
+ local ffi = require( "ffi" )
+-print(ffi.os)
+ local socket = nil
+ if (ffi.os == "Windows") then
+     package.loadlib("socket/core.dll", "luaopen_socket_core")
+     socket = require("socket.core")
+ elseif (ffi.os == "Linux") then
+-    package.cpath = package.cpath .. ';bin/linux/socket/?.so'
+-    socket = require 'socket.core'
++    -- Only needed by the sync mode (GNU Rocket editor)
++    local ok, mod = pcall(require, 'socket.core')
++    if ok then socket = mod end
+ end
+ 
+ rocket = {}
+@@ -198,6 +198,7 @@
+ -- Returns 0 for success
+ -- Todo: return non-zero for failure
+ function rocket.connect_demo()
++	if not socket then error("lua-socket is needed by the sync mode") end
+ 	rocket.obj = socket.tcp()
+ 	rocket.obj:settimeout(1)
+ 	c = rocket.obj:connect(rocket.SYNC_HOST, rocket.SYNC_DEFAULT_PORT)
+--- a/standalone/scene/graphics.lua
++++ b/standalone/scene/graphics.lua
+@@ -5,6 +5,7 @@
+     the typical init-display-timestep-resize-exit API.
+ ]]
+ 
++local glfw = require("glfw")
+ local mm = require("util.matrixmath")
+ 
+ local graphics = {}
+@@ -163,8 +164,11 @@
+         if PostFx.swap then
+             -- This makes the IIR filter look much more interesting
+             local filterSwapInterval = 1/60
+-            if (os.clock() - g_lastFilterSwapTime) > filterSwapInterval then
+-                g_lastFilterSwapTime = os.clock()
++            -- os.clock() is CPU time on Linux, half a frame of tolerance
++            -- keeps one swap per frame on a 60 Hz display with V-Sync.
++            local now = glfw.glfw.GetTime()
++            if (now - g_lastFilterSwapTime) > filterSwapInterval * .5 then
++                g_lastFilterSwapTime = now
+                 PostFx.swap()
+             end
+         end
+--- a/standalone/util/shaderfunctions.lua
++++ b/standalone/util/shaderfunctions.lua
+@@ -28,7 +28,6 @@
+         local logp = glCharv(ill[0] + 1)
+         gl.GetShaderInfoLog(s, ill[0], cw, logp)
+         print("__ShaderInfoLog: "..ffi.string(logp))
+-        return 0
+     end
+ 
+     local success = glIntv(1)
+@@ -82,9 +81,12 @@
+         local logp = glCharv(ill[0] + 1)
+         gl.GetProgramInfoLog(program, ill[0], cw, logp)
+         print("__ProgramInfoLog: "..ffi.string(logp))
+-        return 0
+     end
+ 
++    local success = glIntv(1)
++    gl.GetProgramiv(program, GL.LINK_STATUS, success)
++    assert(success[0] == GL.TRUE)
++
+     gl.UseProgram(0)
+     return program
+ end

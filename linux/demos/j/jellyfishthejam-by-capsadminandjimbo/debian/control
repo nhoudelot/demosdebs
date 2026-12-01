@@ -13,28 +13,16 @@ Rules-Requires-Root: no
 Package: jellyfishthejam-by-capsadminandjimbo
 Architecture: all
 Depends:
- ${shlibs:Depends},
  luajit,
  libbass2,
- libglfw3,
+ libgl1,
+ libglfw3 | libglfw3-wayland,
  ${misc:Depends},
- common-install-function-ddebs(>=1.18)
-Description: Demo for Linux, released in 2015
- Demo by CapsAdmin and Jimbo, released in 2015
- Code: Jimbo
- Music: CapsAdmin
+ common-install-function-ddebs (>= 1.61)
+Description: Demo by CapsAdmin and Jimbo, released in 2015
+ Jellyfish: The Jam is a demo by CapsAdmin (music) and Jimbo (code and
+ graphics). It was ranked 1st in the combined demo competition of
+ @party 2015.
  .
- This demo was written entirely in Lua using the ffi to call into OpenGL.
- The demo itself is source, and contains Win32 and Linux executables and
- libraries for running it.
- Thanks to:
- .
- CapsAdmin, world Gmod champion. Your music rocks!
- Roberto Ierusalimschy for Lua
- Mike Pall for Luajit
- kusma emoon for Rocket
- Khronos for OpenGL
- metoikos and Dr. Claw for the event
- iq
- BeautyPi
- all @party attendees
+ It is written entirely in Lua, and uses the FFI library of LuaJIT to call
+ OpenGL, GLFW and BASS. It needs OpenGL 4.1.
