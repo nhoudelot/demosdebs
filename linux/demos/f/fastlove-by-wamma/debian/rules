@@ -3,7 +3,5 @@
 %:
 	dh $@
 
-override_dh_auto_install:
-	find . -name ".DS_Store" -delete
-	dh_auto_install
-
+override_dh_install:
+	dh_install -X.DS_Store

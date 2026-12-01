@@ -5,6 +5,8 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  libx11-dev,
+ libxxf86vm-dev,
+ libgl-dev,
  libglu-dev
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=50701
@@ -16,14 +18,22 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  fastlove-by-wamma-data,
- common-install-function-ddebs(>=1.18)
-Description: Demo for Linux, released in 2008
- Demo by wAMMA, released in 2008
+ common-install-function-ddebs (>= 1.18)
+Recommends:
+ osspd
+Description: Fastlove, demo by wAMMA
+ Fastlove is a demo by wAMMA, released in June 2008 and ranked 7th in the
+ combined demo competition of Icons 2008.
+ .
+ The sound goes through OSS (/dev/dsp), which osspd can provide.
 
 Package: fastlove-by-wamma-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: Data files for fastlove-by-wamma
- fastlove-by-wamma data files
+Description: Fastlove, demo by wAMMA - data files
+ Fastlove is a demo by wAMMA, released in June 2008 and ranked 7th in the
+ combined demo competition of Icons 2008.
+ .
+ This package contains the pictures, the 3D models and the music.
