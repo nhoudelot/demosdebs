@@ -1,0 +1,243 @@
+Description: use the libmpg123 of the system instead of the embedded mpglib
+ mpglib is an old copy of mpg123 0.59, which needed several CVE patches.
+ The gapless decoding is disabled, so that the output is the same as the one
+ of mpglib, to the sample. The position keeps running after the end of the
+ music, and SDL converts the sound if the device needs another format.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-01
+--- a/Makefile
++++ b/Makefile
+@@ -11,8 +11,8 @@
+ PKG_CONFIG ?= pkg-config
+ TARGET = fit039boy-by-fit
+ 
+-CFLAGS += -Wall $(shell $(PKG_CONFIG) sdl2 gl --cflags) -pipe -std=gnu90
+-LDFLAGS += $(shell $(PKG_CONFIG) sdl2 gl --libs) -lm
++CFLAGS += -Wall $(shell $(PKG_CONFIG) sdl2 gl libmpg123 --cflags) -pipe -std=gnu90
++LDFLAGS += $(shell $(PKG_CONFIG) sdl2 gl libmpg123 --libs) -lm
+ OBJ = main.o gl_render.o wavefront.o tga.o cgm.o cgm_gl.o writer.o \
+ catmull-rom.o stripe.o stiks.o houses.o vecmat.o
+ 
+@@ -62,8 +62,8 @@
+  LDFLAGS = -arch ppc `/usr/ppc/bin/sdl-config --static-libs` -lm
+ endif
+ 
+-# Sound with mpglib
+-OBJ += mp3.o mpglib/libmpg.a
++# Sound with libmpg123
++OBJ += mp3.o
+ 
+ # Sound with fmod (Needed only for Windoze because mpglib fails)
+ #OBJ += mp3fmod.o
+@@ -72,11 +72,7 @@
+ export
+ 
+ $(TARGET): $(OBJ)
+-	$(CC) -o $(TARGET) $(OBJ) $(LDFLAGS)
+-
+-mpglib/libmpg.a:
+-	cd mpglib && $(MAKE) $(shell dpkg-buildflags --export=cmdline) CC=$(DEB_HOST_GNU_TYPE)-gcc
++	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ) $(LDFLAGS)
+ 
+ clean:
+-	-(cd mpglib && $(MAKE) clean)
+ 	-@$(RM_F) *.o $(TARGET) *~
+--- a/mp3.c
++++ b/mp3.c
+@@ -1,56 +1,45 @@
+ /*
+-    The implementation of mpglib wrapper for SDL
+-    - Marq
++    The implementation of libmpg123 wrapper for SDL
++    - Marq, ported from mpglib to libmpg123 for the Debian package
+  */
+ 
+ #include "mp3.h"
+-#include "mpglib/mpg123.h"
+-#include "mpglib/mpglib.h"
++#include <mpg123.h>
+ #include <stdio.h>
+-#include <stdlib.h>
++#include <string.h>
+ #include <SDL2/SDL.h>
+ #include <math.h>
+ 
+-static int pos,retval,allocated,bufdata,finished;
+-static long filelen;
+-static void *biisi;
+-static struct mpstr mp;
+-static Uint8 buf[MP3_BUFSIZE],*bufptr;
++static int finished;
++static SDL_atomic_t pos;
++static mpg123_handle *mh;
++static SDL_AudioDeviceID dev;
+ float mp3_floatbuf[MP3_AUDIOBUF];
+ int mp3_floatvals;
+ 
+ static void audio_callback(void *udata,Uint8 *stream,int len)
+ {
+-	int i,done,maxx=len/4;
+-	signed short    *t=(short *)stream;
++	int i,ret,maxx=len/4,got=0;
++	size_t done;
++	signed short    *t=(signed short *)stream;
+ 
+-	if(finished)
++	/* Decode until the buffer is full */
++	while(got<len && !finished)
+ 	{
+-		for(i=0; i<len; i++)
+-			stream[i]=0;
+-		return;
++		done=0;
++		ret=mpg123_read(mh,stream+got,len-got,&done);
++		got+=(int)done;
++		if(ret!=MPG123_OK && ret!=MPG123_NEW_FORMAT)
++			finished=1;
+ 	}
+ 
+-	/* Copy byte at a time and mix more if necessary */
+-	for(i=0; i<len; i++)
+-	{
+-		if(!bufdata)
+-		{
+-			retval=decodeMP3(&mp,NULL,0,buf,MP3_BUFSIZE,&done);
+-			if(retval!=MP3_OK)
+-				finished=1;
+-			bufptr=buf;
+-			bufdata=done;
+-		}
+-
+-		*stream++ = *bufptr++;
+-		bufdata--;
+-		if(i%4==0)
+-			pos++;
+-	}
++	/* Silence after the end. The position keeps running, as the demo
++	   is synchronized to it */
++	if(got<len)
++		memset(stream+got,0,len-got);
++	SDL_AtomicAdd(&pos,len/4);
+ 
+ 	/* Compile to -1..1 floats for visual effects */
+-	if(maxx>1024) maxx=1024;
+ 	if(maxx>MP3_AUDIOBUF) maxx=MP3_AUDIOBUF;
+ 
+ 	for(i=0; i<maxx; i++)
+@@ -60,84 +49,77 @@
+ 
+ int mp3_init(void)
+ {
+-	SDL_AudioSpec spek,dummy;
++	SDL_AudioSpec spek;
+ 	int n;
+ 
++	for(n=0; n<MP3_AUDIOBUF; n++)
++		mp3_floatbuf[n]=0;
++	mp3_floatvals=MP3_AUDIOBUF;
++
+ 	/* SDL init */
+-	SDL_Init(SDL_INIT_AUDIO);
++	if(SDL_Init(SDL_INIT_AUDIO)!=0)
++		return(-1);
++	memset(&spek,0,sizeof(spek));
+ 	spek.freq=MP3_FREQ;
+ 	spek.format=AUDIO_S16SYS;
+ 	spek.channels=2;
+ 	spek.samples=MP3_AUDIOBUF;
+ 	spek.callback=audio_callback;
+-	spek.userdata=NULL;
+-	if(SDL_OpenAudio(&spek,&dummy)!=0)
++
++	/* No change allowed: SDL converts the sound if necessary */
++	dev=SDL_OpenAudioDevice(NULL,0,&spek,NULL,0);
++	if(dev==0)
+ 		return(-1);
+ 
+-	for(n=0; n<MP3_AUDIOBUF; n++)
+-		mp3_floatbuf[n]=0;
+-	mp3_floatvals=MP3_AUDIOBUF;
++	if(mpg123_init()!=MPG123_OK || (mh=mpg123_new(NULL,NULL))==NULL)
++		return(-1);
++
++	/* Same output as mpglib, to the sample: the demo is synchronized to it */
++	mpg123_param(mh,MPG123_REMOVE_FLAGS,MPG123_GAPLESS,0);
++	mpg123_param(mh,MPG123_ADD_FLAGS,MPG123_IGNORE_INFOFRAME|MPG123_QUIET,0);
++	mpg123_format_none(mh);
++	if(mpg123_format(mh,MP3_FREQ,MPG123_STEREO,MPG123_ENC_SIGNED_16)!=MPG123_OK)
++		return(-1);
+ 
+ 	return(0);
+ }
+ 
+ int mp3_load(char *name)
+ {
+-	FILE    *f;
+-
+-	/* Read the file in */
+-	if((f=fopen(name,"rb"))==NULL)
++	if(mpg123_open(mh,name)!=MPG123_OK)
+ 		return(-1);
+-	fseek(f,0,SEEK_END);
+-	filelen=ftell(f);
+-	fseek(f,0,SEEK_SET);
+-	biisi=malloc(filelen);
+-	allocated=1;
+-	fread(biisi,1,filelen,f);
+-	fclose(f);
+ 
+ 	return(0);
+ }
+ 
+-void mp3_get(void *data,int len)
+-{
+-	allocated=0;
+-	biisi=data;
+-	filelen=len;
+-}
+-
+ void mp3_play(void)
+ {
+-	pos=0;
++	SDL_AtomicSet(&pos,0);
+ 	finished=0;
+ 
+-	InitMP3(&mp);
+-	decodeMP3(&mp,biisi,filelen,buf,MP3_BUFSIZE,&bufdata);
+-	bufptr=buf;
+-
+ 	/* Hit it! */
+-	SDL_PauseAudio(0);
++	SDL_PauseAudioDevice(dev,0);
+ }
+ 
+ void mp3_stop(void)
+ {
+-	SDL_PauseAudio(1);
+-	ExitMP3(&mp);
+-	if(allocated)
+-		free(biisi);
++	SDL_CloseAudioDevice(dev);
++	mpg123_close(mh);
++	mpg123_delete(mh);
++	mpg123_exit();
+ }
+ 
+ int mp3_pos(void)
+ {
+ 
+-	return(pos);
++	return(SDL_AtomicGet(&pos));
+ }
+ 
+ int mp3_time(void)
+ {
+ 	int t,m,s;
+ 
+-	t=pos/MP3_FREQ;
++	t=mp3_pos()/MP3_FREQ;
+ 	s=t%60;
+ 	m=t/60;
+ 

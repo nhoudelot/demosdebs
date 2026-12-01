@@ -14,34 +14,77 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "fit039boy-by-fit" "6" "2024-04-18" "fit-039: Boy User Manuals" ""
+.TH "fit039boy-by-fit" "6" "2026-12-01" "Version 1.0+1" "fit-039: Boy User Manuals"
 .hy
 .SH NAME
 .PP
-fit039boy-by-fit - is the command to run fit-039: Boy
+\f[B]fit039boy-by-fit\f[R] - fit-039: Boy, demo by Fit
 .SH SYNOPSIS
 .PP
-fit039boy-by-fit [\f[I]options\f[R]]
+\f[B]fit039boy-by-fit\f[R] [\f[B]-w\f[R]] [\f[B]-nofsaa\f[R]]
+[\f[B]-nosound\f[R]] [\f[B]-text\f[R]] [\f[B]-pink\f[R]] [\f[B]-res\f[R]
+\f[I]X\f[R] \f[I]Y\f[R]]
 .SH DESCRIPTION
 .PP
-fit-039: Boy is a demonstration released by Fit in june 2008 Ended 1st
-at Icons 2008
+\f[B]fit-039: Boy\f[R] is a demo by Fit, released in June 2008.
+It ranked 1st in the demo competition of Icons 2008.
 .PP
-Marq [Code, Graphics] roz [Music]
+The demo starts in fullscreen, unless \f[B]-w\f[R] is given.
+The window can be resized, and the 4:3 ratio is kept.
 .SH OPTIONS
+.TP
+\f[B]-w\f[R]
+Run in a window.
+.TP
+\f[B]-nofsaa\f[R]
+Do not use full-scene antialiasing (ugly but fast).
+.TP
+\f[B]-nosound\f[R]
+Run without sound.
+.TP
+\f[B]-text\f[R]
+Also print the picture as text in the terminal.
+.TP
+\f[B]-res\f[R] \f[I]X\f[R] \f[I]Y\f[R]
+Set the size of the window.
+Use a 4:3 size.
+.TP
+\f[B]-pink\f[R]
+Run the alternative version of the demo.
+It needs \f[I]carrot_porn.mp3\f[R], which is not in the package.
+.SH KEYS
+.TP
+\f[B]f\f[R]
+Switch between fullscreen and window.
+.TP
+\f[B]q\f[R], \f[B]Escape\f[R]
+Quit.
+.SH EXAMPLES
 .PP
--nofsaa No FSAA (ugly but fast) -nosound Silent mode -w Windowed mode
--text Convert framebuffer to ASCII and print it realtime, xterm
-recommended for proper speed -res X Y Set screen resolution.
-Only 4:3 modes run correctly.
-.PP
-Well, that textmode thingy is a bit messy at first.
-Just do this: ./boy -w -text -res $COLUMNS $LINES
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=50696
+Run the demo as text in the terminal:
+.IP
+.nf
+\f[C]
+fit039boy-by-fit -w -text -res $COLUMNS $LINES
+\f[R]
+.fi
+.SH FILES
+.TP
+\f[I]/usr/share/fit039boy-by-fit/data/carrot_porn.mp3\f[R]
+The music of \f[B]-pink\f[R], to be downloaded from
+<http://ftp.kameli.net/pub/fit/boy/carrot_porn.mp3>.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=50696>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Fit.
+.PP
+fit-039: Boy was made by Marq (code, graphics) and roz (music).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit.

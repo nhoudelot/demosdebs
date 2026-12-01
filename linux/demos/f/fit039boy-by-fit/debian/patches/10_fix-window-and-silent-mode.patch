@@ -1,0 +1,141 @@
+Description: fix the window size, the text mode and the sound errors
+ - compute the viewport from the real size of the window, also when the demo
+   starts in fullscreen, and only for window events
+ - black borders around the picture, instead of the color of the background
+ - quit when the window is closed
+ - try again without FSAA when it is not available, and check the errors
+ - run without sound when there is no audio device, instead of freezing
+ - text mode: read the picture before the swap of the buffers
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-01
+--- a/main.c
++++ b/main.c
+@@ -102,9 +102,13 @@
+ 		fs=0;
+ 
+ 	// Load tune
++	if(sound && mp3_init())
++	{
++		fputs("No audio device, running without sound.\n",stderr);
++		sound=0;
++	}
+ 	if(sound)
+ 	{
+-		mp3_init();
+ 		if(pink)
+ 		{
+ 			if(mp3_load("/usr/share/fit039boy-by-fit/data/carrot_porn.mp3"))
+@@ -119,7 +123,11 @@
+ 			return(EXIT_FAILURE);
+ 	}
+ 
+-	SDL_Init(SDL_INIT_VIDEO|SDL_INIT_TIMER);
++	if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_TIMER)!=0)
++	{
++		fprintf(stderr,"SDL_Init: %s\n",SDL_GetError());
++		return(EXIT_FAILURE);
++	}
+ 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER,1);
+ 	if(fsaa)
+ 	{
+@@ -127,9 +135,27 @@
+ 		SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES,4);
+ 	}
+ 	sdlWindow = SDL_CreateWindow("fit-039: Boy",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,xs,ys,SDL_WINDOW_RESIZABLE|SDL_WINDOW_OPENGL|fs);
+-	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
++	sdlGlcontext = sdlWindow ? SDL_GL_CreateContext(sdlWindow) : NULL;
++	if(sdlGlcontext==NULL && fsaa)
++	{
++		// Try again without FSAA
++		if(sdlWindow)
++			SDL_DestroyWindow(sdlWindow);
++		SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS,0);
++		SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES,0);
++		sdlWindow = SDL_CreateWindow("fit-039: Boy",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,xs,ys,SDL_WINDOW_RESIZABLE|SDL_WINDOW_OPENGL|fs);
++		sdlGlcontext = sdlWindow ? SDL_GL_CreateContext(sdlWindow) : NULL;
++	}
++	if(sdlGlcontext==NULL)
++	{
++		fprintf(stderr,"Can't open the window: %s\n",SDL_GetError());
++		SDL_Quit();
++		return(EXIT_FAILURE);
++	}
+ 	SDL_GL_SetSwapInterval(1);
+-	resize_window(0,0,xs,ys);
++	// In fullscreen, the size is the one of the desktop
++	SDL_GL_GetDrawableSize(sdlWindow,&n,&i);
++	resize_window(0,0,n,i);
+ 	SDL_ShowCursor(0);
+ 
+ 	// Load and set up 3D objs
+@@ -216,8 +242,13 @@
+ 				bg=bg_rgb[n][1];
+ 				bb=bg_rgb[n][2];
+ 			}
+-		glClearColor(br,bg,bb,0);
++		// Black borders around the picture, then its own background
++		glDisable(GL_SCISSOR_TEST);
++		glClearColor(0,0,0,0);
+ 		glClear(GL_COLOR_BUFFER_BIT+GL_DEPTH_BUFFER_BIT);
++		glEnable(GL_SCISSOR_TEST);
++		glClearColor(br,bg,bb,0);
++		glClear(GL_COLOR_BUFFER_BIT);
+ 
+ 		glMatrixMode(GL_PROJECTION);
+ 		glLoadIdentity();
+@@ -821,9 +852,10 @@
+ 			glEnd();
+ 		}
+ 
+-		SDL_GL_SwapWindow(sdlWindow);
++		// The back buffer is undefined after the swap
+ 		if(text)
+ 			rendertext(xs,ys);
++		SDL_GL_SwapWindow(sdlWindow);
+ 
+ 		while(SDL_PollEvent(&e))
+ 		{
+@@ -842,12 +874,14 @@
+ 				mx=(e.motion.x-xs/2)/70.0;
+ 				my=-(e.motion.y-ys/2)/70.0;
+ 			}
+-			if (e.window.windowID == windowID)  {
+-				if (e.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-					int new_w = e.window.data1;
+-					int new_h = e.window.data2;
++			if (e.type == SDL_WINDOWEVENT && e.window.windowID == windowID)  {
++				if (e.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)  {
++					int new_w, new_h;
++					SDL_GL_GetDrawableSize(sdlWindow,&new_w,&new_h);
+ 					resize_window(0,0, new_w,new_h);
+ 				}
++				if (e.window.event == SDL_WINDOWEVENT_CLOSE)
++					quit=1;
+ 			}
+ 		}
+ 		if(beat>=510)
+@@ -894,6 +928,7 @@
+ 		h = new_h;
+ 	}
+ 	glViewport(x, y, w, h);
++	glScissor(x, y, w, h);
+ }
+ 
+ 
+@@ -962,10 +997,13 @@
+ 	static unsigned char *buf=NULL;
+ 	char lookup[]=" .,-:;0@";
+ 	int x,y,prev=-1,i,c;
++	GLint vp[4];
+ 
+ 	if(buf==NULL)
+ 		buf=malloc(xs*ys*4);
+-	glReadPixels(0,0,xs,ys,GL_RGBA,GL_UNSIGNED_BYTE,buf);
++	// The picture may be centered in the window
++	glGetIntegerv(GL_VIEWPORT,vp);
++	glReadPixels(vp[0],vp[1],xs,ys,GL_RGBA,GL_UNSIGNED_BYTE,buf);
+ 
+ 	// Works only for Unix-like terminals. Feel free to improve.
+ 	printf("%c[H",0x1b);
