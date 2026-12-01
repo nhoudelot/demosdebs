@@ -1,35 +1,44 @@
-% hexpistols-by-fit(6) Hex Pistols User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Fit
-% 2024-04-19
+% hexpistols-by-fit(6) Version 1.0 | Hex Pistols User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fit
+% 2026-12-01
 
 # NAME
-hexpistols-by-fit - is the command to run Hex Pistols 
+**hexpistols-by-fit** - Hex Pistols, demo by Fit
 
 # SYNOPSIS
-hexpistols-by-fit [*options*]
+**hexpistols-by-fit** [**-w** | **\--window**] [**-h** | **\--help**]
 
 # DESCRIPTION
-Hex Pistols is a demo released by Fit in may 2005
-Ended 1st at Motorola Inside 2005
+**Hex Pistols** is a demo by Fit, released in May 2005 for the Amiga. It ranked
+1st in the Amiga demo competition of Motorola Inside 2005. This is the portable
+version published by its authors.
 
-Marq [Code, Graphics]
-roz [Music]
+Without any option, the demo starts in fullscreen mode. The picture always
+keeps its 4:3 ratio.
 
 # OPTIONS
-\-w
-:   For window mode
+**-w**, **\--window**
+:   Start in a 640x480 window.
 
-\--help
-:   Display help for the command
+**-h**, **\--help**
+:   Display the help and exit.
 
-# KEYS
-F
-:    toggle fullscreen
-ESC
-:    quit
+# CONTROLS
+**Esc**, **q**, or closing the window
+:   quit.
 
-# INFOS
-https://www.pouet.net/prod.php?which=17311
+**f**
+:   switch between fullscreen and window.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=17311>
+
+# AUTHORS
+Code and graphics by Marq, music by Roz.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

@@ -2,9 +2,9 @@ Description: Fix 64-bit portability issues
  - staraz_init() returned long* but pal[] is int[]; on LP64 long is 8 bytes
    causing a pointer type mismatch and potential memory corruption
  - Use Uint32* instead of int* for SDL pixel buffer (SDL_MapRGB returns Uint32)
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: no
 Last-Update: 2026-04-21
 --- a/main.c
 +++ b/main.c

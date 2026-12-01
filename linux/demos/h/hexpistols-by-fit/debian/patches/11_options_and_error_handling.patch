@@ -1,0 +1,100 @@
+Description: command line options and error handling
+ - add --window and --help, refuse the unknown options
+ - exit with an error message when there is no audio device or no music,
+   instead of looping forever
+ - do not use all the CPU while waiting for the start of the music
+ - fix an incompatible pointer type and harden cool_mzx
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-01
+--- a/cool_mzx/Makefile
++++ b/cool_mzx/Makefile
+@@ -1,6 +1,6 @@
+ # A very pathetic makefile...
+ SHELL := /bin/sh
+-CFLAGS :=$(shell dpkg-buildflags --get CFLAGS)
++CFLAGS :=$(shell dpkg-buildflags --get CFLAGS) $(shell dpkg-buildflags --get CPPFLAGS)
+ CFLAGS += -O3 -Wall -ffast-math -funsigned-char -std=gnu90 -pipe
+ PLUGIN := --plugin=$(shell gcc --print-file-name=liblto_plugin.so)
+ 
+--- a/cool_mzx/cool_mzx.c
++++ b/cool_mzx/cool_mzx.c
+@@ -217,7 +217,7 @@
+ {
+ 	static int ny=0,luku=0,off;
+ 
+-	short   *oso=stream;
++	short   *oso=(short *)stream;
+ 
+ 	if(laite==1)
+ 	{
+--- a/main.c
++++ b/main.c
+@@ -123,6 +123,24 @@
+ 	int o_intro=-1,o_ring1=-1,o_stara=-1,o_kale=-1,o_tytsi=-1,o_greet=-1,
+ 	    o_cred1=-1,o_cred2=-1,o_travolta=-1,o_mosa=-1,o_bottle=-1;
+ 
++#ifdef NOAMIKA
++	for(i=1; i<argc; i++)
++	{
++		if(!strcmp(argv[i],"-w") || !strcmp(argv[i],"--window"))
++			fullscreen=SDL_WINDOW_RESIZABLE;
++		else
++		{
++			int help=!strcmp(argv[i],"-h") || !strcmp(argv[i],"--help");
++
++			fprintf(help ? stdout : stderr,
++				"Usage: %s [options]\n"
++				"  -w, --window   start in a window\n"
++				"  -h, --help     display this help\n",argv[0]);
++			return(help ? 0 : 1);
++		}
++	}
++#endif
++
+ 	james=drawing_load("/usr/share/hexpistols-by-fit/jamesbrown.txt");
+ 	afro=drawing_load("/usr/share/hexpistols-by-fit/afrogirl.txt");
+ 
+@@ -142,9 +160,6 @@
+ 	mosaic_init(32);
+ 
+ #ifdef NOAMIKA
+-	if(argc>=2)
+-		if(!strcmp(argv[1],"-w"))
+-			fullscreen=SDL_WINDOW_RESIZABLE;
+ 	if(argv[0][strlen(argv[0])-1]=='w') // Windowed (hex_pistols_window etc.)
+ 		fullscreen=SDL_WINDOW_RESIZABLE;
+ 
+@@ -164,17 +179,27 @@
+ 
+ 	ungetc('\n',stdin);
+ 	ungetc('2',stdin);
+-	mzx_init();
++	if(!mzx_init())
++	{
++		fprintf(stderr,"Audio initialization failed: %s\n",SDL_GetError());
++		SDL_Quit();
++		return(1);
++	}
+ 
+ 	musa=malloc(1000000);
+ 	f=fopen("/usr/share/hexpistols-by-fit/da_pope.mod","rb");
+-	fread(musa,1,1000000,f);
++	if(f==NULL || fread(musa,1,1000000,f)==0)
++	{
++		fprintf(stderr,"Can't load da_pope.mod\n");
++		SDL_Quit();
++		return(1);
++	}
+ 	fclose(f);
+ 	mzx_get(musa);
+ 
+ 	mzx_start(47);
+-	while(mzx_position()<0 || mzx_position()>100) // Skip bug...
+-		;
++	while(mzx_position()>100) // Skip bug...
++		SDL_Delay(1);
+ 	origtime=SDL_GetTicks();
+ #else
+ 	musa=theplayer_load("data/P61.dapope");
