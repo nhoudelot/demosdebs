@@ -1,0 +1,281 @@
+Description: fix out of bounds memory accesses
+ Found with AddressSanitizer: font, logo scanlines, tunnel and water tables,
+ gouraud and texture coordinates, sort of an empty polygon list. The distance
+ table of the tunnel also converted an infinite value to int, whose result
+ depends on the architecture.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-01
+--- a/source/effects.c
++++ b/source/effects.c
+@@ -33,9 +33,22 @@
+ 
+ // Water variables
+ 
+-extern unsigned char uberclamp[512];
++extern unsigned char uberclamp[768];
+ extern unsigned short jlh0[];
+ 
++/* The picture misses its last pixel. */
++#define JLH0_SIZE (GP32_Width * GP32_Height - 1)
++
++/* The refraction may point outside of the picture. */
++static inline unsigned int water_pixel(int xp, int yp)
++{
++	int ofs = yp + xp * GP32_Height;
++
++	if (ofs < 0) ofs = 0;
++	if (ofs >= JLH0_SIZE) ofs = JLH0_SIZE - 1;
++	return jlh0[ofs];
++}
++
+ unsigned char buffer1[Scr_Size], buffer2[Scr_Size];
+ unsigned char *ba = buffer1 + GP32_Height, *bb = buffer2 + GP32_Height;
+ 
+@@ -236,25 +249,25 @@
+ //		        *b2 = c0;
+ 			xp = x + ((c3 - *(b2+1))>>2);
+ 			yp = y + ((*(b2-GP32_Height) - *(b2+GP32_Height))>>2);
+-			v0 = jlh0[yp + xp*GP32_Height];
++			v0 = water_pixel(xp, yp);
+ 
+ 			c1 = uberclamp[256 + (( *b1 + *(b1+2) + *(b1-GP32_Height+1) + *(b1+GP32_Height+1))>>1) - *(b2+1)];
+ //		        *(b2+1) = c1;
+ 			xp = x + ((c0 - *(b2+2))>>2);
+ 			yp = y + 1 + ((*(b2-GP32_Height+1) - *(b2+GP32_Height+1))>>2);
+-			*vram32 = (jlh0[yp + xp*GP32_Height]<<16) | v0;
++			*vram32 = (water_pixel(xp, yp)<<16) | v0;
+ 
+ 			c2 = uberclamp[256 + (( *(b1+1) + *(b1+3) + *(b1-GP32_Height+2) + *(b1+GP32_Height+2))>>1) - *(b2+2)];
+ //		        *(b2+2) = c2;
+ 			xp = x + ((c1 - *(b2+3))>>2);
+ 			yp = y + 2 + ((*(b2-GP32_Height+2) - *(b2+GP32_Height+2))>>2);
+-			v0 = jlh0[yp + xp*GP32_Height];
++			v0 = water_pixel(xp, yp);
+ 
+ 			c3 = uberclamp[256 + (( *(b1+2) + *(b1+4) + *(b1-GP32_Height+3) + *(b1+GP32_Height+3))>>1) - *(b2+3)];
+ //		        *(b2+3) = c3;
+ 			xp = x + ((c2 - *(b2+4))>>2);
+ 			yp = y + 3 + ((*(b2-GP32_Height+3) - *(b2+GP32_Height+3))>>2);
+-			*(vram32+1) = (jlh0[yp + xp*GP32_Height]<<16) | v0;
++			*(vram32+1) = (water_pixel(xp, yp)<<16) | v0;
+ 
+ 			*bram32 = (c3<<24) | (c2<<16) | (c1<<8) | c0;
+ 
+@@ -262,25 +275,25 @@
+ //		        *(b2+4) = c0;
+ 			xp = x + ((c3 - *(b2+5))>>2);
+ 			yp = y + 4 + ((*(b2-GP32_Height+4) - *(b2+GP32_Height+4))>>2);
+-			v0 = jlh0[yp + xp*GP32_Height];
++			v0 = water_pixel(xp, yp);
+ 
+ 			c1 = uberclamp[256 + (( *(b1+4) + *(b1+6) + *(b1-GP32_Height+5) + *(b1+GP32_Height+5))>>1) - *(b2+5)];
+ //		        *(b2+5) = c1;
+ 			xp = x + ((c0 - *(b2+6))>>2);
+ 			yp = y + 5 + ((*(b2-GP32_Height+5) - *(b2+GP32_Height+5))>>2);
+-			*(vram32+2) = (jlh0[yp + xp*GP32_Height]<<16) | v0;
++			*(vram32+2) = (water_pixel(xp, yp)<<16) | v0;
+ 
+ 			c2 = uberclamp[256 + (( *(b1+5) + *(b1+7) + *(b1-GP32_Height+6) + *(b1+GP32_Height+6))>>1) - *(b2+6)];
+ //		        *(b2+6) = c2;
+ 			xp = x + ((c1 - *(b2+7))>>2);
+ 			yp = y + 6 + ((*(b2-GP32_Height+6) - *(b2+GP32_Height+6))>>2);
+-			v0 = jlh0[yp + xp*GP32_Height];
++			v0 = water_pixel(xp, yp);
+ 
+ 			c3 = uberclamp[256 + (( *(b1+6) + *(b1+8) + *(b1-GP32_Height+7) + *(b1+GP32_Height+7))>>1) - *(b2+7)];
+ //		        *(b2+7) = c3;
+ 			xp = x + ((c2 - *(b2+8))>>2);
+ 			yp = y + 7 + ((*(b2-GP32_Height+7) - *(b2+GP32_Height+7))>>2);
+-			*(vram32+3) = (jlh0[yp + xp*GP32_Height]<<16) | v0;
++			*(vram32+3) = (water_pixel(xp, yp)<<16) | v0;
+ 
+ 			*(bram32+1) = (c3<<24) | (c2<<16) | (c1<<8) | c0;
+ 
+@@ -1025,7 +1038,7 @@
+ 		xp = (x>>ffp)*GP32_Height;
+ 		for (y=0; y<GP32_Height; y+=2)
+ 		{
+-			*vram32++ = (jlh0[xp+y+1]<<16) | jlh0[xp+y];
++			*vram32++ = (jlh0[(xp+y+1 < JLH0_SIZE) ? xp+y+1 : xp+y]<<16) | jlh0[xp+y];
+ 		}
+ 	}
+ }
+--- a/source/engine3d.c
++++ b/source/engine3d.c
+@@ -298,7 +298,11 @@
+ 	int temp0;
+ 	unsigned short temp1;
+ 
+-	int mp = data[(lo + hi)>>1];
++	int mp;
++
++	if (lo >= hi) return; /* nothing to draw: hi = -1 */
++
++	mp = data[(lo + hi)>>1];
+ 
+ 	while (m1<=m2)
+ 	{
+--- a/source/precalcs.c
++++ b/source/precalcs.c
+@@ -69,7 +69,7 @@
+ unsigned short dist_angle[Scr_Size*2];
+ 
+ // Water
+-unsigned char uberclamp[512];
++unsigned char uberclamp[768];
+ 
+ // Blob
+ 
+@@ -359,11 +359,12 @@
+ void WaterInit()
+ {
+ 	int i;
+-	for (i=0; i<512; i++)
++	for (i=0; i<768; i++)
+ 	{
+ 		if (i<256) uberclamp[i] = 0;
+-		else uberclamp[i] = i - 256;
+-		update_precbar("SLOW THE EGGS.", i, 512);
++		else if (i<512) uberclamp[i] = i - 256;
++		else uberclamp[i] = 255;
++		update_precbar("SLOW THE EGGS.", i, 768);
+ 	}
+ 	prec_ybar++;
+ }
+@@ -411,7 +412,10 @@
+ 	{
+ 		for (y=-GP32_Height/2; y<GP32_Height/2; y++)
+ 		{
+-			dist_angle[i++]=(int)((w*Twidth)*(1/sqrt(x*x+y*y)));
++			/* Infinite in the center. Everything above 512 is white, and
++			   Polar() indexes tables of 2048 entries with this value. */
++			double dist = (w*Twidth)*(1/sqrt(x*x+y*y));
++			dist_angle[i++]=(dist < 1023.0) ? (int)dist : 1023;
+ 			dist_angle[i++]=((int)(2.0 * Twidth * atan2(y,x)/pi)) & 255;
+ 			update_precbar("RADIUS AND ANGLE FOR EACH PIXEL!", i>>1, Scr_Size);
+ 		}
+@@ -448,7 +452,7 @@
+ void FontInit()
+ {
+ 	int x, y, c, i=0;
+-	for (c=0; c<128; c++)
++	for (c=0; c<87; c++) /* fonts16 holds 87 characters */
+ 		for (x=0; x<16; x++)
+ 			for (y=15; y>=0; y--)
+ 				fnt16[i++] = fonts16[(c<<8) + y*16 + x];
+--- a/source/render3d.c
++++ b/source/render3d.c
+@@ -896,6 +896,8 @@
+ 		{
+ 			sc1+=dc;
+ 			c = sc1>>fp;
++			if (c<0) c = 0;
++			if (c>255) c = 255;
+ 			if (vramofs>=0 && vramofs<GP32_Width*GP32_Height) *(vram+vramofs) = shade[c];
+ 			vramofs++;
+ 		}
+@@ -929,6 +931,8 @@
+ 		{
+ 			sc1+=dc;
+ 			c = sc1>>fp;
++			if (c<0) c = 0;
++			if (c>255) c = 255;
+ 			if (vramofs>=0 && vramofs<GP32_Width*GP32_Height) *(vram+vramofs) = shade[c];
+ 			vramofs++;
+ 		}
+@@ -1061,6 +1065,7 @@
+ 			{
+ 				c = sc1>>fp;
+ 				if (c<0) c=0;
++				if (c>255) c=255;
+ 				zbuffer[vramofs] = sz1;
+ 				*(vram+vramofs)=shade[c];
+ 			}
+@@ -1108,6 +1113,7 @@
+ 			{
+ 				c = sc1>>fp;
+ 				if (c<0) c=0;
++				if (c>255) c=255;
+ 				zbuffer[vramofs] = sz1;
+ 				*(vram+vramofs)=shade[c];
+ 			}
+@@ -1240,7 +1246,7 @@
+ 			sv1+=dv;
+ 			if (vramofs>=0 && vramofs<GP32_Width*GP32_Height)
+ 			{
+-				c = texture[((su1>>fp)>>tshr) + (((sv1>>fp)>>tshr)<<(8-tshr))];
++				c = texture[(((su1>>fp)>>tshr) & ((256>>tshr)-1)) + ((((sv1>>fp)>>tshr) & ((256>>tshr)-1))<<(8-tshr))];
+ 				*(vram+vramofs) = c;
+ 			}
+ 			vramofs++;
+@@ -1285,7 +1291,7 @@
+ 			sv1+=dv;
+ 			if (vramofs>=0 && vramofs<GP32_Width*GP32_Height)
+ 			{
+-				c = texture[((su1>>fp)>>tshr) + (((sv1>>fp)>>tshr)<<(8-tshr))];
++				c = texture[(((su1>>fp)>>tshr) & ((256>>tshr)-1)) + ((((sv1>>fp)>>tshr) & ((256>>tshr)-1))<<(8-tshr))];
+ 				*(vram+vramofs) = c;
+ 			}
+ 			vramofs++;
+@@ -1440,7 +1446,7 @@
+ 			if ((vramofs>=0 && vramofs<GP32_Width*GP32_Height) && sz1<zbuffer[vramofs])
+ 			{
+ 				zbuffer[vramofs] = sz1;
+-				c = texture[((su1>>fp)>>tshr) + (((sv1>>fp)>>tshr)<<(8-tshr))];
++				c = texture[(((su1>>fp)>>tshr) & ((256>>tshr)-1)) + ((((sv1>>fp)>>tshr) & ((256>>tshr)-1))<<(8-tshr))];
+ 				*(vram+vramofs) = c;
+ 			}
+ 			vramofs++;
+@@ -1494,7 +1500,7 @@
+ 			if ((vramofs>=0 && vramofs<GP32_Width*GP32_Height) && sz1<zbuffer[vramofs])
+ 			{
+ 				zbuffer[vramofs] = sz1;
+-				c = texture[((su1>>fp)>>tshr) + (((sv1>>fp)>>tshr)<<(8-tshr))];
++				c = texture[(((su1>>fp)>>tshr) & ((256>>tshr)-1)) + ((((sv1>>fp)>>tshr) & ((256>>tshr)-1))<<(8-tshr))];
+ 				*(vram+vramofs) = c;
+ 			}
+ 			vramofs++;
+@@ -2229,7 +2235,7 @@
+ 			if ((vramofs>=0 && vramofs<GP32_Width*GP32_Height) && sz1<zbuffer[vramofs])
+ 			{
+ 				zbuffer[vramofs] = sz1;
+-				c = texture[((su1>>fp)>>tshr) + (((sv1>>fp)>>tshr)<<(8-tshr))];
++				c = texture[(((su1>>fp)>>tshr) & ((256>>tshr)-1)) + ((((sv1>>fp)>>tshr) & ((256>>tshr)-1))<<(8-tshr))];
+ 				*(vram+vramofs) = c;
+ 			}
+ 			vramofs++;
+@@ -2283,7 +2289,7 @@
+ 			if ((vramofs>=0 && vramofs<GP32_Width*GP32_Height) && sz1<zbuffer[vramofs])
+ 			{
+ 				zbuffer[vramofs] = sz1;
+-				c = texture[((su1>>fp)>>tshr) + (((sv1>>fp)>>tshr)<<(8-tshr))];
++				c = texture[(((su1>>fp)>>tshr) & ((256>>tshr)-1)) + ((((sv1>>fp)>>tshr) & ((256>>tshr)-1))<<(8-tshr))];
+ 				*(vram+vramofs) = c;
+ 			}
+ 			vramofs++;
+--- a/source/script.c
++++ b/source/script.c
+@@ -464,10 +464,10 @@
+ 	{
+ 		int j;
+ 		if (ypp==1)
+-			for (j=0; j<=yss; j++)
++			for (j=0; j<=yss && j<46; j++)
+ 				yscan[2*j] = 1;
+ 		if (ypp==-1)
+-			for (j=46; j>=yss; j--)
++			for (j=45; j>=yss && j>=0; j--)
+ 				yscan[2*j+1] = 1;
+ 
+ 		if (ypp==1) yss = (prticks/1024.0)*46;
+@@ -482,7 +482,7 @@
+ 		if (prticks>tmlogo-2048)
+ 		{
+ 			int j;
+-			for (j=0; j<=xss; j++)
++			for (j=0; j<=xss && j<96; j++)
+ 			{
+ 				xscan[2*j] = 0;
+ 				xscan[191 - 2*j] = 0;

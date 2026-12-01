@@ -1,0 +1,226 @@
+Description: V-Sync and window handling fixes of the SDL2 port
+ Use the real V-Sync instead of a busy loop, create the window only once,
+ quit with q or by closing the window, keep running without sound device,
+ and do not swap red and blue depending on the byte order (ARGB8888 is packed).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-01
+--- a/source/gp32_functions.c
++++ b/source/gp32_functions.c
+@@ -62,6 +62,8 @@
+ int cur_bpp;
+ int fullscreen;
+ static int is_fullscreen = 0;
++static int cur_vsync = -1;
++static int vsync_ok = 0;
+ 
+ 
+ static void ToggleFullscreen(void)
+@@ -87,12 +89,20 @@
+ 		case SDL_KEYDOWN:
+ 			if (event.key.keysym.scancode < 512)
+ 				keys[event.key.keysym.scancode] = 1;
+-			if (event.key.keysym.sym == SDLK_ESCAPE)
++			if (event.key.repeat)
++				break;
++			if (event.key.keysym.sym == SDLK_ESCAPE ||
++			    event.key.keysym.sym == SDLK_q)
+ 				quit = 1;
+ 			if (event.key.keysym.sym == SDLK_f)
+ 				ToggleFullscreen();
+ 			break;
+ 
++		case SDL_WINDOWEVENT:
++			if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++				quit = 1;
++			break;
++
+ 		case SDL_KEYUP:
+ 			if (event.key.keysym.scancode < 512)
+ 				keys[event.key.keysym.scancode] = 0;
+@@ -127,15 +137,15 @@
+ 
+ int GpGraphicModeSet(int gd_bpp, int * gp_pal)
+ {
+-	SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER);
+-
++	/* The window does not depend on the color depth: create it only once. */
+ 	if (vfirst != 0) {
+-		SDL_DestroyTexture(texture);
+-		SDL_DestroyRenderer(renderer);
+-		SDL_DestroyWindow(window);
+-		free(pixel_buf);
+-		free(GpScreen[0]);
+-		free(GpScreen[1]);
++		cur_bpp = gd_bpp;
++		return 0;
++	}
++
++	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER) < 0) {
++		fprintf(stderr, "Unable to initialize SDL: %s\n", SDL_GetError());
++		exit(EXIT_FAILURE);
+ 	}
+ 
+ 	Uint32 flags = SDL_WINDOW_RESIZABLE;
+@@ -149,7 +159,7 @@
+ 		LCD_WIDTH << scale, LCD_HEIGHT << scale, flags);
+ 	if (!window) {
+ 		fprintf(stderr, "Unable to create window: %s\n", SDL_GetError());
+-		return 1;
++		exit(EXIT_FAILURE);
+ 	}
+ 
+ 	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+@@ -163,15 +173,15 @@
+ 		SDL_TEXTUREACCESS_STREAMING, LCD_WIDTH, LCD_HEIGHT);
+ 	if (!texture) {
+ 		fprintf(stderr, "Unable to create texture: %s\n", SDL_GetError());
+-		return 1;
++		exit(EXIT_FAILURE);
+ 	}
+ 
+ 	SDL_ShowCursor(SDL_DISABLE);
+ 	atexit(SDL_Quit);
+ 
+-	pixel_buf = (Uint32*)malloc(LCD_WIDTH * LCD_HEIGHT * sizeof(Uint32));
+-	GpScreen[0] = (unsigned short*)malloc(LCD_WIDTH * LCD_HEIGHT * sizeof(unsigned short));
+-	GpScreen[1] = (unsigned short*)malloc(LCD_WIDTH * LCD_HEIGHT * sizeof(unsigned short));
++	pixel_buf = (Uint32*)calloc(LCD_WIDTH * LCD_HEIGHT, sizeof(Uint32));
++	GpScreen[0] = (unsigned short*)calloc(LCD_WIDTH * LCD_HEIGHT, sizeof(unsigned short));
++	GpScreen[1] = (unsigned short*)calloc(LCD_WIDTH * LCD_HEIGHT, sizeof(unsigned short));
+ 
+ 	cur_bpp = gd_bpp;
+ 	vfirst = 1;
+@@ -191,17 +201,10 @@
+ 	return 0;
+ }
+ 
+-#if defined(LITTLE_ENDIAN)
++/* ARGB8888 is a packed format: the shifts do not depend on the byte order. */
+ #define RSH             19
+ #define GSH             11
+ #define BSH             3
+-#elif defined(BIG_ENDIAN)
+-#define RSH             3
+-#define GSH             11
+-#define BSH             19
+-#else
+-#error "failed to detect byteorder, define LITTLE_ENDIAN or BIG_ENDIAN"
+-#endif
+ 
+ /*
+  * Convert the GP32 column-major 16-bit framebuffer to a row-major ARGB8888
+@@ -238,15 +241,19 @@
+ {
+ 	GP32toPC((unsigned short*)ptgpds->ptbuffer, ptgpds->bpp);
+ 
++	/* Real V-Sync, instead of a busy loop (off during the precalculations). */
++	if (vs != cur_vsync) {
++		vsync_ok = (SDL_RenderSetVSync(renderer, vs) == 0);
++		cur_vsync = vs;
++	}
++
+ 	SDL_UpdateTexture(texture, NULL, pixel_buf, LCD_WIDTH * sizeof(Uint32));
+ 	SDL_RenderClear(renderer);
+ 	SDL_RenderCopy(renderer, texture, NULL, NULL);
+ 	SDL_RenderPresent(renderer);
+ 
+-	if (vs == 1) {
+-		int waitime = SDL_GetTicks();
+-		while ((SDL_GetTicks() - waitime) < 8) {}
+-	}
++	if (vs == 1 && !vsync_ok)
++		SDL_Delay(16);
+ }
+ 
+ 
+--- a/source/ledblur.c
++++ b/source/ledblur.c
+@@ -108,7 +108,6 @@
+ 			switch(argv[i][1]) {
+ 			case 'f':
+ 				fullscreen = 1;
+-				vsync = 0;
+ 				break;
+ 
+ 			case 's':
+--- a/source/sound.c
++++ b/source/sound.c
+@@ -81,64 +81,45 @@
+ #include <SDL2/SDL.h>
+ #include <SDL2/SDL_mixer.h>
+ 
+-pid_t plr_pid;
+-
+-
+-static void sig_handler(int s) {
+-	switch(s) {
+-	case SIGUSR1:
+-		exit(0);
+-
+-	case SIGCHLD:
+-		wait(0);
+-		break;
+-
+-	default:
+-		break;
+-	}
+-}
++static Mix_Music *musique = NULL;
+ 
+ 
++/* Without a sound device, the demo runs silently. */
+ void SoundInit(void) {
+ 	if(!play_music) return;
+ 
+ 	// start SDL with audio support
+-	if(SDL_Init(SDL_INIT_AUDIO)==-1) {
+-		printf("SDL_Init: %s\n", SDL_GetError());
+-		exit(1);
++	if(SDL_InitSubSystem(SDL_INIT_AUDIO) < 0) {
++		fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
++		play_music = 0;
++		return;
+ 	}
+ 
+ 	// open 44.1KHz, signed 16bit, system byte order,
+ 	//      stereo audio, using 1024 byte chunks
+ 	if(Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS, 1024) == -1) //Initialisation de l'API Mixer
+ 	{
+-		printf("%s", Mix_GetError());
+-		exit(1);
++		fprintf(stderr, "Mix_OpenAudio: %s\n", Mix_GetError());
++		play_music = 0;
+ 	}
+ }
+ 
+ void PlaySong(void) {
+ 	if(!play_music) return;
+ 
+-	Mix_Music *musique;
+ 	if(!(musique = Mix_LoadMUS(MOD_FILENAME))) {
+-		fprintf(stderr, "failed to load %s:\n", MOD_FILENAME);
+-		exit(1);
++		fprintf(stderr, "failed to load %s: %s\n", MOD_FILENAME, Mix_GetError());
++		return;
+ 	}
+ 
+ 	Mix_PlayMusic(musique,1);
+-
+-	signal(SIGUSR1, sig_handler);
+-	signal(SIGCHLD, sig_handler);
+ }
+ 
+ void SoundEnd(void) {
+ 	if(!play_music) return;
+ 
+-	if(plr_pid) {
+-		kill(plr_pid, SIGUSR1);
+-	}
+-	Mix_PauseMusic();
++	Mix_HaltMusic();
++	Mix_FreeMusic(musique);
+ 	Mix_CloseAudio();
+ }
+ 
