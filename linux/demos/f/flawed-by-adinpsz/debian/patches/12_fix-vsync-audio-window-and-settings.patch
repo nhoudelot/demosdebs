@@ -1,0 +1,139 @@
+Description: fix V-Sync, settings file, audio format and memory errors
+ - enable V-Sync, after the creation of the OpenGL context
+ - read settings.ini from /usr/share again (lost in the SDL2 migration)
+ - open the audio device in 44100 Hz 16-bit stereo, without any change allowed,
+   as the spectrum analysis needs this format
+ - quit with q and when the window is closed
+ - use the drawable size, check the OpenGL context, set the window title
+ - add a virtual destructor to Scene, which is deleted through its base class
+ - use delete [] for the shader sources
+ - catch the exceptions by reference
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-01
+--- a/Flawed/Sources/Music/Music.cpp
++++ b/Flawed/Sources/Music/Music.cpp
+@@ -105,7 +105,8 @@
+ 
+ bool Music :: create(void)
+ {
+-    if (Mix_OpenAudio(44100, AUDIO_S16SYS, 2, 2048) < 0)
++    // No change allowed: postMixCallback needs 44100 Hz, 16-bit and stereo
++    if (Mix_OpenAudioDevice(44100, AUDIO_S16SYS, 2, 2048, NULL, 0) < 0)
+     {
+         std::cerr << "Mix_OpenAudio: " << Mix_GetError() << std::endl;
+         return false;
+--- a/Flawed/Sources/NEngine/Window.cpp
++++ b/Flawed/Sources/NEngine/Window.cpp
+@@ -11,23 +11,28 @@
+ 	}
+ 
+ 	sdlWindow = SDL_CreateWindow(windowName.c_str(),SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,width,height,sdlFlags);
+-	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
+ 	if ( sdlWindow == NULL )
+ 	{
+ 		throw WindowCreationException("Fail to create the window");
+ 	}
++	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
++	if ( sdlGlcontext == NULL )
++	{
++		throw WindowCreationException("Fail to create the OpenGL context");
++	}
++	SDL_GL_SetSwapInterval(1);
+ }
+ 
+ unsigned int Window :: getWidth() const {
+ 	int w;
+ 	int h;
+-	SDL_GetWindowSize(sdlWindow,&w,&h);
++	SDL_GL_GetDrawableSize(sdlWindow,&w,&h);
+ 	return(w);
+ }
+ unsigned int Window :: getHeight() const {
+ 	int w;
+ 	int h;
+-	SDL_GetWindowSize(sdlWindow,&w,&h);
++	SDL_GL_GetDrawableSize(sdlWindow,&w,&h);
+ 	return(h);
+ }
+ 
+--- a/Flawed/Sources/Scenes/Scene.hpp
++++ b/Flawed/Sources/Scenes/Scene.hpp
+@@ -17,6 +17,8 @@
+ 
+ Scene() : pulseValue(0),fadeValue(0) {
+ }
++virtual ~Scene() {
++}
+ 
+ virtual void setSceneRender()=0;
+ virtual void draw(Window* pWindow)=0;
+--- a/Flawed/Sources/main.cpp
++++ b/Flawed/Sources/main.cpp
+@@ -56,11 +56,11 @@
+ {
+ 	try
+ 	{
+-		Settings setting("data/settings.ini");
++		Settings setting("/usr/share/flawed-by-adinpsz/data/settings.ini");
+ 		srand(setting.getSetting("seed",42));
+ 		unsigned int fboWidth  = setting.getSetting("hres", 1024);
+ 		unsigned int fboHeight = setting.getSetting("vres", 768);
+-		Engine e(EAPI_SDL | EAPI_OpenGL | EAPI_SDL_Mixer, fboWidth, fboHeight, "DemoD");
++		Engine e(EAPI_SDL | EAPI_OpenGL | EAPI_SDL_Mixer, fboWidth, fboHeight, "Flawed by adinpsz");
+ 
+ 		if ( e.checkExtension("GL_ARB_framebuffer_object") == false || e.checkExtension("GL_ARB_framebuffer_sRGB") == false )
+ 		{
+@@ -158,8 +158,15 @@
+ 			{
+ 				if (sdlEvent.type == SDL_QUIT)
+ 					sdlQuit = true;
+-				if (sdlEvent.type == SDL_KEYDOWN && sdlEvent.key.keysym.scancode == SDL_SCANCODE_F)
+-					e.getWindow()->toggleFullscreen();
++				if (sdlEvent.type == SDL_WINDOWEVENT && sdlEvent.window.event == SDL_WINDOWEVENT_CLOSE)
++					sdlQuit = true;
++				if (sdlEvent.type == SDL_KEYDOWN && sdlEvent.key.repeat == 0)
++				{
++					if (sdlEvent.key.keysym.sym == SDLK_f)
++						e.getWindow()->toggleFullscreen();
++					if (sdlEvent.key.keysym.sym == SDLK_q || sdlEvent.key.keysym.sym == SDLK_ESCAPE)
++						sdlQuit = true;
++				}
+ 			}
+ 			if (sdlQuit) break;
+ 
+@@ -297,17 +304,17 @@
+ 
+ 		m.stop();
+ 	}
+-	catch ( EngineInitialisationException eie )
++	catch ( const EngineInitialisationException& eie )
+ 	{
+ 		std::cerr << eie.what() << std::endl;
+ 		return -2;
+ 	}
+-	catch (GLErrorException glee )
++	catch (const GLErrorException& glee )
+ 	{
+ 		std::cerr << glee.what() << std::endl;
+ 		return -3;
+ 	}
+-	catch (std::exception e)
++	catch (const std::exception& e)
+ 	{
+ 		std::cerr << e.what() << std::endl;
+ 		std::cerr << "Exception cought" << std::endl;
+--- a/Flawed/Sources/3D/Shader.cpp
++++ b/Flawed/Sources/3D/Shader.cpp
+@@ -162,8 +162,8 @@
+ 		return;
+ 	}
+ 
+-	delete dataPixelShader;
+-	delete dataVertexShader;
++	delete [] dataPixelShader;
++	delete [] dataVertexShader;
+ }
+ 
+ Shader :: ~Shader()
