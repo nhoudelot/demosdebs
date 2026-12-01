@@ -8,13 +8,13 @@ APP_FULLNAME="Huge Upside Down Squirrel"
 APP_COPYRIGHT="Candela"
 APP_DESC="demo by Candela released in 2011"
 
-APP_EXE="demo_64"
+APP_EXE="@EXE@"
 
 function run()
 {
 	backuppwd=$(pwd)
-	cd /usr/lib/x86_64-linux-gnu/${domain}
-	LD_LIBRARY_PATH=./:/usr/lib/x86_64-linux-gnu/sdl12-compat/ ./${APP_EXE} -w 1280 -h 720 -win
+	cd /usr/lib/@DEB_HOST_MULTIARCH@/${domain}
+	LD_LIBRARY_PATH=./:/usr/lib/@DEB_HOST_MULTIARCH@/sdl12-compat/ ./${APP_EXE} -w 1280 -h 720 -win -v 1
 	cd $backuppwd
 }
 

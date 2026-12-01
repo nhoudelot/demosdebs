@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
+ dh-exec (>=0.3),
  libsdl1.2-compat-dev|libsdl1.2-dev,
  libglu-dev
 Standards-Version: 4.7.3
@@ -11,21 +12,24 @@ Homepage: https://www.pouet.net/prod.php?which=57122
 Rules-Requires-Root: no
 
 Package: hugeupsidedownsquirrel-by-candela
-Architecture: amd64
+Architecture: amd64 i386
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  libsdl1.2-compat,
  common-install-function-ddebs(>=1.18),
  hugeupsidedownsquirrel-by-candela-data
-Description: Demo for Linux, released in 2011
- Demo by Candela, released in 2011
- 1st combined demo at Birdie 2011
+Description: Huge Upside Down Squirrel, demo by Candela
+ Huge Upside Down Squirrel is a demo by Candela, released in June 2011 and
+ ranked 1st in the combined demo competition of Birdie 2011.
 
 Package: hugeupsidedownsquirrel-by-candela-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: Data files for hugeupsidedownsquirrel-by-candela
- hugeupsidedownsquirrel-by-candela data files
+Description: data files for the demo Huge Upside Down Squirrel by Candela
+ Huge Upside Down Squirrel is a demo by Candela, released in June 2011.
+ .
+ This package contains the architecture-independent data files: music and
+ pictures.
