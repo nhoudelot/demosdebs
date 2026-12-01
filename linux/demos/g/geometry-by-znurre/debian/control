@@ -5,7 +5,8 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  libsdl2-dev,
- libqwt-qt5-dev
+ libgl-dev,
+ qtbase5-dev
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=70288
 Rules-Requires-Root: no
@@ -16,14 +17,21 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  geometry-by-znurre-data,
- common-install-function-ddebs(>=1.61)
-Description: Demo by Znurre, released in 2017
- Demo by Znurre, 3rd at Birdie 2017
+ common-install-function-ddebs (>= 1.61)
+Description: Geometry, demo by Znurre
+ Geometry is a demo by Znurre, released in May 2017 and ranked 3rd in the PC
+ demo competition of Birdie 2017.
+ .
+ Its pictures are computed by an OpenGL 3.3 shader, synchronized with the
+ music.
 
 Package: geometry-by-znurre-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends},
-Description: Data files for geometry-by-znurre
- geometry-by-znurre data files
+ ${misc:Depends}
+Description: Geometry, demo by Znurre - data files
+ Geometry is a demo by Znurre, released in May 2017 and ranked 3rd in the PC
+ demo competition of Birdie 2017.
+ .
+ This package contains the music.
