@@ -1,3 +1,27 @@
+professionalmagickwrestler-by-gzrrplox (1.0-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/resources : added the icon (it was an empty file), made from the
+    Pouët screenshot, and Keywords in the desktop file
+  * debian/scripts/professionalmagickwrestler-by-gzrrplox : added the
+    --fullscreen option, which runs the upstream 1280x720 fullscreen
+    executable (now installed too)
+  * debian/rules : removed the dh_dwz workaround for buster, split the
+    dh_install override in -arch and -indep parts, so that the binary-arch
+    build does not touch the data package
+  * debian/professionalmagickwrestler-by-gzrrplox-docs.docs : removed, there
+    is no such package; removed the empty -data.install file
+  * debian/copyright : added the GPL-3.0+ license paragraph
+  * debian/README.source : added, with the result of the search for the
+    source code
+  * debian/professionalmagickwrestler-by-gzrrplox.6.md : rewritten, added a
+    French manual page
+  * debian/professionalmagickwrestler-by-gzrrplox.lintian-overrides : added
+    groff-message for the manual pages, hardening-no-bindnow and
+    package-has-long-file-name, removed desktop-entry-lacks-keywords-entry
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 14:32:30 +0100
+
 professionalmagickwrestler-by-gzrrplox (1.0-0ddebs10) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

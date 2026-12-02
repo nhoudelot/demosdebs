@@ -1,23 +1,20 @@
 #!/usr/bin/make -f
 
-# dh_dwz on buster don't like when there is no .debug_info section
-ifneq ($(shell sed -n "s/^VERSION_CODENAME=//p" /etc/os-release),buster)
-    RUN_DHDWZ=dh_dwz 
-endif
+PKG = professionalmagickwrestler-by-gzrrplox
+MP3 = Professional magick wrestler_4.mp3
 
 %:
 	dh $@
 
-override_dh_install:
-	dh_install
-	mkdir -p "debian/professionalmagickwrestler-by-gzrrplox-data/usr/share/professionalmagickwrestler-by-gzrrplox"
-	cp "win32/Professional magick wrestler_4.mp3" "debian/professionalmagickwrestler-by-gzrrplox-data/usr/share/professionalmagickwrestler-by-gzrrplox/Professional magick wrestler_4.mp3"
-	chmod -x "debian/professionalmagickwrestler-by-gzrrplox-data/usr/share/professionalmagickwrestler-by-gzrrplox/Professional magick wrestler_4.mp3"
-	ln -s "/usr/share/professionalmagickwrestler-by-gzrrplox/Professional magick wrestler_4.mp3" "debian/professionalmagickwrestler-by-gzrrplox/usr/lib/x86_64-linux-gnu/professionalmagickwrestler-by-gzrrplox/Professional magick wrestler_4.mp3"
+# the file name contains spaces, so it is installed here and not by
+# debian/*.install; dh_install -i only runs when the data package is built
+override_dh_install-indep:
+	dh_install -i
+	install -D -m 644 "win32/$(MP3)" "debian/$(PKG)-data/usr/share/$(PKG)/$(MP3)"
 
-override_dh_dwz:
-	$(RUN_DHDWZ)
+override_dh_install-arch:
+	dh_install -a
+	ln -s "/usr/share/$(PKG)/$(MP3)" "debian/$(PKG)/usr/lib/x86_64-linux-gnu/$(PKG)/$(MP3)"
 
 override_dh_shlibdeps:
 	dh_shlibdeps -- -xlibsdl1.2debian
-

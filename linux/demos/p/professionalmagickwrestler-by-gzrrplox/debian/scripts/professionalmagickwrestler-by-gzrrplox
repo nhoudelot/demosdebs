@@ -8,29 +8,33 @@ APP_FULLNAME="Professional Magick Wrestler"
 APP_COPYRIGHT="Gzrrplox"
 APP_DESC="demo by Gzrrplox released in 2011"
 
-APP_EXE="pmw-960x600-windowed"
-
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/x86_64-linux-gnu/${domain}
-	SDL12COMPAT_OPENGL_SCALING=0 LD_LIBRARY_PATH=./:/usr/lib/x86_64-linux-gnu/sdl12-compat/ ./${APP_EXE}
-	cd $backuppwd
+	cd /usr/lib/x86_64-linux-gnu/${domain} || exit 1
+	SDL12COMPAT_OPENGL_SCALING=0 LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/sdl12-compat/ ./"$1"
 }
 
+function usage()
+{
+	NSH_std_usage
+	echo "    --fullscreen			start the demo in fullscreen (1280x720)"
+}
 
 if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
+	usage
 	exit 1
 elif [ "$#" -lt "1" ]; then
-	run
+	run pmw-960x600-windowed
 else
 	case "$1" in
 	--help)
-		NSH_std_usage
+		usage
+		;;
+	--fullscreen)
+		run pmw-1280x720
 		;;
 	*)
-		NSH_std_usage
+		usage
 		exit 1
 		;;
 	esac
