@@ -14,7 +14,7 @@ function run()
 {
 	backuppwd=$(pwd)
 	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	./${APP_EXE}
+	./${APP_EXE} "$@"
 	cd $backuppwd || exit
 }
 
@@ -28,6 +28,10 @@ else
 	case "$1" in
 	--help)
 		NSH_std_usage
+		echo "    --interactive			control the camera and the raymarching settings in the last scene"
+		;;
+	--interactive)
+		run --interactive
 		;;
 	*)
 		NSH_std_usage

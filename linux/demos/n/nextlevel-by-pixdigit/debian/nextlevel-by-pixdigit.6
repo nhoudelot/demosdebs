@@ -14,29 +14,77 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "nextlevel-by-pixdigit" "6" "2025-03-22" "Next Level User Manuals" ""
+.TH "nextlevel-by-pixdigit" "6" "2026-12-02" "Version 1.0" "Next Level User Manuals"
 .hy
 .SH NAME
 .PP
-nextlevel-by-pixdigit - the command to run Next Level.
+nextlevel-by-pixdigit - run Next Level, a demo by Pixdigit
 .SH SYNOPSIS
 .PP
-nextlevel-by-pixdigit [\f[I]options\f[R]]
+\f[B]nextlevel-by-pixdigit\f[R] [\f[B]--help\f[R] |
+\f[B]--interactive\f[R]]
 .SH DESCRIPTION
 .PP
-Next Level is a demo released by Pixdigit in august 2019.
-Ranked 7th pc demo at Evoke 2019
-.PP
-Pixdigit [Code, Graphics]
+\f[B]Next Level\f[R] is a raymarching demo made with the Godot 3.1
+engine by Pixdigit, released in August 2019.
+It ranked 7th in the PC demo competition at Evoke 2019.
+It runs in fullscreen and needs a fast GPU.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
+\f[B]--help\f[R]
+Display the help of the command and exit.
+.TP
+\f[B]--interactive\f[R]
+Interactive mode: the settings of the last scene can be changed.
+The camera movement is restricted in the first half because of the
+animation.
+.SH KEYS
+.TP
+\f[B]Escape\f[R]
+Quit the demo.
+.PP
+In interactive mode:
+.TP
+\f[B]Mouse\f[R], \f[B]w\f[R], \f[B]a\f[R], \f[B]s\f[R], \f[B]d\f[R]
+Turn and move the camera.
+.TP
+\f[B]r\f[R], \f[B]f\f[R]
+Move the camera up and down.
+.TP
+\f[B]+\f[R], \f[B]-\f[R]
+Change the iteration count.
+.TP
+\f[B]o\f[R], \f[B]l\f[R]
+Change the maximum number of ray steps.
+.TP
+\f[B]i\f[R], \f[B]k\f[R]
+Change the minimum surface distance.
+Press the keys several times: holding them down has no effect.
+.SH FILES
+.TP
+\f[I]/usr/lib/x86_64-linux-gnu/nextlevel-by-pixdigit/\f[R]
+Executable of the demo (Godot 3.1 runtime), run from this directory.
+.TP
+\f[I]/usr/share/nextlevel-by-pixdigit/nextlevel_lin.pck\f[R]
+Data of the demo (Godot resource pack).
+.TP
+\f[I]\[ti]/.local/share/godot/app_userdata/Evoke2019/\f[R]
+Directory created by the Godot engine for the user data of the demo.
+.SH CREDITS
+.PP
+Pixdigit (code, direction), Jeremy Blake Leaird-Koch aka
+RedMeansRecording (music), Sora Sagano (Aileron font), ZESSTYPE (Black
+Han Sans font).
+.SH SEE ALSO
 .PP
 https://www.pouet.net/prod.php?which=82674
 .SH BUGS
 .PP
 No known bugs.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Pixdigit.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Pixdigit.

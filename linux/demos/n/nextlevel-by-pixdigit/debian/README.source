@@ -1,9 +1,20 @@
 nextlevel-by-pixdigit for Debian
 -------------------------------
 
+No source code found on Pouët, scene.org, Demozoo and GitHub (account of
+Pixdigit) (2026-12-02). The Godot project is only available as the exported
+resource pack nextlevel_lin.pck.
+
+The pack cannot be run by the godot3-runner package of the distributions
+(Godot 3.5/3.6) instead of the bundled Godot 3.1 runtime: its scripts are
+compiled GDScript (.gdc), whose bytecode depends on the Godot version
+("Parse Error: Invalid operand types" in res://src/Timer.gdc). The bundled
+runtime is kept, so the package stays amd64 only.
+
 executable seems to be compiled for Ubuntu Trusty (14.04) using Godot 3.1
 
-GCC((Ubuntu 8.1.0-5ubuntu1~14.04) 8.1.0)
+GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.4) 4.8.4
+GCC: (Ubuntu 8.1.0-5ubuntu1~14.04) 8.1.0
 
 Source files:
 ------------- 
@@ -47,6 +58,8 @@ unwind-dw2-fde-dip.o
 unwind-dw2.o
 vterminate.o
 warning-nop.oS
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 22 Mar 2025 16:21:57 +0100
 

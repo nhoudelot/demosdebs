@@ -5,15 +5,17 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
- mesa-common-dev,
- libxrandr-dev,
+ libgl-dev,
+ libx11-dev,
  libxcursor-dev,
  libxinerama-dev,
- libpulse-dev,
+ libxrandr-dev,
+ libxrender-dev,
  libxi-dev,
- libasound2-dev
+ libasound2-dev,
+ libpulse-dev,
 Standards-Version: 4.7.3
-Homepage:https://www.pouet.net/prod.php?which=82674
+Homepage: https://www.pouet.net/prod.php?which=82674
 
 Package: nextlevel-by-pixdigit
 Architecture: amd64
@@ -22,14 +24,23 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  nextlevel-by-pixdigit-data,
- common-install-function-ddebs(>=1.61),
-Description: Demo by Pixdigit, released in 2019
- <Insert long description, indented with spaces.>
+ common-install-function-ddebs (>= 1.61),
+Description: Next Level, demo by Pixdigit released in 2019
+ Next Level is a raymarching demo made with the Godot 3.1 engine by
+ Pixdigit. It was released at Evoke 2019, where it ranked 7th in the PC
+ demo competition. An interactive mode lets you move the camera and change
+ the raymarching settings of the last scene.
+ .
+ Credits: Pixdigit (code, direction), RedMeansRecording (music).
 
 Package: nextlevel-by-pixdigit-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
-Description: Data files for nextlevel-by-pixdigit
- nextlevel-by-pixdigit data files
+Description: Next Level, demo by Pixdigit released in 2019 - data files
+ Next Level is a raymarching demo made with the Godot 3.1 engine by
+ Pixdigit. It was released at Evoke 2019, where it ranked 7th in the PC
+ demo competition.
+ .
+ This package contains the Godot resource pack of the demo.
