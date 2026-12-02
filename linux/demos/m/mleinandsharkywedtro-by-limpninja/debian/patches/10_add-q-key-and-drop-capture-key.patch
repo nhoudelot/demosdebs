@@ -1,0 +1,36 @@
+Description: add the q quit key and drop the capture key
+ Quit with q as well as Escape, and when the window manager closes the
+ window. The c key started a video capture through "ffmpeg", which is not
+ a dependency of the package, wrote capture.mpv in the current directory
+ and overflowed an 8192-byte scanline buffer for windows wider than
+ 2730 pixels (full screen on a 4K display).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/view.cpp
++++ b/view.cpp
+@@ -415,19 +415,19 @@
+ 				switch (event.key.keysym.sym)
+ 				{
+ 				case SDLK_ESCAPE:
++				case SDLK_q:
+ 					capture->disableCapture();
+ 					running = false;
+ 					break;
+ 				case SDLK_f:
+ 					ToggleFullscreen();
+ 					break;
+-				case SDLK_c:
+-					capture->enableCapture();
+-					break;
+ 				}
+ 				break;
+ 			case SDL_WINDOWEVENT:
+-				if (event.window.event == SDL_WINDOWEVENT_RESIZED ||
++				if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++					running = false;
++				else if (event.window.event == SDL_WINDOWEVENT_RESIZED ||
+ 				    event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
+ 				{
+ 					reshape( event.window.data1, event.window.data2 );

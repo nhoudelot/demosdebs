@@ -1,6 +1,21 @@
 mleinandsharkywedtro-by-limpninja for Debian
 -----------------------------------------
 
-png have been passed trough optipng
+The demo is built from the sources released by Limp Ninja, with these
+changes:
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 30 Oct 2016 12:36:08 +0100
+ * the window, the events and the OpenGL context use SDL2 instead of
+   GLUT. The window can be resized and the picture keeps its 4:3 ratio.
+   f switches between full screen and window; Escape, q or closing the
+   window quit;
+ * the music (DISCODEL.XM) is played by libopenmpt instead of the
+   bundled FMOD Ex library;
+ * the data is read from /usr/share/mleinandsharkywedtro-by-limpninja/
+   and the font from the fonts-blomster package;
+ * the c key, which recorded a video through ffmpeg in the current
+   directory, has been removed;
+ * the png have been passed through optipng.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 01:10:00 +0100

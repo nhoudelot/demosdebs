@@ -1,0 +1,33 @@
+Description: build with the flags and tools given by dpkg-buildflags
+ The SConstruct hard-coded -O3 -g3 -flto and ignored CPPFLAGS, CXXFLAGS
+ and LDFLAGS, so the Debian hardening flags were never used. It also
+ searched /usr/lib/x86_64-linux-gnu first, which breaks cross builds,
+ and used the build machine compiler. Read the flags, CXX, AR and RANLIB
+ from the environment, and drop the unused fmodex include path.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/SConstruct
++++ b/SConstruct
+@@ -15,11 +15,17 @@
+     incpath = [fmodpath+"/inc/","windows-support/imagemagick/include", "windows-support/freetype/include/", "windows-support/freetype/include/freetype2", "windows-support/ftgl/include", "windows-support/glut"]
+     libs += ['CORE_RL_Magick++_', 'CORE_RL_magick_', 'opengl32' , 'glu32', 'X11' ]
+ else:
+-    libpath += ["/usr/lib/x86_64-linux-gnu/"]
+-    incpath = ["/usr/include/fmodex/","/usr/include/freetype2","/usr/include/GraphicsMagick/"]
++    incpath = ["/usr/include/freetype2","/usr/include/GraphicsMagick/"]
+     libs += ["GraphicsMagick++",'GLU','GL' ]
+ 
+-env = Environment( ENV = os.environ, CXXFLAGS=["-O3","-g3","-flto","-pipe","-std=c++17","-fabi-version=8"], LINKFLAGS=["-O3","-g3","-flto"], CPPPATH=["CGLA/"]+incpath )
++env = Environment( ENV = os.environ,
++    CPPFLAGS=Split(os.environ.get("CPPFLAGS","")),
++    CXXFLAGS=Split(os.environ.get("CXXFLAGS","-O2 -g"))+["-pipe","-std=c++17"],
++    LINKFLAGS=Split(os.environ.get("CXXFLAGS","-O2 -g"))+Split(os.environ.get("LDFLAGS","")),
++    CPPPATH=["CGLA/"]+incpath )
++for tool in ["CXX","AR","RANLIB"]:
++    if os.environ.get(tool):
++        env[tool] = os.environ[tool]
+ if crosscompile:
+     env['CXX'] = 'i586-mingw32msvc-g++'
+ 

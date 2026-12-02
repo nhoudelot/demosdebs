@@ -4,12 +4,10 @@ Description: fix 64-bit portability warnings
  - add explicit cast for narrowing size_t to int in texture dimensions
  - use (size_t) cast in malloc/fread to avoid int arithmetic overflow
  - replace deprecated std::bind2nd and std::ptr_fun (removed in C++17) with lambdas
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Forwarded: not-needed
 Last-Update: 2026-04-24
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 --- a/backdrop.cpp
 +++ b/backdrop.cpp
 @@ -106,7 +106,7 @@
