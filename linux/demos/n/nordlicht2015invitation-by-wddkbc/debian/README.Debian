@@ -1,7 +1,20 @@
 nordlicht2015invitation-by-wddkbc for Debian
 -------------------------------------------
 
-didn't use the GLEW 1.12 includes
-changed data path
+Changes from the upstream sources (see debian/patches):
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 16 Dec 2019 23:56:12 +0100
+ * GLFW, GLEW and BASS are replaced by SDL2, libepoxy and SDL2_mixer, so the
+   demo runs natively under X11 and Wayland (patch 05).
+ * The data are read from /usr/share/nordlicht2015invitation-by-wddkbc/data
+   (patch 03).
+ * The demo starts in a resizable 1280x720 window instead of fullscreen.
+   The f key toggles fullscreen; the 16:9 aspect ratio is kept with black
+   bars (patches 04 and 06).
+ * Escape, q or closing the window quit the demo (patches 05 and 09).
+ * 64-bit portability fixes (patch 08).
+
+The program writes no file.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 02:00:00 +0100

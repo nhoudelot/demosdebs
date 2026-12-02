@@ -9,12 +9,11 @@ Description: fix 64-bit portability issues
  - Use size_t for ObjLoader::range_t members (was int) and for range_start,
    silencing implicit-narrowing conversions from size_t.
  - Add explicit cast for ftell() → size_t assignment.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-04-24
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
 --- a/k.i.t.t.cpp
 +++ b/k.i.t.t.cpp
 @@ -2,7 +2,7 @@

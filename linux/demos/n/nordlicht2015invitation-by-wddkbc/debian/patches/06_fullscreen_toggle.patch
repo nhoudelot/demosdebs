@@ -4,12 +4,11 @@ Description: add fullscreen toggle with F key and fix letterbox clearing
  so that programmatic fullscreen transitions update the viewport correctly.
  The render loop now clears the full window to black before restricting to
  the letterboxed viewport, so pillar/letterbox bars are always filled.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-04-24
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
 --- a/main.cpp
 +++ b/main.cpp
 @@ -7,8 +7,9 @@

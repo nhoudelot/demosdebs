@@ -1,0 +1,42 @@
+Description: quit with q or by closing the window, use CPPFLAGS
+ Besides Escape, the q key and the window close event (SDL_WINDOWEVENT_CLOSE)
+ now quit the demo, as in the other SDL2 ports of the Debian packages.
+ The Makefile passes $(CPPFLAGS) to the compiler, so the hardening flags
+ from dpkg-buildflags (_FORTIFY_SOURCE) are used.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/Makefile
++++ b/Makefile
+@@ -25,7 +25,7 @@
+ 	$(CXX) -o $@ $(CXXFLAGS) $^ $(LDFLAGS)
+ 
+ %.o: %.cpp
+-	$(CXX) -c $(CXXFLAGS) $< -o $@
++	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+ 
+ clean:
+ 	-@$(RM_F) $(TARGET) *.o
+--- a/main.cpp
++++ b/main.cpp
+@@ -11,7 +11,7 @@
+ 
+ void handleKey(SDL_Window *win, SDL_Keycode key, bool repeat)
+ {
+-	if (!repeat && key == SDLK_ESCAPE)
++	if (!repeat && (key == SDLK_ESCAPE || key == SDLK_q))
+ 	{
+ 		gShouldClose = true;
+ 		return;
+@@ -216,7 +216,9 @@
+ 					handleKey(win, event.key.keysym.sym, event.key.repeat != 0);
+ 					break;
+ 				case SDL_WINDOWEVENT:
+-					if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
++					if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++						gShouldClose = true;
++					else if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
+ 					{
+ 						demo.setSize(event.window.data1, event.window.data2);
+ 						demo.setViewport();

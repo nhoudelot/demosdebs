@@ -14,30 +14,72 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "nordlicht2015invitation-by-wddkbc" "6" "2024-04-21" "Nordlicht 2015 invitation User Manuals" ""
+.TH "nordlicht2015invitation-by-wddkbc" "6" "2026-12-02" "Version 1.0+git20150405" "Nordlicht 2015 invitation User Manuals"
 .hy
 .SH NAME
 .PP
-nordlicht2015invitation-by-wddkbc - the command to run Nordlicht 2015
-invitation.
+nordlicht2015invitation-by-wddkbc - run the Imvitation demo, invitation
+to Nordlicht 2015
 .SH SYNOPSIS
 .PP
-nordlicht2015invitation-by-wddkbc [\f[I]options\f[R]]
+\f[B]nordlicht2015invitation-by-wddkbc\f[R]
 .SH DESCRIPTION
 .PP
-Nordlicht 2015 invitation is a demo released by WDDKBC in april 2015.
-Ended 13th at Revision 2015
+\f[B]Imvitation\f[R] is the invitation to the Nordlicht 2015 demoparty,
+released by Wursthupe, Digital Demolition Krew and Brain Control
+(WDDKBC) in April 2015.
+It ranked 13th in the PC demo competition at Revision 2015.
 .PP
-dojoe [code] T$ [code, graphics] OhLi [graphics, modeling] dstar [logo]
-Widdy [modeling] Skyrunner [music]
+The demo opens in a resizable 1280x720 window.
+The 16:9 aspect ratio is kept when the window is resized or in
+fullscreen: black bars fill the remaining space.
+The demo quits by itself when the music ends.
+.PP
+This Debian version uses SDL2, SDL2_mixer and libepoxy instead of GLFW,
+GLEW and BASS, so it runs natively under X11 and Wayland.
 .SH OPTIONS
 .PP
-there is no options to this program
-.SH INFOS
+The program has no command line options.
+.SH KEYS
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R]
+Quit the demo.
+Closing the window also quits.
+.TP
+\f[B]f\f[R]
+Toggle between fullscreen (desktop resolution) and window.
+.TP
+\f[B]Space\f[R]
+Pause or resume the demo.
+.TP
+\f[B]Left\f[R], \f[B]Right\f[R]
+Go back or forward one second.
+.TP
+\f[B]Up\f[R], \f[B]Down\f[R]
+Go back or forward ten seconds.
+.TP
+\f[B]1\f[R] \&... \f[B]9\f[R], \f[B]0\f[R]
+Jump to the beginning of scene 1 to 9, or 10.
+.SH FILES
+.TP
+\f[I]/usr/share/nordlicht2015invitation-by-wddkbc/data/\f[R]
+Music, textures, models and shaders of the demo.
+.SH CREDITS
+.PP
+dojoe (code), T$ (code, graphics), OhLi (graphics, modeling), dstar
+(logo), Widdy (modeling), Skyrunner (music).
+.SH SEE ALSO
 .PP
 https://www.pouet.net/prod.php?which=65385
+.PP
+https://github.com/dop3j0e/imvitation
 .SH BUGS
 .PP
 No known bugs.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),WDDKBC.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,WDDKBC.
