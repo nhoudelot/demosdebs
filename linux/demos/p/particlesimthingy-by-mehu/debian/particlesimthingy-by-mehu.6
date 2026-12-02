@@ -14,51 +14,79 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "particlesimthingy-by-mehu" "6" "2025-04-21" "Particle sim thingy User Manuals" ""
+.TH "particlesimthingy-by-mehu" "6" "2026-12-02" "Version 1.0+git20200222" "Particle sim thingy User Manuals"
 .hy
 .SH NAME
 .PP
-particlesimthingy-by-mehu \[en] a real-time particle simulation demo
-using OpenGL ES and Rust.
+\f[B]particlesimthingy-by-mehu\f[R] - Particle sim thingy, demo by Mehu
 .SH SYNOPSIS
 .PP
-\f[B]particlesimthingy-by-mehu\f[R] [\f[I]options\f[R]]
+\f[B]particlesimthingy-by-mehu\f[R] [\f[B]-f\f[R]] [\f[B]-w\f[R]
+\f[I]width\f[R]] [\f[B]-h\f[R] \f[I]height\f[R]] [\f[B]-b\f[R]
+\f[I]bpm\f[R]] [\f[B]-r\f[R] \f[I]rows\f[R]] [\f[B]-a\f[R]
+\f[I]major\f[R]] [\f[B]-i\f[R] \f[I]minor\f[R]] [\f[B]-e\f[R] |
+\f[B]-c\f[R] | \f[B]-m\f[R]] [\f[I]title\f[R]]
 .SH DESCRIPTION
 .PP
-\f[B]Particle sim thingy\f[R] is a demo released by Mehu in 2020.
-.PD 0
-.P
-.PD
-Ranked 6th at the Assembly 2020 Winter One Scene competition
+\f[B]Particle sim thingy\f[R] is a demo by Mehu, released in February
+2020.
+It ranked 6th in the One Scene competition of Assembly Winter 2020.
+Thousands of particles carried by a wind field are simulated, then
+rendered with OpenGL ES 2.0 and post-processing (bloom, blur, noise, CRT
+distortion).
+The scene is written in Rust, and run by the mehustin loader (SDL2,
+stb_vorbis and GNU Rocket).
+.PP
+Without any option, the demo runs in fullscreen at the resolution of the
+desktop.
+The particle simulation is computed before the demo starts, which takes
+a few seconds.
+The demo stops at the end of the music.
 .SH OPTIONS
 .TP
---window
-Start the demo in window mode
+\f[B]-f\f[R]
+Run in a window instead of fullscreen (1280x720 by default).
 .TP
---help
-Display help for the command
-.SH AUTHOR
-.PP
-Gustaf La
-.PD 0
-.P
-.PD
-Original author and developer
-.PD 0
-.P
-.PD
-<https://github.com/gustafla>
-.SH SEE ALSO
-.IP \[bu] 2
-GitHub repository: <https://github.com/gustafla/particle-sim-thingy>
-.IP \[bu] 2
-Pouët page: <https://www.pouet.net/prod.php?which=90148>
-.IP \[bu] 2
-Demozoo entry: <https://demozoo.org/productions/274880/>
-.IP \[bu] 2
-Demoscene background: <https://en.wikipedia.org/wiki/Demoscene>
+\f[B]-w\f[R] \f[I]width\f[R], \f[B]-h\f[R] \f[I]height\f[R]
+Size of the window, used with \f[B]-f\f[R].
+.TP
+\f[B]-b\f[R] \f[I]bpm\f[R], \f[B]-r\f[R] \f[I]rows\f[R]
+Tempo of the music (default: 70 beats per minute) and number of rows per
+beat of the sync tracks (default: 16).
+Other values break the synchronization of the demo.
+.TP
+\f[B]-a\f[R] \f[I]major\f[R], \f[B]-i\f[R] \f[I]minor\f[R]
+Version of the OpenGL context (default: 2.0).
+.TP
+\f[B]-e\f[R], \f[B]-c\f[R], \f[B]-m\f[R]
+Profile of the OpenGL context: OpenGL ES (default), core, or
+compatibility.
+.TP
+\f[I]title\f[R]
+Title of the window.
+.SH CONTROLS
+.TP
+\f[B]Esc\f[R], \f[B]q\f[R], or closing the window
+quit.
+.SH FILES
+.TP
+\f[I]/usr/share/particlesimthingy-by-mehu/\f[R]
+Music, shaders and GNU Rocket sync tracks of the demo.
 .SH BUGS
 .PP
-No known bugs at this time.
+No known bugs.
+.SH SEE ALSO
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=90148>
+.PP
+Source code: <https://github.com/gustafla/particle-sim-thingy> and
+<https://github.com/gustafla/mehustin>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Mehu.
+.PP
+Code by Mehu (Lauri Gustafsson).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Mehu.

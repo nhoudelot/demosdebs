@@ -1,0 +1,125 @@
+Description: build with the Rust crates of Debian
+ The demo was written for rand 0.7, rand_xorshift 0.2, cgmath 0.17 and
+ simple_logger 1; Debian provides rand 0.8, rand_xorshift 0.3 and
+ simple_logger 1.16 to 5. rand 0.8 takes a range in gen_range().
+ .
+ cgmath is not packaged in Ubuntu 24.04 and Debian 12: the cgmath 0.18
+ crate of Debian (with approx 0.5) is shipped in the cgmath directory of
+ the orig tarball, and used through a path dependency.
+ .
+ The opengles crate (a fork by the author, fetched from git upstream) is
+ shipped in the opengles directory of the orig tarball and used through a
+ path dependency. Its khronos and libc dependencies only provided C types:
+ they are replaced by the types of std::os::raw. The info logs are cast to
+ *mut GLchar instead of *mut i8, since char is unsigned on ARM.
+ .
+ The demo is built as a static library, linked into the mehustin
+ executable, instead of a shared libdemo.so.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -5,12 +5,15 @@
+ edition = "2018"
+ 
+ [dependencies]
+-opengles = { git = "https://github.com/gustafla/rust-opengles" }
++opengles = { path = "opengles" }
+ log = { version = "0.4", features = ["release_max_level_info"] }
+-simple_logger = { version = "1", default-features = false }
+-rand = "0.7.3"
+-rand_xorshift = "0.2.0"
+-cgmath = { version = "0.17.0", default-features = false }
++simple_logger = { version = ">= 1", default-features = false }
++rand = "0.8"
++rand_xorshift = "0.3"
++cgmath = { path = "cgmath", default-features = false }
+ 
+ [lib]
+-crate-type = ["cdylib"]
++crate-type = ["staticlib"]
++
++[profile.release]
++panic = "abort"
+--- a/opengles/Cargo.toml
++++ b/opengles/Cargo.toml
+@@ -11,5 +11,3 @@
+ exclude       = [".gitignore"]
+ 
+ [dependencies]
+-khronos = "0.1.2"
+-libc    = "0.1.10"
+--- a/opengles/src/glesv2.rs
++++ b/opengles/src/glesv2.rs
+@@ -34,12 +34,20 @@
+ use std::mem::size_of;
+ use std::str::from_utf8;
+ 
+-use khronos::{
+-    khronos_float_t, khronos_int32_t, khronos_int8_t, khronos_intptr_t, khronos_ssize_t,
+-    khronos_uint8_t,
+-};
++#[allow(non_camel_case_types)]
++type khronos_float_t = f32;
++#[allow(non_camel_case_types)]
++type khronos_int32_t = i32;
++#[allow(non_camel_case_types)]
++type khronos_int8_t = i8;
++#[allow(non_camel_case_types)]
++type khronos_intptr_t = isize;
++#[allow(non_camel_case_types)]
++type khronos_ssize_t = isize;
++#[allow(non_camel_case_types)]
++type khronos_uint8_t = u8;
+ 
+-use libc::{c_char, c_int, c_short, c_uchar, c_uint, c_ushort, c_void};
++use std::os::raw::{c_char, c_int, c_short, c_uchar, c_uint, c_ushort, c_void};
+ 
+ // -------------------------------------------------------------------------------------------------
+ // TYPES
+@@ -1056,7 +1064,7 @@
+             program,
+             max_length,
+             &mut length,
+-            log.as_mut_vec().as_mut_ptr() as *mut i8,
++            log.as_mut_vec().as_mut_ptr() as *mut GLchar,
+         );
+ 
+         if length > 0 {
+@@ -1099,7 +1107,7 @@
+             shader,
+             max_length,
+             &mut length,
+-            log.as_mut_vec().as_mut_ptr() as *mut i8,
++            log.as_mut_vec().as_mut_ptr() as *mut GLchar,
+         );
+ 
+         if length > 0 {
+--- a/opengles/src/lib.rs
++++ b/opengles/src/lib.rs
+@@ -22,8 +22,6 @@
+ // DEPENDENCIES
+ // -------------------------------------------------------------------------------------------------
+ 
+-extern crate khronos;
+-extern crate libc;
+ 
+ // -------------------------------------------------------------------------------------------------
+ // MODULES
+--- a/src/particle_system/particle_spawner.rs
++++ b/src/particle_system/particle_spawner.rs
+@@ -47,9 +47,9 @@
+                 let positions: Vec<_> = (0..n)
+                     .map(|_| {
+                         [
+-                            self.rng.gen_range(pos1[0], pos2[0]),
+-                            self.rng.gen_range(pos1[1], pos2[1]),
+-                            self.rng.gen_range(pos1[2], pos2[2]),
++                            self.rng.gen_range(pos1[0]..pos2[0]),
++                            self.rng.gen_range(pos1[1]..pos2[1]),
++                            self.rng.gen_range(pos1[2]..pos2[2]),
+                         ]
+                     })
+                     .collect();

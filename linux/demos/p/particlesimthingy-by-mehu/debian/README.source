@@ -1,0 +1,34 @@
+particlesimthingy-by-mehu for Debian
+------------------------------------
+
+The released demo (Assembly Winter 2020) contains a prebuilt mehustin
+executable and a libdemo.so module. Since version 1.0+git20200222, the
+package is built from the source code instead. The orig tarball
+particlesimthingy-by-mehu-1.0+git20200222.tar.xz contains:
+
+ - at its root, the demo: https://github.com/gustafla/particle-sim-thingy
+   at commit a29b7bd03034 (2020-02-22, last commit before the release);
+ - mehustin/: the loader, https://github.com/gustafla/mehustin at commit
+   3a8e9d4fa594 (2020-02-22), without its git submodules (stb, rocket):
+   the package uses libstb-dev and librocket-dev instead;
+ - opengles/: the opengles crate, https://github.com/gustafla/rust-opengles
+   at commit 99c743915961 (2020-02-19), that Cargo fetched from git; it is
+   not packaged in Debian;
+ - cgmath/: the cgmath 0.18.0 crate, as packaged in Debian
+   (librust-cgmath-dev 0.18.0-1, with its relax-dep.diff patch: approx
+   0.5), without its tests, benches and dev-dependencies. cgmath is not
+   packaged in Ubuntu 24.04 and Debian 12;
+ - release/: the data files of the released demo (shaders, programs.txt,
+   quad.abuf, music.ogg and the GNU Rocket sync tracks). The sync tracks
+   only exist in the release, and particle.vert and programs.txt were
+   changed after the last commit, so the package installs these files and
+   not those of resources/.
+
+The other Rust crates come from Debian (librust-*-dev). They are newer
+than the versions used in 2020, see debian/patches/01_use-debian-rust-crates.patch.
+With rand 0.8, the random particle positions are not exactly those of the
+original demo.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 15:00:00 +0100

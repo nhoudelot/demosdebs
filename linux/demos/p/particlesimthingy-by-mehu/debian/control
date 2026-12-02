@@ -5,25 +5,49 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
- libsdl2-dev
+ dh-exec,
+ cargo:native,
+ rustc:native,
+ libstd-rust-dev,
+ dh-cargo,
+ python3:native,
+ pkgconf,
+ librust-approx-dev:native,
+ librust-num-traits-dev:native,
+ librust-log-dev:native,
+ librust-rand-dev:native,
+ librust-rand-xorshift-dev:native,
+ librust-simple-logger-dev:native,
+ libsdl2-dev,
+ libgles-dev,
+ libstb-dev,
+ librocket-dev,
+Build-Conflicts:
+ cargo-1.74,
+ cargo-web,
+ rustc-1.74,
+ rustc-web,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=90148
 
 Package: particlesimthingy-by-mehu
-Architecture: amd64 i386
-Multi-Arch: foreign
+Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- particlesimthingy-by-mehu-data,
- common-install-function-ddebs(>=1.61)
+ particlesimthingy-by-mehu-data (>= ${source:Upstream-Version}),
 Description: Demo by Mehu, released in 2020
- Ranked 6th at the Assembly 2020 Winter One Scene competition
+ "Particle sim thingy" by Mehu, a particle simulation demo written in Rust
+ with OpenGL ES 2.0, and run by the mehustin loader (SDL2, stb_vorbis and
+ GNU Rocket). Ranked 6th in the One Scene competition of Assembly Winter
+ 2020.
+ .
+ This package is built from the source code of the demo.
 
 Package: particlesimthingy-by-mehu-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends}
+ ${misc:Depends},
 Description: Data files for particlesimthingy-by-mehu
- particlesimthingy-by-mehu data files
+ Music, shaders and sync tracks of "Particle sim thingy", a demo by Mehu.

@@ -1,0 +1,92 @@
+Description: build mehustin with the libraries of the system
+ The mehustin loader of the demo used git submodules for stb and GNU
+ Rocket. It now uses stb_vorbis from libstb (pkg-config stb) and the
+ rocket player library of librocket-dev.
+ .
+ The build uses CC, PKG_CONFIG, CPPFLAGS, CFLAGS and LDFLAGS from the
+ environment (cross-build and hardening flags of dpkg), and no longer
+ strips the executable (dh_strip does it). In release mode, the scene is
+ linked statically from DEMO_LIB, the libdemo.a static library built by
+ cargo, instead of a shared libdemo.so.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/mehustin/common.mk
++++ b/mehustin/common.mk
+@@ -1,20 +1,14 @@
+-OBJS=$(patsubst %.c,%.o,$(SOURCES:src/%=$(BUILDDIR)/%))
+-
+ # link target
+ $(TARGET): $(OBJS)
+ 	$(info Linking $@)
+ 	@mkdir -p $(@D)
+-	@$(CC) -o $(TARGET) $(CFLAGS) $(OBJS) $(LDFLAGS) $(LDLIBS)
+-ifeq ($(DEBUG),0)
+-	$(info Stripping $@)
+-	@$(STRIP) $(TARGET)
+-endif
++	$(CC) -o $(TARGET) $(CFLAGS) $(LDFLAGS) $(OBJS) $(LDLIBS)
+ 
+ # compile target
+ $(BUILDDIR)/%.o: src/%.c
+ 	$(info Compiling $@)
+ 	@mkdir -p $(@D)
+-	@$(CC) $(CFLAGS) -c -o $@ $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ .PHONY: clean
+ 
+--- a/mehustin/config.mk
++++ b/mehustin/config.mk
+@@ -12,11 +12,11 @@
+ # build and install settings
+ PREFIX?=demo
+ BASE?=.
+-CC:=gcc
+-STRIP:=strip --strip-all
+-CFLAGS+=-std=c99 -Wall -Wextra -Wpedantic -I$(BASE) -I$(BASE)/lib/stb -I$(BASE)/lib/rocket/lib
+-LDFLAGS+=-L$(BASE)/lib/rocket/lib -L$(BASE)/$(BUILDDIR)
++PKG_CONFIG?=pkg-config
++CFLAGS+=-std=c99 -Wall -Wextra -Wpedantic -I$(BASE) -I/usr/include/librocket
++LDFLAGS+=-L$(BASE)/$(BUILDDIR)
+ 
+-PKGS_EXECUTABLE:=sdl2
++PKGS_EXECUTABLE:=sdl2 stb
+ PKGS_MODULE:=glesv2
+ 
++OBJS=$(patsubst %.c,%.o,$(SOURCES:src/%=$(BUILDDIR)/%))
+--- a/mehustin/executable.mk
++++ b/mehustin/executable.mk
+@@ -3,11 +3,12 @@
+ TARGET:=$(BUILDDIR)/mehustin
+ SOURCES=$(wildcard src/base/*.c)
+ 
+-CFLAGS+=$(shell pkg-config --cflags $(PKGS_EXECUTABLE))
+-LDLIBS+=$(shell pkg-config --libs $(PKGS_EXECUTABLE)) -lm
++CFLAGS+=$(shell $(PKG_CONFIG) --cflags $(PKGS_EXECUTABLE))
++LDLIBS+=$(shell $(PKG_CONFIG) --libs $(PKGS_EXECUTABLE)) -lm
+ 
++# DEMO_LIB: the static library of the scene (libdemo.a built by cargo)
+ ifeq ($(DEBUG),0)
+-LDLIBS+=-lrocket-player -ldemo
++LDLIBS+=-lrocket-player $(DEMO_LIB) $(shell $(PKG_CONFIG) --libs $(PKGS_MODULE)) -lm -lpthread -ldl -lgcc_s
+ else
+ LDLIBS+=-lrocket -ldl
+ CFLAGS+=-DDEMO_RTDL
+@@ -25,4 +26,3 @@
+ 	cp demo.sh $(PREFIX)/
+ 	-git clone ./ $(PREFIX)/src
+ 	-cd $(PREFIX)/src; git remote remove origin
+-
+--- a/mehustin/src/base/player.c
++++ b/mehustin/src/base/player.c
+@@ -1,6 +1,7 @@
+ #include "player.h"
+ #include <stdio.h>
+-#include "stb_vorbis.c"
++#define STB_VORBIS_HEADER_ONLY
++#include <stb_vorbis.h>
+ 
+ static int min(int a, int b) {
+     if (a < b) return a;

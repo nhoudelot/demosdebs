@@ -1,0 +1,112 @@
+Description: read the data from DATADIR, start in fullscreen, enable vsync
+ mehustin and the scene read the music, the shaders and the sync tracks
+ from the current directory: when DATADIR is defined, mehustin changes to
+ this directory at startup, so the demo works from any directory.
+ .
+ The defaults are now the settings of the released demo (run.sh: -b 70
+ -r 16 -f): 70 BPM, 16 rows per beat, fullscreen. Fullscreen uses the
+ desktop resolution (SDL_WINDOW_FULLSCREEN_DESKTOP) instead of changing
+ the video mode, and the scene is initialized with the drawable size of
+ the window. -f switches to a 1280x720 window (-w and -h change its size).
+ .
+ Vertical synchronization is enabled after the creation of the OpenGL
+ context. All the pending events are read at each frame; before, only one
+ was read, and the event structure was read uninitialized when there was
+ no event.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/mehustin/src/base/main.c
++++ b/mehustin/src/base/main.c
+@@ -12,8 +12,9 @@
+ }
+ 
+ int main(int argc, char *argv[]) {
+-    // parse arguments
+-    int opt, width = 640, height = 360, fs = 0, bpm = 120, rpb = 8,
++    // parse arguments; the defaults are the settings of the released demo
++    // (run.sh: -b 70 -r 16 -f), in fullscreen at the desktop resolution
++    int opt, width = 1280, height = 720, fs = 1, bpm = 70, rpb = 16,
+         gl_major = 2, gl_minor = 0, gl = SDL_GL_CONTEXT_PROFILE_ES;
+     while ((opt = getopt(argc, argv, "w:h:b:r:a:i:ecmf")) != -1) {
+         switch (opt) {
+@@ -31,6 +32,14 @@
+         }
+     }
+ 
++#ifdef DATADIR
++    // music, shaders and sync tracks are read from the current directory
++    if (chdir(DATADIR)) {
++        perror(DATADIR);
++        return EXIT_FAILURE;
++    }
++#endif
++
+     // start sdl video (+events) and audio
+     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)) {
+         fprintf(stderr, "SDL2 failed to initialize: %s\n", SDL_GetError());
+@@ -49,9 +58,9 @@
+     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, gl);
+ 
+     // get an opengl window
+-    SDL_Window *window = SDL_CreateWindow((optind < argc ? argv[optind] : "-"),
++    SDL_Window *window = SDL_CreateWindow((optind < argc ? argv[optind] : "Particle sim thingy"),
+             SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height,
+-            SDL_WINDOW_OPENGL | (fs ? SDL_WINDOW_FULLSCREEN : 0));
++            SDL_WINDOW_OPENGL | (fs ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0));
+     if (!window) {
+         fprintf(stderr, "SDL2 failed to initialize a window: %s\n",
+                 SDL_GetError());
+@@ -72,6 +81,14 @@
+         return EXIT_FAILURE;
+     }
+ 
++    // vertical synchronization
++    if (SDL_GL_SetSwapInterval(1)) {
++        fprintf(stderr, "Cannot enable vsync: %s\n", SDL_GetError());
++    }
++
++    // render at the real size of the window (desktop size in fullscreen)
++    SDL_GL_GetDrawableSize(window, &width, &height);
++
+     // connect/init rocket and prepare demo for rendering
+     if (demo_init(player, width, height)) {
+         fprintf(stderr, "Demo failed to initialize\n");
+@@ -92,20 +109,25 @@
+     while(!player_at_end(player)) {
+ #endif
+         // get sdl events like keyboard or kill signals
+-        SDL_PollEvent(&e);
+-        if (e.type == SDL_QUIT) {
+-            break;
+-        } else if (e.type == SDL_KEYDOWN) {
+-            if (e.key.keysym.sym == SDLK_ESCAPE || e.key.keysym.sym == SDLK_q) {
+-                break;
+-            }
++        int quit = 0;
++        while (!quit && SDL_PollEvent(&e)) {
++            if (e.type == SDL_QUIT) {
++                quit = 1;
++            } else if (e.type == SDL_KEYDOWN) {
++                if (e.key.keysym.sym == SDLK_ESCAPE || e.key.keysym.sym == SDLK_q) {
++                    quit = 1;
++                }
+ #ifdef DEBUG
+-            else if (e.key.keysym.sym == SDLK_r) {
+-                if (demo_reload()) {
+-                    break;
++                else if (e.key.keysym.sym == SDLK_r) {
++                    if (demo_reload()) {
++                        quit = 1;
++                    }
+                 }
+-            }
+ #endif
++            }
++        }
++        if (quit) {
++            break;
+         }
+ 
+         // render and show to screen

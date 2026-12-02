@@ -1,11 +1,37 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Source: https://www.pouet.net/prod.php?which=90148
-Upstream-Name: particlesimthingy-by-mehu
+Upstream-Name: Particle sim thingy
+Upstream-Contact: Lauri Gustafsson (Mehu) <me@gustafla.space>
+Source: https://github.com/gustafla/particle-sim-thingy
+Comment:
+ The orig tarball is made of the source code of the demo (commit a29b7bd of
+ particle-sim-thingy), of the mehustin loader (commit 3a8e9d4 of
+ https://github.com/gustafla/mehustin, without its git submodules) and of
+ the opengles crate (commit 99c7439 of
+ https://github.com/gustafla/rust-opengles), of the cgmath 0.18.0 crate
+ (as packaged in Debian, librust-cgmath-dev 0.18.0-1, without its tests,
+ benches and dev-dependencies), and of the data files of the
+ released demo (release directory), from the Assembly Winter 2020 archive
+ (https://files.scene.org/view/parties/2020/assembly_winter20/one_scene/particle-sim-thingy-by-mehu.gz).
 
 Files: *
-Copyright: 2019-2020 Mehu
+Copyright: 2019-2020 Lauri Gustafsson (Mehu)
 License: public-domain
  (probably freeware)
+ .
+ The particle-sim-thingy repository has no license file.
+
+Files: mehustin/*
+Copyright: 2018-2020 Lauri Gustafsson (Mehu)
+License: GPL-3.0+
+
+Files: opengles/*
+Copyright: 2015 Sean Kerr
+           2019 Lauri Gustafsson
+License: Apache-2.0
+
+Files: cgmath/*
+Copyright: 2013-2014 The CGMath Developers
+License: Apache-2.0
 
 Files: debian/*
 Copyright: 2025-2026 Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -24,6 +50,22 @@ License: GPL-3.0+
  .
  You should have received a copy of the GNU General Public License
  along with this program. If not, see <https://www.gnu.org/licenses/>.
-Comment:
+ .
  On Debian systems, the complete text of the GNU General
  Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+ http://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ .
+ On Debian systems, the complete text of the Apache License, Version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".

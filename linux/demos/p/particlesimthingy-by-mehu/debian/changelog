@@ -1,3 +1,39 @@
+particlesimthingy-by-mehu (1.0+git20200222-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream version, built from the source code instead of the
+    prebuilt binaries: the orig tarball contains the demo
+    (particle-sim-thingy, commit a29b7bd), the mehustin loader (commit
+    3a8e9d4), the opengles crate (commit 99c7439), the cgmath 0.18 crate
+    (not packaged in Ubuntu 24.04 and Debian 12) and the data files of the
+    released demo (see debian/README.source)
+  * debian/patches/01_use-debian-rust-crates.patch : build with the Rust
+    crates of Debian, the demo is built as a static library
+  * debian/patches/02_build-mehustin-with-system-libraries.patch : use
+    libstb and librocket, the flags of dpkg (hardening, cross-build)
+  * debian/patches/03_datadir-fullscreen-and-vsync.patch : read the data
+    from /usr/share/particlesimthingy-by-mehu/, start in fullscreen at the
+    desktop resolution with the settings of the released demo, enable vsync,
+    read all the pending events
+  * debian/rules : build with cargo (Debian wrapper) and make, hardening
+  * debian/control : Architecture any, new Build-Depends, no more
+    dependency on common-install-function-ddebs, Build-Conflicts with the
+    other versions of rustc and cargo (rustc-web, rustc-1.74), whose
+    standard library does not match libstd-rust-dev in cross-builds; the
+    librust-*-dev crates are taken from the build architecture (:native),
+    their dependencies are not installable on arm64 in Ubuntu 26.04
+  * debian/scripts, debian/*.links : removed, the executable is installed
+    as /usr/bin/particlesimthingy-by-mehu
+  * debian/copyright : added the mehustin (GPL-3.0+) and opengles
+    (Apache-2.0) parts
+  * debian/README.source : added
+  * debian/particlesimthingy-by-mehu.6.md : rewritten with the options of
+    the program, added a French manual page
+  * debian/resources/particlesimthingy-by-mehu.desktop : added Keywords
+  * debian/*.lintian-overrides : added groff-message for the manual pages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 14:41:25 +0100
+
 particlesimthingy-by-mehu (1.0-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
