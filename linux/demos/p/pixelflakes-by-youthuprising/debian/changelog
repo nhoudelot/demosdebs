@@ -1,3 +1,26 @@
+pixelflakes-by-youthuprising (1.0-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/resources : added the icon (it was an empty file), made from the
+    Pouët screenshot
+  * debian/rules : dpkg-shlibdeps now runs on a copy of the executable
+    without libGLEW.so.1.10 and libbass.so (patchelf), instead of using a
+    prebuilt libGLEW.so.1.10 shipped in debian/resources (removed)
+  * debian/control : added libgl-dev and patchelf to Build-Depends
+  * debian/pixelflakes-by-youthuprising.links : Log.txt now points to
+    /dev/null instead of /tmp/Log.txt (shared, predictable file in /tmp)
+  * debian/resources/pixelflakes-by-youthuprising.desktop : added Keywords
+  * debian/pixelflakes-by-youthuprising.lintian-overrides : removed the
+    unused hardening-no-fortify-functions and symlink-target-in-tmp
+    overrides, added groff-message for the manual pages
+  * debian/README.source : added the result of the search for the source
+    code and the explanation of the compatibility links
+  * debian/README.Debian : updated
+  * debian/pixelflakes-by-youthuprising.6.md : rewritten, added a French
+    manual page
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 14:29:19 +0100
+
 pixelflakes-by-youthuprising (1.0-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

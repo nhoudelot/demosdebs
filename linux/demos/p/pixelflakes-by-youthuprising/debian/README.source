@@ -1,14 +1,29 @@
 pixelflakes-by-youthuprising for Debian
 --------------------------------------
 
-executable seems to be compiled for Arch ?
+The upstream archive only contains prebuilt binaries. Only the Linux
+x86-64 executable is installed; the Windows files are left in the
+source package as shipped by the authors.
 
+No source code found on Pouët (download links and comments), scene.org
+and GitHub (2026-12-02). Demozoo could not be searched (HTTP 403).
+
+The executable is linked against GLEW 1.10 and libbass.so. The
+compatibility link libGLEW.so.1.10 points to the GLEW library of the
+distribution (all the GLEW symbols used by the demo are still exported
+by GLEW 2.2), and libbass.so comes from libbass2. As these libraries
+only exist through the links, dpkg-shlibdeps runs on a copy of the
+executable without them (patchelf), and they are declared by hand in
+debian/control.
+
+executable seems to be compiled for Arch Linux (2014)
+
+GCC: (GNU) 4.9.0 20140507 (prerelease)
 GCC: (GNU) 4.9.0 20140604 (prerelease)
 
 Source files:
 -------------
-
-home/greg/dev/cpp/beast/src/Engine/BASS/BASSAudioDevice.cpp
+/home/greg/dev/cpp/beast/src/Engine/BASS/BASSAudioDevice.cpp
 /home/greg/dev/cpp/beast/src/Engine/Engine.cpp
 /home/greg/dev/cpp/beast/src/Engine/GL/OGLFrameBuffer.cpp
 /home/greg/dev/cpp/beast/src/Engine/GL/OGLShader.cpp
@@ -32,6 +47,6 @@ device.c
 init.c
 track.c
 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 10 Dec 2019 01:24:07 +0100
-
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 15:00:00 +0100
