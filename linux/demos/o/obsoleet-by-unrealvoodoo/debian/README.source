@@ -1,6 +1,20 @@
 obsoleet-by-unrealvoodoo for Debian
 -----------------------------------
 
+No source code found on Pouët, scene.org (obsoleet_by_unreal_voodoo.zip
+only holds the Windows and Linux executables), unrealvoodoo.org (only the
+4k Wandering Star has a source archive), GitHub and the web (2026-12-02;
+Demozoo refused the search with a 403 error).
+
+The Debian launcher starts bin/player directly instead of the upstream
+obsoleet script, which ran "chmod +x bin/player" (impossible under /usr)
+and overwrote LD_LIBRARY_PATH. It also sets GLIBCPP_FORCE_NEW=1: with
+the libstdc++5 of Ubuntu noble (3.3.6-30ubuntu2) and Debian bookworm
+(3.3.6-34), the player crashed in std::__default_alloc_template::allocate
+when entering its main loop. The variable makes libstdc++5 use plain
+new/delete; it changes nothing with the rebuilt libstdc++5 of demosdebs
+(3.3.6-15-0ddebs3, resolute and trixie), which did not crash.
+
 executable seems to be compiled for Debian Sarge (3.1)
 
 GCC: (GNU) 3.3.3 (Debian 20040401)
@@ -21,6 +35,8 @@ initfini.c
 tinyxml.cpp
 tinyxmlerror.cpp
 tinyxmlparser.cpp
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 20 Nov 2019 11:30:51 +0100
 

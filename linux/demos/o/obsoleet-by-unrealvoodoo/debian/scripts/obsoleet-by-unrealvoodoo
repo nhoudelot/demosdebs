@@ -6,15 +6,17 @@ domain=obsoleet-by-unrealvoodoo
 
 APP_FULLNAME="obsoleet"
 APP_COPYRIGHT="Unreal Voodoo"
-APP_DESC="demo by Unreal Voodoo- released in 2004"
+APP_DESC="demo by Unreal Voodoo, released in 2004"
 
-APP_EXE="obsoleet"
+APP_EXE="bin/player"
 
 function run()
 {
 	backuppwd=$(pwd)
 	cd /usr/lib/i386-linux-gnu/${domain}
-	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE}
+	# the pool allocator of the Debian and Ubuntu libstdc++5 crashes the
+	# player when it enters its main loop: use plain new/delete instead
+	GLIBCPP_FORCE_NEW=1 SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./bin:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE} obsoleet.d3m0
 	cd $backuppwd
 }
 
