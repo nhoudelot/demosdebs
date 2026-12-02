@@ -1,3 +1,22 @@
+onceuponatimeintheeast-by-fit (1.0+1-0ddebs15) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/08_use-build-flags-everywhere.patch : use $(PKG_CONFIG)
+    for libpng, let cool_mzx inherit $(CC) and pass $(CPPFLAGS) to it
+    (_FORTIFY_SOURCE now covers the music player code)
+  * debian/patches : normalised the DEP-3 headers (Author and Assisted-By
+    fields of patches 02, 04 and 07)
+  * debian/rules : removed the PKG_CONFIG_PATH export, no longer needed
+  * debian/copyright : the source code is under the WTFPL 2.0 (PORTING.txt)
+  * debian/control : longer descriptions
+  * debian/*.6.md : rewrote the manual page (keys, files) and added a
+    French translation
+  * debian/resources/*.desktop : added Keywords and a French comment
+  * debian/*.lintian-overrides : groff-message false positive of pandoc
+  * debian/README.source : updated
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 10:30:00 +0100
+
 onceuponatimeintheeast-by-fit (1.0+1-0ddebs14) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

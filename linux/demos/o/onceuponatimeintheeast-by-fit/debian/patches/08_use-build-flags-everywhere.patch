@@ -1,0 +1,40 @@
+Description: pass the Debian build flags to every compilation step
+ Use $(PKG_CONFIG) for libpng as well, so the cross pkg-config is used
+ when cross-compiling, let cool_mzx inherit $(CC) from the main Makefile
+ instead of forcing $(DEB_HOST_GNU_TYPE)-gcc, and pass $(CPPFLAGS) when
+ compiling cool_mzx, so _FORTIFY_SOURCE also applies to the player code.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/Makefile
++++ b/Makefile
+@@ -9,7 +9,7 @@
+ PKG_CONFIG ?= pkg-config
+ CFLAGS += -Wall -pipe -std=c99 \
+  -fno-strict-aliasing $(shell $(PKG_CONFIG) --cflags sdl2) -DBLKSIZE=4096 \
+- -DDOUBLEPIX -DDATADIR=\"/usr/share/onceuponatimeintheeast-by-fit/data/\" $(shell pkg-config libpng --cflags)
++ -DDOUBLEPIX -DDATADIR=\"/usr/share/onceuponatimeintheeast-by-fit/data/\" $(shell $(PKG_CONFIG) libpng --cflags)
+ LDFLAGS += $(shell $(PKG_CONFIG) sdl2 libpng --libs) -lz -lm
+ RANLIB := ranlib
+ AR := ar
+@@ -106,7 +106,7 @@
+ 	mv $< $@
+ 
+ cool_mzx/cool_mzx.a:
+-	cd cool_mzx && $(MAKE) CC=$(DEB_HOST_GNU_TYPE)-gcc
++	cd cool_mzx && $(MAKE)
+ 
+ clean:
+ 	-@$(RM_F) $(TARGET) *.o *~ *.gpe
+--- a/cool_mzx/Makefile
++++ b/cool_mzx/Makefile
+@@ -7,7 +7,7 @@
+ 	$(RANLIB) $(PLUGIN) $@
+ 
+ %.o: %.c $(HEADERS)
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ clean:
+ 	-@$(RM_F) *.o *.a *~ *.bak
