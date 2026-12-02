@@ -4,36 +4,38 @@ source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=mahh-by-lhb
 
-APP_FULLNAME="Mahh"
+APP_FULLNAME="Mähh"
 APP_COPYRIGHT="LHB"
-APP_DESC="Demo by LHB, released in 2017"
+APP_DESC="Demo by Laserboy + Hot Multimedia, released in 2017"
 
 APP_EXE="metabits-linux"
+
+function usage()
+{
+	NSH_std_usage
+	echo "    --fs				run in full screen"
+	echo "    --fullhd				use a 1920x1080 window"
+	echo "    --720p				use a 1280x720 window"
+	echo "    --nomusic				run without music"
+	echo "    --skip SECONDS			start the demo at SECONDS"
+}
 
 function run()
 {
 	backuppwd=$(pwd)
 	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	SDL12COMPAT_OPENGL_SCALING=0 LD_LIBRARY_PATH=./:/usr/lib/x86_64-linux-gnu/sdl12-compat/ ./${APP_EXE}
-	cd $backuppwd || exit
+	SDL12COMPAT_OPENGL_SCALING=0 LD_LIBRARY_PATH=./:/usr/lib/x86_64-linux-gnu/sdl12-compat/ ./${APP_EXE} "$@"
+	cd "$backuppwd" || exit
 }
 
 
-if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
-	exit 1
-elif [ "$#" -lt "1" ]; then
-	run
-else
-	case "$1" in
-	--help)
-		NSH_std_usage
-		;;
-	*)
-		NSH_std_usage
-		exit 1
-		;;
-	esac
-fi
+case "$1" in
+--help)
+	usage
+	;;
+*)
+	run "$@"
+	;;
+esac
 
 exit 0

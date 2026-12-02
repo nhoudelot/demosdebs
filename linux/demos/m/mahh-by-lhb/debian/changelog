@@ -1,3 +1,23 @@
+mahh-by-lhb (1.0-0ddebs4) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/mahh-by-lhb : pass the options of the demo (--fs,
+    --fullhd, --720p, --nomusic, --skip) to the executable
+  * debian/rules : compute the shlibs on a copy without libGLEW.so.1.13
+    (patchelf) instead of resolving it with a bundled library
+  * debian/resources/libGLEW.so.1.13 : removed the bundled library
+  * debian/resources : added the missing icon (the png was empty)
+  * debian/resources/*.desktop : added Keywords, full group name
+  * debian/control : full group name, longer descriptions (fixes
+    description-synopsis-is-duplicated), patchelf in Build-Depends
+  * debian/copyright : removed the Upstream-Contact placeholder
+  * debian/*.6.md : documented the options, added a French translation
+  * debian/README.source : added, with the result of the source code search
+  * debian/*.lintian-overrides : override hardening-no-pie and
+    hardening-no-bindnow (prebuilt executable) and the pandoc groff-message
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 01:30:00 +0100
+
 mahh-by-lhb (1.0-0ddebs3) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
