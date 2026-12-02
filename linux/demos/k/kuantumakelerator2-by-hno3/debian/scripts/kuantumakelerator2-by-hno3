@@ -13,6 +13,8 @@ function usage()
 {
 	echo "    --window				run in a window"
 	echo "    --nosound				run without sound"
+	echo "    --2005				run without the image filter"
+	echo "    --debug				display the frame rate, Backspace skips to the next part"
 }
 
 
@@ -20,27 +22,21 @@ function run()
 {
 	backuppwd=$(pwd)
 	cd /usr/lib/i386-linux-gnu/${domain}
-	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE} %1
-	cd $backuppwd
+	SDL_VIDEODRIVER=x11 LD_LIBRARY_PATH=./:/usr/lib/i386-linux-gnu/sdl12-compat/ ./${APP_EXE} "$@"
+	cd "$backuppwd"
 }
 
-if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
-	usage
-	exit 1
-elif [ "$#" -lt "1" ]; then
-	run
-else
-	case "$1" in
-	--window)
-		run --window
-		;;
-	--nosound)
-		run --nosound
+# the executable only knows options with a single dash
+args=()
+for arg in "$@"; do
+	case "$arg" in
+	--window|--nosound|--2005|--debug)
+		args+=("${arg#-}")
 		;;
 	--help)
 		NSH_std_usage
 		usage
+		exit 0
 		;;
 	*)
 		NSH_std_usage
@@ -48,6 +44,8 @@ else
 		exit 1
 		;;
 	esac
-fi
+done
+
+run "${args[@]}"
 
 exit 0

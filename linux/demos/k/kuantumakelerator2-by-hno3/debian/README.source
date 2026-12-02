@@ -1,7 +1,26 @@
 kuantumakelerator2-by-hno3 for Debian
 -------------------------------------
 
-have been repackaged
+The upstream archive (kuantum2.zip) has been repackaged: the Windows files
+(kuantum2.exe, sdl.dll) are not included, and kuantum2-linux, which is
+compressed with UPX upstream, is the output of upx -d on that file. It is
+otherwise unmodified.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 26 Mar 2016 03:26:27 +0100
+kuantum2-linux has no section header table, so dpkg-shlibdeps cannot read it.
+debian/add-sections.py adds one to a temporary copy, which is only used to
+compute the dependencies. The installed file is kuantum2-linux itself.
 
+No source code found on Pouët, scene.org, Demozoo, GitHub, the web site of the
+Ohjelmointiputka contest and the Wayback Machine (2026-12-02). Only the
+QBasic source of the first part (MS-DOS) is available.
+
+executable seems to be compiled for an unknown distribution (no GCC string in
+the executable, GLIBC_2.0)
+
+Source files:
+-------------
+none listed, the executable is stripped
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 00:30:00 +0100

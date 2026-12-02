@@ -4,6 +4,8 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
+ libsdl1.2-compat-dev|libsdl1.2-dev,
+ python3:any
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=16257
 Rules-Requires-Root: no
@@ -12,8 +14,11 @@ Package: kuantumakelerator2-by-hno3
 Architecture: i386
 Depends:
  ${misc:Depends},
- common-install-function-ddebs(>=1.18),
- libsdl1.2-compat,
- libc6
-Description: Linux Demo released in 2005
- Kuantum Akelerator by Hno3, released in 2005
+ ${shlibs:Depends},
+ common-install-function-ddebs (>= 1.18),
+ libsdl1.2-compat|libsdl1.2debian (>= 1.2.68~)
+Description: Kuantum Akelerator 2, demo by Hno3
+ Kuantum Akelerator 2 is a demo by Hno3, released in January 2005. It is the
+ second part of Kuantum Akelerator, a demo for MS-DOS released in 2004.
+ .
+ This package contains the 32-bit Linux executable built by the authors.
