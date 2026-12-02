@@ -1,0 +1,30 @@
+progress3-by-kstorm for Debian
+------------------------------
+
+The upstream archive only contains a prebuilt Linux x86-64 executable
+and the music, as a 48 MB WAV file. To reduce the size of the data
+package, the WAV file is converted to FLAC at build time (sox), and
+converted back to WAV by the postinst script of the data package; the
+prerm script removes it.
+
+Search for the source code (2026-12-02): nothing on Pouët (download
+links and comments), scene.org and the K-Storm web site; Demozoo could
+not be searched (HTTP 403). The GitHub repository
+https://github.com/skarab/linux-demo-progress-3 (2018-06-09) does not
+contain the source code of this demo: its main.cpp loads
+"imported_from_earth.wav" and prints "wav is corrupted", while the
+executable loads "progress_3.wav" and prints "Failed to load WAV". It is
+the code of the previous demo by the same author, "Imported from Earth"
+(https://github.com/skarab/linux-demo-imported-from-earth).
+
+executable seems to be compiled for Gentoo (2018)
+
+GCC: (Gentoo 7.3.0-r3 p1.4) 7.3.0
+
+Source files:
+-------------
+(the executable has no symbol table)
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 15:00:00 +0100
