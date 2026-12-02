@@ -1,3 +1,25 @@
+restart-by-xplsv (1.0-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : depend on python3-gi and gir1.2-gtk-3.0, needed by
+    the launcher (it failed with "No module named 'gi'" on a system
+    without them), build-depend on python3 instead of python3-all-dev
+    (fixes build-depends-on-python-dev-with-no-arch-any), longer
+    description
+  * debian/patches/03_migrate_to_python3.patch : added the DEP-3 header
+    (fixes quilt-patch-missing-description)
+  * debian/copyright : no license found in the upstream archive, use
+    public-domain (probably freeware) instead of GPL-3.0+, full text of
+    the GPL-3.0+ license for debian/*
+  * debian/*.6.md : fixed the credits (sole, r08028) and the ranking,
+    removed the --help option that the launcher does not have, added a
+    French translation
+  * debian/resources/*.desktop : added Keywords
+  * debian/restart-by-xplsv-docs.docs : removed, there is no such package
+  * debian/*.lintian-overrides : override the pandoc groff-message
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 12:00:00 +0100
+
 restart-by-xplsv (1.0-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

@@ -1,3 +1,12 @@
+Description: migrate the launcher to Python 3
+ The launcher uses PyGObject with Python 2 code (types.ListType, byte
+ output of subprocess, Gtk.combo_box_new_text, positional VBox arguments).
+ Port it to Python 3 and the current GTK 3 API, and read the screenshot
+ from the installed data path.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
 --- a/run_demo.py
 +++ b/run_demo.py
 @@ -1,4 +1,4 @@
