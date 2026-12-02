@@ -1,8 +1,37 @@
 nightdrive-by-contraz for Debian
 -------------------------------
 
+The orig tarball is the Linux x86-64 port of the final version
+(ctz-nightdrive-final-linux64.zip on scene.org), without the shared
+libraries bundled upstream.
+
+No source code found on Pouët, scene.org (Linux, Windows, OS X and party
+version archives), Demozoo and GitHub (Contraz account: demosys-py and
+rocket tools only) (2026-12-02).
+
+The executable needs old sonames, provided by links in its private
+directory to the system libraries:
+ * libGLEW.so.1.8 -> libGLEW.so.<system version> (only glewInit is used)
+ * libfmodex64.so -> libfmodex.so.4 (libfmodex4, demosdebs repository)
+ * libvpx.so.1 -> libvpx.so.<system version>: the demo links libvpx but the
+   data contain no video, so the decoder is never initialised and the ABI
+   change of libvpx does not matter.
+libglfw.so.2 is provided directly by libglfw2 (GLFW 2.7.9, demosdebs
+repository): GLFW 3 has another API (no glfwOpenWindow).
+debian/rules reads the system sonames from the -dev packages at build time,
+and runs dpkg-shlibdeps on a copy of the executable whose NEEDED entries are
+renamed with patchelf, so the dependencies are computed for each
+distribution.
+
 executable seems to be compiled for Ubuntu Quantal (12.10)
 
+GCC: (Ubuntu/Linaro 4.6.3-10ubuntu1) 4.6.3 20120918 (prerelease)
 GCC: (Ubuntu/Linaro 4.7.2-2ubuntu1) 4.7.2
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 17 Apr 2018 14:17:50 +0200
+Source files:
+-------------
+(none listed: the executable is stripped)
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 02:00:00 +0100

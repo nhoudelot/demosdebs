@@ -4,12 +4,15 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
+ patchelf,
  libdevil-dev,
  libnoise-dev,
  libfmodex-dev,
  libgl-dev,
  libfltk1.1-dev,
- libglfw-dev|libglfw3-dev
+ libglfw-dev,
+ libglew-dev,
+ libvpx-dev,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=61570
 Rules-Requires-Root: no
@@ -19,27 +22,27 @@ Architecture: amd64
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- libfmodex4,
- libvpxNSHVPXVERSION,
- libglfw2,
- libglewNSHGLEWVERSION,
  nightdrive-by-contraz-data,
- common-install-function-ddebs(>=1.18)
-Description: Demo for Linux, released in 2013
- Demo by Contraz, released in 2013
-  --- "Night Drive - Final version" ---
-  Released at Solskogen 2013
-  .--------------------------------------------------------------------.
-   Credits
-   Code: ................... Dran, Enex and Phlaton
-   Graphics: ................................. Dran
-   3D: ............................. Dran and Micro
-   Music: .................................... Binf
+ common-install-function-ddebs (>= 1.18),
+Description: Night Drive, demo by Contraz released in 2013
+ Night Drive is a demo by the Norwegian group Contraz, released at
+ Solskogen 2013 where it ranked 5th in the PC demo competition.
+ This is the final version, for Linux x86-64.
+ .
+ Credits:
+  Code: Dran, Enex and Phlaton
+  Graphics: Dran
+  3D: Dran and Micro
+  Music: Binf
 
 Package: nightdrive-by-contraz-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends}
-Description: Data files for nightdrive-by-contraz
- nightdrive-by-contraz data files
+ ${misc:Depends},
+Description: Night Drive, demo by Contraz released in 2013 - data files
+ Night Drive is a demo by the Norwegian group Contraz, released at
+ Solskogen 2013 where it ranked 5th in the PC demo competition.
+ .
+ This package contains the data of the demo (resources.7z archive:
+ models, textures, shaders, soundtrack and synchronisation tracks).

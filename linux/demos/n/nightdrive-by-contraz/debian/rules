@@ -1,13 +1,36 @@
 #!/usr/bin/make -f
 
+include /usr/share/dpkg/architecture.mk
+
+PKG    := nightdrive-by-contraz
+EXE    := NightDrive
+LIBDIR := usr/lib/$(DEB_HOST_MULTIARCH)
+
+# Sonames of the system libraries that replace the ones bundled upstream,
+# read from the -dev packages of the build chroot.
+soname = $(shell objdump -p /usr/lib/$(DEB_HOST_MULTIARCH)/$(1) | sed -n 's/^ *SONAME *//p')
+VPX_SONAME    = $(call soname,libvpx.so)
+GLEW_SONAME   = $(call soname,libGLEW.so)
+FMODEX_SONAME = $(call soname,libfmodex.so)
+
 %:
 	dh $@
 
 override_dh_shlibdeps:
-	dh_shlibdeps -- -ldebian/resources/ --ignore-missing-info
+	cp $(EXE) debian/shlibs-check
+	patchelf --replace-needed libvpx.so.1 $(VPX_SONAME) \
+		--replace-needed libGLEW.so.1.8 $(GLEW_SONAME) \
+		--replace-needed libfmodex64.so $(FMODEX_SONAME) \
+		debian/shlibs-check
+	dpkg-shlibdeps -Tdebian/$(PKG).substvars -edebian/shlibs-check
+	rm -f debian/shlibs-check
 
-override_dh_install:
-	dh_install
-	mkdir -p "debian/nightdrive-by-contraz/usr/share/icons/hicolor/128x128/apps/"
-	cp "NightDrive.png" "debian/nightdrive-by-contraz/usr/share/icons/hicolor/128x128/apps/nightdrive-by-contraz.png"
+execute_after_dh_install-arch:
+	install -D -m 644 NightDrive.png \
+		debian/$(PKG)/usr/share/icons/hicolor/128x128/apps/$(PKG).png
 
+execute_after_dh_link-arch:
+	dh_link -p$(PKG) \
+		$(LIBDIR)/$(VPX_SONAME) $(LIBDIR)/$(PKG)/libvpx.so.1 \
+		$(LIBDIR)/$(GLEW_SONAME) $(LIBDIR)/$(PKG)/libGLEW.so.1.8 \
+		$(LIBDIR)/$(FMODEX_SONAME) $(LIBDIR)/$(PKG)/libfmodex64.so
