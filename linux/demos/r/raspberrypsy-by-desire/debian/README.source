@@ -1,15 +1,37 @@
 raspberrypsy-by-desire for Debian
---------------------------------
+---------------------------------
 
-executables had been unpacked from UPX
+The demo is only available as prebuilt executables (Linux x86-64,
+Linux i386, Raspberry Pi and Windows). The package installs the
+executable matching the architecture, with a launcher that starts it from
+its directory, so that it finds its data (dsr-rpsy.dpk and the music).
 
-executable seems to be compiled for Ubuntu Xenial (16.04) (i386 & amd64)
-and Debian 8  (arm)
+The executables had been unpacked from UPX.
 
-64 bit : GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.1) 5.4.0 20160609
-32 bit : GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.2) 5.4.0 20160609
-Armhf  : GCC: (Raspbian 4.9.2-10) 4.9.2
+The x86 executables need libSDL-1.2.so.0 and libGL.so.1. SDL 1.2 is
+provided by libsdl1.2-compat (SDL 1.2 API on top of SDL2), which is
+a manual dependency, because dpkg-shlibdeps would choose libsdl1.2debian.
 
+The Raspberry Pi executable needs libbcm_host.so, libEGL.so and
+libGLESv2.so from the legacy VideoCore driver of Raspberry Pi OS
+(/opt/vc), which is not available in Debian, nor with the KMS driver
+of recent Raspberry Pi OS releases.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 27 Oct 2021 22:53:01 +0200
+No source code found on Pouët, Demozoo, scene.org and GitHub
+(2026-12-02).
 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+executable seems to be compiled for Ubuntu Xenial update (16.04) (i386
+and amd64) and Raspbian 8 jessie (armhf)
+
+32 bit : GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.1) 5.4.0 20160609
+64 bit : GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.2) 5.4.0 20160609
+Armhf  : GCC: (Raspbian 4.8.4-1) 4.8.4
+         GCC: (Raspbian 4.9.2-10) 4.9.2
+
+Source files:
+-------------
+(the executables are stripped: no source file names)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 12:00:00 +0100
