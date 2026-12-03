@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- libsdl1.2-compat-dev,
+ libsdl1.2-compat-dev|libsdl1.2-dev,
  libsdl-image1.2-dev,
  libmad0-dev
 Standards-Version: 4.7.3
@@ -16,11 +16,14 @@ Architecture: amd64
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- libsdl1.2-compat,
+ libsdl1.2-compat|libsdl1.2debian,
  test-by-sigflup-data,
  common-install-function-ddebs(>=1.61)
 Description: Demo by SigFLUP, released in 2017
- Released in 2017 by Test
+ test is a Linux demo released by SigFLUP in March 2017: "Thea dances to
+ the music", a dancer drawn as a point cloud from a depth animation.
+ .
+ This package installs the Linux x86-64 executable released by SigFLUP.
 
 Package: test-by-sigflup-data
 Architecture: all
@@ -28,4 +31,7 @@ Multi-Arch: foreign
 Depends:
  ${misc:Depends},
 Description: Data files for test-by-sigflup
- test-by-sigflup data files
+ test is a Linux demo released by SigFLUP in March 2017.
+ .
+ This package contains the pictures, the depth animation and the music
+ of the demo.
