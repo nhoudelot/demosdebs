@@ -1,53 +1,62 @@
-% secretrooms-by-mikaelfyrekandphiliplafleur(6) Secret Rooms User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Mikael Fyrek and Philip Lafleur
-% 2024-04-22
+% secretrooms-by-mikaelfyrekandphiliplafleur(6) Version 1.0 | Secret Rooms User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Mikael Fyrek and Philip Lafleur
+% 2026-12-02
 
 # NAME
-secretrooms-by-mikaelfyrekandphiliplafleur - the command to run Secret Rooms.
+**secretrooms-by-mikaelfyrekandphiliplafleur** - Secret Rooms, demo by Philip Lafleur and Mikael Fyrek
 
 # SYNOPSIS
-secretrooms-by-mikaelfyrekandphiliplafleur [*options*]
+**secretrooms-by-mikaelfyrekandphiliplafleur** [**\--help**]
 
 # DESCRIPTION
-Secret Rooms is a demo released by Mikael Fyrek and Philip Lafleur in march 2014.
-Ended 1st at NVScene 2014
+**Secret Rooms** (v2) is an OpenGL demo by Philip Lafleur and Mikael
+Fyrek, released in March 2014 and winner of the PC demo competition at
+NVScene 2014.
 
-eleven [code, graphics]
+The demo starts in a 1280x720 window.
 
 # OPTIONS
-\--help
-:   Display help for the command
+**\--help**
+:   Display help for the command.
 
-# Keyboard controls:
-esc
-:  Quit
+# KEYBOARD CONTROLS
+**Esc**
+:   Quit.
 
-f
-:  Toggle fullscreen/window mode
+**f**
+:   Toggle between fullscreen and window mode.
 
-space
-:  Pause/resume
+**Space**
+:   Pause or resume.
 
-left
-:  Seek -2s
+**Left**, **Right**
+:   Seek 2 seconds backward or forward.
 
-right
-:   Seek +2s
+**Up**, **Down**
+:   Seek 10 seconds backward or forward.
 
-up
-:   Seek -10s
+**Page Up**, **Page Down**
+:   Seek 30 seconds backward or forward.
 
-down
-:   Seek +10s
-
-pgup
-:   Seek -30s
-
-pgdn
-:    Seek +30s
-
-# INFOS
-https://www.pouet.net/prod.php?which=62853
+# FILES
+*/usr/share/secretrooms-by-mikaelfyrekandphiliplafleur/data.om*
+:   Data archive of the demo, soundtrack included.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=62853>
+
+# AUTHORS
+Programming and graphics by Philip Lafleur, music by Mikael Fyrek.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+
+# COPYRIGHT
+The program and its files are licensed under the Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 International License, the
+soundtrack under the Creative Commons Attribution-NonCommercial-NoDerivs
+3.0 Unported License.
