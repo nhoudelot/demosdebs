@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
- libsdl1.2-dev,
+ libsdl2-dev,
  pkgconf
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=7534
@@ -16,9 +16,15 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  mplayer,
- thegnusongkaraoke-by-s3k7lunch-data
-Description: wild intro ranked 1st ad Mainframe 2002
- slideshow illustrate RMS singing the freesoftware song
+ thegnusongkaraoke-by-s3k7lunch-data (>= ${source:Upstream-Version})
+Description: Wild demo by s3k7lünch, ranked 1st at Mainframe 2002
+ The GNU song (RMS) - karaoke is a slideshow by s3k7lünch that shows the
+ lyrics of the Free Software Song, sung by Richard Stallman, over drawings
+ and photos of free software figures. It ranked 1st in the wild
+ competition at Mainframe 2002.
+ .
+ This package is compiled from the sources released by the group, ported
+ to SDL2. The music is played by mplayer.
 
 Package: thegnusongkaraoke-by-s3k7lunch-data
 Architecture: all
@@ -26,4 +32,8 @@ Multi-Arch: foreign
 Depends:
  ${misc:Depends}
 Description: Data files for thegnusongkaraoke-by-s3k7lunch
- thegnusongkaraoke-by-s3k7lunch data files
+ The GNU song (RMS) - karaoke is a slideshow by s3k7lünch, released at
+ Mainframe 2002.
+ .
+ This package contains the pictures, the font, the script with the lyrics
+ and the music of the demo.

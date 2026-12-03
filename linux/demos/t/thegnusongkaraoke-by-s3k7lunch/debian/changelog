@@ -1,3 +1,26 @@
+thegnusongkaraoke-by-s3k7lunch (1.0+1-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/06_migrate_to_sdl2.patch : port TinyPTC to SDL2
+    (resizable window keeping the 4:3 ratio, V-Sync, f to switch between
+    full screen and window, Escape/q/closing the window to quit, options
+    --fullscreen, --window and --help), keep the window alive during the
+    waits of the script, stop mplayer when the demo quits, use CPPFLAGS;
+    replaces the unfinished patch that was not in the series
+  * debian/control : build with libsdl2-dev, longer descriptions
+  * debian/thegnusongkaraoke-by-s3k7lunch-data.install : install
+    rms-gnu.pcx, used by the script but missing from the package
+  * debian/resources : added the missing icon (the png was empty), fixed
+    the Icon and Name[fr_FR] of the .desktop file, added Keywords
+  * debian/copyright : the code is released under the GPL (README.dat),
+    TinyPTC under the LGPL
+  * debian/*.6.md : documented the options and keys, added a French
+    translation
+  * debian/*.lintian-overrides : override the pandoc groff-message and
+    package-contains-documentation-outside-usr-share-doc for script.txt
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 01:30:00 +0100
+
 thegnusongkaraoke-by-s3k7lunch (1.0+1-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

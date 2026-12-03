@@ -1,0 +1,483 @@
+Description: port TinyPTC to SDL2, stop the music on exit
+ The demo used SDL 1.2. TinyPTC now uses an SDL2 renderer with V-Sync and a
+ resizable window that keeps the 4:3 ratio of the demo (black borders).
+ Escape, q or closing the window quit, f switches between full screen and
+ window, and the options -f/--fullscreen, -w/--window and -h/--help are
+ added. The waits of the script keep processing the events of the window and
+ follow an absolute clock, so that drawing does not delay the lyrics.
+ mplayer is started with exec and stopped when the demo quits.
+ The Makefile uses sdl2 from pkg-config and passes CPPFLAGS (hardening).
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
+--- a/Makefile
++++ b/Makefile
+@@ -5,9 +5,9 @@
+ CC:=gcc
+ CXX := g++
+ PKG_CONFIG:=pkg-config
+-CFLAGS += $(shell $(PKG_CONFIG) --cflags sdl) -Wall -pipe -std=gnu90
++CFLAGS += $(shell $(PKG_CONFIG) --cflags sdl2) -Wall -pipe -std=gnu99
+ CXXFLAGS += -Wall -pipe
+-LIBS = -L/usr/lib $(shell $(PKG_CONFIG) --libs sdl) -pthread
++LIBS = $(shell $(PKG_CONFIG) --libs sdl2) -pthread
+ 
+ INSTALL = install
+ INSTALL_DIR     = $(INSTALL) -p -d -m  755
+@@ -34,15 +34,15 @@
+ clean:
+ 	-@$(RM_F) *.o $(TARGET)
+ %.o:	%.cc
+-	$(CXX) $(CXXFLAGS) -I/usr/include -c $<
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $<
+ 
+ #this makes tinyptc
+ %.o:	%.c
+-	$(CC) $(CFLAGS) -I/usr/include -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+-scriptread.o:	scriptread.cc scriptread.hh
+-main.o:		main.cc
+-gfx.o:		gfx.cc gfx.hh
++scriptread.o:	scriptread.cc scriptread.hh tinyptc.h
++main.o:		main.cc tinyptc.h
++gfx.o:		gfx.cc gfx.hh tinyptc.h
+ font.o:		font.cc font.hh
+ 
+ #tintyptc
+--- a/gfx.cc
++++ b/gfx.cc
+@@ -23,7 +23,7 @@
+ 
+ 
+ int gfx::init() {
+-	if(! ptc_open((char *)"kareoke",WIDTH,HEIGHT) ) {
++	if(! ptc_open((char *)"The GNU Song Karaoke",WIDTH,HEIGHT) ) {
+ 		return 1;
+ 	}
+ 	else {
+--- a/main.cc
++++ b/main.cc
+@@ -2,39 +2,91 @@
+ #include <fstream>
+ #include <unistd.h>
+ #include <string.h>
++#include <stdlib.h>
++#include <signal.h>
++#include <sys/types.h>
++#include <sys/wait.h>
+ #include "scriptread.hh"
+ #include "gfx.hh"
+ #include "font.hh"
++extern "C" {
++    #include "tinyptc.h"
++}
+ using namespace std;
++
++#define DATADIR "/usr/share/thegnusongkaraoke-by-s3k7lunch/"
++
++static pid_t music_pid = -1;
++
+ /*******************************************************************************
+ * main(int argc, char *argc)
+ * takes script filename as an argument and defaults to script.txt
+ *******************************************************************************/
+-void musik() {
++static void musik() {
+ 	usleep(1500000); //ugly hack
+-	system("mplayer /usr/share/thegnusongkaraoke-by-s3k7lunch/gnusong.mp3");
++	execlp("mplayer", "mplayer", "-really-quiet", "-noconsolecontrols",
++	       DATADIR "gnusong.mp3", (char *)NULL);
++	cerr << "Cannot run mplayer, the demo plays without music\n";
++	_exit(1);
++}
++
++/* the music must not go on once the demo is closed */
++static void stop_musik(void) {
++	if(music_pid > 0) {
++		kill(music_pid, SIGTERM);
++		waitpid(music_pid, NULL, 0);
++		music_pid = -1;
++	}
++}
++
++static void usage(const char *name) {
++	cout << "Usage: " << name << " [-f|--fullscreen] [-w|--window] [SCRIPT]\n"
++	     << "  -f, --fullscreen  start in full screen\n"
++	     << "  -w, --window      start in a window (default)\n"
++	     << "  -h, --help        display this help and exit\n"
++	     << "Keys: f switches between full screen and window, Escape or q quits.\n";
+ }
+ 
+ int main(int argc,char *argv[]) {
+-	if(fork()==0)
+-		musik();
+-	else
+-	{
+-		script myscript; //create a script object
+-		gfx *pgfx = gfx::instance();
+-		font *pfont = font::instance();
+-		pfont->loadfont((char *)"/usr/share/thegnusongkaraoke-by-s3k7lunch/font.pcx");
+-		pgfx->init();
+-		if(argc<2) {
+-			cout << "No file specified. Using default script.txt\n";
+-			myscript.readscript("/usr/share/thegnusongkaraoke-by-s3k7lunch/script.txt");
++	const char *scriptfile = DATADIR "script.txt";
++	int fullscreen = 0;
++
++	for(int i = 1; i < argc; i++) {
++		if(!strcmp(argv[i], "-f") || !strcmp(argv[i], "--fullscreen")) {
++			fullscreen = 1;
++		}
++		else if(!strcmp(argv[i], "-w") || !strcmp(argv[i], "--window")) {
++			fullscreen = 0;
++		}
++		else if(!strcmp(argv[i], "-h") || !strcmp(argv[i], "--help")) {
++			usage(argv[0]);
++			return 0;
++		}
++		else if(argv[i][0] == '-') {
++			usage(argv[0]);
++			return 1;
+ 		}
+ 		else {
+-			cout << "Opening file: " << argv[1] <<endl;
+-			myscript.readscript(argv[1]);
++			scriptfile = argv[i];
+ 		}
+-		pgfx->close();
+-		return 0;
+ 	}
+-}
+ 
++	music_pid = fork();
++	if(music_pid == 0)
++		musik();
++	atexit(stop_musik);
++
++	script myscript; //create a script object
++	gfx *pgfx = gfx::instance();
++	font *pfont = font::instance();
++	pfont->loadfont((char *)DATADIR "font.pcx");
++	ptc_set_fullscreen(fullscreen);
++	if(pgfx->init()) {
++		cerr << "Cannot open the window\n";
++		return 1;
++	}
++	cout << "Opening file: " << scriptfile << endl;
++	myscript.readscript(scriptfile);
++	pgfx->close();
++	return 0;
++}
+--- a/scriptread.cc
++++ b/scriptread.cc
+@@ -6,6 +6,9 @@
+ #include "scriptread.hh"
+ #include "gfx.hh"
+ #include "font.hh"
++extern "C" {
++    #include "tinyptc.h"
++}
+ #define BUFLEN 100
+ using namespace std;
+ /*******************************************************************************
+@@ -49,10 +52,10 @@
+ 				bounce();
+ 			}
+ 			else if( !checkstring(cmd, "sleep\0") ) {
+-				sleep(atoi(args));
++				ptc_wait(atoi(args) * 1000000UL);
+ 			}
+ 			else if ( !checkstring(cmd, "usleep\0") ) {
+-				usleep(atoi(args));
++				ptc_wait(atoi(args));
+ 			}
+ 			else if( !checkstring(cmd,"clearscreen\0") ) {
+ 				clearscreen();
+--- a/sdl.c
++++ b/sdl.c
+@@ -4,129 +4,187 @@
+  * Original Windows version by Glenn Fiedler (ptc@gaffer.org)
+  * http://www.gaffer.org/tinyptc
+  *
++ * Ported to SDL2 for the Debian package: resizable window that keeps the
++ * 4:3 ratio of the demo (black borders), V-Sync, Escape/q/closing the
++ * window to quit, f to switch between full screen and window, and a
++ * waiting function that keeps the window alive between two script lines.
++ *
+  */
+ 
+ #include <stdlib.h>
+-#include <SDL/SDL.h>
++#include <string.h>
++#include <SDL.h>
+ #include "tinyptc.h"
+ 
+-#define PTC_ALPHA_MASK 0xFF000000
+-#define PTC_RED_MASK   0x00FF0000
+-#define PTC_GREEN_MASK 0x0000FF00
+-#define PTC_BLUE_MASK  0x000000FF
+-#define PTC_WINDOWED true
+-
+ static int ptc_stored_width;
+ static int ptc_stored_height;
+-static SDL_Surface *ptc_video_surface;
+-static SDL_Surface *ptc_blit_surface;
+-static SDL_Surface *ptc_buffer_surface;
+-static SDL_Event ptc_sdl_event;
+-static int32 *ptc_buffer;
+-
+-#ifndef __PTC_WINDOWED__
+-static int ptc_pitch;
+-#endif /* !__PTC_WINDOWED__ */
++static int ptc_fullscreen;
++static SDL_Window *ptc_window;
++static SDL_Renderer *ptc_renderer;
++static SDL_Texture *ptc_texture;
++static Uint64 ptc_start_ms;
++static Uint64 ptc_script_us;
++
++void
++ptc_set_fullscreen (int fullscreen)
++{
++	ptc_fullscreen = fullscreen;
++}
++
++static void
++ptc_present (void)
++{
++	if (ptc_renderer == NULL) {
++		return;
++	}
++	SDL_SetRenderDrawColor(ptc_renderer, 0, 0, 0, 255);
++	SDL_RenderClear(ptc_renderer);
++	SDL_RenderCopy(ptc_renderer, ptc_texture, NULL, NULL);
++	SDL_RenderPresent(ptc_renderer);
++}
++
++static void
++ptc_toggle_fullscreen (void)
++{
++	ptc_fullscreen = !ptc_fullscreen;
++	SDL_SetWindowFullscreen(ptc_window, ptc_fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
++	SDL_ShowCursor(ptc_fullscreen ? SDL_DISABLE : SDL_ENABLE);
++}
+ 
+ int
+ ptc_open (char *title, int width, int height)
+ {
++	Uint32 flags = SDL_WINDOW_RESIZABLE;
++
+ 	if (SDL_Init (SDL_INIT_VIDEO) < 0) {
+ 		return 0;
+ 	}
+ 	atexit (SDL_Quit);
+-#ifdef __PTC_WINDOWED__
+-	SDL_WM_SetCaption (title, NULL);
+-#endif /* __PTC_WINDOWED__ */
+-	ptc_video_surface=SDL_SetVideoMode (width, height,
+-#ifdef __PTC_ENABLE_CONVERSIONS__
+-	                                    32,
+-#else
+-	                                    0,
+-#endif /* __PTC_ENABLE_CONVERSIONS__ */
+-	                                    SDL_HWSURFACE | SDL_DOUBLEBUF
+-	                                    );
+-	if (ptc_video_surface == NULL) {
++	if (ptc_fullscreen) {
++		flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
++	}
++	ptc_window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
++	                              width, height, flags);
++	if (ptc_window == NULL) {
+ 		return 0;
+ 	}
+-	SDL_ShowCursor(0);
+-	ptc_stored_width=width;
+-	ptc_stored_height=height;
+-#ifndef __PTC_WINDOWED__
+-	ptc_pitch=ptc_video_surface->pitch;
+-#endif /* !__PTC_WINDOWED__ */
+-	ptc_buffer=(int32 *)calloc(ptc_stored_width*ptc_stored_height, sizeof(int32));
+-	if (ptc_buffer==NULL) {
++	ptc_renderer = SDL_CreateRenderer(ptc_window, -1, SDL_RENDERER_PRESENTVSYNC);
++	if (ptc_renderer == NULL) {
++		ptc_renderer = SDL_CreateRenderer(ptc_window, -1, 0);
++	}
++	if (ptc_renderer == NULL) {
+ 		return 0;
+ 	}
+-	ptc_buffer_surface=SDL_CreateRGBSurfaceFrom(ptc_buffer, ptc_stored_width, ptc_stored_height, 32, ptc_stored_width*sizeof(int), PTC_RED_MASK, PTC_GREEN_MASK, PTC_BLUE_MASK, PTC_ALPHA_MASK);
+-#ifndef __PTC_ENABLE_CONVERSIONS__
+-	ptc_blit_surface=ptc_buffer_surface;
+-#endif /* !__PTC_ENABLE_CONVERSIONS__ */
++	SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
++	/* the renderer adds black borders to keep the ratio of the demo */
++	SDL_RenderSetLogicalSize(ptc_renderer, width, height);
++	ptc_texture = SDL_CreateTexture(ptc_renderer, SDL_PIXELFORMAT_RGB888,
++	                                SDL_TEXTUREACCESS_STREAMING, width, height);
++	if (ptc_texture == NULL) {
++		return 0;
++	}
++	SDL_ShowCursor(ptc_fullscreen ? SDL_DISABLE : SDL_ENABLE);
++	ptc_stored_width=width;
++	ptc_stored_height=height;
++	ptc_start_ms = SDL_GetTicks64();
++	ptc_script_us = 0;
+ 	return 1;
+ }
+ 
+ int
+ ptc_update (void *buffer)
+ {
+-	int ptc_return_code;
+-#ifndef __PTC_WINDOWED__
+-	unsigned int ptc_counter;
+-	unsigned int ptc_index;
+-#endif /* __PTC_WINDOWED__ */
+-
+-	memcpy(ptc_buffer_surface->pixels, buffer, ptc_stored_width*ptc_stored_height*sizeof(int));
+-#ifdef __PTC_ENABLE_CONVERSIONS__
+-	ptc_blit_surface=SDL_DisplayFormat(ptc_buffer_surface);
+-	if (ptc_blit_surface==NULL) {
+-		return 0;
+-	}
+-#else
+-	ptc_blit_surface=ptc_buffer_surface;
+-#endif /* __PTC_ENABLE_CONVERSIONS__ */
+-	ptc_return_code=SDL_BlitSurface(ptc_blit_surface, NULL, ptc_video_surface, NULL);
+-	if (ptc_return_code!=0) {
+-		return 0;
+-	}
+-#ifdef __PTC_ENABLE_CONVERSIONS__
+-	SDL_FreeSurface(ptc_blit_surface);
+-#endif /* __PTC_ENABLE_CONVERSIONS__ */
+-	ptc_return_code=SDL_Flip(ptc_video_surface);
+-	if (ptc_return_code!=0) {
+-		return 0;
+-	}
++	SDL_UpdateTexture(ptc_texture, NULL, buffer, ptc_stored_width * sizeof(int32));
++	ptc_present();
+ 	ptc_process_events();
+ 	return 1;
+ }
+ 
++/* returns 1 when the window has to be drawn again */
+ int
+ ptc_process_events (void)
+ {
+-	char *ptc_keypressed;
++	SDL_Event event;
++	int redraw = 0;
+ 
+-	if (SDL_PollEvent (&ptc_sdl_event)) {
+-		switch (ptc_sdl_event.type) {
+-		case SDL_KEYDOWN: {
+-			ptc_keypressed=(char *)SDL_GetKeyState(NULL);
+-			if (ptc_keypressed[SDLK_ESCAPE]==SDL_PRESSED) {
++	while (SDL_PollEvent (&event)) {
++		switch (event.type) {
++		case SDL_QUIT:
++			ptc_close();
++			exit(0);
++			break;
++		case SDL_WINDOWEVENT:
++			switch (event.window.event) {
++			case SDL_WINDOWEVENT_CLOSE:
+ 				ptc_close();
+ 				exit(0);
++				break;
++			case SDL_WINDOWEVENT_SIZE_CHANGED:
++			case SDL_WINDOWEVENT_EXPOSED:
++				redraw = 1;
++				break;
+ 			}
+-		}; break;
+-		case SDL_QUIT: {
+-			ptc_close();
+-			exit(0);
+-		}; break;
++			break;
++		case SDL_KEYDOWN:
++			switch (event.key.keysym.sym) {
++			case SDLK_ESCAPE:
++			case SDLK_q:
++				ptc_close();
++				exit(0);
++				break;
++			case SDLK_f:
++				if (!event.key.repeat) {
++					ptc_toggle_fullscreen();
++					redraw = 1;
++				}
++				break;
++			}
++			break;
+ 		}
+ 	}
+-	return 0;
++	return redraw;
++}
++
++/*
++ * Waits until the script clock, advanced by usec microseconds, is reached.
++ * The clock is absolute, so that the time spent drawing does not delay
++ * the lyrics. Events are processed during the wait.
++ */
++void
++ptc_wait (unsigned long usec)
++{
++	Uint64 deadline;
++
++	ptc_script_us += usec;
++	deadline = ptc_start_ms + ptc_script_us / 1000;
++	for (;;) {
++		Uint64 now;
++
++		if (ptc_process_events()) {
++			ptc_present();
++		}
++		now = SDL_GetTicks64();
++		if (now >= deadline) {
++			break;
++		}
++		SDL_Delay((deadline - now) > 5 ? 5 : (Uint32)(deadline - now));
++	}
+ }
+ 
+ void
+ ptc_close (void)
+ {
+-	SDL_ShowCursor(1);
+-	SDL_FreeSurface(ptc_buffer_surface);
+-	SDL_FreeSurface(ptc_video_surface);
+-	free(ptc_buffer);
++	if (ptc_texture != NULL) {
++		SDL_DestroyTexture(ptc_texture);
++		ptc_texture = NULL;
++	}
++	if (ptc_renderer != NULL) {
++		SDL_DestroyRenderer(ptc_renderer);
++		ptc_renderer = NULL;
++	}
++	if (ptc_window != NULL) {
++		SDL_ShowCursor(SDL_ENABLE);
++		SDL_DestroyWindow(ptc_window);
++		ptc_window = NULL;
++	}
+ }
+--- a/tinyptc.h
++++ b/tinyptc.h
+@@ -18,9 +18,7 @@
+ extern int ptc_update(void *buffer);
+ extern void ptc_close(void);
+ int ptc_process_events(void);
+-
+-/* #define __PTC_WINDOWED__ */
+-/* #define __PTC_CENTER_WINDOW__ */
+-#define __PTC_ENABLE_CONVERSIONS__
++extern void ptc_set_fullscreen(int fullscreen);
++extern void ptc_wait(unsigned long usec);
+ 
+ #endif /* __TINY_PTC_SDL */
