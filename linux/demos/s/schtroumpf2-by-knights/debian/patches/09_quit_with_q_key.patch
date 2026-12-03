@@ -1,0 +1,27 @@
+Description: Quit with the q key and when the window is closed
+ The SDL2 port only quits with Escape and SDL_QUIT: also quit with the q
+ key, and on SDL_WINDOWEVENT_CLOSE.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/src/introsystem.c
++++ b/src/introsystem.c
+@@ -90,11 +90,16 @@
+ 			return 1;
+ 		}
+ 		if (event.type == SDL_WINDOWEVENT &&
++			event.window.event == SDL_WINDOWEVENT_CLOSE) {
++			return 1;
++		}
++		if (event.type == SDL_WINDOWEVENT &&
+ 			event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED) {
+ 			UpdateViewport(event.window.data1, event.window.data2);
+ 		}
+ 		if (event.type == SDL_KEYDOWN) {
+-			if (event.key.keysym.sym == SDLK_ESCAPE) {
++			if (event.key.keysym.sym == SDLK_ESCAPE ||
++				event.key.keysym.sym == SDLK_q) {
+ 				return 1;
+ 			}
+ 			if (event.key.keysym.sym == SDLK_f) {

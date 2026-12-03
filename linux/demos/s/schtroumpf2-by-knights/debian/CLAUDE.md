@@ -22,7 +22,7 @@ Dépendances requises (Debian) : `libsdl2-dev`, `libopenmpt-dev`, `libgl-dev` ou
 dpkg-buildpackage -us -uc -b
 ```
 
-`debian/rules` utilise `dh $@ --with autoreconf` : `dh_autoreconf` régénère `configure` depuis `configure.ac` (patché), puis `dh_auto_configure` lance `./configure`. Ne pas appeler `autogen.sh` manuellement depuis `debian/rules` — le script est personnel et échoue hors de l'environnement du développeur.
+`debian/rules` utilise `dh $@` (debhelper 13 lance `dh_autoreconf` par défaut) : `dh_autoreconf` régénère `configure` depuis `configure.ac` (patché), puis `dh_auto_configure` lance `./configure`. Ne pas appeler `autogen.sh` manuellement depuis `debian/rules` — le script est personnel et échoue hors de l'environnement du développeur.
 
 ## Architecture
 
@@ -77,3 +77,4 @@ Les sources `.c`/`.h` upstream ont des fins de ligne Windows (CRLF). Pour modifi
 6. `06_fix_palette_braces.patch` — correction des initialiseurs de `SCPalette[]` dans les 8 fichiers `src/data/bmp_*.c` (accolades manquantes → `-Wmissing-braces`) ; `introsystem.h` : macro `MIN` sans parenthèses externes ; `introsystem.c` : comportement indéfini sur point de séquence dans `Threshold` (`*dst = table[*dst]; dst++`) ; `dejong.c` : variable `a` non initialisée (`a=1.0f`) ; `logo.c` : résultat de `CLAMP` non affecté + parenthèses manquantes autour de `&&` dans une expression `||` ; `ifs.c` + `dejong.c` : `texBuffer`, `bmpBuffer`, `bmpBuffer8`, `randtable`, `vertexarray`, `table_addpixel_clamp`, `table_palette` déclarés `static` pour éliminer les définitions multiples et les avertissements LTO `-Wlto-type-mismatch` (ITERATIONS=30000 dans ifs.c vs 15000 dans dejong.c, vertexarray GLshort vs int)
 7. `07_fullscreen.patch` — touche F pour basculer en plein écran (`SDL_WINDOW_FULLSCREEN_DESKTOP`) ; ajout de `SDL_WINDOW_RESIZABLE` ; déclaration forward `extern SDL_Window *sdlWindow` nécessaire car `CheckUserBreak` précède la définition dans le fichier
 8. `08_aspect_ratio.patch` — viewport letterbox/pillarbox préservant le ratio 4:3 : `UpdateViewport(w,h)` calcule `ViewportX/Y/W/H`, `RestoreViewport()` l'applique, `Mode2D()` l'utilise ; `Flip()` efface la fenêtre entière après le swap ; `SDL_WINDOWEVENT_SIZE_CHANGED` déclenche `UpdateViewport` ; `harmonics.c` : `glViewport(0,0,ScreenWidth,ScreenHeight)` remplacé par `RestoreViewport()`
+9. `09_quit_with_q_key.patch` — quitte aussi avec la touche **q** et sur `SDL_WINDOWEVENT_CLOSE`
