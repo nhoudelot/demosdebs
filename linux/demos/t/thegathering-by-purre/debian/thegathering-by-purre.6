@@ -14,27 +14,52 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "thegathering-by-purre" "6" "2024-04-23" "The Gathering User Manuals" ""
+.TH "thegathering-by-purre" "6" "2026-12-03" "The Gathering User Manuals" ""
 .hy
 .SH NAME
 .PP
-thegathering-by-purre - the command to run The Gathering.
+thegathering-by-purre - run the demo The Gathering by Purre
 .SH SYNOPSIS
 .PP
-thegathering-by-purre [\f[I]options\f[R]]
+\f[B]thegathering-by-purre\f[R]
+.PP
+\f[B]thegathering-by-purre\f[R] \f[B]--help\f[R]
 .SH DESCRIPTION
 .PP
-The Gathering is a demo released by Purre in april 2017.
-Ended 6th at The Gathering 2017
+\f[B]The Gathering\f[R] is a Linux demo released by Purre in April 2017:
+a ray marched scene, drawn by a fragment shader.
+It ranked 6th in the demo competition at The Gathering 2017.
+.PP
+The demo runs in full screen.
+Press \f[B]Escape\f[R] to quit.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/x86_64-linux-gnu/thegathering-by-purre/ShaderViewer\f[R]
+The executable released by Purre, started by
+\f[B]thegathering-by-purre\f[R].
+.TP
+\f[I]/usr/share/thegathering-by-purre/music.bmm\f[R]
+Music of the demo.
 .SH INFOS
 .PP
 https://www.pouet.net/prod.php?which=69753
 .SH BUGS
 .PP
-No known bugs.
+The executable crashes when it quits (segmentation fault in the audio
+thread, which still reads the music once it is closed).
+The release does not contain the texture \f[I]text.png\f[R], so Qt
+prints \[lq]QOpenGLTexture::setData() tried to set a null image\[rq] at
+startup.
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Purre.
+.PP
+The demo was made by Purre.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Purre.
