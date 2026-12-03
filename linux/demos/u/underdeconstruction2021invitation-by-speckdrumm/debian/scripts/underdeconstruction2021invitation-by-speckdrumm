@@ -1,0 +1,36 @@
+#!/bin/bash -e
+
+source /usr/share/common-install-function-ddebs/common-install-function
+
+domain=underdeconstruction2021invitation-by-speckdrumm
+
+APP_FULLNAME="UnderDeConstruction 2021 Invitation"
+APP_COPYRIGHT="Speckdrumm"
+APP_DESC="Demo by Speckdrumm, released in 2021"
+
+APP_EXE="udc2021-invitation.love"
+
+function run()
+{
+	exec love /usr/share/${domain}/${APP_EXE}
+}
+
+
+if [ "$#" -gt "1" ]; then
+	NSH_std_usage
+	exit 1
+elif [ "$#" -lt "1" ]; then
+	run
+else
+	case "$1" in
+	--help)
+		NSH_std_usage
+		;;
+	*)
+		NSH_std_usage
+		exit 1
+		;;
+	esac
+fi
+
+exit 0
