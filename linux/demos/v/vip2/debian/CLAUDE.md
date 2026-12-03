@@ -79,11 +79,12 @@ Le répertoire `Datas/` contient les ressources (textures JPEG `.jpg`, meshes 3D
 
 | Touche | Action |
 |---|---|
-| Échap | Quitter |
+| Échap, q | Quitter |
 | F | Basculer plein écran / fenêtré |
 | Clic souris | Quitter |
+| Fermeture de la fenêtre | Quitter |
 
-Le plein écran utilise `SDL_WINDOW_FULLSCREEN_DESKTOP` (résolution native du bureau, sans changement de mode vidéo).
+Le plein écran utilise `SDL_WINDOW_FULLSCREEN_DESKTOP` (résolution native du bureau, sans changement de mode vidéo), y compris au démarrage avec `-fullscreen` (patch 10). La fenêtre est redimensionnable : l'image garde le ratio 4:3 avec des bandes noires, calculées depuis `SDL_GL_GetDrawableSize` et effacées à chaque image (`GLWindow::clear_bars`).
 
 ## Notes importantes
 

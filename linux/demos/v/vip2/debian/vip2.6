@@ -14,48 +14,72 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "vip2" "6" "2024-04-24" "VIP 2 User Manuals" ""
+.TH "vip2" "6" "2026-12-03" "Version 1.2" "VIP 2 User Manuals"
 .hy
 .SH NAME
 .PP
-vip2 - Demo ranked 1st at the Takeover 2000
+vip2 - VIP 2, demo by Popsy Team ranked 1st at Takeover 2000
 .SH SYNOPSIS
 .PP
-vip2 [\f[I]options\f[R]]
+\f[B]vip2\f[R] [\f[B]-windowed\f[R] | \f[B]-fullscreen\f[R]]
+[\f[B]-\f[R]\f[I]WIDTH\f[R]\f[B]x\f[R]\f[I]HEIGHT\f[R]] [\f[B]-16\f[R] |
+\f[B]-32\f[R]] [\f[B]-z16\f[R] | \f[B]-z24\f[R] | \f[B]-z32\f[R]]
+.PP
+\f[B]vip2\f[R] \f[B]-help\f[R]
 .SH DESCRIPTION
 .PP
-VIP2 is a demo by Popsy Team released in june 2000 Ended 1st at Takeover
-2000
+\f[B]VIP 2\f[R] is an OpenGL demo by the French group Popsy Team,
+released in June 2000.
+It ranked 1st in the PC demo competition at Takeover 2000.
 .PP
-VIP2 by Popsy Team <u2popsy@free.fr> - http://www.popsyteam.org/vip2
-.PD 0
-.P
-.PD
-Linux port (v1.2) by Sesse/Excess <sgunderson@bigfoot.com>
-.PD 0
-.P
-.PD
-http://www.sesse.net/vip2-linux/
+This is the Linux port (version 1.2) by Sesse/Excess, ported to SDL2 for
+the Debian package.
+The window can be resized: the picture keeps its 4:3 ratio, with black
+bars around it.
 .SH OPTIONS
 .TP
--windowed
-Set window mode (default)
+\f[B]-windowed\f[R]
+Run in a window (default).
 .TP
--fullscreen
-Set fullscreen mode
-.PP
--640x480 -800x600 -1024x768 -1152x864 -1280x960 -1280x1024 -1400x1050
--1600x1200 -1280x720 -1440x900 -1920x1080 -3840×2160 : Set resolution
-(-640x480 default)
-.PP
--z16 -z24 -z32 : Set Z-buffer depth (-z16 default)
-.PP
--16 -32 : Set bit depth (-32 default)
-.SH INFOS
+\f[B]-fullscreen\f[R]
+Run in full screen mode, at the desktop resolution.
+.TP
+\f[B]-640x480\f[R], \f[B]-800x600\f[R], \f[B]-1024x768\f[R], \f[B]-1152x864\f[R], \f[B]-1280x720\f[R], \f[B]-1280x960\f[R], \f[B]-1280x1024\f[R], \f[B]-1400x1050\f[R], \f[B]-1440x900\f[R], \f[B]-1600x1200\f[R], \f[B]-1920x1080\f[R], \f[B]-3840x2160\f[R]
+Set the initial window size (default: 640x480).
+.TP
+\f[B]-16\f[R], \f[B]-32\f[R]
+Set the colour depth (default: 32).
+.TP
+\f[B]-z16\f[R], \f[B]-z24\f[R], \f[B]-z32\f[R]
+Set the depth of the Z-buffer (default: 16).
+.TP
+\f[B]-help\f[R]
+Display the list of options and exit.
+Any unknown option does the same.
+.SH KEYS
+.TP
+\f[B]Escape\f[R], \f[B]q\f[R], mouse click
+Quit the demo.
+Closing the window also quits.
+.TP
+\f[B]f\f[R]
+Toggle between full screen and window.
+.SH FILES
+.TP
+\f[I]/usr/share/vip2/datas/\f[R]
+Textures, 3D scenes and music of the demo.
+.SH SEE ALSO
 .PP
 https://www.pouet.net/prod.php?which=10
-.SH BUGS
 .PP
-No known bugs.
+https://www.sesse.net/vip2-linux/
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Popsy Team.
+.PP
+VIP 2 was made by Popsy Team <u2popsy@free.fr>.
+The Linux port was made by Sesse/Excess.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Popsy Team.

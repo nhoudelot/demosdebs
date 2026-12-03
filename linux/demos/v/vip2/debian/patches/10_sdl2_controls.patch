@@ -1,0 +1,146 @@
+Description: complete the SDL2 controls
+ Quit with q and when the window manager closes the window, start in
+ desktop full screen mode (no video mode change), read the real drawable
+ size (full screen, HiDPI) to compute the 4:3 viewport, clear the black
+ bars around it on each frame, and fix the help text.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
+--- a/Include/glwindow.h
++++ b/Include/glwindow.h
+@@ -12,6 +12,8 @@
+ 	GLWindow(const char *title, int width, int height, int bpp, bool fullscreen, int zbuffer, int visual_id);
+ 	~GLWindow();
+ 	void resize(int x, int y, int w, int h);
++	void update_viewport();
++	void clear_bars();
+ 	void flip();
+ 	bool is_done();
+ 
+@@ -27,6 +29,8 @@
+ 	unsigned int bpp;
+ 	int zbuffer;
+ 	bool done;
++	int draw_w, draw_h;
++	int vp_x, vp_y, vp_w, vp_h;
+ 	void initGL();
+ };
+ 
+--- a/Sources/glwindow.cpp
++++ b/Sources/glwindow.cpp
+@@ -25,9 +25,48 @@
+ 		h = new_h;
+ 	}
+ 
++	this->vp_x = x;
++	this->vp_y = y;
++	this->vp_w = w;
++	this->vp_h = h;
+ 	glViewport(x, y, w, h);
+ }
+ 
++/* Lit la taille réelle du framebuffer (plein écran, HiDPI) et recalcule
++   le rectangle 4:3 centré. */
++void GLWindow::update_viewport()
++{
++	SDL_GL_GetDrawableSize(this->window, &this->draw_w, &this->draw_h);
++	this->resize(0, 0, this->draw_w, this->draw_h);
++}
++
++/* Efface en noir les bandes autour du rectangle 4:3, que la démo ne
++   redessine jamais. */
++void GLWindow::clear_bars()
++{
++	if (this->vp_w >= this->draw_w && this->vp_h >= this->draw_h)
++		return;
++
++	GLfloat color[4];
++	glGetFloatv(GL_COLOR_CLEAR_VALUE, color);
++	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
++	glEnable(GL_SCISSOR_TEST);
++	if (this->vp_x > 0) {
++		glScissor(0, 0, this->vp_x, this->draw_h);
++		glClear(GL_COLOR_BUFFER_BIT);
++		glScissor(this->vp_x + this->vp_w, 0, this->draw_w - this->vp_x - this->vp_w, this->draw_h);
++		glClear(GL_COLOR_BUFFER_BIT);
++	}
++	if (this->vp_y > 0) {
++		glScissor(0, 0, this->draw_w, this->vp_y);
++		glClear(GL_COLOR_BUFFER_BIT);
++		glScissor(0, this->vp_y + this->vp_h, this->draw_w, this->draw_h - this->vp_y - this->vp_h);
++		glClear(GL_COLOR_BUFFER_BIT);
++	}
++	glDisable(GL_SCISSOR_TEST);
++	glClearColor(color[0], color[1], color[2], color[3]);
++}
++
+ GLWindow::GLWindow(const char *title, int width, int height, int bpp, bool fullscreen, int zbuffer, int visual_id)
+ {
+ 	/* Demander au compositeur X11 de s'effacer pour cette fenêtre (mode plein écran). */
+@@ -56,7 +95,7 @@
+ 
+ 	Uint32 flags = SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE;
+ 	if (fullscreen)
+-		flags |= SDL_WINDOW_FULLSCREEN;
++		flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
+ 
+ 	this->window = SDL_CreateWindow(title,
+ 		SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+@@ -86,7 +125,7 @@
+ 	SDL_ShowCursor(SDL_DISABLE);
+ 	nice(-7);
+ 
+-	this->resize(0, 0, this->width, this->height);
++	this->update_viewport();
+ }
+ 
+ GLWindow::~GLWindow()
+@@ -115,12 +154,14 @@
+ 			this->done = true;
+ 			break;
+ 		case SDL_KEYDOWN:
+-			if (event.key.keysym.sym == SDLK_ESCAPE)
++			if (event.key.keysym.sym == SDLK_ESCAPE ||
++			    event.key.keysym.sym == SDLK_q)
+ 				this->done = true;
+ 			else if (event.key.keysym.sym == SDLK_f) {
+ 				this->fullscreen = !this->fullscreen;
+ 				SDL_SetWindowFullscreen(this->window,
+ 					this->fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
++				this->update_viewport();
+ 			}
+ 			break;
+ 		case SDL_MOUSEBUTTONDOWN:
+@@ -131,11 +172,13 @@
+ 			    event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED) {
+ 				this->width  = event.window.data1;
+ 				this->height = event.window.data2;
+-				this->resize(0, 0, this->width, this->height);
+-			}
++				this->update_viewport();
++			} else if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++				this->done = true;
+ 			break;
+ 		}
+ 	}
++	this->clear_bars();
+ 	SDL_GL_SwapWindow(this->window);
+ }
+ 
+--- a/Sources/main.cpp
++++ b/Sources/main.cpp
+@@ -134,10 +134,11 @@
+ 		}
+ 		fprintf(stderr, "Allowed switches:\n\n"
+ 				"-help - this screen\n"
+-				"-640x480, -800x600, -1024x768, -1152x864, 1280x720, -1280x960, -1280x1024, -1400x1050, 1440x900, -1600x1200, -1920x1080, -3840x2160 - set resolution\n"
++				"-640x480, -800x600, -1024x768, -1152x864, -1280x720, -1280x960, -1280x1024, -1400x1050, -1440x900, -1600x1200, -1920x1080, -3840x2160 - set resolution\n"
+ 				"-16, -32 - set bit depth\n"
+ 				"-z16, -z24, -z32 - set Z-buffer depth\n"
+-				"-windowed, -fullscreen - set window mode\n");
++				"-windowed, -fullscreen - set window mode\n\n"
++				"Keys: Escape or q - quit, f - toggle fullscreen\n");
+ 		exit(0);
+ 	}
+ 	
