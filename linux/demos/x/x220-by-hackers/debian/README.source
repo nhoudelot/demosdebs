@@ -1,8 +1,28 @@
 x220-by-hackers for Debian
 -------------------------
 
+The orig tarball is a repack of the party release from scene.org
+(parties/2017/skrolli17/freestyle/hackers-x220.zip). It only contains the
+precompiled amd64 executable, its effect modules (build/dynamic/*.so, loaded
+with dlopen) and the data files.
+
+No source code found on Pouët (download links and comments), scene.org,
+Demozoo and GitHub (2026-12-03). Demozoo also links to
+https://electrontu.be/dist/hackers-x220.tar.gz, but the site did not answer,
+and the Wayback Machine was offline at that time.
+
+The launcher (debian/scripts/x220-by-hackers) changes to the directory of the
+executable, because the demo loads its modules and data files with relative
+paths, then passes all its options to the demo.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
 executable seems to be compiled for Ubuntu Xenial (16.04.4)
 
+GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.4) 5.4.0 20160609
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 12 Nov 2023 00:16:14 +0100
+Source files:
+-------------
+(none listed: the executable is stripped)
 
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 15:00:00 +0100

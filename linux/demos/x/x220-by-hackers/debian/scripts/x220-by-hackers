@@ -8,35 +8,33 @@ APP_FULLNAME="X220"
 APP_COPYRIGHT="Hackers"
 APP_DESC="Demo by Hackers, released in 2017"
 
-APP_EXE="neverspot.sh"
+APP_EXE="build/bin/neverspot"
+
+function usage()
+{
+	NSH_std_usage
+	echo "    --windowed				run in a square window"
+	echo "    --maximized				run in a maximized window"
+	echo "    --fullscreen			run in full screen (default)"
+	echo "    --display N				use the display number N"
+	echo "    --lores				use a low rendering resolution"
+	echo "    --medres				use a medium rendering resolution"
+	echo "    --hires				use a high rendering resolution"
+	echo "    --nosound				run without music"
+}
 
 function run()
 {
-	backuppwd=$(pwd)
 	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	./${APP_EXE} $1
-	cd $backuppwd || exit
+	exec ./${APP_EXE} "$@"
 }
 
 
-if [ "$#" -gt "1" ]; then
-	 NSH_std_usage
-	exit 1
-elif [ "$#" -lt "1" ]; then
-	run
-else
-	case "$1" in
-	--windowed)
-        run --windowed
-        ;;
-	--help)
-		NSH_std_usage
-		;;
-	*)
-		NSH_std_usage
-		exit 1
-		;;
-	esac
-fi
-
-exit 0
+case "$1" in
+--help)
+	usage
+	;;
+*)
+	run "$@"
+	;;
+esac
