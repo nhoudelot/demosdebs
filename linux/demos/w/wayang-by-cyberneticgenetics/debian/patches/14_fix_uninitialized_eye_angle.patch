@@ -1,0 +1,29 @@
+Description: fix an uninitialized eyelid angle in DyingJatajus()
+ The eyelid angle was left uninitialized when the frame time was exactly
+ 149084, 152444 or 155805 ms, because every interval excluded its lower
+ bound. Make the intervals contiguous and give the angle a default
+ value. Found with GCC -Wmaybe-uninitialized.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-03
+--- a/wayang.c
++++ b/wayang.c
+@@ -770,13 +770,13 @@
+ void DyingJatajus(Uint32 time){
+ 	float cloudpos[] = {-555.0f, 570.0f, 755.0f, 845.0f, -1470.0f, 1085.0f, -1505.0f, -180.0f};
+ 	int i;
+-	float openeye;
++	float openeye = -175.0f;
+ 
+ 	if(time > 145724 && time < 149084) openeye = -175.0 + (float)(time - 145724) / 45.0;
+-	if(time > 149084 && time < 152444) openeye = -113.2 - (float)(time - 149084) / 54.36;
+-	if(time > 152444 && time < 155805) openeye = -175.0 + (float)(time - 152444) / 37.33;
++	if(time >= 149084 && time < 152444) openeye = -113.2 - (float)(time - 149084) / 54.36;
++	if(time >= 152444 && time < 155805) openeye = -175.0 + (float)(time - 152444) / 37.33;
+ 
+-	if(time > 155805) openeye = -85.0f; /* The eye is closed */
++	if(time >= 155805) openeye = -85.0f; /* The eye is closed */
+ 
+ 	glPushMatrix();
+ 	glTranslatef(2055.0f,0.0f,-1625.0f);

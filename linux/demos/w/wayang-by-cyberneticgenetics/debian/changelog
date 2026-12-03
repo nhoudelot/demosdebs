@@ -1,3 +1,36 @@
+wayang-by-cyberneticgenetics (1.0+1-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New patches:
+    - 11_makefile_use_cppflags.patch : use CPPFLAGS (fortify was missing),
+      CFLAGS at link time, libraries in LDLIBS, no forced CC/PKG_CONFIG,
+      drop -L/usr/X11R6/lib
+    - 12_check_movement_bounds.patch : clamp the index of the movement
+      tables, some scenes read 1 or 2 positions past their end
+    - 13_run_without_audio.patch : the demo quit at once when the music
+      could not be played, it now runs without sound; report SDL, window
+      and OpenGL context errors
+    - 14_fix_uninitialized_eye_angle.patch : eyelid angle uninitialized
+      at 3 exact frame times in DyingJatajus()
+  * debian/control : libgl-dev instead of mesa-common-dev (gl.pc),
+    versioned dependency on the data package, cleaned descriptions
+  * debian/rules : optimize=+lto instead of appending -flto, removed the
+    PKG_CONFIG_PATH export (debhelper gives PKG_CONFIG for cross-builds)
+  * debian/copyright : GPL-3.0 only, as stated in file_id.diz, with the
+    license text, and the scene.org archive as source
+  * debian/resources : real 256x256 icon (it was an empty file), from the
+    Pouët screenshot; Keywords and French entries in the .desktop file,
+    override removed
+  * Manual page rewritten (keys, files, authors), and French manual page
+  * Lintian overrides: removed the old "binary:" prefix, added
+    groff-message and package-contains-documentation-outside-usr-share-doc
+    (movement files of the demo)
+  * Removed debian/wayang-by-cyberneticgenetics-docs.docs, for a package
+    that does not exist
+  * README.Debian and debian/CLAUDE.md updated
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 14:45:00 +0100
+
 wayang-by-cyberneticgenetics (1.0+1-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

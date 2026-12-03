@@ -1,0 +1,66 @@
+Description: check the movement files and their bounds
+ The scenes ask for positions up to a few milliseconds before the first
+ or after the last line of their movement file (for example
+ SitaAndRavanaMeetInTheForest() runs until 75231 ms, while sita_move.txt
+ ends at 75229 ms), which read past the end of the array. Clamp the
+ index to the loaded positions, skip incomplete lines, and stop with an
+ error message instead of crashing when a file cannot be opened.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-03
+--- a/movements.c
++++ b/movements.c
+@@ -18,13 +18,20 @@
+ 	movements->size = 0;
+ 
+ 	movefile = fopen(filename, "r");
++	if(movefile == NULL) {
++		perror(filename);
++		exit(EXIT_FAILURE);
++	}
+ 
+ 	while(fgets(line, 200, movefile) != NULL) {
+-		linenum++;
+ 		/* We parse the input line */
+ 		time = strtok(line, " \t\n");
+ 		xpos = strtok(NULL, " \t\n");
+ 		ypos = strtok(NULL, " \t\n");
++		if(time == NULL || xpos == NULL || ypos == NULL) {
++			continue;
++		}
++		linenum++;
+ 
+ 		/* This is the first line */
+ 		if(movements->starttime == 0) {
+@@ -46,10 +53,28 @@
+ 	free(move);
+ }
+ 
++/* The movement files hold one position per millisecond, but the scenes
++ * may ask for a few milliseconds before the first or after the last one */
++static uint32_t getMovementsIndex(Movements *move, uint32_t time){
++	if(move->size == 0 || time <= move->starttime) {
++		return(0);
++	}
++	if(time - move->starttime >= move->size) {
++		return(move->size - 1);
++	}
++	return(time - move->starttime);
++}
++
+ float getMovementsX(Movements *move, uint32_t time){
+-	return(move->pos[time - move->starttime].x);
++	if(move->size == 0) {
++		return(0.0f);
++	}
++	return(move->pos[getMovementsIndex(move, time)].x);
+ }
+ 
+ float getMovementsY(Movements *move, uint32_t time){
+-	return(move->pos[time - move->starttime].y);
++	if(move->size == 0) {
++		return(0.0f);
++	}
++	return(move->pos[getMovementsIndex(move, time)].y);
+ }

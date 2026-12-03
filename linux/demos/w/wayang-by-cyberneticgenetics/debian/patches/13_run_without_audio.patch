@@ -1,0 +1,118 @@
+Description: let the demo run without sound
+ The main loop stopped as soon as the music was not playing, so the demo
+ closed immediately when no audio device was available or when the music
+ could not be loaded. The demo now runs for the length of the music
+ without sound in that case, and the quit keys set a flag instead of
+ halting the music. Initialization errors of SDL, of the window and of
+ the OpenGL context are reported instead of crashing.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: no
+Last-Update: 2026-12-03
+--- a/main.c
++++ b/main.c
+@@ -7,6 +7,8 @@
+ 
+ #define DEMO_XASPECT 4.0f
+ #define DEMO_YASPECT 3.0f
++/* Length of wayang.ogg, used when the music cannot be played */
++#define DEMO_LENGTH 200500
+ 
+ SDL_Window *sdlWindow;
+ SDL_GLContext sdlGlcontext;
+@@ -43,12 +45,31 @@
+ int main(){
+ 	SDL_Event event;
+ 	Uint32 start, time;
+-	Mix_Music *music;
++	Mix_Music *music = NULL;
++	int audio_ok = 0;
++	int running = 1;
+ 
+ /* Initializations */
+-	SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
++	if(SDL_Init(SDL_INIT_VIDEO) != 0) {
++		fprintf(stderr, "wayang: cannot initialize SDL: %s\n", SDL_GetError());
++		return(EXIT_FAILURE);
++	}
++	if(SDL_InitSubSystem(SDL_INIT_AUDIO) != 0) {
++		fprintf(stderr, "wayang: cannot initialize audio: %s\n", SDL_GetError());
++	}
+ 	sdlWindow = SDL_CreateWindow("Wayang by Cybernetic Genetics",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,1024,768,SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL);
++	if(sdlWindow == NULL) {
++		fprintf(stderr, "wayang: cannot create the window: %s\n", SDL_GetError());
++		SDL_Quit();
++		return(EXIT_FAILURE);
++	}
+ 	sdlGlcontext = SDL_GL_CreateContext(sdlWindow);
++	if(sdlGlcontext == NULL) {
++		fprintf(stderr, "wayang: cannot create the OpenGL context: %s\n", SDL_GetError());
++		SDL_DestroyWindow(sdlWindow);
++		SDL_Quit();
++		return(EXIT_FAILURE);
++	}
+ 	SDL_GL_SetSwapInterval(1);
+ 	windowID = SDL_GetWindowID(sdlWindow);
+ 	SDL_ShowCursor(SDL_DISABLE);
+@@ -68,21 +89,29 @@
+ /* Demo related initialization */
+ 	init_wayang();
+ /* Music initialization */
+-	Mix_OpenAudio(22050, AUDIO_S16SYS, 2, 4096);
+-	music = Mix_LoadMUS("/usr/share/wayang-by-cyberneticgenetics/data/wayang.ogg");
+-	Mix_PlayMusic(music, 0);
++	audio_ok = (Mix_OpenAudio(22050, AUDIO_S16SYS, 2, 4096) == 0);
++	if(audio_ok) {
++		music = Mix_LoadMUS("/usr/share/wayang-by-cyberneticgenetics/data/wayang.ogg");
++		if(music != NULL && Mix_PlayMusic(music, 0) != 0) {
++			Mix_FreeMusic(music);
++			music = NULL;
++		}
++	}
++	if(music == NULL) {
++		fprintf(stderr, "wayang: cannot play the music (%s), running without sound\n", Mix_GetError());
++	}
+ 	start = SDL_GetTicks();
+ 
+ /* Event handling */
+-	while(Mix_PlayingMusic()) {
++	while(running) {
+ 		while( SDL_PollEvent( &event) ) {
+ 			if (event.type == SDL_QUIT) {
+-				Mix_HaltMusic();
++				running = 0;
+ 			}
+ 			if (event.type == SDL_KEYDOWN) {
+ 				switch (event.key.keysym.sym) {
+-					case SDLK_ESCAPE: Mix_HaltMusic(); break;
+-					case SDLK_q: Mix_HaltMusic(); break;
++					case SDLK_ESCAPE: running = 0; break;
++					case SDLK_q: running = 0; break;
+ 					case SDLK_f: ToggleFullscreen(sdlWindow); break;
+ 				}
+ 			}
+@@ -103,13 +132,22 @@
+ 		time = SDL_GetTicks();
+ 		show_wayang(time - start);
+ 		SDL_GL_SwapWindow(sdlWindow);
++		/* The demo ends with the music, or after its length without sound */
++		if(music != NULL ? !Mix_PlayingMusic() : time - start > DEMO_LENGTH) {
++			running = 0;
++		}
+ 	}
+ 
+ /* Exit from demo */
+ 	SDL_ShowCursor(SDL_ENABLE);
+ 	free_wayang();
+-	Mix_FreeMusic(music);
+-	Mix_CloseAudio();
++	if(music != NULL) {
++		Mix_HaltMusic();
++		Mix_FreeMusic(music);
++	}
++	if(audio_ok) {
++		Mix_CloseAudio();
++	}
+ 	SDL_GL_DeleteContext(sdlGlcontext);
+ 	SDL_DestroyWindow(sdlWindow);
+ 	SDL_Quit();

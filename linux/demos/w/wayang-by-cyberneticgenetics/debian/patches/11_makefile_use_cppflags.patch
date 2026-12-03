@@ -1,0 +1,53 @@
+Description: pass CPPFLAGS and link flags correctly
+ Use CPPFLAGS when compiling, so that the hardening flags from
+ dpkg-buildflags (-D_FORTIFY_SOURCE) are really applied, and pass
+ CFLAGS at link time so that LTO uses the same optimization flags.
+ Libraries now go in LDLIBS, after the objects, and the obsolete
+ -L/usr/X11R6/lib is dropped. CC and PKG_CONFIG are no longer forced,
+ so the values given by debhelper for cross-building are used.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
+--- a/Makefile
++++ b/Makefile
+@@ -1,28 +1,29 @@
+ #variables de compilation
+ SHELL := /bin/sh
+-CC    := gcc
+-PKG_CONFIG:=pkg-config
++CC    ?= gcc
++PKG_CONFIG ?= pkg-config
+ CFLAGS += -Wall -pedantic $(shell $(PKG_CONFIG) gl sdl2 libpng SDL2_mixer --cflags) -std=gnu90 -pipe
+-LDFLAGS +=  -L/usr/X11R6/lib $(shell $(PKG_CONFIG) gl sdl2 libpng SDL2_mixer --libs) -lm
++LDLIBS += $(shell $(PKG_CONFIG) gl sdl2 libpng SDL2_mixer --libs) -lm
+ TARGET   := wayang-by-cyberneticgenetics
++OBJS     := main.o texture.o mesh3d.o wayang.o movements.o
+ #variable de nettoyage
+ RM_F := rm -f
+ 
+ 
+ all: $(TARGET)
+ 
+-$(TARGET): main.o texture.o mesh3d.o wayang.o movements.o
+-	$(CC) *.o $(LDFLAGS) -o $(TARGET)
++$(TARGET): $(OBJS)
++	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(LDLIBS) -o $(TARGET)
+ main.o: main.c mesh3d.h texture.h wayang.h
+-	$(CC) $(CFLAGS) main.c -c
++	$(CC) $(CPPFLAGS) $(CFLAGS) main.c -c
+ texture.o: texture.c texture.h
+-	$(CC) $(CFLAGS) texture.c -c
++	$(CC) $(CPPFLAGS) $(CFLAGS) texture.c -c
+ mesh3d.o: mesh3d.c mesh3d.h
+-	$(CC) $(CFLAGS) mesh3d.c -c
++	$(CC) $(CPPFLAGS) $(CFLAGS) mesh3d.c -c
+ wayang.o: wayang.h wayang.c movements.h
+-	$(CC) $(CFLAGS) wayang.c -c
++	$(CC) $(CPPFLAGS) $(CFLAGS) wayang.c -c
+ movements.o: movements.c movements.h
+-	$(CC) $(CFLAGS) movements.c -c
++	$(CC) $(CPPFLAGS) $(CFLAGS) movements.c -c
+ 
+ clean:
+ 	@echo Cleaning up...
