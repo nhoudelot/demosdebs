@@ -1,25 +1,45 @@
-% skrolliparty2018invtro-by-mikkosoftproductions(6) Skrolli Party 2018 invtro User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Mikkosoft Productions
-% 2024-06-08
+% skrolliparty2018invtro-by-mikkosoftproductions(6) Version 1.0 | Skrolli Party 2018 invtro User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Mikkosoft Productions
+% 2026-12-02
 
 # NAME
-skrolliparty2018invtro-by-mikkosoftproductions - the command to run Skrolli Party 2018 invtro.
+**skrolliparty2018invtro-by-mikkosoftproductions** - Skrolli Party 2018 invtro, invitation demo by Mikkosoft Productions
 
 # SYNOPSIS
-skrolliparty2018invtro-by-mikkosoftproductions [*options*]
+**skrolliparty2018invtro-by-mikkosoftproductions** [**\--help**]
 
 # DESCRIPTION
-Skrolli Party 2018 invtro is an invitation demo released by Mikkosoft Productions in july 2018.
-Ended 1st at My Summer Party 2018
+**Skrolli Party 2018 invtro** is the OpenGL invitation to Skrolli Party
+2018 by Mikkosoft Productions, released in July 2018 and winner of the
+realtime competition at My Summer Party 2018. This is the v4 release,
+which fixes a crash of the competition version and adds the Linux
+version.
 
-tdb [Code, graphics]
-yzi [Music]
+The demo starts in a window. It has a short loading time at the
+beginning, during which it may appear not to respond.
+
+A reasonably modern Nvidia or AMD GPU is recommended; Intel hardware
+may have trouble running the demo.
 
 # OPTIONS
-there is no options to this program
+**\--help**
+:   Display help for the command.
 
-# INFOS
-https://www.pouet.net/prod.php?which=76785
+# FILES
+*/usr/share/skrolliparty2018invtro-by-mikkosoftproductions/skrolliparty2.mdp*
+:   Data archive of the demo.
 
 # BUGS
 No known bugs.
+
+# SEE ALSO
+**skrolliparty2019invitation-by-mikkosoftproductions**(6)
+
+Pouët page: <https://www.pouet.net/prod.php?which=76785>
+
+# AUTHORS
+Code and graphics by tdb, music by yzi.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
