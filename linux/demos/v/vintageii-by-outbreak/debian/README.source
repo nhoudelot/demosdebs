@@ -1,10 +1,24 @@
 vintageii-by-outbreak for Debian
 --------------------------------
 
-unable to guess with what the executable seems to be compiled 
- 
+The upstream archive (vintageII.zip from scene.org) contains a precompiled
+32-bit Linux executable (vintageII.elf) and the Windows version. No source
+code is provided.
+
+No source code found on Pouët, scene.org, Demozoo, GitHub and the Outbreak
+web site, which only hosts a JavaScript/WebGL re-creation of the demo
+(2026-12-03).
+
+The executable has no section header table, so dpkg-shlibdeps cannot read
+its symbols: the library dependencies are written by hand in debian/control,
+from the NEEDED entries of "readelf -d vintageII.elf".
+
+unable to guess with what the executable seems to be compiled
+
+GCC_3.0
+
 Source files:
-------------- 
+-------------
 /home/thec/dev/install/include/dis_shader.h
 /home/thec/dev/install/include/otb_system.h
 /home/thec/dev/install/include/mb_quat.h
@@ -44,6 +58,6 @@ o3d_submesh.cpp
 o3d_typedef.cpp
 cl_writebuffer.cpp
 
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 15 Apr 2017 17:18:01 +0200
-
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 11:00:00 +0100

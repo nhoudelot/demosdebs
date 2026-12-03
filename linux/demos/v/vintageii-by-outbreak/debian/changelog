@@ -1,3 +1,25 @@
+vintageii-by-outbreak (1.0-0ddebs14) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : the executable has no section header table, so
+    dpkg-shlibdeps cannot compute its dependencies: added the missing
+    libraries from its NEEDED entries (libgl1, libstdc++6, libgcc-s1,
+    libx11-6, zlib1g), and a versioned dependency on the data package
+  * debian/control : better descriptions
+  * debian/resources : added Keywords and a French comment to the desktop
+    file, and removed the desktop-entry-lacks-keywords-entry override
+  * debian/*.install, debian/*.links : removed "./" and trailing spaces
+  * Removed debian/vintageii-by-outbreak-docs.docs, which named a package
+    that does not exist
+  * Rewrote the manual page, and added a French translation
+  * debian/README.source : documented the search for the source code
+  * Added lintian overrides for the minizip copy linked into the
+    precompiled executable, and for the groff warning of the pandoc
+    manual pages
+  * Unapplied the quilt patch left applied in the source tree
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 11:00:00 +0100
+
 vintageii-by-outbreak (1.0-0ddebs13) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

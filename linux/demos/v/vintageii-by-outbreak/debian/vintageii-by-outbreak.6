@@ -14,27 +14,57 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "vintageii-by-outbreak" "6" "2024-04-24" "Vintage II User Manuals" ""
+.TH "vintageii-by-outbreak" "6" "2026-12-03" "Version 1.0" "Vintage II User Manuals"
 .hy
 .SH NAME
 .PP
-vintageii-by-outbreak - is the command to run Vintage II
+vintageii-by-outbreak - Vintage II, demo by Outbreak ranked 1st at
+Compusphere 2008
 .SH SYNOPSIS
 .PP
-vintageii-by-outbreak [\f[I]options\f[R]]
+\f[B]vintageii-by-outbreak\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Vintage II is a demo by outbreak released in june 2008 Ended 1st at
-compusphere 2008
+\f[B]Vintage II\f[R] is an OpenGL demo by the Swedish group Outbreak,
+released in June 2008.
+It ranked 1st in the combined demo/intro competition at Compusphere
+2008.
+.PP
+The demo runs in a 1280x720 window.
+The Debian package starts it in windowed mode instead of the original
+full screen mode, which is annoying on setups with several screens.
+.PP
+This package contains the precompiled 32-bit executable of the original
+release: it needs the i386 architecture to be enabled on 64-bit systems.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=50831
+\f[B]--help\f[R]
+Display a short help message and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/i386-linux-gnu/vintageii-by-outbreak/vintageII.elf\f[R]
+The demo executable.
+.TP
+\f[I]/usr/share/vintageii-by-outbreak/setup.xml\f[R]
+Demo settings: window size, full screen mode, music.
+.TP
+\f[I]/usr/share/vintageii-by-outbreak/vintageII.dat\f[R], \f[I]/usr/share/vintageii-by-outbreak/vintageII.ogg\f[R]
+Demo data and music.
 .SH BUGS
 .PP
-No known bugs.
+The resolution can be changed in \f[I]setup.xml\f[R], but the picture is
+then stretched, as the upstream readme.txt explains.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=50831
+.PP
+https://demozoo.org/productions/85884/
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),outbreak.
+.PP
+Vintage II was made by Outbreak.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Outbreak.

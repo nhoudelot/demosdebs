@@ -13,22 +13,35 @@ Architecture: i386
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- common-install-function-ddebs(>=1.18),
- libglew1.5,
- libglu1,
- libpng12-0 (>= 1.2.13-4),
+ common-install-function-ddebs (>= 1.18),
  libaudiere,
+ libgcc-s1,
+ libgl1,
+ libglew1.5,
+ libglu1-mesa | libglu1,
+ libjpeg62-turbo | libjpeg62,
+ libpng12-0 (>= 1.2.13-4),
+ libstdc++6,
+ libx11-6,
  libxrandr2,
- libjpeg62-turbo|libjpeg62,
- vintageii-by-outbreak-data
-Description: Demo for Linux, released in 2008
- Demo by outbreak, released in 2008
+ zlib1g,
+ vintageii-by-outbreak-data (>= ${source:Upstream-Version})
+Description: Vintage II, demo by Outbreak ranked 1st at Compusphere 2008
+ Vintage II is an OpenGL demo by the Swedish group Outbreak, released in
+ June 2008. It ranked 1st in the combined demo/intro competition at
+ Compusphere 2008.
+ .
+ This package contains the precompiled 32-bit Linux executable.
 
 Package: vintageii-by-outbreak-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: Data files for vintageii-by-outbreak
- vintageii-by-outbreak data files
+Description: Vintage II, demo by Outbreak (data files)
+ Vintage II is an OpenGL demo by the Swedish group Outbreak, released in
+ June 2008. It ranked 1st in the combined demo/intro competition at
+ Compusphere 2008.
+ .
+ This package contains the music, the GUI files and the data archive.
 
