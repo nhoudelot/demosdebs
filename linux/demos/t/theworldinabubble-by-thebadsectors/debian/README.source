@@ -1,14 +1,29 @@
 theworldinabubble-by-thebadsectors for Debian
 --------------------------------------------
 
-executable  was UPX compressed
+The demo is only available as prebuilt executables (Linux x86-64, Linux
+i386 and Windows). The package installs the Linux executable of the
+architecture with a launcher that starts it from its directory, so that
+it finds its data.
 
-executable seems to be compiled for Debian
+The executables of the release are compressed with UPX. The x86-64 one
+was already decompressed in the orig tarball. The i386 one is still
+compressed (UPX 3.05): debian/upx-unpacked/tbs-bubble-linux-32bit.lnx is
+the output of "upx -d" on it, and the package installs this decompressed
+executable, so that dpkg-shlibdeps sees its libraries. It is stored in
+debian/ because upx-ucl is missing in bookworm, the only distribution
+where the i386 package is built.
 
-GCC: (Debian 4.4.5-10) 4.4.5
+No source code found on Pouët, Demozoo, scene.org and GitHub (2026-12-03).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+executable seems to be compiled for Debian Squeeze (6.0)
+
+GCC: (Debian 4.4.5-10) 4.4.5 (x86-64), (Debian 4.4.5-8) 4.4.5 (i386)
 
 Source files:
-------------- 
+-------------
 
 src/engine/stb_image.c
 src/engine/stb_vorbis.c
@@ -17,5 +32,4 @@ src/tinyxml/tinyxml.h
 src/tinyxml/tinyxml.cpp
 src/tinyxml/tinyxmlparser.cpp
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 29 Apr 2017 01:51:07 +0200
-
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 01:30:00 +0100

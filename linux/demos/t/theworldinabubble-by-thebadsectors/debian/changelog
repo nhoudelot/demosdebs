@@ -1,3 +1,22 @@
+theworldinabubble-by-thebadsectors (1.0-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/upx-unpacked/tbs-bubble-linux-32bit.lnx : the i386 executable
+    decompressed with upx -d (UPX 3.05), installed instead of the
+    compressed one (upx-ucl is missing in bookworm)
+  * debian/clean : added, removes the generated launcher
+  * debian/control : longer descriptions, libsdl1.2debian as alternative
+  * debian/resources/*.desktop : added Keywords and a French translation
+  * debian/*.6.md : described the setup window, added a French translation
+  * debian/README.source : added the UPX decompression and the result of
+    the source code search
+  * debian/theworldinabubble-by-thebadsectors-docs.docs : removed, there
+    is no -docs package
+  * debian/*.lintian-overrides : the overrides of the executable cover
+    i386, override the pandoc groff-message and dh-exec-subst-unknown-variable
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 01:30:00 +0100
+
 theworldinabubble-by-thebadsectors (1.0-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

@@ -1,12 +1,18 @@
 #!/usr/bin/make -f
 
-export EXE
+include /usr/share/dpkg/architecture.mk
 
-ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),x86_64-linux-gnu)
+export EXE EXESRC
+
+ifeq ($(DEB_HOST_ARCH),amd64)
     EXE=tbs-bubble-linux-64bit.lnx
+    EXESRC=$(EXE)
 endif
-ifeq ($(shell dpkg-architecture -qDEB_HOST_MULTIARCH),i386-linux-gnu)
+# the 32-bit executable is compressed with UPX: install the copy
+# decompressed with upx -d (upx-ucl is missing in bookworm)
+ifeq ($(DEB_HOST_ARCH),i386)
     EXE=tbs-bubble-linux-32bit.lnx
+    EXESRC=debian/upx-unpacked/$(EXE)
 endif
 
 
@@ -21,9 +27,5 @@ override_dh_auto_configure:
 		sed -e 's/@EXE@/${EXE}/g' -e 's/@DEB_HOST_MULTIARCH@/$(DEB_HOST_MULTIARCH)/g' "$$i" > "$$o"; \
 	done )
 
-override_dh_strip:
-	dh_strip -Xtbs-bubble-linux-32bit.lnx
-
 override_dh_shlibdeps:
 	dh_shlibdeps -- -xlibsdl1.2debian
-
