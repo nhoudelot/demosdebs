@@ -1,73 +1,45 @@
-% yetanotherchristmasdemo-by-tufs(6) Yet Another Christmas Demo User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Tufs
-% 2024-04-24
+% yetanotherchristmasdemo-by-tufs(6) Version 1.0 | Yet Another Christmas Demo User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Tufs
+% 2026-12-03
 
 # NAME
-yetanotherchristmasdemo-by-tufs - is the command to run Yet Another Christmas Demo 
+**yetanotherchristmasdemo-by-tufs** - Yet Another Christmas Demo, a demo by Tufs
 
 # SYNOPSIS
-yetanotherchristmasdemo-by-tufs [*options*]
+**yetanotherchristmasdemo-by-tufs** [**\--help**]
 
 # DESCRIPTION
-Yet Another Christmas Demo is a demo by Tufs, released in december 2008
+**Yet Another Christmas Demo** is a Linux demo released by the Norwegian group
+Tufs in December 2008: a Christmas greeting card with OpenGL effects and a
+soundtrack in Ogg Vorbis.
 
+The demo runs in a 640x480 window. Press **Escape** to quit.
 
-        __/\____________/\__.______/\____________/\_________         
-       /_____   ______/     |    \       ______/    _______/         
-        /            \      |     \      .__/ \__________ \          
- _ __,//              \_    |      \_    |   _/      |     \_\.__ _ 	
-    ¯`\\_________     //_____       /____|   \________      //'¯     
-                \_____/     \______/     [nMn]       \_____/         
-
-
-
-
-In the time when pouet lacked christmas demos and intros, we 
-thought we would fill the gap with something fun
-
-WE WERE WRONG
-
-Pouet it full of them, and what it needs is YET ANOTHER CHRISTMAS 
-DEMO brought to you by TUFS, entertainment for the MTV generation.
-
-THIS DEMO WAS PUT TOGETHER BY 
-TERMOS (code) AND PROTEQUE (code+graphic+music).
-SOME BAD CODE, CHEAP EFFECTS AND VERY UNOPTIMIZED,
-                                            HOPE YOU'RE HAPPY.
-
-
-DEPS
-
-It need Linux LOL! Runs out of the box on a fresh (x/k)ubuntu.
-Needs accelerated X and some of the the default packages. some
-issues in the fullscreen version (may not quit as it should but
-just hit ESC if it happens to you). ;)
-
-TUFS MEMBERS:
-xni      - music, 3d, 2d
-tft      - 2d, banners
-elmah    - music
-nerve    - code
-slc      - code
-oyvindr  - photo
-morbuz   - code, 2d, 3d
-termos   - code, ascii, 2d
-proteque - code, graphics, music
-nicomen  - code, 2d, ascii
-
-
-WHO SAID HACKERS WAS A BAD MOVIE?
-ZEROCOOL CAN KICK YOU ASS ANYTIME
-
-
-snart er det jul... tenk på det da dere!
+The README of the group is installed in
+*/usr/share/doc/yetanotherchristmasdemo-by-tufs/*.
 
 # OPTIONS
-\--help
-:   Display help for the command
+**\--help**
+:   Display the help of the launcher and exit.
 
-# INFOS
-https://www.pouet.net/prod.php?which=52218
+# FILES
+*/usr/lib/i386-linux-gnu/yetanotherchristmasdemo-by-tufs/demo_windowed.elf*
+:   The executable of the demo.
+
+*/usr/share/yetanotherchristmasdemo-by-tufs/data/*
+:   The pictures and the music of the demo.
 
 # BUGS
-No known bugs.
+The executable is the one released by the group, for i386. Its source code was
+never published. The fullscreen version of the archive is not installed: it
+changes the video mode of the screen, and may not quit as it should.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=52218>
+
+# AUTHORS
+Code by termos and proteque, graphics and music by proteque.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.

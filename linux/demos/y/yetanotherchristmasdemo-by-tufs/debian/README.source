@@ -1,19 +1,28 @@
 yetanotherchristmasdemo-by-tufs for Debian
------------------------------------------
+------------------------------------------
 
-executable seems to be compiled for CPU with sse minimum and on Ubuntu Intrepid (8.10)
+The demo is only available as prebuilt i386 executables: demo_windowed.elf
+(a 640x480 window) and demo_fullscreen.elf (which switches the video mode
+with XF86VidMode). The package installs demo_windowed.elf with a launcher
+that starts it from its directory, so that it finds data/.
 
-(Ubuntu 4.3.2-1ubuntu11) 4.3.2
+The executable needs libpng12.so.0, provided by the libpng12-0 package of
+the demosdebs repository (libs/libpng-1.2.59).
 
-instructions:
--------------
- cpuid: 0	 nop: 26	 call: 644	 count: 5990
- sse:	 19
- 
+No source code found on Pouët, Demozoo, scene.org, ftp.untergrund.net
+(users/tufs), GitHub and the web (2026-12-03). The archive of the group
+holds the same files as the orig tarball.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+executable seems to be compiled for Ubuntu Intrepid (8.10)
+
+GCC: (Ubuntu 4.3.2-1ubuntu11) 4.3.2
+GCC: (Ubuntu 4.3.2-1ubuntu8) 4.3.2
+
 Source files:
-------------- 
+-------------
 crtstuff.c initfini.c maths.c    png_load.c
 init.c     main.c     objects.c  xlib.c
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 01 Nov 2016 23:45:01 +0100
-
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 20:00:00 +0100
