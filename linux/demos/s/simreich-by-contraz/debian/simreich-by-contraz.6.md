@@ -1,64 +1,43 @@
-% simreich-by-contraz(6) Sim Reich User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),Contraz
-% 2024-04-22
+% simreich-by-contraz(6) Version 1.0 | Sim Reich User Manuals
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Contraz
+% 2026-12-02
 
 # NAME
-simreich-by-contraz - the command to run Sim Reich.
+**simreich-by-contraz** - Sim Reich, demo by Contraz
 
 # SYNOPSIS
-simreich-by-contraz [*options*]
+**simreich-by-contraz** [**\--help**]
 
 # DESCRIPTION
-Sim Reich is a demo released by Contraz in july 2010.
-Ended 1st at Solskogen 2010
-                            --- "Sim Reich" ---
-		    
+**Sim Reich** is an OpenGL demo by Contraz, released at Solskogen 2010
+in July 2010 and winner of the newschool demo competition. After almost
+two years of work on their demo system and 3D engine, Contraz made a
+darker demo set in an evil world of robots.
 
-                       Released at Solskogen 2010
-		    
-		    
-  .--------------------------------------------------------------------.
-
-                                  Credits
-    
-             Code: ................... Dran, Enex and Phlaton
-
-             Graphics: ................................. Dran
-
-             3D modelling: ................. Dran and Phlaton 
-
-             Music: .................................... Binf
-
-  .--------------------------------------------------------------------.
-
-    Requirements:
-    -------------
-
-    * Windows XP/Vista/7 or Mac OS X 10.5/10.6 or Linux (like Ubuntu).
-    * ATI/Nvidia GPU with at least shader 3 support.
-    * A soundcard.
-
-  .--------------------------------------------------------------------.
-
-    As usual for us we have spent an obscene amount of time creating
-    this rather simple demo. This is our most delayed and troublesome 
-    production to date. Almost 2 years in the making. At least some of 
-    this time was used to make some serious improvements to our demo 
-    system and 3D engine. We even teached our selves some 3D modelling
-    and animation :)
-    
-    This time we wanted to try creating something darker than our 
-    previous production that was a pretty softass 80's inspired demo. 
-    
-    Try to enjoy it :)
-
+The demo needs a GPU with Shader Model 3 support. It is run through X11
+(XWayland under Wayland).
 
 # OPTIONS
-\--help
-:   Display help for the command
+**\--help**
+:   Display help for the command.
 
-# INFOS
-https://www.pouet.net/prod.php?which=55394
+# FILES
+*/usr/share/simreich-by-contraz/resources.7z*
+:   Models, animations, textures, shaders and music of the demo.
 
 # BUGS
-No known bugs.
+The demo needs the FMOD Ex library shipped with it, it does not start
+with a newer one.
+
+# SEE ALSO
+**simlife-by-contraz**(6)
+
+Pouët page: <https://www.pouet.net/prod.php?which=55394>
+
+# AUTHORS
+Code by Dran, Enex and Phlaton, graphics by Dran, 3D modelling by Dran
+and Phlaton, music by Binf.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
