@@ -1,9 +1,24 @@
 zenit-by-outbreak for Debian
 ---------------------------
 
+No source code found on Pouët, scene.org, Demozoo, GitHub and the group's
+site (2026-12-03): the package installs the precompiled zenit.elf.
+
+The executable needs libaudiere-1.9.4.so, provided by the libaudiere-1.9.4
+package of the repository. This package has no shlibs file, so
+dpkg-shlibdeps ignores it and the dependency is written by hand in
+debian/control. The libGLEW.so.1.5 of the upstream archive is not
+installed: the libglew1.5 package of the repository is used instead.
+
 executable seems to be compiled for Ubuntu Jaunty (9.04)
 
-(Ubuntu 4.3.3-5ubuntu4)
+GCC_3.0
+.gcc_except_table
+GCC: (Ubuntu 4.3.0-3ubuntu5) 4.3.1 20080430 (prerelease)
+GCC: (Ubuntu 4.3.3-5ubuntu4) 4.3.3
+libgcc_s.so.1
+_Unwind_Resume@@GCC_3.0
+/usr/lib/gcc/i486-linux-gnu/4.3.3/include
 
 Source files:
 ------------- 
@@ -67,5 +82,7 @@ o3d_light.cpp                xml_node.cpp
 o3d_manager.cpp              xml_parser.cpp
 o3d_material.cpp             xml_tag.cpp
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Nov 2016 00:26:17 +0100
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 12:00:00 +0100
 

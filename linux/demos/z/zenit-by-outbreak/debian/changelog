@@ -1,3 +1,22 @@
+zenit-by-outbreak (1.0-0ddebs13) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control : depend on libaudiere-1.9.4, which provides the
+    libaudiere-1.9.4.so needed by the executable, instead of the libaudiere
+    metapackage; removed the libglew1.5 dependency already computed by
+    dpkg-shlibdeps; updated descriptions
+  * debian/rules : dpkg-shlibdeps no longer looks for libraries in the
+    upstream directory
+  * debian/patches : DEP-3 headers fixed
+  * debian/zenit-by-outbreak-docs.docs : removed, there is no -docs package
+  * debian/resources/zenit-by-outbreak.desktop : added keywords and French
+    translations
+  * debian/README.source : updated
+  * added a French manual page, updated the English one
+  * updated lintian overrides
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 12:00:00 +0100
+
 zenit-by-outbreak (1.0-0ddebs12) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

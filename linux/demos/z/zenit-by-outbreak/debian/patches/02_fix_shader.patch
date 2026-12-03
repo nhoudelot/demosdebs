@@ -1,9 +1,13 @@
-Description: fix shader
+Description: do not write to a uniform in the cloud vertex shader
+ data/clouds/sprite.vert assigns a value to the uniform "color", which is
+ not allowed by GLSL: Mesa refuses to compile the shader. The variable
+ becomes a varying, so the shader compiles. The fragment shader still reads
+ its own uniform "color", as it did with the permissive drivers the demo
+ was made for.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2020-05-02
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
 --- a/data/clouds/sprite.vert
 +++ b/data/clouds/sprite.vert
 @@ -5,7 +5,7 @@
