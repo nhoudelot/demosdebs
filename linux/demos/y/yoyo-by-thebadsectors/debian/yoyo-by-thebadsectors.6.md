@@ -1,26 +1,47 @@
-% yoyo-by-thebadsectors(6) Yoyo User Manuals
-% Nicolas HOUDELOT (nicolas@demosdebs.org),The Bad Sectors
-% 2024-04-24
+% yoyo-by-thebadsectors(6) Version 1.1 | Yoyo User Manual
+% Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Bad Sectors
+% 2026-12-03
 
 # NAME
-yoyo-by-thebadsectors - the command to run Yoyo.
+**yoyo-by-thebadsectors** - Yoyo, a demo by The Bad Sectors
 
 # SYNOPSIS
-yoyo-by-thebadsectors [*options*]
+**yoyo-by-thebadsectors** [**\--help**]
 
 # DESCRIPTION
-Yoyo is a demonstration released by The Bad Sectors in september 2010.
-Ended 3rd at Function 2010
+**Yoyo** is a demo for Linux and Windows released by the Hungarian group
+The Bad Sectors in September 2010. It ranked 3rd in the combined demo
+competition at Function 2010. The package installs the final version,
+updated by the group in March 2012.
 
-Antiemes [Code (Additional)]
-blueghost [Code, Graphics, Music]
+The demo runs with the Enthusiast Engine of the group, in a 1024x768 window,
+with SDL 1.2 (provided by sdl12-compat) and OpenGL. Its music is the module
+*yoyo_revisited.xm*.
 
 # OPTIONS
-\--help
-:   Display help for the command
+**\--help**
+:   Display the help of the launcher and exit.
 
-# INFOS
-https://www.pouet.net/prod.php?which=55835
+# FILES
+*/usr/lib/x86_64-linux-gnu/yoyo-by-thebadsectors/tbs-yoyo-linux-64bit.lnx*
+:   The executable of the demo.
+
+*/usr/share/yoyo-by-thebadsectors/tbs-yoyo.dpk*
+:   The data archive of the demo.
+
+*/usr/share/yoyo-by-thebadsectors/yoyo_revisited.xm*
+:   The music of the demo.
 
 # BUGS
-No known bugs.
+The executable is the one released by the group, for x86-64. Its source code
+was never published.
+
+# SEE ALSO
+Pouët page: <https://www.pouet.net/prod.php?which=55835>
+
+# AUTHORS
+Code, graphics and music by blueghost, additional code by Antiemes.
+
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
