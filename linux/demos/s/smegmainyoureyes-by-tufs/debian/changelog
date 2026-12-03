@@ -1,3 +1,24 @@
+smegmainyoureyes-by-tufs (1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/12_sdl2_window_controls.patch : added, mainWin was
+    defined in SDLWindow.h : declared it extern and defined it once in
+    SDLWindow.cpp, and removed -Wl,--allow-multiple-definition from the
+    Makefile. Resizable window keeping the 4:3 ratio, f key to toggle
+    fullscreen, q key and window close to quit, vsync
+  * debian/patches : removed 09_resizable_window.patch and
+    10_toggle_fullscreen.patch, which were not in the series
+  * debian/control : rewrote the descriptions
+  * debian/smegmainyoureyes-by-tufs.lintian-overrides : added
+    groff-message for the manual pages, removed the override of
+    desktop-entry-lacks-keywords-entry
+  * debian/resources/smegmainyoureyes-by-tufs.desktop : added Keywords
+  * debian/README.source : added
+  * debian/smegmainyoureyes-by-tufs.6.md : rewritten, with the keyboard
+    controls, added a French manual page
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 22:30:00 +0100
+
 smegmainyoureyes-by-tufs (1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

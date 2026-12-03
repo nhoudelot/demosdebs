@@ -1,0 +1,295 @@
+Description: Fix the multiple definition of mainWin, window controls of the SDL2 port
+ mainWin was defined in SDLWindow.h, so every file including it had its own
+ copy, and the Makefile linked with -Wl,--allow-multiple-definition to hide
+ the error. It is now declared extern in the header and defined once in
+ SDLWindow.cpp, and the option is removed.
+ .
+ The window is resizable and keeps the 4:3 ratio of the 640x480 demo, with
+ black borders; the f key toggles fullscreen (SDL_WINDOW_FULLSCREEN_DESKTOP),
+ Escape, q and closing the window quit, and vsync is enabled once the OpenGL
+ context exists.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/Makefile
++++ b/Makefile
+@@ -8,7 +8,7 @@
+ CXX := g++
+ PKG_CONFIG:=pkg-config
+ CXXFLAGS += -Wall -std=c++98 $(shell $(PKG_CONFIG) SDL2_mixer sdl2 libpng glu gl --cflags)
+-LDFLAGS += $(shell $(PKG_CONFIG) SDL2_mixer sdl2 libpng glu gl --libs) -Wl,--allow-multiple-definition
++LDFLAGS += $(shell $(PKG_CONFIG) SDL2_mixer sdl2 libpng glu gl --libs)
+ 
+ RM_F := rm -f
+ INSTALL := install
+--- a/src/CelScene.cpp
++++ b/src/CelScene.cpp
+@@ -198,7 +198,7 @@
+ 		unsetOrtho();
+ 	}
+ 
+-	SDL_GL_SwapWindow(mainWin->screen);
++	demoSwap();
+ }
+ 
+ void CelScene::init()
+@@ -208,7 +208,7 @@
+ 
+ 	// OpenGL stuff
+ 	glClearColor(0.7, 0.7, 0.7, 0.0);
+-	glViewport(0, 0, 640, 480);
++	setDemoViewport();
+ 	glMatrixMode(GL_PROJECTION);
+ 	glLoadIdentity();
+ 	gluPerspective(45.0, 640.0/480.0, 1.0, 100.0);
+@@ -251,7 +251,7 @@
+ 
+ 	lightAngle.normalize();
+ 
+-	glViewport(0, 0, 640, 480);
++	setDemoViewport();
+ 
+ 	glMatrixMode(GL_PROJECTION);
+ 	glLoadIdentity();
+--- a/src/FunkyBackground.cpp
++++ b/src/FunkyBackground.cpp
+@@ -46,7 +46,7 @@
+ 	glTranslatef(0.0, 0.0,-2.5);
+ 	getFunky((float)getTime()/1000.0, 9, 0);
+ 
+-	SDL_GL_SwapWindow(mainWin->screen);
++	demoSwap();
+ }
+ 
+ void FunkyBackground::init()
+@@ -58,7 +58,7 @@
+ 
+ 	// OpenGL stuff
+ 	glClearColor(0.7, 0.7, 0.7, 0.0);
+-	glViewport(0, 0, 640, 480);
++	setDemoViewport();
+ 	glMatrixMode(GL_PROJECTION);
+ 	glLoadIdentity();
+ 	gluPerspective(45.0, 640.0/480.0, 1.0, 100.0);
+--- a/src/Greetings.cpp
++++ b/src/Greetings.cpp
+@@ -302,7 +302,7 @@
+ 		unsetOrtho();
+ 	}
+ 
+-	SDL_GL_SwapWindow(mainWin->screen);
++	demoSwap();
+ }
+ 
+ void Greetings::init()
+--- a/src/Heightfield.cpp
++++ b/src/Heightfield.cpp
+@@ -239,7 +239,7 @@
+ 		unsetOrtho();
+ 	}
+ 
+-	SDL_GL_SwapWindow(mainWin->screen);
++	demoSwap();
+ }
+ 
+ void Heightfield::init()
+--- a/src/LoaderBar.cpp
++++ b/src/LoaderBar.cpp
+@@ -26,7 +26,7 @@
+ 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+ 	glLoadIdentity();
+ 
+-	SDL_GL_SwapWindow(mainWin->screen);
++	demoSwap();
+ }
+ 
+ void LoaderBar::render(int percent)
+@@ -57,7 +57,7 @@
+ 	glEnd();
+ 	unsetOrtho();
+ 
+-	SDL_GL_SwapWindow(mainWin->screen);
++	demoSwap();
+ }
+ 
+ void LoaderBar::init()
+@@ -67,7 +67,7 @@
+ 
+ 	// OpenGL stuff
+ 	glClearColor(0.0, 0.0, 0.0, 0.0);
+-	glViewport(0, 0, 640, 480);
++	setDemoViewport();
+ 	glMatrixMode(GL_PROJECTION);
+ 	glLoadIdentity();
+ 	gluPerspective(45.0, 640.0/480.0, 1.0, 100.0);
+--- a/src/Metaballs.cpp
++++ b/src/Metaballs.cpp
+@@ -503,7 +503,7 @@
+ 		unsetOrtho();
+ 	}
+ 
+-	SDL_GL_SwapWindow(mainWin->screen);
++	demoSwap();
+ }
+ 
+ void Metaballs::init()
+--- a/src/SDLWindow.cpp
++++ b/src/SDLWindow.cpp
+@@ -1,9 +1,12 @@
+ #include <iostream>
++#include <GL/gl.h>
+ #include "SDLWindow.h"
+ 
+ using std::cerr;
+ using std::endl;
+ 
++SDLWindow *mainWin = NULL;
++
+ SDLWindow::SDLWindow(char *caption, int resolutionX, int resolutionY, int bpp)
+ {
+ 	if (SDL_Init(SDL_INIT_VIDEO /*| SDL_INIT_AUDIO*/) != 0)
+@@ -12,12 +15,19 @@
+ 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+ 	SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, bpp);
+ 
+-	screen = SDL_CreateWindow(caption,SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,resolutionX,resolutionY,SDL_WINDOW_OPENGL);
+-	SDL_GLContext sdlGlcontext = SDL_GL_CreateContext(screen);
++	screen = SDL_CreateWindow(caption,SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,resolutionX,resolutionY,SDL_WINDOW_OPENGL|SDL_WINDOW_RESIZABLE);
+ 
+-	if (!screen)
++	if (!screen) {
+ 		cerr << "Couldn't set video mode: " << SDL_GetError() << endl;
++		return;
++	}
++
++	SDL_GLContext sdlGlcontext = SDL_GL_CreateContext(screen);
++	if (!sdlGlcontext)
++		cerr << "Couldn't create the OpenGL context: " << SDL_GetError() << endl;
+ 
++	// vsync, once the context exists
++	SDL_GL_SetSwapInterval(1);
+ }
+ 
+ SDLWindow::~SDLWindow()
+@@ -26,3 +36,55 @@
+ 	SDL_Quit();
+ }
+ 
++// The demo is drawn for a 640x480 screen: keep this 4:3 ratio in any
++// window size, with black borders (letterbox or pillarbox). The scissor
++// keeps the glClear() of the scenes, which use other colours than black,
++// inside the demo rectangle.
++void setDemoViewport()
++{
++	int w, h, vw, vh;
++
++	SDL_GL_GetDrawableSize(mainWin->screen, &w, &h);
++	if (w <= 0 || h <= 0)
++		return;
++
++	if (w * 3 > h * 4) {
++		vh = h;
++		vw = h * 4 / 3;
++	} else {
++		vw = w;
++		vh = w * 3 / 4;
++	}
++
++	glViewport((w - vw) / 2, (h - vh) / 2, vw, vh);
++	glScissor((w - vw) / 2, (h - vh) / 2, vw, vh);
++	glEnable(GL_SCISSOR_TEST);
++}
++
++void demoSwap()
++{
++	GLfloat colour[4];
++	GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);
++
++	SDL_GL_SwapWindow(mainWin->screen);
++
++	glGetFloatv(GL_COLOR_CLEAR_VALUE, colour);
++	glDisable(GL_SCISSOR_TEST);
++	glClearColor(0.0, 0.0, 0.0, 0.0);
++	glClear(GL_COLOR_BUFFER_BIT);
++	glClearColor(colour[0], colour[1], colour[2], colour[3]);
++	if (scissor)
++		glEnable(GL_SCISSOR_TEST);
++
++	// the scenes save and restore all the OpenGL state with
++	// glPushAttrib/glPopAttrib: set the viewport again for every frame
++	setDemoViewport();
++}
++
++void toggleFullscreen()
++{
++	Uint32 fullscreen = SDL_GetWindowFlags(mainWin->screen) & SDL_WINDOW_FULLSCREEN_DESKTOP;
++
++	SDL_SetWindowFullscreen(mainWin->screen, fullscreen ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
++	setDemoViewport();
++}
+--- a/src/SDLWindow.h
++++ b/src/SDLWindow.h
+@@ -14,6 +14,13 @@
+ SDL_Window *screen;
+ };
+ 
+-SDLWindow *mainWin;
++extern SDLWindow *mainWin;
++
++// Debian: set the viewport to the largest 4:3 rectangle of the window
++void setDemoViewport();
++// Debian: swap the buffers, then clear the black borders around the demo
++void demoSwap();
++// Debian: switch between fullscreen and window mode
++void toggleFullscreen();
+ 
+ #endif
+--- a/src/Scene.cpp
++++ b/src/Scene.cpp
+@@ -2,6 +2,7 @@
+ #include <GL/gl.h>
+ #include <GL/glu.h>
+ #include "Scene.h"
++#include "SDLWindow.h"
+ 
+ Scene::Scene()
+ {
+@@ -24,7 +25,7 @@
+ 
+ 	// OpenGL stuff
+ 	glClearColor(0.0, 0.0, 0.0, 0.0);
+-	glViewport(0, 0, 640, 480);
++	setDemoViewport();
+ 	glMatrixMode(GL_PROJECTION);
+ 	glLoadIdentity();
+ 	gluPerspective(45.0, 640.0/480.0, 1.0, 100.0);
+@@ -50,17 +51,24 @@
+ 			case SDL_KEYDOWN:
+ 				switch(event.key.keysym.sym) {
+ 				case SDLK_ESCAPE:
++				case SDLK_q:
+ 					return 1;
+ 					break;
+-				//case 'f':
+-				//    SDL_WM_ToggleFullScreen(surface);
+-				//    break;
++				case SDLK_f:
++					toggleFullscreen();
++					break;
+ 				default:
+ 					break;
+ 				}
+ 				break;
++			case SDL_WINDOWEVENT:
++				if (event.window.event == SDL_WINDOWEVENT_CLOSE)
++					return 1;
++				if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
++					setDemoViewport();
++				break;
+ 			case SDL_QUIT:
+-				done = getTime();
++				return 1;
+ 				break;
+ 			default:
+ 				break;
