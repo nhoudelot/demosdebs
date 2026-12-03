@@ -1,0 +1,52 @@
+Source: skiordeath2022invitation311-by-hiihtoliitto
+Section: demos
+Priority: optional
+Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Rules-Requires-Root: no
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-exec (>=0.3),
+ cmake,
+ python3,
+ khronos-api,
+ libgl-dev,
+ libsdl2-dev,
+ libbass-dev,
+ libasound2-dev,
+ librtmidi-dev,
+ nlohmann-json3-dev,
+ libutfcpp-dev,
+ duktape-dev,
+ libstb-dev,
+ libtinyobjloader-dev
+Standards-Version: 4.7.3
+Homepage: https://www.pouet.net/prod.php?which=90093
+
+Package: skiordeath2022invitation311-by-hiihtoliitto
+Architecture: any
+Depends:
+ skiordeath2022invitation311-by-hiihtoliitto-data (>= ${source:Upstream-Version}),
+ libbass2,
+ ${shlibs:Depends},
+ ${misc:Depends}
+Description: Demo by Hiihtoliitto, released in 2021
+ Invitation to the Ski or Death 2022 party by Hiihtoliitto,
+ ranked 6th in the pc demo compo at Deadline 2021.
+ .
+ Code: savupiippu
+ Music and JavaScript: jorma ollila feat. Rob Hubbard
+ Shaders: Hiihtopiällikkö, ruoetsalainen luukku, murtomaalurkki,
+ Michelangelo of Turtles
+ .
+ Powered by the GrinderKit/Verso demo engine by Dahlia.
+
+Package: skiordeath2022invitation311-by-hiihtoliitto-data
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ fonts-font-awesome,
+ ${misc:Depends}
+Description: Data files for skiordeath2022invitation311-by-hiihtoliitto
+ Shaders, models, textures, fonts, music and JavaScript timeline of
+ "Ski or Death 2022 Invitation 3.11", the invitation demo by
+ Hiihtoliitto to the Ski or Death 2022 party.

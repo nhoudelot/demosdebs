@@ -1,0 +1,30 @@
+Description: Fix Rect::set() members in template body
+ Rect has no x and y members, the position is stored in pos. GCC 15
+ checks template bodies (-Wtemplate-body) and rejects this->x and this->y.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-11
+--- a/lib/verso-base/include/Verso/Math/Rect.hpp
++++ b/lib/verso-base/include/Verso/Math/Rect.hpp
+@@ -91,16 +91,16 @@
+ 
+ 	void set(const T& x, const T& y, const Vector2<T>& size)
+ 	{
+-		this->x = x;
+-		this->y = y;
++		this->pos.x = x;
++		this->pos.y = y;
+ 		this->size = size;
+ 	}
+ 
+ 
+ 	void set(const T& x, const T& y, const T& width, const T& height)
+ 	{
+-		this->x = x;
+-		this->y = y;
++		this->pos.x = x;
++		this->pos.y = y;
+ 		this->size = Vector2<T>(width, height);
+ 	}
+ 

@@ -1,0 +1,165 @@
+Description: Use system SDL2 and BASS, drop the gold linker
+ Build against the system SDL2 (libsdl2-dev) and BASS (libbass-dev)
+ instead of the copies bundled in lib/, and stop copying the bundled
+ SDL2 libraries after the build. The gold linker is removed from recent
+ binutils, so -fuse-ld=gold is dropped.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-11
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -63,10 +63,13 @@
+ #-----------------------------------------------------------------------------
+ # Includes
+ #-----------------------------------------------------------------------------
++# Debian: use system SDL2
++find_package(SDL2 REQUIRED)
++
+ include_directories(demo)
+ 
+ include_directories(SYSTEM
+-	lib/SDL2/include # \TODO: remove headers dependencies to SDL2
++	${SDL2_INCLUDE_DIRS}
+ 	${CMAKE_CURRENT_BINARY_DIR}/lib/verso-3d/lib/glad/include
+ 	lib/SimpleJSON/src
+ 	lib/nlohmann-json/include
+@@ -190,7 +193,7 @@
+ 	if(WIN32)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/lib/BASS/windows/c")
+ 	elseif(UNIX AND NOT APPLE)
+-		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/lib/BASS/linux")
++		# Debian: link against system libbass (libbass-dev)
+ 	elseif(APPLE)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/lib/BASS/osx")
+ 	endif()
+@@ -199,7 +202,7 @@
+ 	if(WIN32)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/lib/BASS/windows/c/x64")
+ 	elseif(UNIX AND NOT APPLE)
+-		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/lib/BASS/linux/x64")
++		# Debian: link against system libbass (libbass-dev)
+ 	elseif(APPLE)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/lib/BASS/osx")
+ 	endif()
+@@ -207,7 +210,7 @@
+ 
+ # BASS: linker flags
+ if (UNIX AND NOT APPLE)
+-	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fuse-ld=gold")
++	# Debian: gold linker removed, it is no longer shipped by recent binutils
+ endif()
+ 
+ set(LinkerLibsStatic verso-3d-static ${GLAD_LIBRARIES})
+@@ -568,9 +571,6 @@
+ 	add_custom_command(TARGET ${ProjectBinaryNameDynamic} POST_BUILD
+ 		COMMAND ${CMAKE_COMMAND} -E copy "${ProjectBinaryOutDir}/../../lib/verso-3d/lib/glad/*.${SharedLibExtension}*" "${ProjectLibrariesOutDir}"
+ 		)
+-	add_custom_command(TARGET ${ProjectBinaryNameDynamic} POST_BUILD
+-		COMMAND ${CMAKE_COMMAND} -E copy "${ProjectBinaryOutDir}/../../lib/verso-3d/lib/verso-gfx/lib/SDL2/*.${SharedLibExtension}*" "${ProjectLibrariesOutDir}"
+-		)
+ endif()
+ 
+ if(BUILD_PROJECT_DYNAMIC AND NOT MSVC AND UNIX AND NOT APPLE AND BUILD_PROJECT_LINUX_APPIMAGE)
+--- a/lib/verso-3d/CMakeLists.txt
++++ b/lib/verso-3d/CMakeLists.txt
+@@ -68,11 +68,14 @@
+ 	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wold-style-cast -fvisibility=hidden -Wno-float-equal -Wno-double-promotion -fPIC")
+ endif()
+ 
++# Debian: use system SDL2
++find_package(SDL2 REQUIRED)
++
+ include_directories(include)
+ 
+ include_directories(SYSTEM
+ 	..
+-	../SDL2/include
++	${SDL2_INCLUDE_DIRS}
+ 	${CMAKE_CURRENT_BINARY_DIR}/lib/glad/include
+ 	${CMAKE_CURRENT_BINARY_DIR}/lib/zlib
+ 	../ocornut-imgui
+@@ -125,7 +128,7 @@
+ 	if(WIN32)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/windows/c")
+ 	elseif(UNIX AND NOT APPLE)
+-		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/linux")
++		# Debian: link against system libbass (libbass-dev)
+ 	elseif(APPLE)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/osx")
+ 	endif()
+@@ -134,7 +137,7 @@
+ 	if(WIN32)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/windows/c/x64")
+ 	elseif(UNIX AND NOT APPLE)
+-		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/linux/x64")
++		# Debian: link against system libbass (libbass-dev)
+ 	elseif(APPLE)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/osx")
+ 	endif()
+@@ -142,7 +145,7 @@
+ 
+ # BASS: linker flags
+ if (UNIX AND NOT APPLE)
+-	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fuse-ld=gold")
++	# Debian: gold linker removed, it is no longer shipped by recent binutils
+ endif()
+ 
+ 
+--- a/lib/verso-gfx/CMakeLists.txt
++++ b/lib/verso-gfx/CMakeLists.txt
+@@ -47,7 +47,8 @@
+ else()
+ 	set(SDL_STATIC OFF CACHE INTERNAL "" FORCE)
+ endif()
+-add_subdirectory(../SDL2 lib/SDL2)
++# Debian: use system SDL2
++find_package(SDL2 REQUIRED)
+ 
+ add_subdirectory(../verso-base lib/verso-base)
+ 
+@@ -78,7 +79,7 @@
+ if(WIN32)
+ 	set (BASS_INCLUDE_PATH ../BASS/windows/c)
+ elseif(UNIX AND NOT APPLE)
+-	set (BASS_INCLUDE_PATH ../BASS/linux)
++	set (BASS_INCLUDE_PATH "") # Debian: bass.h from libbass-dev
+ elseif(APPLE)
+ 	set (BASS_INCLUDE_PATH ../BASS/osx)
+ endif()
+@@ -87,7 +88,7 @@
+ 
+ include_directories(SYSTEM
+ 	..
+-	../SDL2/include
++	${SDL2_INCLUDE_DIRS}
+ 	${BASS_INCLUDE_PATH}
+ 	../verso-base/include
+ 	../SimpleJSON/src
+@@ -160,7 +161,7 @@
+ 	if(WIN32)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/windows/c")
+ 	elseif(UNIX AND NOT APPLE)
+-		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/linux")
++		# Debian: link against system libbass (libbass-dev)
+ 	elseif(APPLE)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/osx")
+ 	endif()
+@@ -169,7 +170,7 @@
+ 	if(WIN32)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/windows/c/x64")
+ 	elseif(UNIX AND NOT APPLE)
+-		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/linux/x64")
++		# Debian: link against system libbass (libbass-dev)
+ 	elseif(APPLE)
+ 		link_directories("${CMAKE_CURRENT_SOURCE_DIR}/../BASS/osx")
+ 	endif()
+@@ -177,7 +178,7 @@
+ 
+ # BASS: linker flags
+ if (UNIX AND NOT APPLE)
+-	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fuse-ld=gold")
++	# Debian: gold linker removed, it is no longer shipped by recent binutils
+ endif()
+ 
+ 

@@ -1,0 +1,197 @@
+Description: Use system third-party libraries
+ Use the system rtmidi (librtmidi-dev), nlohmann-json (nlohmann-json3-dev),
+ utf8-cpp (libutfcpp-dev), duktape (duktape-dev), stb (libstb-dev) and
+ tinyobjloader (libtinyobjloader-dev) instead of the copies bundled in lib/.
+ The stb and tinyobjloader implementations are no longer compiled in, and
+ the unused tinygltf implementation is dropped. The whole lib/ directory is
+ no longer in the include path, so bundled headers cannot be picked up.
+ googletest is only built with the tests.
+ .
+ imgui, cgltf and SimpleJSON stay bundled: no system package is compatible
+ (imgui 1.73 API) or available.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-11
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -72,21 +72,13 @@
+ 	${SDL2_INCLUDE_DIRS}
+ 	${CMAKE_CURRENT_BINARY_DIR}/lib/verso-3d/lib/glad/include
+ 	lib/SimpleJSON/src
+-	lib/nlohmann-json/include
+-	lib/utf8-cpp/source
++	/usr/include/utf8cpp # Debian: system libutfcpp-dev
+ 	lib/ocornut-imgui
+ 	lib/cgltf
+-	lib/duktape/src
+-	lib/tinygltf
+-	lib/tinyobjloader
+ 	lib/verso-base/include
+ 	lib/verso-gfx/include
+ 	lib/verso-3d/include
+-	lib/bullet3/src
+-	lib/IconFontCppHeaders
+-	lib/googletest/googletest/include
+-	lib/googletest/googlemock/include
+-	lib)
++)
+ 
+ 
+ #-----------------------------------------------------------------------------
+--- a/lib/verso-3d/CMakeLists.txt
++++ b/lib/verso-3d/CMakeLists.txt
+@@ -40,7 +40,7 @@
+ add_subdirectory(../verso-gfx lib/verso-gfx)
+ add_subdirectory(../ocornut-imgui lib/ocornut-imgui)
+ add_subdirectory(../glad lib/glad)
+-add_subdirectory(../duktape lib/duktape)
++# Debian: system duktape-dev, libtinyobjloader-dev and libstb-dev
+ 
+ #set(ASSIMP_BUILD_ASSIMP_TOOLS OFF CACHE INTERNAL "" FORCE)
+ #set(ASSIMP_BUILD_SAMPLES OFF CACHE INTERNAL "" FORCE)
+@@ -74,20 +74,15 @@
+ include_directories(include)
+ 
+ include_directories(SYSTEM
+-	..
+ 	${SDL2_INCLUDE_DIRS}
+ 	${CMAKE_CURRENT_BINARY_DIR}/lib/glad/include
+ 	${CMAKE_CURRENT_BINARY_DIR}/lib/zlib
+ 	../ocornut-imgui
+ 	../cgltf
+-	../duktape/src
+-	../tinygltf
+-	../tinyobjloader
+ 	../verso-base/include
+ 	../verso-gfx/include
+ 	../SimpleJSON/src
+-	../nlohmann-json/include
+-	../utf8-cpp/source)
++	/usr/include/utf8cpp) # Debian: system libutfcpp-dev
+ #    ../assimp/include ${CMAKE_CURRENT_BINARY_DIR}/lib/assimp/include
+ 
+ include_directories(${CMAKE_CURRENT_BINARY_DIR}/lib/zlib)
+@@ -96,6 +91,7 @@
+ file(GLOB VENDORS_SOURCES ../glad/src/glad.c)
+ file(GLOB_RECURSE PROJECT_HEADERS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" include/*.hpp)
+ file(GLOB_RECURSE PROJECT_SOURCES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" src/*.cpp)
++list(FILTER PROJECT_SOURCES EXCLUDE REGEX "(stb_image(_write)?|tinygltf)\\.cpp$") # Debian: libstb; tinygltf is unused
+ file(GLOB_RECURSE PROJECT_HEADERS_EXAMPLES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" examples/*.hpp)
+ file(GLOB_RECURSE PROJECT_SOURCES_EXAMPLES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" examples/*.cpp)
+ file(GLOB_RECURSE PROJECT_HEADERS_TESTS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" test/*.hpp)
+@@ -187,7 +183,7 @@
+ if(BUILD_PROJECT_STATIC)
+ 	# - static
+ 	add_library(${PROJECT_STATIC_LIB} STATIC ${PROJECT_HEADERS} ${PROJECT_SOURCES} ${VENDORS_SOURCES})
+-	target_link_libraries(${PROJECT_STATIC_LIB}  verso-gfx-static glad ${GLAD_LIBRARIES} ocornut-imgui duktape) # assimp
++	target_link_libraries(${PROJECT_STATIC_LIB}  verso-gfx-static glad ${GLAD_LIBRARIES} ocornut-imgui duktape stb tinyobjloader) # assimp
+ 	add_dependencies(${PROJECT_STATIC_LIB} glad)
+ 	set_target_properties(${PROJECT_STATIC_LIB}
+ 		PROPERTIES ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_OUT} LIBRARY_OUTPUT_DIRECTORY ${PROJECT_OUT} RUNTIME_OUTPUT_DIRECTORY ${PROJECT_OUT})
+@@ -207,7 +203,7 @@
+ 	# - dynamic
+ 	add_definitions(-DVERSO_3D_BUILD_DYNAMIC)
+ 	add_library(${PROJECT_DYNAMIC_LIB} SHARED ${PROJECT_HEADERS} ${PROJECT_SOURCES} ${VENDORS_SOURCES})
+-	target_link_libraries(${PROJECT_DYNAMIC_LIB} verso-gfx glad ${GLAD_LIBRARIES} ocornut-imgui duktape) # assimp
++	target_link_libraries(${PROJECT_DYNAMIC_LIB} verso-gfx glad ${GLAD_LIBRARIES} ocornut-imgui duktape stb tinyobjloader) # assimp
+ 	add_dependencies(${PROJECT_DYNAMIC_LIB} glad)
+ 	set_target_properties(${PROJECT_DYNAMIC_LIB}
+ 		PROPERTIES ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_OUT} LIBRARY_OUTPUT_DIRECTORY ${PROJECT_OUT} RUNTIME_OUTPUT_DIRECTORY ${PROJECT_OUT})
+--- a/lib/verso-3d/src/Verso/Render/Model.cpp
++++ b/lib/verso-3d/src/Verso/Render/Model.cpp
+@@ -6,8 +6,7 @@
+ //#include "tiny_gltf.h"
+ //#include "cgltf.h"
+ 
+-#define TINYOBJLOADER_IMPLEMENTATION // define once
+-#define TINYOBJLOADER_USE_MAPBOX_EARCUT // Optional: robust trinagulation. Requires C++11
++// Debian: implementation provided by libtinyobjloader
+ #include <tiny_obj_loader.h>
+ 
+ namespace Verso {
+--- a/lib/verso-base/CMakeLists.txt
++++ b/lib/verso-base/CMakeLists.txt
+@@ -34,9 +34,12 @@
+ set(PROJECT_OUT ${CMAKE_BINARY_DIR}/dist/verso-base)
+ 
+ set(gtest_force_shared_crt ON CACHE INTERNAL "" FORCE)
+-add_subdirectory(../googletest lib/googletest)
++if(VERSO_BASE_BUILD_TESTS)
++	add_subdirectory(../googletest lib/googletest)
++endif()
+ add_subdirectory(../SimpleJSON lib/SimpleJSON)
+-add_subdirectory(../nlohmann-json lib/nlohmann-json)
++# Debian: system nlohmann-json3-dev, libutfcpp-dev and libstb-dev
++find_package(nlohmann_json 3 REQUIRED)
+ 
+ if(MSVC)
+ 	# Force to always compile with W4
+@@ -62,12 +65,12 @@
+ include_directories(include)
+ 
+ include_directories(SYSTEM
+-	..
+ 	../SimpleJSON/src
+-	../utf8-cpp/source)
++	/usr/include/utf8cpp) # Debian: system libutfcpp-dev
+ 
+ file(GLOB_RECURSE PROJECT_HEADERS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" include/*.hpp)
+ file(GLOB_RECURSE PROJECT_SOURCES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" src/*.cpp)
++list(FILTER PROJECT_SOURCES EXCLUDE REGEX "stb_image(_write)?\\.cpp$") # Debian: libstb
+ file(GLOB_RECURSE PROJECT_HEADERS_EXAMPLES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" examples/*.hpp)
+ file(GLOB_RECURSE PROJECT_SOURCES_EXAMPLES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" examples/*.cpp)
+ file(GLOB_RECURSE PROJECT_HEADERS_TESTS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" test/*.hpp)
+@@ -105,7 +108,7 @@
+ if(BUILD_PROJECT_STATIC)
+ 	# - static
+ 	add_library(${PROJECT_STATIC_LIB} STATIC ${PROJECT_HEADERS} ${PROJECT_SOURCES})
+-	target_link_libraries(${PROJECT_STATIC_LIB} SimpleJSON)
++	target_link_libraries(${PROJECT_STATIC_LIB} SimpleJSON stb)
+ 	if(APPLE)
+ 		target_link_libraries(${PROJECT_STATIC_LIB} ${PROJECT_LIBS} ${COREFOUNDATION})
+ 	endif()
+@@ -124,7 +127,7 @@
+ 	# - dynamic
+ 	add_definitions(-DVERSO_BASE_BUILD_DYNAMIC)
+ 	add_library(${PROJECT_DYNAMIC_LIB} SHARED ${PROJECT_HEADERS} ${PROJECT_SOURCES})
+-	target_link_libraries(${PROJECT_DYNAMIC_LIB} SimpleJSON)
++	target_link_libraries(${PROJECT_DYNAMIC_LIB} SimpleJSON stb)
+ 	if(APPLE)
+ 		target_link_libraries(${PROJECT_DYNAMIC_LIB} ${PROJECT_LIBS} ${COREFOUNDATION})
+ 	endif()
+--- a/lib/verso-gfx/CMakeLists.txt
++++ b/lib/verso-gfx/CMakeLists.txt
+@@ -33,7 +33,7 @@
+ set(PROJECT_NAME_EXAMPLES_STATIC ${PROJECT_NAME}-examples-static)
+ set(PROJECT_OUT ${CMAKE_BINARY_DIR}/dist/verso-gfx)
+ 
+-add_subdirectory(../rtmidi lib/rtmidi)
++# Debian: system librtmidi-dev
+ 
+ set(SDL_AUDIO OFF CACHE INTERNAL "" FORCE)
+ 
+@@ -87,13 +87,11 @@
+ include_directories(include)
+ 
+ include_directories(SYSTEM
+-	..
+ 	${SDL2_INCLUDE_DIRS}
+ 	${BASS_INCLUDE_PATH}
+ 	../verso-base/include
+ 	../SimpleJSON/src
+-	../nlohmann-json/include
+-	../utf8-cpp/source)
++	/usr/include/utf8cpp) # Debian: system libutfcpp-dev
+ 
+ file(GLOB_RECURSE PROJECT_HEADERS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" include/*.hpp)
+ file(GLOB_RECURSE PROJECT_SOURCES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" src/*.cpp)
+@@ -221,7 +219,7 @@
+ if(BUILD_PROJECT_STATIC)
+ 	# - static
+ 	add_library(${PROJECT_STATIC_LIB} STATIC ${PROJECT_HEADERS} ${PROJECT_SOURCES})
+-	target_link_libraries(${PROJECT_STATIC_LIB} verso-base-static rtmidi bass SDL2-static)
++	target_link_libraries(${PROJECT_STATIC_LIB} verso-base-static rtmidi bass SDL2)
+ 	if(MSVC)
+ 		target_link_libraries(${PROJECT_STATIC_LIB} ${PROJECT_LIBS} winmm.lib)
+ 	elseif(UNIX AND NOT APPLE)

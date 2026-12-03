@@ -1,0 +1,17 @@
+Description: Add missing <cstdint> include
+ GCC 13 and later no longer include <cstdint> indirectly, so std::uint8_t
+ and std::uint32_t are undefined in UString.hpp.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-11
+--- a/lib/verso-base/include/Verso/System/UString.hpp
++++ b/lib/verso-base/include/Verso/System/UString.hpp
+@@ -4,6 +4,7 @@
+ #include <Verso/System/assert.hpp>
+ #include <Verso/System/Exception/IllegalFormatException.hpp>
+ #include <utf8.h>
++#include <cstdint>
+ #include <sstream>
+ #include <vector>
+ #include <iostream>

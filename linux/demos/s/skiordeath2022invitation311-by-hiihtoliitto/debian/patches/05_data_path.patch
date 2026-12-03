@@ -1,0 +1,31 @@
+Description: Look for the data in /usr/share
+ The data are installed in /usr/share/skiordeath2022invitation311-by-hiihtoliitto
+ instead of next to the executable, so File::getBasePath() returns this
+ directory (VERSO_BASE_PATH) instead of the directory of /proc/self/exe.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-11-11
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -18,6 +18,8 @@
+ set(VERSO_GFX_BUILD_TESTS OFF CACHE INTERNAL "" FORCE)
+ set(VERSO_3D_BUILD_EXAMPLES OFF CACHE INTERNAL "" FORCE)
+ set(VERSO_3D_BUILD_TESTS OFF CACHE INTERNAL "" FORCE)
++# Debian: data are installed in /usr/share, not next to the executable
++add_compile_definitions(VERSO_BASE_PATH="/usr/share/skiordeath2022invitation311-by-hiihtoliitto/")
+ add_subdirectory(lib/verso-3d)
+ 
+ #set(BUILD_BULLET2_DEMOS OFF CACHE INTERNAL "" FORCE)
+--- a/lib/verso-base/src/Verso/System/linux/FileLinux.cpp
++++ b/lib/verso-base/src/Verso/System/linux/FileLinux.cpp
+@@ -31,6 +31,9 @@
+ 
+ UString FileLinux::getBasePath()
+ {
++#ifdef VERSO_BASE_PATH
++	return UString(VERSO_BASE_PATH);
++#endif
+ 	UString result;
+ 
+ 	// Check for /proc filesystem
