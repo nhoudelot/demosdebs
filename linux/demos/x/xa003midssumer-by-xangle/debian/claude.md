@@ -41,12 +41,16 @@ debian/     — packaging
 | `06_better_quit.patch` | Gestion propre de la fermeture |
 | `07_make_window_resizable.patch` | Fenêtre redimensionnable |
 | `08_add_fullscreen_key.patch` | Raccourci clavier plein écran + résolution native au démarrage |
+| `09_fix_64bit_portability.patch` | Portabilité 64 bits (temps en Uint32, loadPNG, décalages de bits) |
+| `10_keep_aspect_ratio_with_logical_size.patch` | Ratio 4:3 via `SDL_RenderSetLogicalSize`, fermeture de la fenêtre |
+| `11_use_cppflags_and_pkg_config.patch` | `$(CPPFLAGS)` (fortify) et `$(PKG_CONFIG)` pour GTK (cross-build) |
 
 ## Options de build (debian/rules)
 
 - `hardening=+all` — toutes les protections de durcissement activées
 - `-flto` (CXXFLAGS + LDFLAGS) — optimisation link-time
-- Pas de compression xz du paquet (supprimée depuis ddebs10)
+- Pas de compression xz du paquet (supprimée depuis ddebs11)
+- Plus d'export de `PKG_CONFIG_PATH` (depuis ddebs12) : le Makefile utilise `$(PKG_CONFIG)`
 - Standard C++ : `gnu++98`, ABI version 2
 
 ## Installation
@@ -68,12 +72,12 @@ Format : `<upstream>-0ddebs<n>`
 ## Workflow habituel
 
 ```bash
-# Appliquer les patches et builder
-dpkg-buildpackage -us -uc -b
+# Build de test (depuis le dossier du paquet, arbre non patché)
+autopdebuild test_stable_amd64 test
+CROSS_BUILD=yes autopdebuild trixie_arm64 test
 
-# Vérifier le résultat
-lintian ../xa003midssumer-by-xangle_*.deb
-lintian ../xa003midssumer-by-xangle-data_*.deb
+# Rapport lintian : fin du .build
+grep -E "^(E|W|I|O): " ../xa003midssumer-by-xangle_*~ubuntu26.04_amd64.build
 ```
 
 ## Notes
@@ -81,6 +85,7 @@ lintian ../xa003midssumer-by-xangle-data_*.deb
 - `Rules-Requires-Root: no` — le build ne nécessite pas les droits root
 - GTK2 est utilisé uniquement pour la boîte de dialogue de lancement (pas de GTK3)
 - Le fichier de musique `xa-003.xm` (module tracker) est chargé via SDL2_mixer
+- Le nom du paquet garde la faute « midssumer » ; le titre affiché est « Midsummer »
 
 ## Patches Debian (quilt)
 

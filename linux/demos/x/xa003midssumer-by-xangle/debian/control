@@ -5,10 +5,11 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  libgtk2.0-dev,
+ libpng-dev,
  libsdl2-dev,
- pkgconf,
+ libsdl2-image-dev,
  libsdl2-mixer-dev,
- libsdl2-image-dev
+ pkgconf
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=17115
 Rules-Requires-Root: no
@@ -19,13 +20,21 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  xa003midssumer-by-xangle-data
-Description: xAngle Demo/2004/Linux
- Demo by xAngle, released in 2004
+Description: xa-003: Midsummer, demo by xAngle
+ xa-003: Midsummer is a Linux demo by xAngle, released in June 2004. It ranked
+ 2nd in the combined demo competition of Remedy 2004.
+ .
+ This package is built from the sources released by xAngle under the GPL,
+ migrated to SDL2. A small GTK window lets you choose the window mode, the
+ sound and the sample rate before the demo starts.
 
 Package: xa003midssumer-by-xangle-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: Data files for xa003midssumer-by-xangle
- xa003midssumer-by-xangle data files
+Description: data files for the demo xa-003: Midsummer by xAngle
+ xa-003: Midsummer is a Linux demo by xAngle, released in June 2004.
+ .
+ This package contains the architecture-independent data files: textures and
+ music.

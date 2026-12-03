@@ -1,3 +1,28 @@
+xa003midssumer-by-xangle (1.0+1-0ddebs12) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/10_keep_aspect_ratio_with_logical_size.patch : keep the
+    4:3 ratio in fullscreen and after the f key (the viewport was only set
+    on SDL_WINDOWEVENT_RESIZED), check the event type before reading window
+    events, quit when the window is closed
+  * debian/patches/11_use_cppflags_and_pkg_config.patch : use CPPFLAGS
+    (fortify) and $(PKG_CONFIG) for the GTK flags (cross-compilation)
+  * debian/patches/09_fix_64bit_portability.patch : DEP-3 header with Author
+    and Assisted-By fields
+  * debian/rules : PKG_CONFIG_PATH is no longer needed
+  * debian/control : added libpng-dev, better descriptions
+  * debian/copyright : authors and full GPL-2+ license paragraph
+  * debian/xa003midssumer-by-xangle.6.md : rewritten, with the launcher
+    window and the keys
+  * debian/xa003midssumer-by-xangle.fr.6.md : added a French manual page
+  * debian/resources/xa003midssumer-by-xangle.desktop : title is
+    "Midsummer", added Keywords and French comment
+  * debian/xa003midssumer-by-xangle.lintian-overrides : groff-message from
+    pandoc
+  * debian/claude.md : updated the list of patches and the build commands
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 15:30:00 +0100
+
 xa003midssumer-by-xangle (1.0+1-0ddebs11) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

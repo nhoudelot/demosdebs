@@ -1,0 +1,79 @@
+Description: keep the 4:3 ratio with SDL_RenderSetLogicalSize
+ The viewport was only computed on SDL_WINDOWEVENT_RESIZED, which is not
+ sent when the demo starts in fullscreen or when the fullscreen mode is
+ toggled with the f key: the picture could be stretched. SDL_RenderSetLogicalSize
+ lets SDL add the black bars after every size change.
+ .
+ The window event was also read from events of any type (the SDL_Event
+ union); it is now checked only for SDL_WINDOWEVENT, and closing the window
+ quits the demo.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
+--- a/base/xio.cpp
++++ b/base/xio.cpp
+@@ -122,6 +122,9 @@
+ 	windowID = SDL_GetWindowID(sdlWindow);
+ 	SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+ 	sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, SDL_RENDERER_PRESENTVSYNC);
++	// Keep the 4:3 ratio of the demo in any window size and in fullscreen:
++	// SDL adds black bars and follows every size change by itself.
++	SDL_RenderSetLogicalSize(sdlRenderer, sdl_back->w, sdl_back->h);
+ 	sdlTexture = SDL_CreateTextureFromSurface(sdlRenderer, sdl_back);
+ 
+ #ifdef DEBUG
+@@ -129,27 +132,6 @@
+ #endif
+ }
+ 
+-void Video::resize_window(SDL_Renderer *sdlRenderer, int w, int h) {
+-    SDL_Rect newWindowSize;
+-    newWindowSize.x = 0;
+-    newWindowSize.y = 0;
+-
+-    float aspect = (float)w / (float)h;
+-    if (aspect > DEMO_XASPECT / DEMO_YASPECT) {
+-        newWindowSize.w = (int)((float)h * DEMO_XASPECT / DEMO_YASPECT);
+-        newWindowSize.x = (w - newWindowSize.w) / 2;
+-        newWindowSize.h = h;
+-    } else {
+-        newWindowSize.h = (int)((float)w * DEMO_YASPECT / DEMO_XASPECT);
+-        newWindowSize.y = (h - newWindowSize.h) / 2;
+-        newWindowSize.w = w;
+-    }
+-
+-    SDL_Rect viewPort;
+-    SDL_RenderGetViewport(sdlRenderer, &viewPort);
+-    SDL_RenderSetViewport(sdlRenderer, &newWindowSize);
+-}
+-
+ void Video::update()
+ {
+ 	SDL_UpdateTexture(sdlTexture, NULL, sdl_back->pixels, sdl_back->pitch);
+@@ -169,10 +151,10 @@
+ 			    case SDLK_f: this->ToggleFullscreen(sdlWindow); break;
+ 			}
+ 		    }
+-		 if (event.window.windowID == windowID)  {
+-			if (event.window.event == SDL_WINDOWEVENT_RESIZED)  {
+-			    resize_window(sdlRenderer,event.window.data1,event.window.data2);
+-			}
++		if (event.type == SDL_WINDOWEVENT &&
++		    event.window.windowID == windowID &&
++		    event.window.event == SDL_WINDOWEVENT_CLOSE) {
++			xs::shutdown.run(0);
+ 		}
+ 	}
+ }
+--- a/base/xio.h
++++ b/base/xio.h
+@@ -84,8 +84,6 @@
+ SDL_Texture *sdlTexture;
+ Uint32 windowID;
+ 
+-void resize_window(SDL_Renderer *sdlRenderer, int w, int h);
+-
+ // Update buffer to screen
+ void update();
+ 

@@ -24,10 +24,10 @@ Description: fix 64-bit portability issues
  .
  Replace unsigned int loop variable with size_t when iterating over
  std::string::length() in loadOne.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-04-30
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>, Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
 --- a/base/xdm.cpp
 +++ b/base/xdm.cpp
 @@ -37,7 +37,7 @@

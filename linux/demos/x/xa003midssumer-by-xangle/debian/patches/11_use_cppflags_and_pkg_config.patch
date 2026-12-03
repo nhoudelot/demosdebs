@@ -1,0 +1,64 @@
+Description: use CPPFLAGS and PKG_CONFIG in the Makefile
+ The compile rules did not use CPPFLAGS, so -D_FORTIFY_SOURCE from
+ dpkg-buildflags was missing. The GTK flags were taken from a plain
+ pkg-config call, which gives the flags of the build machine when
+ cross-compiling: use $(PKG_CONFIG) as for the other libraries.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
+--- a/Makefile
++++ b/Makefile
+@@ -87,37 +87,37 @@
+ 
+ # Object dependencys -----------------------------------------------------------
+ base/main.o: base/main.cpp
+-	$(CXX) $(CXXFLAGS) -c base/main.cpp -o base/main.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c base/main.cpp -o base/main.o $(INC)
+ base/xdl.o: base/xdl.cpp
+-	$(CXX) $(CXXFLAGS) -c base/xdl.cpp -o base/xdl.o $(INC) `pkg-config --cflags gtk+-2.0`
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c base/xdl.cpp -o base/xdl.o $(INC) $(shell $(PKG_CONFIG) --cflags gtk+-2.0)
+ base/xdm.o: base/xdm.cpp
+-	$(CXX) $(CXXFLAGS) -c base/xdm.cpp -o base/xdm.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c base/xdm.cpp -o base/xdm.o $(INC)
+ base/xio.o: base/xio.cpp
+-	$(CXX) $(CXXFLAGS) -c base/xio.cpp -o base/xio.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c base/xio.cpp -o base/xio.o $(INC)
+ base/xs.o: base/xs.cpp
+-	$(CXX) $(CXXFLAGS) -c base/xs.cpp -o base/xs.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c base/xs.cpp -o base/xs.o $(INC)
+ # Scene
+ $(SC)intro.o: $(SC)intro.cpp
+-	$(CXX) $(CXXFLAGS) -c $(SC)intro.cpp -o $(SC)intro.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(SC)intro.cpp -o $(SC)intro.o $(INC)
+ $(SC)rollingcube.o: $(SC)rollingcube.cpp
+-	$(CXX) $(CXXFLAGS) -c $(SC)rollingcube.cpp -o $(SC)rollingcube.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(SC)rollingcube.cpp -o $(SC)rollingcube.o $(INC)
+ $(SC)end.o: $(SC)end.cpp
+-	$(CXX) $(CXXFLAGS) -c $(SC)end.cpp -o $(SC)end.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(SC)end.cpp -o $(SC)end.o $(INC)
+ $(SC)greets.o: $(SC)greets.cpp
+-	$(CXX) $(CXXFLAGS) -c $(SC)greets.cpp -o $(SC)greets.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(SC)greets.cpp -o $(SC)greets.o $(INC)
+ # Gfx
+ $(GFX)cube.o: $(GFX)cube.cpp
+-	$(CXX) $(CXXFLAGS) -c $(GFX)cube.cpp -o $(GFX)cube.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(GFX)cube.cpp -o $(GFX)cube.o $(INC)
+ $(GFX)plasma.o: $(GFX)plasma.cpp
+-	$(CXX) $(CXXFLAGS) -c $(GFX)plasma.cpp -o $(GFX)plasma.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(GFX)plasma.cpp -o $(GFX)plasma.o $(INC)
+ $(GFX)font.o: $(GFX)font.cpp
+-	$(CXX) $(CXXFLAGS) -c $(GFX)font.cpp -o $(GFX)font.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(GFX)font.cpp -o $(GFX)font.o $(INC)
+ $(GFX)anim.o: $(GFX)anim.cpp
+-	$(CXX) $(CXXFLAGS) -c $(GFX)anim.cpp -o $(GFX)anim.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(GFX)anim.cpp -o $(GFX)anim.o $(INC)
+ $(GFX)noice.o: $(GFX)noice.cpp
+-	$(CXX) $(CXXFLAGS) -c $(GFX)noice.cpp -o $(GFX)noice.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(GFX)noice.cpp -o $(GFX)noice.o $(INC)
+ $(GFX)sort.o: $(GFX)sort.cpp
+-	$(CXX) $(CXXFLAGS) -c $(GFX)sort.cpp -o $(GFX)sort.o $(INC)
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $(GFX)sort.cpp -o $(GFX)sort.o $(INC)
+ 
+ install: $(EXE)
+ 	$(INSTALL_DIR) $(DESTDIR)$(bindir)
