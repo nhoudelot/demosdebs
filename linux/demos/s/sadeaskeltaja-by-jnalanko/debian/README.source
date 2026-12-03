@@ -3,9 +3,25 @@ sadeaskeltaja-by-jnalanko for Debian
 
 had to remove lib/ directory
 
+The upstream archive only contains a prebuilt x86-64 executable (no
+source code). The removed lib/ directory held copies of the shared
+libraries of Ubuntu 18.04 (SDL2, SDL2_mixer, libGL, X11, PulseAudio,
+libstdc++...); the system ones are used instead. The executable still has
+a RUNPATH set to "lib", which points nowhere once installed (lintian
+override relative-library-search-path).
+
+No source code found on Pouët, scene.org and GitHub (2026-12-02);
+Demozoo could not be searched (HTTP 403).
+
 executable seems to be compiled for Ubuntu Bionic (18.04)
 
-GCC: (Ubuntu 7.4.0-1ubuntu1~18.04.1) 7.4.0
+GCC: (Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0
+
+Source files:
+-------------
+Shader.cpp bitmap.cpp crtstuff.c framework.cpp and the freeglut sources
+(freeglut_*.c), statically linked.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 15 Apr 2025 01:38:43 +0200
-
