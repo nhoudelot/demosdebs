@@ -1,0 +1,130 @@
+Description: fix the event loop, enable V-Sync and add command line options
+ The event loop read one event per frame without checking the return value
+ of SDL_PollEvent, so an old or uninitialized event could be handled again,
+ and events were delayed. All pending events are now handled, and closing
+ the window quits the demo. The viewport is updated on
+ SDL_WINDOWEVENT_SIZE_CHANGED, which is also sent when the fullscreen mode is
+ toggled, and computed from the drawable size (HiDPI).
+ .
+ V-Sync is requested with SDL_GL_SetSwapInterval(1) after the creation of
+ the OpenGL context.
+ .
+ The FLTK launcher was never built on Linux: the options -w/--window,
+ -f/--fullscreen, -n/--nosound and -h/--help replace it.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
+--- a/ds/demosystem.cpp
++++ b/ds/demosystem.cpp
+@@ -185,6 +185,29 @@
+ #else
+ 	m_config.fullscreen = true;
+ #endif
++	// Command line options, which replace the launcher GUI
++	for(int i = 1; i < m_argc; i++) {
++		string arg = m_argv[i];
++		if(arg == "-w" || arg == "--window")
++			m_config.fullscreen = false;
++		else if(arg == "-f" || arg == "--fullscreen")
++			m_config.fullscreen = true;
++		else if(arg == "-n" || arg == "--nosound")
++			m_config.sound = false;
++		else {
++			bool help = (arg == "-h" || arg == "--help");
++			if(!help)
++				cerr << m_argv[0] << ": unknown option '" << arg << "'" << endl;
++			(help ? cout : cerr)
++				<< "Usage: " << m_argv[0] << " [options]" << endl
++				<< "  -f, --fullscreen  run in fullscreen (default)" << endl
++				<< "  -w, --window      run in a 640x480 window" << endl
++				<< "  -n, --nosound     run without music" << endl
++				<< "  -h, --help        display this help and exit" << endl
++				<< "Keys: Esc or q to quit, f to switch between fullscreen and window." << endl;
++			exit(help ? 0 : 1);
++		}
++	}
+ 	m_config.loop = false;
+ 	m_config.width = 640;
+ 	m_config.height = 480;
+@@ -313,18 +336,23 @@
+ 		// Update video and check events
+ 		m_pVideo->Update();
+ 
++		// Handle every pending event: the event is only valid when
++		// SDL_PollEvent returns 1
++		bool quit = false;
+ 		SDL_Event e;
+-		SDL_PollEvent(&e);
+-		if(e.type == SDL_QUIT)
++		while(!quit && SDL_PollEvent(&e))
++		{
++		if(e.type == SDL_QUIT ||
++		   (e.type == SDL_WINDOWEVENT &&
++		    e.window.event == SDL_WINDOWEVENT_CLOSE))
+ 		{
+ #ifdef DEVEL
+ 			cout << "\nDEVEL | Detected SDL_QUIT, shutting down." << endl;
+ #endif
+-			m_repeat = 0;
+-			break;
++			quit = true;
+ 		}
+ 		else if(e.type == SDL_WINDOWEVENT &&
+-		        e.window.event == SDL_WINDOWEVENT_RESIZED)
++		        e.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
+ 		{
+ 			m_pVideo->ApplyRenderViewport();
+ 		}
+@@ -335,8 +363,7 @@
+ #ifdef DEVEL
+ 				cout << "\nDEVEL | Detected ESC or Q, shutting down." << endl;
+ #endif
+-				m_repeat = 0;
+-				break;
++				quit = true;
+ 			}
+ 			else if(ActiveKey == SDLK_f)
+ 				m_pVideo->ToggleFullscreen();
+@@ -352,6 +379,11 @@
+ 			}
+ #endif
+ 		}
++		}
++		if(quit) {
++			m_repeat = 0;
++			break;
++		}
+ 	}
+ 
+ 	if(m_config.sound)
+--- a/ds/io/video.cpp
++++ b/ds/io/video.cpp
+@@ -58,6 +58,9 @@
+ 	if (!m_glContext)
+ 		throw Exception(fn, (string)"GL context failed: " + SDL_GetError() + ".");
+ 
++	// V-Sync: must be requested once the context exists
++	SDL_GL_SetSwapInterval(1);
++
+ 	SDL_ShowCursor(0);
+ 
+ 	// Tentative plein écran sans FBO : viewport letterboxé
+@@ -109,7 +112,7 @@
+ 	} else {
+ 		// Fallback : viewport letterboxé dans le framebuffer principal
+ 		int screenW, screenH;
+-		SDL_GetWindowSize(m_pWindow, &screenW, &screenH);
++		SDL_GL_GetDrawableSize(m_pWindow, &screenW, &screenH);
+ 		float ratio = (float)m_Width / (float)m_Height;
+ 		int vw = screenW, vh = (int)(screenW / ratio);
+ 		if (vh > screenH) { vh = screenH; vw = (int)(screenH * ratio); }
+@@ -132,7 +135,7 @@
+ 	if (m_useFBO) {
+ 		// Blit du FBO vers le framebuffer principal avec letterboxing et ratio respecté
+ 		int screenW, screenH;
+-		SDL_GetWindowSize(m_pWindow, &screenW, &screenH);
++		SDL_GL_GetDrawableSize(m_pWindow, &screenW, &screenH);
+ 		float ratio = (float)m_Width / (float)m_Height;
+ 		int dstW = screenW, dstH = (int)(screenW / ratio);
+ 		if (dstH > screenH) { dstH = screenH; dstW = (int)(screenH * ratio); }

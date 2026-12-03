@@ -1,0 +1,51 @@
+Description: drop FLTK and use the build flags of dpkg-buildflags
+ The FLTK launcher was never compiled: -DUSE_GUI and the FLTK flags were
+ only added to CFLAGS, which is not used for the C++ files. Only
+ fltk-config --ldstaticflags was used, which runs the fltk-config of the
+ build machine when cross-compiling. FLTK is no longer used.
+ .
+ The flags of the libraries go to CPPFLAGS, used for both C and C++ files,
+ as well as the CPPFLAGS of dpkg-buildflags (-D_FORTIFY_SOURCE). The pattern
+ rules compile $< instead of $?.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
+--- a/Makefile
++++ b/Makefile
+@@ -4,10 +4,9 @@
+ PKG_CONFIG ?= pkg-config
+ 
+ # GUI --------------------------------------------------------------------------
+-# GUI seems to freeze or crash on OSX :(, too close to release now, disabled.
+-# Comment these if you want to compile on OSX
+-GUIOPT = -DUSE_GUI $(shell fltk-config --cxxflags)
+-GUILIB = $(shell fltk-config --ldstaticflags)
++# The FLTK launcher is not used on Linux: command line options replace it.
++GUIOPT =
++GUILIB =
+ 
+ # Compile flags ----------------------------------------------------------------
+ CFLAGS += -Wall -pipe -DNOFILE -std=gnu90
+@@ -23,7 +22,7 @@
+ # Detect OS --------------------------------------------------------------------
+ ifneq ($(strip $(shell $(CC) -v 2>&1 |grep "linux")),)
+ 	LDFLAGS += $(shell $(PKG_CONFIG) --libs sdl2 libopenmpt glu gl zlib libpng) $(GUILIB)
+-	CFLAGS += $(shell $(PKG_CONFIG) --cflags sdl2 libopenmpt glu gl zlib libpng) $(GUIOPT)
++	CPPFLAGS += $(shell $(PKG_CONFIG) --cflags sdl2 libopenmpt glu gl zlib libpng) $(GUIOPT)
+ endif
+ 
+ ifneq ($(strip $(shell $(CC) -v 2>&1 |grep "Apple")),)
+@@ -65,10 +64,10 @@
+ export
+ 
+ %.o: %.cpp
+-	$(CXX) $(CXXFLAGS) -c $? -o $@
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+ 
+ %.o: %.c
+-	$(CC) $(CFLAGS) -c $? -o $@
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+ 
+ all: $(OBJECTS) $(LIBOBJECTS)
+ 	$(CXX) $(CXXFLAGS) $(OBJECTS) $(LIBOBJECTS) $(OSXMAIN) -o $(TARGET) $(LDFLAGS)

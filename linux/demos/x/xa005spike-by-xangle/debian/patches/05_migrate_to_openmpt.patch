@@ -1,21 +1,19 @@
-Description: Remplacer FMOD par libopenmpt pour la lecture tracker XM/MOD
- Remplace le sous-système audio propriétaire FMOD par libopenmpt, la
- référence pour la lecture fidèle des modules tracker (XM, MOD, S3M...).
+Description: replace FMOD with libopenmpt to play the XM module
+ Replace the proprietary FMOD audio code with libopenmpt, the reference
+ library to play tracker modules (XM, MOD, S3M...).
  .
- La musique est chargée directement depuis le MemFile en mémoire via le
- constructeur openmpt::module(void*, size_t), sans accès fichier
- supplémentaire. La lecture utilise un callback SDL2 (SDL_OpenAudioDevice +
- AUDIO_F32SYS) qui rend le module en stéréo float32 entrelacé à 48000 Hz
- pour une qualité maximale. Le volume est appliqué dans le callback.
+ The music is loaded directly from the MemFile in memory with the
+ openmpt::module(void*, size_t) constructor, without another file access.
+ It is played from an SDL2 audio callback (SDL_OpenAudioDevice with
+ AUDIO_F32SYS), which renders the module as interleaved float32 stereo at
+ 48000 Hz. The volume is applied in the callback.
  .
- La fréquence d'échantillonnage passe de 22050 Hz à 48000 Hz dans
- demosystem.cpp pour correspondre à la sortie native d'openmpt.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-05-01
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+ The sample rate in demosystem.cpp changes from 22050 Hz to 48000 Hz, the
+ native output rate of libopenmpt.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>, Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
 --- a/Makefile
 +++ b/Makefile
 @@ -22,8 +22,8 @@

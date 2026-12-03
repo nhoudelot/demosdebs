@@ -1,25 +1,23 @@
-Description: Port SDL1→SDL2 video, fenêtre redimensionnable, plein écran avec ratio, C++17
- Porter le sous-système vidéo de SDL1 vers SDL2 : SDL_CreateWindow,
- SDL_GL_CreateContext, SDL_GL_SwapWindow. La fenêtre est redimensionnable
- (SDL_WINDOW_RESIZABLE). Le plein écran utilise SDL_WINDOW_FULLSCREEN_DESKTOP
- et se bascule avec la touche F via ToggleFullscreen().
+Description: port the video code from SDL 1.2 to SDL2, resizable window, fullscreen with ratio
+ Port the video subsystem from SDL 1.2 to SDL2: SDL_CreateWindow,
+ SDL_GL_CreateContext, SDL_GL_SwapWindow. The window is resizable
+ (SDL_WINDOW_RESIZABLE). Fullscreen uses SDL_WINDOW_FULLSCREEN_DESKTOP and
+ is toggled with the f key by ToggleFullscreen().
  .
- Le ratio 4:3 est préservé en plein écran. Si GL_ARB_framebuffer_object est
- disponible (Ubuntu 26.04/Mesa), un FBO fixe 640×480 est utilisé : le rendu
- s'y effectue, puis glBlitFramebuffer() le présente avec letterboxing. Sinon,
- fallback sur un viewport letterboxé dans le framebuffer principal.
+ The 4:3 ratio is kept in fullscreen. When GL_ARB_framebuffer_object is
+ available, the demo renders into a fixed 640x480 FBO, which is drawn on
+ the screen with glBlitFramebuffer() and black bars. Otherwise, a
+ letterboxed viewport is used in the default framebuffer.
  .
- Mise à jour C++ : std=gnu++98 → gnu++17, suppression de -fabi-version=2 pour
- la compatibilité GCC 15. Correction des littéraux de chaîne assignés à
- char* non-const. SDL_INIT_NOPARACHUTE supprimé (API SDL2). Ajout du nom
- de thread dans SDL_CreateThread (API SDL2). SDLKey → SDL_Keycode.
- Inclus GL_GLEXT_PROTOTYPES pour les fonctions GL 3.0 sur Linux.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-05-01
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+ C++ update: -std=gnu++98 becomes gnu++17, and -fabi-version=2 is removed
+ for GCC 15. String literals assigned to non-const char* are fixed.
+ SDL_INIT_NOPARACHUTE is removed (SDL2 API), SDL_CreateThread gets a thread
+ name (SDL2 API), SDLKey becomes SDL_Keycode. GL_GLEXT_PROTOTYPES is defined
+ for the OpenGL 3.0 functions on Linux.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>, Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
 --- a/Makefile
 +++ b/Makefile
 @@ -11,7 +11,7 @@

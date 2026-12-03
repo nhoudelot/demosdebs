@@ -1,3 +1,35 @@
+xa005spike-by-xangle (1.0+2-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/patches/07_fix_events_vsync_and_add_options.patch : handle all
+    pending events (an old or uninitialized event could be read), quit when
+    the window is closed, update the viewport when the fullscreen mode is
+    toggled, enable V-Sync, add the options -w, -f, -n and -h
+  * debian/patches/08_drop_fltk_and_use_build_flags.patch : FLTK was never
+    used, use CPPFLAGS (fortify) for the C and C++ files
+  * debian/patches/07_fix_xmlparser_64bit.patch : removed, it was disabled
+    and its changes are already in 06_fix_xpk_64bit.patch
+  * debian/patches/04 to 06 : DEP-3 headers in English, with Author and
+    Assisted-By fields
+  * debian/scripts/xa005spike-by-xangle_launcher.in : removed, it was made
+    for SDL 1.2; the desktop file already runs the program directly
+  * debian/rules : removed the generation of the launcher, the shlibdeps
+    override for libsdl1.2debian and PKG_CONFIG_PATH
+  * debian/control : removed FLTK and X11 build dependencies, added
+    libpng-dev and zlib1g-dev, better description
+  * debian/resources/xa005spike-by-xangle.png : the icon was an empty file,
+    made a new one from the Pouët screenshot
+  * debian/resources/xa005spike-by-xangle.desktop : added Keywords and French
+    comment
+  * debian/xa005spike-by-xangle.6.md : rewritten, with the options and the
+    keys
+  * debian/xa005spike-by-xangle.fr.6.md : added a French manual page
+  * debian/copyright : authors and full GPL-2+ license paragraph
+  * debian/README.source : content of the repackaged sources
+  * debian/claude.md : updated the list of patches and the build commands
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 16:00:00 +0100
+
 xa005spike-by-xangle (1.0+2-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

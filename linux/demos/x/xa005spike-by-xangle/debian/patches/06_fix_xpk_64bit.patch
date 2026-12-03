@@ -1,17 +1,18 @@
-Description: Corrige la lecture du format XPK sur les systèmes 64 bits
- Le format XPK de 2005 stocke toutes ses tailles sur 32 bits. Le code
- original utilisait uLongf (typedef zlib) qui vaut 8 octets sur les
- architectures 64 bits modernes. Cela provoquait un fseek vers un offset
- de plusieurs téraoctets suivi d'une boucle infinie de lecture (fread
- renvoyant 0 à cause de l'EOF). Toutes les lectures du format fichier sont
- maintenant faites avec uint32_t. Le bug supplémentaire passant l'adresse
- de m_csizes[n] à uncompress() au lieu de sa valeur est également corrigé.
-Generated-by: Claude Sonnet 4.6
-Reviewed-by: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2026-05-01
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Description: fix the reading of the XPK format on 64-bit systems
+ The XPK format from 2005 stores all its sizes on 32 bits. The original code
+ used uLongf (zlib typedef), which is 8 bytes on 64-bit architectures. This
+ caused a fseek to an offset of several terabytes, followed by an endless
+ read loop (fread returning 0 at EOF). All the reads of the file format now
+ use uint32_t. Another bug, which passed the address of m_csizes[n] to
+ uncompress() instead of its value, is also fixed.
+ .
+ The parsers also stored the result of string::find() in unsigned int:
+ on 64-bit systems, string::npos does not fit, and the comparison with
+ string::npos was always true. These variables are now size_t.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>, Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-03
 --- a/ds/io/loaders/read_xpk.cpp
 +++ b/ds/io/loaders/read_xpk.cpp
 @@ -66,8 +66,8 @@
