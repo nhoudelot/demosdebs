@@ -1,3 +1,24 @@
+unit-by-petterroeaanddolphin (1.0-0ddebs3) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New icon: the icon was an empty file. No screenshot of the demo was
+    found, so the icon is made from its grid texture and its title.
+  * postinst: convert the music back to the upstream format (24-bit PCM)
+    instead of 32-bit float, removed the comments left from other packages.
+  * debian/rules: convert the music to FLAC only when the -data package is
+    built (override_dh_auto_build-indep), and remove the FLAC file in the
+    clean target. sox moved to Build-Depends-Indep.
+  * debian/control: longer descriptions, versioned dependency on the -data
+    package.
+  * Launcher: exec the demo.
+  * Rewrote the manual page and added a French translation, with the
+    groff-message lintian overrides.
+  * Added debian/README.source, with the result of the search for the
+    source code.
+  * Desktop file: added Keywords and the French comment.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 10:45:00 +0100
+
 unit-by-petterroeaanddolphin (1.0-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

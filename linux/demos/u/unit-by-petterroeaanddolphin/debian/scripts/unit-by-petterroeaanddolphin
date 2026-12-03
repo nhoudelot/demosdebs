@@ -12,10 +12,8 @@ APP_EXE="project"
 
 function run()
 {
-	backuppwd=$(pwd)
-	cd /usr/lib/x86_64-linux-gnu/${domain} || exit
-	./${APP_EXE}
-	cd $backuppwd || exit
+	cd /usr/lib/x86_64-linux-gnu/${domain}
+	exec ./${APP_EXE}
 }
 
 

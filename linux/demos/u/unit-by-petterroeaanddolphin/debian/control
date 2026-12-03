@@ -9,7 +9,8 @@ Build-Depends:
  libsdl2-image-dev,
  libglew-dev,
  libopenal-dev,
- sox
+Build-Depends-Indep:
+ sox,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=86296
 
@@ -19,16 +20,25 @@ Multi-Arch: foreign
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- unit-by-petterroeaanddolphin-data,
- common-install-function-ddebs(>=1.61),
-Description: Demo by petterroea and dolphin, released in 2020
- Demo by petterroea and dolphin, 5th at Solskogen 2020
+ unit-by-petterroeaanddolphin-data (>= ${source:Upstream-Version}),
+ common-install-function-ddebs (>= 1.61),
+Description: Unit, demo by petterroea and dolphin, released in 2020
+ Unit is a voxel demo by petterroea and dolphin, 5th in the new school
+ demo competition of Solskogen 2020, the last edition of the party.
+ .
+ This package contains the precompiled x86-64 executable of the demo,
+ which uses SDL2, SDL2_image, GLEW, OpenGL and OpenAL.
 
 Package: unit-by-petterroeaanddolphin-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends},
- sox
-Description: Data files for unit-by-petterroeaanddolphin
- unit-by-petterroeaanddolphin data files
+ sox,
+Description: Unit, demo by petterroea and dolphin - data files
+ Unit is a voxel demo by petterroea and dolphin, 5th in the new school
+ demo competition of Solskogen 2020.
+ .
+ This package contains the voxel models, the textures and the music of
+ the demo. The music is shipped as FLAC and converted back to the upstream
+ WAV file at installation, with sox.
