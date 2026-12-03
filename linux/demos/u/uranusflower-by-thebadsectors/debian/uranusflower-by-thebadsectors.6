@@ -14,29 +14,67 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "uranusflower-by-thebadsectors" "6" "2024-04-24" "Uranus Flower User Manuals" ""
+.TH "uranusflower-by-thebadsectors" "6" "2026-12-03" "Version 1.6" "Uranus Flowers User Manuals"
 .hy
 .SH NAME
 .PP
-uranusflower-by-thebadsectors - the command to run Uranus Flower.
+uranusflower-by-thebadsectors - Uranus Flowers, demo by The Bad Sectors
 .SH SYNOPSIS
 .PP
-uranusflower-by-thebadsectors [\f[I]options\f[R]]
+\f[B]uranusflower-by-thebadsectors\f[R] [\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Uranus Flower is a demo released by The Bad Sectors in march 2014.
-Ended 4th at TokyoDemoFest 2014
+\f[B]Uranus Flowers\f[R] is a demo by The Bad Sectors, released at Tokyo
+Demo Fest 2014 in March 2014, where it ended 4th in the demo
+competition.
+It was first written for the Raspberry Pi 1.
 .PP
-blueghost [code, graphics, music]
+This package contains the final version 1.6 of the demo, released in
+July 2020.
+When it starts, a configuration window lets you choose the resolution,
+the rendering profile (GLSL shaders or texture combiners) and the
+antialiasing before the demo begins.
+Both profiles look the same.
+.PP
+The demo uses SDL2 and OpenGL.
+The launcher selects the X11 video driver of SDL2, because the demo
+calls GLX directly: under Wayland, it runs through XWayland.
+.PP
+On a Raspberry Pi 2, 3 or 4 (armhf), the demo needs the OpenGL \[lq]Fake
+KMS\[rq] or \[lq]Full KMS\[rq] driver and at least 128 MiB of GPU memory
+(256 MiB for full HD).
+Upstream advises to disable the compositor and to leave the antialiasing
+disabled on this hardware.
 .SH OPTIONS
 .TP
---help
-Display help for the command
-.SH INFOS
-.PP
-https://www.pouet.net/prod.php?which=62831
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/lib/uranusflower-by-thebadsectors/tbs-uranus\f[R]
+The executable of the demo, unpacked from its UPX upstream version.
+.TP
+\f[I]/usr/share/uranusflower-by-thebadsectors/tbs-uranus.dpk\f[R]
+The data archive of the demo.
+.TP
+\f[I]/usr/share/uranusflower-by-thebadsectors/uranus_flowers.ogg\f[R]
+The music of the demo.
+.TP
+\f[I]/usr/share/doc/uranusflower-by-thebadsectors/file_id.diz\f[R]
+The upstream notes of the demo.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+https://www.pouet.net/prod.php?which=62831
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),The Bad Sectors.
+.PP
+Blueghost (The Bad Sectors): code, music, graphics.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Bad
+Sectors.

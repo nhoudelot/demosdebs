@@ -1,11 +1,51 @@
 uranusflower-by-thebadsectors for Debian
 ---------------------------------------
 
-had to unupx the 64 bit binary, to get the dependencies
+Upstream archive
+----------------
 
-executable seems to be compiled for Debian 7 wheezy
+The orig tarball is the content of tbs-uranus-final.zip (version 1.6,
+2020-07-10), downloaded from
+https://ftp.untergrund.net/users/blueghost/demo/tbs-uranus-final.zip
+(main download link on Pouët), without its top directory. Versions up to
+1.0-0ddebs7 used the party version of 2014 (tbs-uranus.zip, SDL 1.2).
 
-GCC: (Debian 4.7.2-5) 4.7.2
+No source code found on Pouët, scene.org, Demozoo, GitHub and the
+untergrund.net folder of Blueghost (2026-12-03).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 Mar 2019 18:24:50 +0100
+Unpacked executables
+--------------------
 
+The upstream Linux executables are packed with UPX (3.91 for the PC
+versions, 3.95 for the Raspberry Pi versions). "upx -t" accepts all of
+them and "upx -d" unpacks them, but upx-ucl is missing in Debian 12
+bookworm, so the unpacking is not done at build time. The unpacked
+executables are shipped in debian/upx-unpacked/, made with UPX 4.2.2:
+
+  upx -d -o debian/upx-unpacked/<exe> <exe>
+
+debian/rules installs the one of the host architecture as
+/usr/lib/uranusflower-by-thebadsectors/tbs-uranus:
+
+  amd64  tbs-uranus-linux-64bit.lnx             (needs glibc 2.22)
+  i386   tbs-uranus-linux-32bit.lnx             (needs glibc 2.15)
+  armhf  tbs-uranus-raspberrypi-desktopgl.lnx   (Raspberry Pi 2/3/4, KMS)
+
+They need libSDL2-2.0.so.0, libGL.so.1, libm.so.6 (and libmvec.so.1 on
+amd64) and libc.so.6. tbs-uranus-raspberrypi.lnx needs the old Broadcom
+VideoCore libraries (libbcm_host.so, libbrcmEGL.so, libbrcmGLESv2.so),
+which are not in Debian: it is not installed.
+
+executable seems to be compiled for Debian 9 stretch (PC versions) and
+Raspbian 10 buster (Raspberry Pi versions)
+
+GCC: (Debian 6.3.0-18+deb9u1) 6.3.0 20170516
+GCC: (Raspbian 8.3.0-6+rpi1) 8.3.0
+
+Source files:
+-------------
+<no output: the unpacked executables have no symbol table>
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 10:30:00 +0100

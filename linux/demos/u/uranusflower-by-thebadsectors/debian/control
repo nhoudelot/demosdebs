@@ -5,27 +5,35 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
  libgl-dev,
- libsdl1.2-compat-dev|libsdl1.2-dev,
+ libsdl2-dev,
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=62831
 Rules-Requires-Root: no
 
 Package: uranusflower-by-thebadsectors
-Architecture: amd64
+Architecture: amd64 i386 armhf
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- libsdl1.2-compat,
- uranusflower-by-thebadsectors-data,
- common-install-function-ddebs(>=1.18)
-Description: Demo for Linux, released in 2014
- Demo by The Bad Sectors, released in 2014
+ uranusflower-by-thebadsectors-data (>= ${source:Upstream-Version}),
+ common-install-function-ddebs (>= 1.18),
+Description: Uranus Flowers, demo by The Bad Sectors, released in 2014
+ Uranus Flowers is a demo by The Bad Sectors (code, music and graphics by
+ Blueghost), 4th in the demo competition of Tokyo Demo Fest 2014. It was
+ first written for the Raspberry Pi 1.
+ .
+ This package contains the final version 1.6 (2020) of the demo, for PC
+ (amd64, i386) and for the Raspberry Pi 2/3/4 with the OpenGL (KMS) driver
+ (armhf). It uses SDL2 and OpenGL, and the precompiled executables are
+ installed unpacked from their UPX upstream version.
 
 Package: uranusflower-by-thebadsectors-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
- ${misc:Depends}
-Description: Data files for uranusflower-by-thebadsectors
- uranusflower-by-thebadsectors data files
-
+ ${misc:Depends},
+Description: Uranus Flowers, demo by The Bad Sectors - data files
+ Uranus Flowers is a demo by The Bad Sectors (code, music and graphics by
+ Blueghost), 4th in the demo competition of Tokyo Demo Fest 2014.
+ .
+ This package contains the data archive and the music of the demo.

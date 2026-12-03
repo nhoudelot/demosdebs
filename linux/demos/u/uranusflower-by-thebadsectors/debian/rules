@@ -1,8 +1,26 @@
 #!/usr/bin/make -f
 
+include /usr/share/dpkg/architecture.mk
+
+PKG := uranusflower-by-thebadsectors
+EXE := tbs-uranus
+
+ifeq ($(DEB_HOST_ARCH),amd64)
+UPSTREAM_EXE := tbs-uranus-linux-64bit.lnx
+else ifeq ($(DEB_HOST_ARCH),i386)
+UPSTREAM_EXE := tbs-uranus-linux-32bit.lnx
+else ifeq ($(DEB_HOST_ARCH),armhf)
+UPSTREAM_EXE := tbs-uranus-raspberrypi-desktopgl.lnx
+endif
+
 %:
 	dh $@
 
-override_dh_shlibdeps:
-	dh_shlibdeps -- -l. -xlibsdl1.2debian
+override_dh_auto_install-arch:
+	install -D -m 755 debian/upx-unpacked/$(UPSTREAM_EXE) debian/$(PKG)/usr/lib/$(PKG)/$(EXE)
 
+override_dh_strip:
+	dh_strip -X$(EXE)
+
+override_dh_dwz:
+	dh_dwz -X$(EXE)

@@ -1,3 +1,33 @@
+uranusflower-by-thebadsectors (1.6-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream version 1.6 (2020-07-10), the final version of the demo
+    (tbs-uranus-final.zip). The executables now use SDL2 instead of
+    SDL 1.2: sdl12-compat is no longer needed.
+  * The package is built for amd64, i386 and armhf (Raspberry Pi 2/3/4
+    with the OpenGL KMS driver). debian/rules installs the executable of
+    the host architecture in /usr/lib/uranusflower-by-thebadsectors/.
+  * Ship the executables unpacked from UPX in debian/upx-unpacked/, so that
+    dpkg-shlibdeps and lintian can read them (upx-ucl is missing in
+    bookworm). Explained in debian/README.source, with the result of the
+    search for the source code.
+  * debian/control: depend on libsdl2 and libgl1 through ${shlibs:Depends},
+    versioned dependency on the -data package, longer descriptions.
+  * Launcher: run the demo with the X11 video driver of SDL2 (the demo
+    calls GLX directly), and drop the sdl12-compat settings.
+  * Fixed the name of the demo: Uranus Flowers.
+  * Rewrote the manual page and added a French translation.
+  * debian/copyright: upstream archive URL and complete GPL-3.0+ text.
+  * Desktop file: added Keywords and the French comment.
+  * Lintian overrides: removed the overrides of the old executable and the
+    unused source-is-missing ones, added the groff-message overrides of
+    the pandoc manual pages. GLEW is linked statically upstream: override
+    embedded-library glew.
+  * New icon: the icon was an empty file. It is now made from the Pouët
+    screenshot of the demo.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 10:30:00 +0100
+
 uranusflower-by-thebadsectors (1.0-0ddebs7) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
