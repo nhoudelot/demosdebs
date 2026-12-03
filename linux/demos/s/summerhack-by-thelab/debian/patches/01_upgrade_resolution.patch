@@ -1,19 +1,16 @@
-Description: define resolution to full-HD
-as nowadays it's quite standard on modern computers
+Description: Render the demo in 1440x1080
+ The demo renders in an offscreen buffer of this size, shown with black
+ borders in the window or the screen (see 03_migrate_to_SDL2.patch).
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2025-03-23
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Forwarded: not-needed
+Last-Update: 2026-12-02
 --- a/3dengfx.conf
 +++ b/3dengfx.conf
-@@ -4,8 +4,8 @@
- ; tool) so your best bet would be using that tool to configure the demo.
+@@ -5,7 +5,7 @@
  ; If that does not work for some reason, modify this file with care...
  
--fullscreen = false
+ fullscreen = true
 -resolution = 1024x768
-+fullscreen = true
 +resolution = 1440x1080
  bpp = dontcare
  zbuffer = dontcare

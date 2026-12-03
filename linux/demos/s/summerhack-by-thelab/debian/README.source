@@ -1,7 +1,18 @@
 summerhack-by-thelab for Debian
 -------------------------------
 
-sources have been repackaged
+The orig tarball is the upstream archive summerhack-thelab.tar.gz
+(scene.org, 2007-10-29), unchanged, except src/3dengfx: upstream it is a
+symbolic link to the directory of the author. It is replaced by the 3dengfx
+engine from https://github.com/jtsiomb/3dengfx, commit 17a8e5b
+(2022-12-16), which builds the demo without changes to its code:
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 08 Apr 2016 00:56:00 +0200
+  git archive --prefix=src/3dengfx/ 17a8e5b
 
+The prebuilt executables of the archive (Linux, FreeBSD, Windows) are not
+used: the demo is built from its sources, with the 3dengfx library linked
+statically, and the SDL backend of 3dengfx is ported to SDL2.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 22:30:00 +0100

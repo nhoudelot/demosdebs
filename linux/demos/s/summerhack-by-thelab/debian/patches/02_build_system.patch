@@ -1,0 +1,86 @@
+Description: Build with the flags of dpkg-buildflags and pkg-config
+ The Makefiles overwrite CFLAGS and CXXFLAGS, and get the flags from the
+ 3dengfx-config program, which is built and run during the build (this
+ fails when cross-building). Append the flags instead, use pkg-config for
+ SDL2, OpenGL, libpng, libjpeg and vorbisfile, build only the static
+ 3dengfx library, and do not regenerate data/tex_list.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/Makefile
++++ b/Makefile
+@@ -6,23 +6,24 @@
+ 
+ obj := $(src:.cpp=.o) $(csrc:.c=.o)
+ 
+-opt := -O1
+-opt := -g
+-CXXFLAGS := -ansi -pedantic -Wall $(opt) -Isrc/3dengfx/src `src/3dengfx/3dengfx-config --cflags`
+-CFLAGS := -std=c89 -pedantic -Wall $(opt) `src/3dengfx/3dengfx-config --cflags`
+-libs := src/3dengfx/lib3dengfx.a `src/3dengfx/3dengfx-config --libs-no-3dengfx` -lGL -lvorbisfile
++PKG_CONFIG ?= pkg-config
++deps := sdl2 vorbisfile gl libpng libjpeg
+ 
+-$(bin): $(obj) src/3dengfx/lib3dengfx.a data/tex_list
+-	$(CXX) -o $@ $(obj) $(libs)
++CXXFLAGS += -ansi -Wall -Isrc/3dengfx/src $(shell $(PKG_CONFIG) --cflags $(deps))
++CFLAGS += -std=c89 -Wall -Isrc/3dengfx/src $(shell $(PKG_CONFIG) --cflags $(deps))
++libs := src/3dengfx/lib3dengfx.a $(shell $(PKG_CONFIG) --libs $(deps))
++
++$(bin): $(obj) src/3dengfx/lib3dengfx.a
++	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $(obj) $(libs)
+ 
+ src/3dengfx/lib3dengfx.a:
+-	cd src/3dengfx;\
+-	./configure --with-gfxlib=sdl --disable-ft --enable-opt --disable-debug && make
++	$(MAKE) -C src/3dengfx static
+ 
+-data/tex_list: $(src)
+-	tools/find_textures >$@
++%.o: %.cpp
++	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c -o $@ $<
+ 
+-include $(obj:.o=.d)
++%.o: %.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+ 
+ %.d: %.cpp
+ 	@set -e; rm -f $@; $(CXX) -MM $(CXXFLAGS) $< > $@.$$$$; \
+@@ -35,6 +36,7 @@
+ .PHONY: clean
+ clean:
+ 	$(RM) $(obj) $(bin)
++	-$(MAKE) -C src/3dengfx clean
+ 
+ .PHONY: cleandep
+ cleandep:
+--- a/src/3dengfx/Makefile.in
++++ b/src/3dengfx/Makefile.in
+@@ -2,11 +2,14 @@
+ libname = lib3dengfx.so.1.0.0
+ soname = lib3dengfx.so.1
+ 
+-inc_flags = -Isrc -Ilibs -I/usr/local/include
++inc_flags = -Isrc -Ilibs
+ warn_flags = -Wall -Wno-sign-compare -Wno-strict-aliasing -Wno-char-subscripts
+ 
+-CXXFLAGS = $(opt) $(arch) $(dbg) -ansi -pedantic $(warn_flags) $(pic) $(inc_flags) `./3dengfx-config --cflags`
+-CFLAGS = $(opt) $(arch) $(dbg) -std=c89 -pedantic $(warn_flags) $(pic) $(inc_flags) `./3dengfx-config --cflags`
++PKG_CONFIG ?= pkg-config
++gfx_flags := -D_GNU_SOURCE=1 $(shell $(PKG_CONFIG) --cflags sdl2 gl libpng libjpeg)
++
++CXXFLAGS += $(opt) $(arch) $(dbg) -ansi $(warn_flags) $(pic) $(inc_flags) $(gfx_flags)
++CFLAGS += $(opt) $(arch) $(dbg) -std=c89 $(warn_flags) $(pic) $(inc_flags) $(gfx_flags)
+ 
+ include src/3dengfx/makefile.part
+ include src/gfx/makefile.part
+@@ -39,7 +42,7 @@
+ $(libname): 3dengfx-config $(obj)
+ 	$(LINK) -shared -Wl,-soname,$(soname) -o $@ $(obj) `./3dengfx-config --libs-no-3dengfx`
+ 
+-lib3dengfx.a: 3dengfx-config $(obj)
++lib3dengfx.a: $(obj)
+ 	$(AR) rcs $@ $(obj)
+ 
+ -include $(obj:.o=.d)

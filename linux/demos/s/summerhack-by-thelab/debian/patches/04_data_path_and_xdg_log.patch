@@ -1,0 +1,134 @@
+Description: Read the data from /usr/share, write the log in XDG_STATE_HOME
+ The demo reads its data from the current directory: change to
+ /usr/share/summerhack-by-thelab at start. The 3dengfx log is written in
+ $XDG_STATE_HOME/summerhack-by-thelab/3dengfx.log (default
+ ~/.local/state/summerhack-by-thelab/) instead of the fixed name
+ /tmp/3dengfx.log, and the screenshots and the frames of -r are written in
+ the directory where the demo was started.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/src/events.cpp
++++ b/src/events.cpp
+@@ -1,9 +1,18 @@
++#include <string>
++#include <unistd.h>
+ #include "3dengfx/3dengfx.hpp"
+ 
++#ifndef DATA_DIR
++#define DATA_DIR "/usr/share/summerhack-by-thelab"
++#endif
++
+ using namespace engfx_state;
+ 
+ static float zoom_factor = 1.0;
+ 
++/* Debian: directory where the demo was started (see sumhack.cpp) */
++extern std::string start_dir;
++
+ void key_handler(int key) {
+ 	TargetCamera *cam = dynamic_cast<TargetCamera*>(const_cast<Camera*>(view_mat_camera));
+ 	
+@@ -19,7 +28,14 @@
+ 		break;
+ 
+ 	case '`':
+-		screen_capture();
++		/* Debian: the current directory is the read-only data directory,
++		 * write the screenshot where the demo was started */
++		if(!start_dir.empty() && chdir(start_dir.c_str()) == 0) {
++			screen_capture();
++			if(chdir(DATA_DIR) == -1) {
++				exit(1);
++			}
++		}
+ 		break;
+ 
+ 	case 27:
+--- a/src/sumhack.cpp
++++ b/src/sumhack.cpp
+@@ -8,9 +8,22 @@
+ #include "parts/parts.hpp"
+ #include "events.hpp"
+ #include "sdlvf/sdlvf.h"
++#include <string>
++#include <cstring>
++#include <cerrno>
++#include <unistd.h>
++#include <sys/stat.h>
++
++/* Debian: the data is installed in DATA_DIR */
++#ifndef DATA_DIR
++#define DATA_DIR "/usr/share/summerhack-by-thelab"
++#endif
+ 
+ using namespace std;
+ 
++/* Debian: directory where the demo was started, for the screenshots */
++std::string start_dir;
++
+ bool init();
+ void update_gfx();
+ void clean_up();
+@@ -35,6 +48,34 @@
+ 	"-m\ttoggle music.\n"
+ 	"-h\tthis help screen\n\n";
+ 
++/* Debian: create a directory and its parents */
++static void make_dirs(const std::string &path) {
++	for(size_t i=1; i<=path.size(); i++) {
++		if(i == path.size() || path[i] == '/') {
++			mkdir(path.substr(0, i).c_str(), 0700);
++		}
++	}
++}
++
++/* Debian: write the log in $XDG_STATE_HOME/summerhack-by-thelab/ instead of
++ * the fixed name /tmp/3dengfx.log */
++static void set_log_path() {
++	std::string dir;
++	const char *state = getenv("XDG_STATE_HOME");
++	const char *home = getenv("HOME");
++
++	if(state && *state) {
++		dir = state;
++	} else if(home && *home) {
++		dir = std::string(home) + "/.local/state";
++	} else {
++		return;
++	}
++	dir += "/summerhack-by-thelab";
++	make_dirs(dir);
++	set_log_filename((dir + "/3dengfx.log").c_str());
++}
++
+ int main(int argc, char **argv) {
+ 	for(int i=1; i<argc; i++) {
+ 		if(argv[i][0] == '-' && argv[i][2] == 0) {
+@@ -70,6 +111,25 @@
+ 		}
+ 	}
+ 
++	char cwd[4096];
++	if(getcwd(cwd, sizeof cwd)) {
++		start_dir = cwd;
++	}
++
++	/* the frames of -r are written relative to the directory of the user */
++	static std::string abs_render_path;
++	if(render_path[0] != '/' && !start_dir.empty()) {
++		abs_render_path = start_dir + "/" + render_path;
++		render_path = abs_render_path.c_str();
++	}
++
++	set_log_path();
++
++	if(chdir(DATA_DIR) == -1) {
++		cerr << "cannot open " << DATA_DIR << ": " << strerror(errno) << endl;
++		return EXIT_FAILURE;
++	}
++
+ 	if(!init()) {
+ 		return EXIT_FAILURE;
+ 	}

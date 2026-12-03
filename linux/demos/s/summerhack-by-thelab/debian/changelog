@@ -1,3 +1,39 @@
+summerhack-by-thelab (1.0+git20221216-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New orig tarball : the upstream archive with its sources, and the
+    3dengfx engine from https://github.com/jtsiomb/3dengfx (commit
+    17a8e5b) in place of the src/3dengfx symbolic link. The demo is now
+    built from its sources instead of using the prebuilt executable
+  * debian/patches/01_upgrade_resolution.patch : refreshed, renders in
+    1440x1080
+  * debian/patches/02_build_system.patch : added, use the flags of
+    dpkg-buildflags and pkg-config, build only the static 3dengfx library
+  * debian/patches/03_migrate_to_SDL2.patch : added, SDL2 port of
+    3dengfx, resizable window keeping the 4:3 ratio, f key to toggle
+    fullscreen, q key and window close to quit, vsync
+  * debian/patches/04_data_path_and_xdg_log.patch : added, read the data
+    from /usr/share/summerhack-by-thelab, write the log in
+    $XDG_STATE_HOME/summerhack-by-thelab instead of /tmp/3dengfx.log
+  * debian/control : Architecture any, new build dependencies, removed
+    the dependencies on libsdl1.2-compat and common-install-function-ddebs,
+    rewrote the descriptions
+  * debian/rules : configure and build 3dengfx, hardening
+  * debian/scripts/summerhack-by-thelab, debian/summerhack-by-thelab.links :
+    removed, the executable is installed in /usr/bin
+  * debian/copyright : licenses of the demo, 3dengfx, sdlvf and lib3ds
+  * debian/README.source, debian/README.Debian : rewritten
+  * debian/summerhack-by-thelab.lintian-overrides : removed the overrides
+    for the prebuilt executable, added groff-message for the manual pages
+  * debian/source/lintian-overrides : replaced source-is-missing by
+    source-contains-prebuilt-windows-binary, for the Windows files of the
+    upstream archive
+  * debian/resources/summerhack-by-thelab.desktop : added Keywords
+  * debian/summerhack-by-thelab.6.md : rewritten, with the options and the
+    controls, added a French manual page
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 02 Dec 2026 22:30:00 +0100
+
 summerhack-by-thelab (1.0-0ddebs13) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

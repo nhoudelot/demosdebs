@@ -4,31 +4,40 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13),
+ dh-exec,
+ libsdl2-dev,
  libvorbis-dev,
  libgl-dev,
- libsdl1.2-compat-dev|libsdl1.2-dev,
- libfreetype-dev,
- libpng12-0,
- libjpeg62-dev|libjpeg62-turbo-dev
+ libpng-dev,
+ libjpeg-dev,
+ pkgconf
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=18823
 Rules-Requires-Root: no
 
 Package: summerhack-by-thelab
-Architecture: amd64
+Architecture: any
 Depends:
+ summerhack-by-thelab-data,
  ${shlibs:Depends},
- ${misc:Depends},
- libsdl1.2-compat,
- common-install-function-ddebs(>=1.18),
- summerhack-by-thelab-data
-Description: Demo for Linux released in 2005
- Demo by the Lab, released in 2005
+ ${misc:Depends}
+Description: Demo by The Lab, released in 2005
+ "Summer Hack" is an OpenGL demo by The Lab, released on 2005-09-15 for
+ GNU/Linux and Windows, made with the 3dengfx engine: particle systems,
+ 3D models and textured scenes, with music by Tourmpadakis.
+ .
+ The Debian package is built from the sources released under the GPL,
+ with 3dengfx, and ported to SDL2. The window can be resized and keeps
+ the 4:3 ratio, the f key toggles fullscreen, and Escape or q quits.
 
 Package: summerhack-by-thelab-data
 Architecture: all
 Multi-Arch: foreign
 Depends:
  ${misc:Depends}
-Description: Data files for summerhack-by-thelab
- summerhack-by-thelab data files
+Description: Demo by The Lab, released in 2005 (data)
+ "Summer Hack" is an OpenGL demo by The Lab, released on 2005-09-15,
+ made with the 3dengfx engine.
+ .
+ This package contains the images, 3D models, curves, particle systems
+ and music of the demo.

@@ -1,9 +1,15 @@
 #!/usr/bin/make -f
 
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+include /usr/share/dpkg/buildtools.mk
+
 %:
 	dh $@
 
-override_dh_shlibdeps:
-	dh_shlibdeps -- -xlibsdl1.2debian
+override_dh_auto_configure:
+	cd src/3dengfx && CC="$(CC)" CXX="$(CXX)" ./configure --with-gfxlib=sdl \
+		--disable-ft --enable-opt --disable-debug
 
-
+override_dh_auto_build:
+	dh_auto_build -- AR="$(AR)" PKG_CONFIG="$(PKG_CONFIG)"

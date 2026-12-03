@@ -1,0 +1,402 @@
+Description: Port the SDL backend of 3dengfx to SDL2
+ The window is created with SDL_CreateWindow, resizable, with vsync once
+ the OpenGL context exists. The demo renders in a framebuffer object of
+ the resolution of 3dengfx.conf, which is copied at each frame in the
+ largest rectangle of the window with the same aspect ratio, with black
+ borders: the effects that copy the screen into a texture keep working.
+ The f key toggles fullscreen (SDL_WINDOW_FULLSCREEN_DESKTOP), q, Escape
+ and closing the window quit, the mouse wheel is mapped to the wheel
+ buttons of fxwt, and the audio callback clears its buffer as SDL2 does
+ not do it.
+Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-02
+--- a/src/3dengfx/src/fxwt/fxwt_sdl.cpp
++++ b/src/3dengfx/src/fxwt/fxwt_sdl.cpp
+@@ -48,19 +48,26 @@
+ 
+ static void handle_event(const SDL_Event &event);
+ 
++/* Debian: SDL2 port, see init_sdl.cpp */
++SDL_Window *fxwt_sdl_window();
++void fxwt_sdl_present();
++void fxwt_sdl_toggle_fullscreen();
++
+ Vector2 fxwt::get_mouse_pos_normalized() {
+ 	int x, y;
++	int w, h;
+ 	SDL_GetMouseState(&x, &y);
++	SDL_GetWindowSize(fxwt_sdl_window(), &w, &h);
+ 
+-	return Vector2((scalar_t)x / (scalar_t)screenx, (scalar_t)y / (scalar_t)screeny);
++	return Vector2((scalar_t)x / (scalar_t)w, (scalar_t)y / (scalar_t)h);
+ }
+ 
+ void fxwt::set_window_title(const char *title) {
+-	SDL_WM_SetCaption(title, 0);
++	SDL_SetWindowTitle(fxwt_sdl_window(), title);
+ }
+ 
+ void fxwt::swap_buffers() {
+-	SDL_GL_SwapBuffers();
++	fxwt_sdl_present();
+ #if defined(_POSIX_PRIORITY_SCHEDULING)
+ 	sched_yield();
+ #elif defined(WIN32)
+@@ -70,8 +77,6 @@
+ 
+ int fxwt::main_loop() {
+ 	set_verbosity(3);
+-	
+-	SDL_EnableKeyRepeat(300, 20);
+ 
+ 	while(1) {
+ 		SDL_Event event;
+@@ -97,6 +102,13 @@
+ static void handle_event(const SDL_Event &event) {
+ 	switch(event.type) {
+ 	case SDL_KEYDOWN:
++		if(event.key.keysym.sym == SDLK_q) {
++			exit(0);
++		}
++		if(event.key.keysym.sym == SDLK_f) {
++			fxwt_sdl_toggle_fullscreen();
++			break;
++		}
+ 		{
+ 			list<void (*)(int)>::iterator iter = keyb_handlers.begin();
+ 			while(iter != keyb_handlers.end()) {
+@@ -105,8 +117,11 @@
+ 		}
+ 		break;
+ 
+-	case SDL_VIDEOEXPOSE:
+-		{
++	case SDL_WINDOWEVENT:
++		if(event.window.event == SDL_WINDOWEVENT_CLOSE) {
++			exit(0);
++		}
++		if(event.window.event == SDL_WINDOWEVENT_EXPOSED) {
+ 			list<void (*)()>::iterator iter = disp_handlers.begin();
+ 			while(iter != disp_handlers.end()) {
+ 				(*iter++)();
+@@ -114,6 +129,18 @@
+ 		}
+ 		break;
+ 
++	case SDL_MOUSEWHEEL:
++		if(event.wheel.y != 0) {
++			int bn = event.wheel.y > 0 ? BN_WHEELUP : BN_WHEELDOWN;
++			int x, y;
++			SDL_GetMouseState(&x, &y);
++			list<void (*)(int, int, int, int)>::iterator iter = button_handlers.begin();
++			while(iter != button_handlers.end()) {
++				(*iter++)(bn, 1, x, y);
++			}
++		}
++		break;
++
+ 	case SDL_MOUSEMOTION:
+ 		{
+ 			list<void (*)(int, int)>::iterator iter = motion_handlers.begin();
+@@ -126,7 +153,9 @@
+ 	case SDL_MOUSEBUTTONDOWN:
+ 	case SDL_MOUSEBUTTONUP:
+ 		{
+-			button_state[event.button.button] = event.button.state;
++			if(event.button.button < 6) {
++				button_state[event.button.button] = event.button.state;
++			}
+ 			list<void (*)(int, int, int, int)>::iterator iter = button_handlers.begin();
+ 			while(iter != button_handlers.end()) {
+ 				(*iter++)(event.button.button, event.button.state == SDL_PRESSED, event.button.x, event.button.y);
+--- a/src/3dengfx/src/fxwt/init_sdl.cpp
++++ b/src/3dengfx/src/fxwt/init_sdl.cpp
+@@ -33,35 +33,183 @@
+ #include "3dengfx/3denginefx.hpp"
+ #include "common/err_msg.h"
+ 
++/* Debian: SDL2 port.
++ * The demo renders in a framebuffer object of the size given in
++ * 3dengfx.conf, which is copied at each frame in the largest rectangle of
++ * the window with the same aspect ratio, with black borders. The effects
++ * that copy the screen into a texture read this framebuffer object, at the
++ * position they expect.
++ */
++
++#ifndef GL_FRAMEBUFFER
++#define GL_FRAMEBUFFER					0x8D40
++#endif
++#ifndef GL_READ_FRAMEBUFFER
++#define GL_READ_FRAMEBUFFER				0x8CA8
++#endif
++#ifndef GL_DRAW_FRAMEBUFFER
++#define GL_DRAW_FRAMEBUFFER				0x8CA9
++#endif
++#ifndef GL_RENDERBUFFER
++#define GL_RENDERBUFFER					0x8D41
++#endif
++#ifndef GL_COLOR_ATTACHMENT0
++#define GL_COLOR_ATTACHMENT0			0x8CE0
++#endif
++#ifndef GL_DEPTH_STENCIL_ATTACHMENT
++#define GL_DEPTH_STENCIL_ATTACHMENT		0x821A
++#endif
++#ifndef GL_DEPTH24_STENCIL8
++#define GL_DEPTH24_STENCIL8				0x88F0
++#endif
++#ifndef GL_FRAMEBUFFER_COMPLETE
++#define GL_FRAMEBUFFER_COMPLETE			0x8CD5
++#endif
++#ifndef GL_RGBA8
++#define GL_RGBA8						0x8058
++#endif
++
++typedef void (GLAPIENTRY *fx_gen_t)(GLsizei, GLuint*);
++typedef void (GLAPIENTRY *fx_bind_t)(GLenum, GLuint);
++typedef void (GLAPIENTRY *fx_rbstorage_t)(GLenum, GLenum, GLsizei, GLsizei);
++typedef void (GLAPIENTRY *fx_fbrb_t)(GLenum, GLenum, GLenum, GLuint);
++typedef GLenum (GLAPIENTRY *fx_status_t)(GLenum);
++typedef void (GLAPIENTRY *fx_blit_t)(GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum);
++
++static fx_gen_t fx_gen_framebuffers, fx_gen_renderbuffers;
++static fx_bind_t fx_bind_framebuffer, fx_bind_renderbuffer;
++static fx_rbstorage_t fx_renderbuffer_storage;
++static fx_fbrb_t fx_framebuffer_renderbuffer;
++static fx_status_t fx_check_framebuffer_status;
++static fx_blit_t fx_blit_framebuffer;
++
++static SDL_Window *sdl_win;
++static SDL_GLContext sdl_ctx;
++static bool use_fbo;
++static GLuint fbo, fbo_rb[2];
++static int fbo_width, fbo_height;
++
++SDL_Window *fxwt_sdl_window() {
++	return sdl_win;
++}
++
++static bool init_fbo(int width, int height) {
++	fx_gen_framebuffers = (fx_gen_t)SDL_GL_GetProcAddress("glGenFramebuffers");
++	fx_gen_renderbuffers = (fx_gen_t)SDL_GL_GetProcAddress("glGenRenderbuffers");
++	fx_bind_framebuffer = (fx_bind_t)SDL_GL_GetProcAddress("glBindFramebuffer");
++	fx_bind_renderbuffer = (fx_bind_t)SDL_GL_GetProcAddress("glBindRenderbuffer");
++	fx_renderbuffer_storage = (fx_rbstorage_t)SDL_GL_GetProcAddress("glRenderbufferStorage");
++	fx_framebuffer_renderbuffer = (fx_fbrb_t)SDL_GL_GetProcAddress("glFramebufferRenderbuffer");
++	fx_check_framebuffer_status = (fx_status_t)SDL_GL_GetProcAddress("glCheckFramebufferStatus");
++	fx_blit_framebuffer = (fx_blit_t)SDL_GL_GetProcAddress("glBlitFramebuffer");
++
++	if(!SDL_GL_ExtensionSupported("GL_ARB_framebuffer_object") && !SDL_GL_ExtensionSupported("GL_VERSION_3_0")) {
++		const char *ver = (const char*)glGetString(GL_VERSION);
++		if(!ver || ver[0] < '3') {
++			warning("no framebuffer object support, the aspect ratio is not kept");
++			return false;
++		}
++	}
++	if(!fx_gen_framebuffers || !fx_gen_renderbuffers || !fx_bind_framebuffer ||
++			!fx_bind_renderbuffer || !fx_renderbuffer_storage ||
++			!fx_framebuffer_renderbuffer || !fx_check_framebuffer_status ||
++			!fx_blit_framebuffer) {
++		warning("no framebuffer object support, the aspect ratio is not kept");
++		return false;
++	}
++
++	fx_gen_renderbuffers(2, fbo_rb);
++	fx_bind_renderbuffer(GL_RENDERBUFFER, fbo_rb[0]);
++	fx_renderbuffer_storage(GL_RENDERBUFFER, GL_RGBA8, width, height);
++	fx_bind_renderbuffer(GL_RENDERBUFFER, fbo_rb[1]);
++	fx_renderbuffer_storage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height);
++	fx_bind_renderbuffer(GL_RENDERBUFFER, 0);
++
++	fx_gen_framebuffers(1, &fbo);
++	fx_bind_framebuffer(GL_FRAMEBUFFER, fbo);
++	fx_framebuffer_renderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, fbo_rb[0]);
++	fx_framebuffer_renderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, fbo_rb[1]);
++
++	if(fx_check_framebuffer_status(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
++		warning("incomplete framebuffer object, the aspect ratio is not kept");
++		fx_bind_framebuffer(GL_FRAMEBUFFER, 0);
++		return false;
++	}
++
++	fbo_width = width;
++	fbo_height = height;
++	glViewport(0, 0, width, height);
++	return true;
++}
++
++/* copy the framebuffer object to the window with black borders, then swap */
++void fxwt_sdl_present() {
++	if(!use_fbo) {
++		SDL_GL_SwapWindow(sdl_win);
++		return;
++	}
++
++	int w, h, vw, vh;
++	SDL_GL_GetDrawableSize(sdl_win, &w, &h);
++	if(w * fbo_height > h * fbo_width) {
++		vh = h;
++		vw = h * fbo_width / fbo_height;
++	} else {
++		vw = w;
++		vh = w * fbo_height / fbo_width;
++	}
++
++	GLfloat clear_color[4];
++	GLboolean color_mask[4];
++	GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);
++	glGetFloatv(GL_COLOR_CLEAR_VALUE, clear_color);
++	glGetBooleanv(GL_COLOR_WRITEMASK, color_mask);
++
++	glDisable(GL_SCISSOR_TEST);
++	glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
++	fx_bind_framebuffer(GL_READ_FRAMEBUFFER, fbo);
++	fx_bind_framebuffer(GL_DRAW_FRAMEBUFFER, 0);
++	glClearColor(0, 0, 0, 1);
++	glClear(GL_COLOR_BUFFER_BIT);
++	fx_blit_framebuffer(0, 0, fbo_width, fbo_height,
++			(w - vw) / 2, (h - vh) / 2, (w - vw) / 2 + vw, (h - vh) / 2 + vh,
++			GL_COLOR_BUFFER_BIT, GL_LINEAR);
++
++	SDL_GL_SwapWindow(sdl_win);
++
++	fx_bind_framebuffer(GL_FRAMEBUFFER, fbo);
++	glClearColor(clear_color[0], clear_color[1], clear_color[2], clear_color[3]);
++	glColorMask(color_mask[0], color_mask[1], color_mask[2], color_mask[3]);
++	if(scissor) glEnable(GL_SCISSOR_TEST);
++}
++
++void fxwt_sdl_toggle_fullscreen() {
++	bool fullscreen = (SDL_GetWindowFlags(sdl_win) & SDL_WINDOW_FULLSCREEN_DESKTOP) != 0;
++
++	SDL_SetWindowFullscreen(sdl_win, fullscreen ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
++	SDL_ShowCursor(fullscreen ? 1 : 0);
++}
++
+ bool fxwt::init_graphics(GraphicsInitParameters *gparams) {
+ 	info("Initializing SDL");
+ 
+-	if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_AUDIO | SDL_INIT_NOPARACHUTE) == -1) {
++	if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_AUDIO) == -1) {
+ 		error("%s: Could not initialize SDL library.", __func__);
+ 		return false;
+ 	}
+ 
+-	if(!gparams->fullscreen) {
+-		const SDL_VideoInfo *vid_inf = SDL_GetVideoInfo();
+-		gparams->bpp = vid_inf->vfmt->BitsPerPixel;
++	if(gparams->bpp != 16) {
++		gparams->bpp = 32;
+ 	}
+ 
+ 	info("Trying to set video mode %dx%dx%d, d:%d s:%d %s", gparams->x, gparams->y, gparams->bpp, gparams->depth_bits, gparams->stencil_bits, gparams->fullscreen ? "fullscreen" : "windowed");
+-	
++
+ 	int rbits, gbits, bbits;
+-	switch(gparams->bpp) {
+-	case 32:
++	if(gparams->bpp == 32) {
+ 		rbits = gbits = bbits = 8;
+-		break;
+-		
+-	case 16:
++	} else {
+ 		rbits = bbits = 5;
+ 		gbits = 6;
+-		break;
+-		
+-	default:
+-		error("%s: Tried to set unsupported pixel format: %d bpp", __func__, gparams->bpp);
+-		return false;
+ 	}
+ 
+ 	SDL_GL_SetAttribute(SDL_GL_RED_SIZE, rbits);
+@@ -71,17 +219,41 @@
+ 	SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, gparams->stencil_bits);
+ 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+ 
+-	unsigned long flags = SDL_OPENGL;
+-	if(gparams->fullscreen) flags |= SDL_FULLSCREEN;
+-	if(!SDL_SetVideoMode(gparams->x, gparams->y, gparams->bpp, flags)) {
+-		if(gparams->depth_bits == 32) gparams->depth_bits = 24;
+-		SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, gparams->depth_bits);
+-		
+-		if(!SDL_SetVideoMode(gparams->x, gparams->y, gparams->bpp, flags)) {
+-			error("%s: Could not set requested video mode", __func__);
++	/* the window must fit on the desktop */
++	int win_x = gparams->x, win_y = gparams->y;
++	SDL_Rect usable;
++	if(SDL_GetDisplayUsableBounds(0, &usable) == 0 && (win_x > usable.w || win_y > usable.h)) {
++		float scale = (float)usable.w / win_x;
++		if((float)usable.h / win_y < scale) scale = (float)usable.h / win_y;
++		win_x = (int)(win_x * scale * 0.9f);
++		win_y = (int)(win_y * scale * 0.9f);
++	}
++
++	Uint32 flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE;
++	if(gparams->fullscreen) flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
++
++	/* the pixel format is chosen with the window: if it fails with a 32 bit
++	 * zbuffer, try again with 24 bits */
++	for(int i=0; i<2; i++) {
++		sdl_win = SDL_CreateWindow("3dengfx", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, win_x, win_y, flags);
++		if(sdl_win) {
++			sdl_ctx = SDL_GL_CreateContext(sdl_win);
++			if(sdl_ctx) break;
++			SDL_DestroyWindow(sdl_win);
++			sdl_win = 0;
+ 		}
++		if(gparams->depth_bits != 32) break;
++		gparams->depth_bits = 24;
++		SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, gparams->depth_bits);
++	}
++	if(!sdl_win || !sdl_ctx) {
++		error("%s: Could not set requested video mode: %s", __func__, SDL_GetError());
++		return false;
+ 	}
+ 
++	/* vsync, once the context exists */
++	SDL_GL_SetSwapInterval(1);
++
+ 	// now check the actual video mode we got
+ 	int arbits, agbits, abbits, azbits, astencilbits;
+ 	SDL_GL_GetAttribute(SDL_GL_RED_SIZE, &arbits);
+@@ -109,7 +281,7 @@
+ 	// exact depth buffer format, however consider 24 and 32 bit the same
+ 	if(!(gparams->dont_care_flags & DONT_CARE_DEPTH) && azbits != gparams->depth_bits) {
+ 		if(!((gparams->depth_bits == 32 && azbits == 24) || (gparams->depth_bits == 24 && azbits == 32))) {
+-			error("%s: Could not set requested exact zbuffer depth", __func__);
++			error("%s: Could not set exact zbuffer depth", __func__);
+ 			return false;
+ 		}
+ 	}
+@@ -121,12 +293,16 @@
+ 		return false;
+ 	}
+ 
++	use_fbo = init_fbo(gparams->x, gparams->y);
++
+ 	return true;
+ }
+ 
+ 
+ void fxwt::destroy_graphics() {
+ 	info("Shutting down SDL...");
++	if(sdl_ctx) SDL_GL_DeleteContext(sdl_ctx);
++	if(sdl_win) SDL_DestroyWindow(sdl_win);
+ 	SDL_Quit();
+ }
+ #endif	// SDL
+--- a/src/sdlvf/sdlvf.c
++++ b/src/sdlvf/sdlvf.c
+@@ -63,6 +63,9 @@
+ 	/* local variables */
+ 	int filled = 0;
+ 
++	/* SDL2 does not clear the buffer before calling the callback */
++	memset(stream, 0, len);
++
+ 	/* check for exceptional conditions */
+ 	if (stopped || reopen) {
+ 		audio_stopped = stopped;

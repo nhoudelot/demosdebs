@@ -14,24 +14,87 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "summerhack-by-thelab" "6" "2016-04-08" "Summer Hack User Manuals" ""
+.TH "summerhack-by-thelab" "6" "2026-12-02" "Version 1.0+git20221216" "Summer Hack User Manuals"
 .hy
 .SH NAME
 .PP
-summerhack-by-thelab - is the command to run Summer Hack
+\f[B]summerhack-by-thelab\f[R] - Summer Hack, demo by The Lab
 .SH SYNOPSIS
 .PP
-summerhack-by-thelab [\f[I]options\f[R]]
+\f[B]summerhack-by-thelab\f[R] [\f[B]-m\f[R]] [\f[B]-r\f[R]
+[\f[B]-f\f[R] \f[I]fps\f[R]] [\f[B]-p\f[R] \f[I]path\f[R]]]
+[\f[B]-h\f[R]]
 .SH DESCRIPTION
 .PP
-Summer Hack is a demonstration released by the Lab Demo by the Lab,
-released in 2005
+\f[B]Summer Hack\f[R] is an OpenGL demo by The Lab, released on
+2005-09-15 and made with the 3dengfx engine, with music by Tourmpadakis.
+.PP
+The Debian package is built from the sources and ported to SDL2.
+The demo renders in 1440x1080 and starts in fullscreen; in a window,
+which can be resized, the 4:3 aspect ratio is kept with black borders.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]-m\f[R]
+Toggle the music (on by default).
+.TP
+\f[B]-r\f[R]
+Render the demo as a sequence of Targa images instead of playing it.
+.TP
+\f[B]-f\f[R] \f[I]fps\f[R]
+Frame rate of the rendering of \f[B]-r\f[R] (25 by default).
+.TP
+\f[B]-p\f[R] \f[I]path\f[R]
+Directory of the images of \f[B]-r\f[R] (\f[I]frames\f[R] by default,
+relative to the current directory).
+.TP
+\f[B]-h\f[R]
+Display the help of the command.
+.SH KEYBOARD AND MOUSE CONTROLS
+.TP
+\f[B]f\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]Esc\f[R], \f[B]q\f[R]
+Quit.
+Closing the window also quits the demo.
+.TP
+\f[B]a\f[R], \f[B]z\f[R]
+Zoom the camera in and out (also with the mouse wheel).
+.TP
+Right mouse button
+Drag to rotate and move the camera.
+.TP
+\f[B]\[ga]\f[R] (backquote)
+Save a screenshot (Targa) in the current directory.
+.SH FILES
+.TP
+\f[I]/usr/share/summerhack-by-thelab/3dengfx.conf\f[R]
+Resolution and fullscreen setting of the demo.
+.TP
+\f[I]/usr/share/summerhack-by-thelab/data/\f[R]
+Images, 3D models, curves, particle systems and music of the demo.
+.TP
+\f[I]$XDG_STATE_HOME/summerhack-by-thelab/3dengfx.log\f[R]
+Log of the 3dengfx engine (by default
+\f[I]\[ti]/.local/state/summerhack-by-thelab/3dengfx.log\f[R]).
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=18823>
+.PP
+3dengfx: <https://github.com/jtsiomb/3dengfx>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),the Lab.
+.PP
+Demo code by Nuclear, 3D engine by Nuclear and Samurai, sound system by
+Savvy, music by Tourmpadakis.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH COPYRIGHT
+.PP
+Released under the GNU General Public License.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Lab.
