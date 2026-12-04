@@ -6,19 +6,23 @@ domain=daclone-by-halcyon
 
 APP_FULLNAME="Da Clone"
 APP_COPYRIGHT="Halcyon"
-APP_DESC="demo released in june 1995"
+APP_DESC="demo by Halcyon, released in June 1995"
 APP_EXE="DA_CLONE.EXE"
 APP_SETSOUND="DA_CLONE.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/daclone-by-halcyon, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# DA_CLONE.EXE opens its data file KUVA.DAT in read-write mode:
+# a writable copy of KUVA.DAT.init takes its place in the working directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "KUVA.DAT" "KUVA.DAT"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

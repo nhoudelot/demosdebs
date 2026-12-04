@@ -14,38 +14,80 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "daclone-by-halcyon" "6" "2020-05-29" "Da Clone User Manuals" ""
+.TH "daclone-by-halcyon" "6" "2026-12-04" "Da Clone User Manuals" ""
 .hy
 .SH NAME
 .PP
-daclone-by-halcyon - launcher for Da Clone
+daclone-by-halcyon - run the MS-DOS demo Da Clone by Halcyon in DOSBox-X
 .SH SYNOPSIS
 .PP
-daclone-by-halcyon [\f[I]options\f[R]]
+\f[B]daclone-by-halcyon\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-daclone-by-halcyon - is the launcher for Da Clone that use Dosbox-x in
-back-end.
-.PD 0
-.P
-.PD
-demo released in june 1995
+\f[B]Da Clone\f[R] is a demo for MS-DOS released by the Finnish group
+Halcyon in June 1995.
+The music is played by the MIDAS Sound System, which supports the Gravis
+UltraSound and the Sound Blaster.
+.PP
+\f[B]daclone-by-halcyon\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound and the speed of an i486DX-40.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
 .SH OPTIONS
+.PP
+Only one option can be given.
 .TP
---help
-Display help for the command
-.PP
---fullscreen Start game in fullscreen
-.PP
---debug start the dosbox-x environnement without running the demo
+\f[B]--window\f[R]
+Start the demo in a window.
 .TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]DA_CLONE\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/daclone-by-halcyon/DA_CLONE.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/daclone-by-halcyon/KUVA.DAT.init\f[R]
+The data file of the demo.
+The demo opens it in read-write mode: the launcher puts a writable copy,
+named KUVA.DAT, in a working directory private to the user,
+\f[I]$XDG_RUNTIME_DIR/daclone-by-halcyon\f[R], removed when DOSBox-X
+quits.
+.TP
+\f[I]/usr/share/daclone-by-halcyon/daclone-by-halcyon.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/daclone-by-halcyon/JOKU.NFO\f[R]
+The text released with the demo.
+.SH INFOS
 .PP
-\f[V]dosbox-x\f[R](1)
+https://www.pouet.net/prod.php?which=2085
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Halcyon.
+.PP
+The demo was made by Halcyon.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Halcyon.
