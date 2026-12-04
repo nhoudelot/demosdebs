@@ -8,6 +8,11 @@ pret.nfo), with the FILE_ID.DIZ of the party version (cpt_pret.zip).
 
 Executable :
  * replaced PMODE/W(1.24) with DOS/32A DOS Extender(04-20-06)
+ * unpacked from UPX(0.72) for Watcom/LE (1.0+3): upx 4.2.2 and 3.96
+   only look for the UPX header in the first 256 bytes of the data
+   pages, it lies at 555 bytes here; upx 4.2.2 rebuilt with 1024 bytes
+   in PackWcle::canUnpack (src/p_wcle.cpp) unpacks it, and the intro
+   runs to the end in DOSBox-X
  * compiled with WATCOM C/C++32
  * music played by the Useless Sound System 1.1 by FreddyV/Useless
    (tiny GUS XM player 1.6), with its own sound setup at startup
