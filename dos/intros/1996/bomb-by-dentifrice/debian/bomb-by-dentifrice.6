@@ -14,37 +14,88 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "bomb-by-dentifrice" "6" "2020-05-29" "Bomberman Attitude User Manuals" ""
+.TH "bomb-by-dentifrice" "6" "2026-12-03" "Bomberman Attitude User Manuals" ""
 .hy
 .SH NAME
 .PP
-bomb-by-dentifrice - the command to run Bomberman Attitude.
+bomb-by-dentifrice - run the MS-DOS intro Bomberman Attitude by
+Dentifrice in DOSBox-X
 .SH SYNOPSIS
 .PP
-bomb-by-dentifrice [\f[I]options\f[R]]
+\f[B]bomb-by-dentifrice\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Bomberman Attitude is a demonstration released by dentifrice in 1996.
-bomb-by-dentifrice is the launcher that use Dosbox-x to run it.
-Intro ranked 5th at Saturne Party 1996
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Bomberman Attitude\f[R] is a 64k intro for MS-DOS made by the
+French group Dentifrice.
+A preview was shown at the Saturne Party 1996, where it ranked 5th in
+the PC intro competition; the package contains the final version.
+The music is played on a Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Remdy, Kezax.
+Graphics: NTSC.
+Additional graphics: Easy, Exocet/JFF.
+Music: JD/Implant.
+Sound system: Mikmak.
+.PP
+\f[B]bomb-by-dentifrice\f[R] starts the intro in DOSBox-X, with an
+emulated Gravis UltraSound and the CPU speed set to the maximum.
+DOSBox-X mounts a working directory private to the user as drive X:,
+where the intro can write its file REMDYSUX.TMP.
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+Type \f[B]DEN-BOMB\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/bomb-by-dentifrice/DEN-BOMB.EXE\f[R]
+The MS-DOS executable of the intro.
+.TP
+\f[I]$XDG_RUNTIME_DIR/bomb-by-dentifrice/\f[R]
+The working directory of the user mounted as drive X:, with links to the
+files of the intro and the file REMDYSUX.TMP written by the intro,
+removed when DOSBox-X quits.
+.TP
+\f[I]/usr/share/bomb-by-dentifrice/bomb-by-dentifrice.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/bomb-by-dentifrice/DEN-BOMB.TXT\f[R]
+The text released with the intro.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=1126
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),dentifrice.
+.PP
+The intro was made by Dentifrice.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Dentifrice.

@@ -1,3 +1,41 @@
+bomb-by-dentifrice (1:1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/bomb-by-dentifrice.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher (common-install-function-ddebs 1.82) starts it in a
+    window
+  * debian/scripts/bomb-by-dentifrice.conf : hide the menu bar of
+    DOSBox-X (showmenu), documented in README.Debian and the manual pages
+  * debian/scripts/bomb-by-dentifrice : the launcher showed the name,
+    group and description of Second Reality by Future Crew
+  * debian/scripts/bomb-by-dentifrice : APP_USERWORKDIR, the intro
+    writes REMDYSUX.TMP in a working directory private to the user
+    ($XDG_RUNTIME_DIR) instead of /tmp, so several users can run it at
+    the same time
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for APP_USERWORKDIR
+  * debian/bomb-by-dentifrice.links : removed, with the
+    symlink-target-in-tmp override
+  * debian/source/lintian-overrides : removed the unused
+    source-contains-unsafe-symlink override
+  * debian/scripts/bomb-by-dentifrice.conf : skip the BIOS screen
+    (fastbioslogo) and the confirmation when quitting (quit warning)
+  * debian/control : longer description
+  * debian/copyright : Source moved to Pouët, all the credits and the
+    freeware license of DEN-BOMB.TXT, debian/* under GPL-3.0+, with the
+    license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment (fixes desktop-entry-lacks-keywords-entry)
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration and the
+    working directory of the user
+  * debian/README.source : added the result of the source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 23:31:20 +0100
+
 bomb-by-dentifrice (1:1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

@@ -1,23 +1,27 @@
 #!/bin/bash -e
 
-source  /usr/share/common-install-function-ddebs/common-install-function
+source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=bomb-by-dentifrice
 
-APP_FULLNAME="Second Reality"
-APP_COPYRIGHT="Future Crew"
-APP_DESC="demo by Future Crew released in 1993"
+APP_FULLNAME="Bomberman Attitude"
+APP_COPYRIGHT="Dentifrice"
+APP_DESC="64k intro ranked 5th at Saturne 1996"
 APP_EXE="DEN-BOMB.EXE"
 APP_SETSOUND="DEN-BOMB.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/bomb-by-dentifrice, instead of the installed directory:
+# the intro can create its file REMDYSUX.TMP there
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
-	NSH_CreateTmpDomainDir
+	:
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
