@@ -14,38 +14,86 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "magiccarpet-by-keenlikefrogs" "6" "2020-05-29" "Magic Carpet User Manuals" ""
+.TH "magiccarpet-by-keenlikefrogs" "6" "2026-12-03" "Magic Carpet User Manuals" ""
 .hy
 .SH NAME
 .PP
-magiccarpet-by-keenlikefrogs - the command to run Magic Carpet.
+magiccarpet-by-keenlikefrogs - run the MS-DOS intro Magic Carpet by Keen
+Like Frogs in DOSBox-X
 .SH SYNOPSIS
 .PP
-magiccarpet-by-keenlikefrogs [\f[I]options\f[R]]
+\f[B]magiccarpet-by-keenlikefrogs\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Magic Carpet is a demonstration released by Keen Like Frogs in 1995.
-magiccarpet-by-keenlikefrogs is the launcher that use Dosbox-x to run
-it.
-intro ranked 1st at Wired 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Magic Carpet\f[R] is a 64k intro for MS-DOS released by the German
+group Keen Like Frogs (K.L.F.)
+in November 1995.
+This party version ranked 1st in the PC 64k intro competition at Wired
+1995.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Hotblack, with r0k.
+Music: r0k.
+.PP
+\f[B]magiccarpet-by-keenlikefrogs\f[R] starts the intro in DOSBox-X,
+with an emulated Gravis UltraSound and the CPU speed set to 15000
+cycles.
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/magiccarpet-by-keenlikefrogs/MAGIC64.EXE\f[R]
+The MS-DOS executable of the intro.
+.TP
+\f[I]/usr/share/magiccarpet-by-keenlikefrogs/magiccarpet-by-keenlikefrogs.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]$XDG_RUNTIME_DIR/magiccarpet-by-keenlikefrogs/\f[R]
+The working directory of the user mounted as drive X:, with links to the
+files of the intro, removed when DOSBox-X quits.
+.TP
+\f[I]$XDG_RUNTIME_DIR/magiccarpet-by-keenlikefrogs/___KLF__.EXE\f[R]
+The program extracted by the intro when it starts.
+.TP
+\f[I]/usr/share/doc/magiccarpet-by-keenlikefrogs/64KARPET.DOC\f[R]
+The text released with the intro.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=1525
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Keen Like Frogs.
+.PP
+The intro was made by Keen Like Frogs.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Keen Like
+Frogs.

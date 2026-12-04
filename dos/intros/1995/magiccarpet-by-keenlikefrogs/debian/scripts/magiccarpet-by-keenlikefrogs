@@ -1,24 +1,27 @@
 #!/bin/bash -e
 
-source  /usr/share/common-install-function-ddebs/common-install-function
+source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=magiccarpet-by-keenlikefrogs
 
 APP_FULLNAME="Magic Carpet"
 APP_COPYRIGHT="Keen Like Frogs"
-APP_DESC="intro ranked 1st at Wired 1995"
+APP_DESC="64k intro ranked 1st at Wired 1995"
 APP_EXE="MAGIC64.EXE"
 APP_SETSOUND="MAGIC64.EXE"
+# MAGIC64.EXE extracts its program to ___KLF__.EXE in its own directory:
+# DOSBox-X mounts a writable working directory of the user, filled with
+# links to /usr/share/magiccarpet-by-keenlikefrogs
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
-	NSH_CreateTmpDomainDir
-    touch /tmp/$domain/___KLF__.EXE
+	:
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
