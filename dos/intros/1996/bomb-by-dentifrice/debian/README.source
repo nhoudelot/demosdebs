@@ -4,9 +4,22 @@ bomb-by-dentifrice for Debian
 TXT files converted to UTF8
 
 Executable :
- * is packed with WWPACK(3.05c4)[Modified]
+ * has been unpacked from WWPACK(3.05c4)[Modified] (58532 bytes,
+   identical to DEN-BOMB.EXE of den-bomb.zip on scene.org)
  * music played by the sound system of Mikmak (DEN-BOMB.TXT)
- * identical to DEN-BOMB.EXE of den-bomb.zip on scene.org
+
+Unpacking (1:1.0+2) :
+ * UNP 4.12 does not recognize this WWPACK variant.
+ * WWFUCK 1.00 extracts the right program, but writes wrong relocation
+   entries past 64 KiB: the intro stays on a black screen and crashes.
+ * The unpacker stub was run in an x86 emulator (Unicorn) up to its
+   jump to the real entry point (0000:AD84), twice with two different
+   load segments. The two memory dumps give the image (527312 bytes)
+   and the 390 relocations (the words that differ by the load segment
+   difference). The stack (82EE:1000) and the memory needed by the
+   original executable are kept.
+ * Tested in DOSBox-X up to the end of the intro, like the packed
+   executable.
 
 The first Source of debian/copyright (https://remdy.chez.com/, the site
 of Remdy) has been replaced by the Pouët page.
@@ -14,4 +27,6 @@ of Remdy) has been replaced by the Pouët page.
 No source code found on Pouët, scene.org and GitHub; Demozoo refused
 automated requests (2026-12-03).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 23:31:20 +0100
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 22:54:16 +0100
