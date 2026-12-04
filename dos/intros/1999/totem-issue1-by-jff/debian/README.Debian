@@ -1,6 +1,36 @@
 totem-issue1-by-jff for Debian
 ---------------------------------
 
-Emulation speed setup to max with dynamic core.
+The diskmag is an MS-DOS program: the launcher totem-issue1-by-jff runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/totem-issue1-by-jff/totem-issue1-by-jff.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 08 May 2020 22:56:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Sound Blaster 16 (default of DOSBox-X) and Gravis UltraSound
+   (InterWave, 1 MB) emulated: the USMP sound system of the diskmag
+   detects them without asking anything.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+The diskmag opens its own executable, TOTEM.EXE, in read-write mode. As
+/usr/share is read-only, the executable is installed as TOTEM.EXE.init,
+and the launcher (common-install-function-ddebs >= 1.82,
+APP_USERWORKDIR) creates a working directory private to the user,
+$XDG_RUNTIME_DIR/totem-issue1-by-jff (usually
+/run/user/<uid>/totem-issue1-by-jff), with links to the files of
+/usr/share/totem-issue1-by-jff and a writable copy of TOTEM.EXE.init
+named TOTEM.EXE. DOSBox-X mounts this directory as drive X:, and the
+launcher removes it when DOSBox-X quits. Several users can read the
+diskmag at the same time. The previous versions of the package linked
+TOTEM.EXE to /tmp/totem-issue1-by-jff.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 01:00:00 +0100

@@ -14,37 +14,92 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "totem-issue1-by-jff" "6" "2020-05-29" "TOTEM issue #1 User Manuals" ""
+.TH "totem-issue1-by-jff" "6" "2026-12-04" "Totem issue #1 User Manuals" ""
 .hy
 .SH NAME
 .PP
-totem-issue1-by-jff - the command to run TOTEM issue #1.
+totem-issue1-by-jff - run the MS-DOS diskmag Totem issue #1 by Just For
+Fun in DOSBox-X
 .SH SYNOPSIS
 .PP
-totem-issue1-by-jff [\f[I]options\f[R]]
+\f[B]totem-issue1-by-jff\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-TOTEM issue #1 is an e-mag released by Just For Fun in 1999.
-totem-issue1-by-jff is the launcher that use Dosbox-x to run it.
-This is the first and last issue of Totem
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the e-mag
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Totem issue #1\f[R] is \[lq]the weird chartsmag by JFF\[rq]: a
+diskmag for MS-DOS made by the French group Just For Fun, released in
+July 1999, with the results of a vote of the scene (best groups, coders,
+graphicians, musicians, demos, 64k intros, parties\&...
+and the worst ones).
+It was the first and last issue of Totem.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Cleaner.
+Graphics: Exocet, Bat (intro logo and rabbit).
+Music: Benji.
+Votes count: Benji and Exocet.
+VESA library: Revelation VBE by Babyloon/Revelation.
+Sound system: USMP by FreddyV/Useless.
+.PP
+\f[B]totem-issue1-by-jff\f[R] starts the diskmag in DOSBox-X, with an
+emulated Sound Blaster 16 and Gravis UltraSound, and the CPU speed set
+to the maximum.
+Use the mouse to read it.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the diskmag in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the diskmag in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the diskmag, without running it.
+Type \f[B]TOTEM\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/totem-issue1-by-jff/TOTEM.EXE.init\f[R]
+The MS-DOS executable of the diskmag, copied to the working directory as
+TOTEM.EXE, as the diskmag opens it in read-write mode.
+.TP
+\f[I]/usr/share/totem-issue1-by-jff/totem-issue1-by-jff.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]$XDG_RUNTIME_DIR/totem-issue1-by-jff/\f[R]
+The working directory of the user mounted as drive X:, with the copy of
+TOTEM.EXE, removed when DOSBox-X quits.
+.TP
+\f[I]/usr/share/doc/totem-issue1-by-jff/TOTEM.NFO\f[R]
+The text released with the diskmag.
+.TP
+\f[I]/usr/share/doc/totem-issue1-by-jff/HEROIN#2.VOT\f[R]
+The voting form of the diskmag Heroin #2 by Beyond, spread with Totem.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=1480
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Just For Fun.
+.PP
+The diskmag was made by Just For Fun.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Just For Fun.
