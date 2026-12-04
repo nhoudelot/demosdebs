@@ -7,9 +7,15 @@ The archive is the party version (hollow.zip on scene.org).
 
 Executables :
  * HOLLOW.EXE : replaced PMODE/W(1.21) with DOS/32A DOS
-   Extender(04-20-06), still packed with UPX(0.93) for Watcom C
+   Extender(04-20-06), unpacked from UPX(0.93) for Watcom/LE (1.0+3)
  * Sb/HOLLOWSB.EXE (Sound Blaster version) : original, PMODE/W(1.21),
-   packed with UPX(0.93)
+   unpacked from UPX(0.93) for Watcom/LE (1.0+3)
+ * upx 4.2.2 and 3.96 only look for the UPX header in the first 256
+   bytes of the data pages, it lies at 333 bytes in both files; upx
+   4.2.2 rebuilt with 1024 bytes in PackWcle::canUnpack
+   (src/p_wcle.cpp) unpacks them. HOLLOW.EXE runs to the end in
+   DOSBox-X; the Sound Blaster version, not started by the launcher,
+   was not tested
  * music: XM module, played on the Gravis UltraSound (ULTRASND
    variable) by HOLLOW.EXE
 
