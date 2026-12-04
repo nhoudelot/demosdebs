@@ -1,3 +1,39 @@
+lemuseum-by-jff (1:1.0+2-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/lemuseum-by-jff : run the party version MUSE-GUS.EXE,
+    made for the Gravis UltraSound, which now works in DOSBox-X; the
+    final version JFF-MUSE.EXE is started from --debug
+  * debian/scripts/lemuseum-by-jff : answer 4 (240h) to the GUS port
+    prompt with the AUTOTYPE command of DOSBox-X (APP_AUTOTYPE)
+  * debian/scripts/lemuseum-by-jff : APP_USERWORKDIR, the writable copy
+    of JFF-MUSE.EXE goes to a working directory private to the user
+    ($XDG_RUNTIME_DIR) instead of /tmp, so several users can run the
+    intro at the same time; removed debian/lemuseum-by-jff.links and the
+    symlink-target-in-tmp override
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for APP_USERWORKDIR, APP_AUTOTYPE and --window
+  * debian/scripts/lemuseum-by-jff.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher starts it in a window
+  * debian/scripts/lemuseum-by-jff.conf : hide the menu bar of DOSBox-X
+    (showmenu), skip the BIOS screen (fastbioslogo) and the confirmation
+    when quitting (quit warning), explicit gusbase=240
+  * debian/control : Homepage moved to Pouët, longer description
+  * debian/copyright : credits of the intro and of the libraries listed
+    in JFF-MUSE.NFO, debian/* under GPL-3.0+, with the license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration, the two
+    versions and the working directory
+  * debian/README.source : executables, players and the result of the
+    source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 10:30:00 +0100
+
 lemuseum-by-jff (1:1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

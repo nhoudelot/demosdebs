@@ -1,8 +1,46 @@
 lemuseum-by-jff for Debian
 -------------------------
 
-Emulation speed setup to max with dynamic core.
-using only the SoundBlaster version of the intro, as the GUS version don't work
-with DOSBox
+The intro is an MS-DOS program: the launcher lemuseum-by-jff runs it in
+DOSBox-X, with the configuration installed in
+/usr/share/lemuseum-by-jff/lemuseum-by-jff.conf (only the settings that
+differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 09 May 2020 00:43:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+The archive contains two versions of the intro:
+ * MUSE-GUS.EXE, the party version (64 KB), for the Gravis UltraSound
+   only. The launcher runs this one. It asks for the port of the card:
+   the launcher sets APP_AUTOTYPE="-w 2 4", common-install-function
+   (>= 1.81) then adds the line "autotype -w 2 4" before MUSE-GUS.EXE in
+   the autoexec section, and DOSBox-X types 4 (240h) after 2 seconds.
+   This version works with DOSBox-X 2026.10.01 (it did not with DOSBox,
+   so the earlier packages ran the final version).
+ * JFF-MUSE.EXE, the final version, which supports the Gravis UltraSound
+   and the Sound Blaster cards and asks nothing. Start the launcher with
+   --debug, then type JFF-MUSE.
+
+JFF-MUSE.EXE opens itself in read-write mode, to run its internal
+subfile: in the read-only /usr/share, it stops with "[ERROR]: Executing
+internal subfile...". The package installs it as JFF-MUSE.EXE.init. The
+launcher (common-install-function-ddebs >= 1.82, APP_USERWORKDIR) creates
+a working directory private to the user, $XDG_RUNTIME_DIR/lemuseum-by-jff
+(usually /run/user/<uid>/lemuseum-by-jff), with links to the files of
+/usr/share/lemuseum-by-jff and a writable copy of JFF-MUSE.EXE.init named
+JFF-MUSE.EXE. DOSBox-X mounts this directory as drive X:, and the
+launcher removes it when DOSBox-X quits. Several users can run the intro
+at the same time, which was not possible with the former link to
+/tmp/lemuseum-by-jff/JFF-MUSE.EXE.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 10:30:00 +0100

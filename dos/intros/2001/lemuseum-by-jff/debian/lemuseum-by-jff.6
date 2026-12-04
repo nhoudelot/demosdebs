@@ -14,37 +14,97 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "lemuseum-by-jff" "6" "2020-05-29" "Le Museum User Manuals" ""
+.TH "lemuseum-by-jff" "6" "2026-12-04" "Le Museum User Manuals" ""
 .hy
 .SH NAME
 .PP
-lemuseum-by-jff - the command to run Le Museum.
+lemuseum-by-jff - run the MS-DOS intro Le Museum by Just For Fun in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-lemuseum-by-jff [\f[I]options\f[R]]
+\f[B]lemuseum-by-jff\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R] |
+\f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Le Museum is a demonstration released by Just For Fun in 2001.
-lemuseum-by-jff is the launcher that use Dosbox-x to run it.
-Intro released at Slach Party 2001
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Le Museum\f[R] is a 64k intro for MS-DOS made by the French group
+Just For Fun (JFF).
+It was coded in two days at the Slach 3 party in La Teste de Buch,
+France, in July 2001, where it ranked 4th.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Cleaner.
+Graphics: Exocet.
+Music: Benji.
+.PP
+The archive contains two versions.
+\f[B]MUSE-GUS.EXE\f[R] is the party version, for the Gravis UltraSound
+only.
+\f[B]JFF-MUSE.EXE\f[R] is the final version of December 2001, which
+supports the Gravis UltraSound and the Sound Blaster cards, with some
+speed optimisations.
+.PP
+\f[B]lemuseum-by-jff\f[R] starts the party version in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+The intro first asks for the port of the card: the launcher answers
+\f[B]4\f[R] (240h) with the \f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+Type \f[B]MUSE-GUS\f[R] to start the party version, then \f[B]4\f[R] at
+the port prompt, or \f[B]JFF-MUSE\f[R] to start the final version.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/lemuseum-by-jff/MUSE-GUS.EXE\f[R]
+The MS-DOS executable of the party version.
+.TP
+\f[I]/usr/share/lemuseum-by-jff/JFF-MUSE.EXE.init\f[R]
+The MS-DOS executable of the final version, copied to
+\f[I]$XDG_RUNTIME_DIR/lemuseum-by-jff/JFF-MUSE.EXE\f[R] at startup, as
+it opens itself in read-write mode.
+.TP
+\f[I]$XDG_RUNTIME_DIR/lemuseum-by-jff/\f[R]
+The working directory of the user mounted as drive X:, with links to the
+files of the intro, removed when DOSBox-X quits.
+.TP
+\f[I]/usr/share/lemuseum-by-jff/lemuseum-by-jff.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/lemuseum-by-jff/JFF-MUSE.NFO\f[R]
+The text released with the intro.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=3254
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Just For Fun.
+.PP
+The intro was made by Just For Fun.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Just For Fun.
