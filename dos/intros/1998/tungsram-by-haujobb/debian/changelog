@@ -1,3 +1,33 @@
+tungsram-by-haujobb (1:1.0+2-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/tungsram-by-haujobb.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher starts it in a window
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for --window
+  * debian/scripts/tungsram-by-haujobb.conf : hide the menu bar of
+    DOSBox-X (showmenu), documented in README.Debian and the manual pages
+  * debian/control : fixed the description (the intro ranked 1st at
+    Jumper 1998, it is not ranked by Haujobb), says that the package
+    contains the final version, larger than 64 KB
+  * debian/scripts/tungsram-by-haujobb.conf : skip the BIOS screen
+    (fastbioslogo) and the confirmation when quitting (quit warning)
+  * debian/scripts/tungsram-by-haujobb : fixed the name and description
+  * debian/copyright : credits of Haujobb and the MIDAS Sound System,
+    debian/* under GPL-3.0+, with the license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment (fixes desktop-entry-lacks-keywords-entry)
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration
+  * debian/README.source : described the DOS/4GW stub replaced by
+    DOS/32A, the music player, the party version and the result of the
+    source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 00:15:00 +0100
+
 tungsram-by-haujobb (1:1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
