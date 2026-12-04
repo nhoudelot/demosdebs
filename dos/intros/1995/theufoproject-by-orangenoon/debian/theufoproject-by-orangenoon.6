@@ -14,37 +14,80 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "theufoproject-by-orangenoon" "6" "2020-05-29" "The UFO Project User Manuals" ""
+.TH "theufoproject-by-orangenoon" "6" "2026-12-03" "The UFO Project User Manuals" ""
 .hy
 .SH NAME
 .PP
-theufoproject-by-orangenoon - the command to run The UFO Project.
+theufoproject-by-orangenoon - run the MS-DOS demo The UFO Project by
+Orange and NoooN in DOSBox-X
 .SH SYNOPSIS
 .PP
-theufoproject-by-orangenoon [\f[I]options\f[R]]
+\f[B]theufoproject-by-orangenoon\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-The UFO Project is a demonstration released by orange and noon in 1995.
-theufoproject-by-orangenoon is the launcher that use Dosbox-x to run it.
-intro 64k released in december 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]The UFO Project\f[R] is a production for MS-DOS released together
+by the groups Orange and NoooN in December 1995.
+The music is played by the LCA player 3.02 by Cedric Bermond, which
+supports the Gravis UltraSound and the Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+\f[B]theufoproject-by-orangenoon\f[R] starts the demo in DOSBox-X, with
+an emulated Gravis UltraSound and the CPU speed set to the maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/theufoproject-by-orangenoon/UFO.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/theufoproject-by-orangenoon/UFO.UFO.init\f[R]
+The data file of the demo, copied to
+\f[I]$XDG_RUNTIME_DIR/theufoproject-by-orangenoon/UFO.UFO\f[R] at
+startup.
+.TP
+\f[I]$XDG_RUNTIME_DIR/theufoproject-by-orangenoon/\f[R]
+The working directory of the user mounted as drive X:, with links to the
+files of the demo, removed when DOSBox-X quits.
+.TP
+\f[I]/usr/share/theufoproject-by-orangenoon/theufoproject-by-orangenoon.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=2512
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),orange and noon.
+.PP
+The demo was made by Orange and NoooN.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Orange and
+NoooN.

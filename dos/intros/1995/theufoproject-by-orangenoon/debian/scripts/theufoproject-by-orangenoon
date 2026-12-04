@@ -1,24 +1,28 @@
 #!/bin/bash -e
 
-source  /usr/share/common-install-function-ddebs/common-install-function
+source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=theufoproject-by-orangenoon
 
 APP_FULLNAME="The UFO Project"
-APP_COPYRIGHT="orange and noon"
-APP_DESC="intro 64k released in december 1995"
+APP_COPYRIGHT="Orange and NoooN"
+APP_DESC="demo by Orange and NoooN, released in December 1995"
 APP_EXE="UFO.EXE"
 APP_SETSOUND="UFO.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/theufoproject-by-orangenoon, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# UFO.EXE opens its data file UFO.UFO in read-write mode:
+# a writable copy of UFO.UFO.init takes its place in the working directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "UFO.UFO" "UFO.UFO"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
