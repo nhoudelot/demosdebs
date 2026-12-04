@@ -1,6 +1,31 @@
 pretaporter-by-concept for Debian
 --------------------------------
 
-Emulation speed setup to max with dynamic core.
+The intro is an MS-DOS program: the launcher pretaporter-by-concept runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/pretaporter-by-concept/pretaporter-by-concept.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 09 May 2020 00:28:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the setup of the Useless Sound System asks for the sound
+card (the Gravis UltraSound is already selected, detected from the
+ULTRASND variable of DOSBox-X), then for its port (240h is selected).
+The launcher sets APP_AUTOTYPE="-w 2 -p 2 enter enter":
+common-install-function (>= 1.81) then adds the line
+"autotype -w 2 -p 2 enter enter" before pret.exe in the autoexec
+section, and DOSBox-X presses Enter twice, two seconds apart. With
+--debug, the intro is not started and nothing is typed.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 01:57:49 +0100

@@ -1,14 +1,17 @@
 #!/bin/bash -e
 
-source  /usr/share/common-install-function-ddebs/common-install-function
+source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=pretaporter-by-concept
 
-APP_FULLNAME="Pret a porter"
+APP_FULLNAME="Prêt à porter"
 APP_COPYRIGHT="Concept"
-APP_DESC="intro ranked 1st at Fallas Party 2000"
+APP_DESC="64k intro ranked 1st at Fallas Party 2000"
 APP_EXE="pret.exe"
 APP_SETSOUND="pret.exe"
+# answer the two prompts of the Useless Sound System setup with Enter:
+# Gravis UltraSound (detected from ULTRASND), then port 240h
+APP_AUTOTYPE="-w 2 -p 2 enter enter"
 
 function prerun()
 {
