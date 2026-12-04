@@ -14,40 +14,98 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "secondreality-by-futurecrew" "6" "2020-05-29" "Second Reality User Manuals" ""
+.TH "secondreality-by-futurecrew" "6" "2026-12-04" "Second Reality User Manuals" ""
 .hy
 .SH NAME
 .PP
-secondreality-by-futurecrew - launcher for Second Reality
+secondreality-by-futurecrew - run the MS-DOS demo Second Reality by
+Future Crew in DOSBox-X
 .SH SYNOPSIS
 .PP
-secondreality-by-futurecrew [\f[I]options\f[R]]
+\f[B]secondreality-by-futurecrew\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-secondreality-by-futurecrew - is the launcher for Second Reality that
-use Dosbox-x in back-end.
-.PD 0
-.P
-.PD
-Demo by Future Crew,released in 1993
-.SH OPTIONS
-.TP
---help
-Display help for the command
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]Second Reality\f[R] is a demo for MS-DOS made by the Finnish group
+Future Crew.
+It won the PC demo competition of Assembly 1993, and was released on 7
+October 1993.
+The music plays on a Gravis UltraSound, a Sound Blaster or a Sound
+Blaster Pro.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Psi, Trug, Wildfire.
+Music: Purple Motion, Skaven.
+Graphics: Marvel, Pixel.
+.PP
+\f[B]secondreality-by-futurecrew\f[R] starts the demo in DOSBox-X, with
+an emulated Gravis UltraSound at port 240h and the speed of a 486 DX2 at
+66 MHz.
+The demo first shows its SETUP screen (sound card, sound quality,
+looping): the launcher validates it with \f[B]Enter\f[R], using the
+\f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]SECOND\f[R] to start it, or \f[B]SECOND\f[R] followed by a
+number from \f[B]1\f[R] to \f[B]5\f[R] to start from another part (1:
+beginning, 2: title screen, 3: landscape scroller, 4: vector part, 5:
+end credits).
+Change the settings on the SETUP screen if needed, then press
+\f[B]Enter\f[R].
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/secondreality-by-futurecrew/SECOND.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/secondreality-by-futurecrew/REALITY.FC\f[R]
+The data file of the demo.
+.TP
+\f[I]/usr/share/secondreality-by-futurecrew/secondreality-by-futurecrew.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/secondreality-by-futurecrew/README.1ST\f[R]
+The text released with the demo.
+.TP
+\f[I]/usr/share/doc/secondreality-by-futurecrew/FCINFO10.TXT\f[R]
+Information about Future Crew, released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=63
+.PP
+The source code was released in 2013:
+https://github.com/mtuomi/SecondReality
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Future Crew.
+.PP
+The demo was made by Future Crew.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Future Crew.

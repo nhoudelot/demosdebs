@@ -1,6 +1,32 @@
 secondreality-by-futurecrew for Debian
 -------------------------------------
 
-Emulation speed, setup to emulate a i80486DX2-66 (26800 cycle/s)
+The demo is an MS-DOS program: the launcher secondreality-by-futurecrew
+runs it in DOSBox-X, with the configuration installed in
+/usr/share/secondreality-by-futurecrew/secondreality-by-futurecrew.conf
+(only the settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 03 May 2020 19:15:00 +0200
+ * Emulation speed fixed to the one of an i80486DX2-66 (26800 cycles),
+   with the dynamic core: the demo was designed for 486 computers.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the demo shows its SETUP screen (sound card, here the
+Gravis UltraSound found by the demo, sound quality, looping), and waits
+for Enter. The launcher sets APP_AUTOTYPE="-w 2 enter":
+common-install-function (>= 1.81) then adds the line
+"autotype -w 2 enter" before SECOND.EXE in the autoexec section, and
+DOSBox-X presses Enter after 2 seconds. With --debug, the demo is not
+started and nothing is typed: "SECOND 1" to "SECOND 5" start it from
+another part (see README.1ST).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:25:22 +0100
