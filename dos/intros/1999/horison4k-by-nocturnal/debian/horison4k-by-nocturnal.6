@@ -14,37 +14,85 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "horison4k-by-nocturnal" "6" "2020-05-29" "horison 4k User Manuals" ""
+.TH "horison4k-by-nocturnal" "6" "2026-12-04" "Horison 4k User Manuals" ""
 .hy
 .SH NAME
 .PP
-horison4k-by-nocturnal - the command to run horison 4k.
+horison4k-by-nocturnal - run the MS-DOS intro Horison 4k by Nocturnal in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-horison4k-by-nocturnal [\f[I]options\f[R]]
+\f[B]horison4k-by-nocturnal\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-horison 4k is an intro released by Nocturnal in 1999.
-horison4k-by-nocturnal is the launcher that use Dosbox-x to run it.
-4k intro ranked 11th at The Gathering 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Horison 4k\f[R] is a silent 4k intro for MS-DOS made by Zien of the
+Norwegian group Nocturnal.
+It missed the deadline of the 4k intro competition of The Gathering
+1999, and ranked 11th in the PC demo competition (without 3D
+acceleration) instead.
+It moves over a textured floor in a VESA 2.0 mode of 320x200 in 32 bits.
+The texture code comes from \[lq]Spark of Hope\[rq] by Khamoon/Tube27.
 .PP
-\f[V]dosbox-x\f[R](1)
+\f[B]horison4k-by-nocturnal\f[R] starts the intro in DOSBox-X, with the
+normal CPU core at the maximum speed (the dynamic core does not run it).
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+Type \f[B]HORISON\f[R] to start it, or \f[B]HORIFAKE\f[R] for the slower
+version in a fake mode of 640x480 in 256 colours.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/horison4k-by-nocturnal/HORISON.COM\f[R]
+The MS-DOS executable of the intro.
+.TP
+\f[I]/usr/share/horison4k-by-nocturnal/HORIFAKE.COM\f[R]
+The version of the intro in a fake mode, for video cards without the
+320x200 mode in 32 bits.
+.TP
+\f[I]/usr/share/horison4k-by-nocturnal/horison4k-by-nocturnal.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/horison4k-by-nocturnal/README.TXT\f[R], \f[I]/usr/share/doc/horison4k-by-nocturnal/CREW.TXT\f[R]
+The texts released with the intro.
+.TP
+\f[I]/usr/share/doc/horison4k-by-nocturnal/HORISRC.ZIP\f[R]
+The assembly source code of the intro, for Borland TASM 4.0.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=17400
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Nocturnal.
+.PP
+The intro was made by Zien/Nocturnal (Tom Robert Bryntesen).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Nocturnal.

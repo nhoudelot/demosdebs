@@ -1,6 +1,32 @@
 horison4k-by-nocturnal for Debian
 --------------------------------
 
-Emulation speed setup to max with dynamic core.
+The intro is an MS-DOS program: the launcher horison4k-by-nocturnal runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/horison4k-by-nocturnal/horison4k-by-nocturnal.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 08 May 2020 22:53:00 +0200
+ * Emulation speed set to the maximum, with the normal core: the dynamic
+   core stops at once with "E_Exit: Ran out of CacheBlocks" on the
+   self-modifying code of the intro (tested with DOSBox-X 2026.10.01).
+ * No sound card: the intro is silent.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+The launcher runs HORISON.COM, which needs the VESA 2.0 mode 320x200 in
+32 bits of the emulated S3 card. HORIFAKE.COM, the slower version in a
+fake mode (640x480 in 256 colours), is installed in the same directory:
+start it with "horison4k-by-nocturnal --debug", then type HORIFAKE.
+
+The assembly source code of the intro, HORISRC.ZIP, is installed in
+/usr/share/doc/horison4k-by-nocturnal/ (see README.source).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 01:00:00 +0100
