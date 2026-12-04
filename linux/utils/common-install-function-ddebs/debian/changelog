@@ -1,3 +1,51 @@
+common-install-function-ddebs (1.82-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * added the optional APP_USERWORKDIR variable for the DOSBox-X
+    launchers : with APP_USERWORKDIR="yes", the working directory is
+    $XDG_RUNTIME_DIR/${domain} (or /tmp/<uid>-${domain}), private to the
+    user, instead of /tmp/${domain} shared by all the users of the
+    computer. It is filled with links to the files of the package, and
+    replaces the installed directory in the mount and imgmount lines of
+    the conf file, so the package needs no link to /tmp
+  * added NSH_GetTmpDir() (sets NSH_TMPDIR) and NSH_SetTmpTarget()
+  * NSH_CreateTmpDomainDir(), NSH_RemoveTmpDomainDir(),
+    NSH_InstallRWFileInTmp(), NSH_InstallRWDirInTmp(), NSH_CopyFileInTmp(),
+    NSH_CopyDirInTmp(), NSH_CreateDirInTmp(), NSH_LinkConfig(),
+    NSH_LinkUserDataFileToTMP(), NSH_LinkUserDataDirToTMP(),
+    NSH_CHDtoCUE() and the DOSBox-X functions use NSH_TMPDIR. Without
+    APP_USERWORKDIR, the paths stay the same as in 1.81
+  * NSH_InstallRWFileInTmp(), NSH_InstallRWDirInTmp() : the copies are
+    made writable by the user
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 21:10:00 +0100
+
+common-install-function-ddebs (1.81-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * NSH_SetEXEDOSBOX() : added the optional APP_AUTOTYPE variable, the
+    arguments of an AUTOTYPE command of DOSBox-X written just before the
+    executable, to answer a prompt at startup (for example
+    APP_AUTOTYPE="-w 2 4"). Not used with --debug
+  * NSH_StartMidiServer() keeps the PID of fluidsynth, and
+    NSH_StopMidiServer() only stops this process, without failing if it
+    has already stopped (killall made the launchers exit before removing
+    /tmp/${domain}). Fixed the error message when fluidsynth is missing
+  * endscript_dos, NSH_RunAnyDOSBOX(), NSH_SetEXEDOSBOX() : APP_EXE and
+    APP_SETSOUND quoted, so that they can have arguments (they were given
+    to dosbox-x, and -fullscreen was lost)
+  * NSH_RunAnyDOSBOX() removes /tmp/${domain}_temp.conf
+  * NSH_CreateTmpDomainDir(), NSH_RemoveTmpDomainDir(), NSH_ResetConf()
+    and the DOSBox-X removal functions stop if domain is empty
+  * NSH_RunDebugDOSBOX() creates and removes /tmp/${domain}, like
+    NSH_RunAnyDOSBOX()
+  * added NSH_CopyConfWithoutEXEDOSBOX() : the conf file is cut at the
+    "echo MISSING APP_EXE" line instead of its last 2 lines
+  * NSH_version_DOSBOX() : DOSBox-X copyright updated
+  * NSH_std_usage_DOSBOX() : typo, F12+F shortcut
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 20:40:00 +0100
+
 common-install-function-ddebs (1.80-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
