@@ -1,23 +1,27 @@
 #!/bin/bash -e
 
-source  /usr/share/common-install-function-ddebs/common-install-function
+source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=iwgiwrm-by-dentifrice
 
 APP_FULLNAME="If I was a Girl, I would rape myself"
-APP_COPYRIGHT="dentifrice"
-APP_DESC="intro released at Saturne Party 1996"
+APP_COPYRIGHT="Dentifrice"
+APP_DESC="64k intro ranked 3rd at Volcanic 1996"
 APP_EXE="DEN-GIRL.EXE"
 APP_SETSOUND="DEN-GIRL.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/iwgiwrm-by-dentifrice, instead of the installed directory:
+# the intro can create its file REMDYSUX.TMP there
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
-	NSH_CreateTmpDomainDir
+	:
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

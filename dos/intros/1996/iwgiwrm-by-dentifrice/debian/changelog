@@ -1,3 +1,44 @@
+iwgiwrm-by-dentifrice (1:1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/iwgiwrm-by-dentifrice.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher (common-install-function-ddebs 1.82) starts it in a
+    window
+  * debian/scripts/iwgiwrm-by-dentifrice.conf : hide the menu bar of
+    DOSBox-X (showmenu), documented in README.Debian and the manual pages
+  * debian/control, debian/scripts/iwgiwrm-by-dentifrice,
+    debian/resources/*.desktop : the intro was released at the Volcanic
+    Party 2 (3rd), not at the Saturne Party 1996
+  * debian/scripts/iwgiwrm-by-dentifrice : APP_USERWORKDIR, the intro
+    writes REMDYSUX.TMP in a working directory private to the user
+    ($XDG_RUNTIME_DIR) instead of /tmp, so several users can run it at
+    the same time
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for APP_USERWORKDIR
+  * debian/iwgiwrm-by-dentifrice.links : removed, with the
+    symlink-target-in-tmp override
+  * debian/scripts/iwgiwrm-by-dentifrice.conf : skip the BIOS screen
+    (fastbioslogo) and the confirmation when quitting (quit warning)
+  * debian/docs : install DEN-GIRL.TXT and FILE_ID.DIZ (the file was
+    empty)
+  * debian/control : longer description
+  * debian/copyright : Source moved to Pouët, credits and the freeware
+    license of DEN-GIRL.TXT, debian/* under GPL-3.0+, with the license
+    text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment (fixes desktop-entry-lacks-keywords-entry)
+  * debian/*.lintian-overrides : override the pandoc groff-message, and
+    using-first-person-in-description, which comes from the title of
+    the intro
+  * debian/README.Debian : describe the DOSBox-X configuration and the
+    working directory of the user
+  * debian/README.source : added the result of the source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 23:31:20 +0100
+
 iwgiwrm-by-dentifrice (1:1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
