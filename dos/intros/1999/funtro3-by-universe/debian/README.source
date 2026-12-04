@@ -4,7 +4,17 @@ funtro3-by-universe for Debian
 TXT files converted to UTF8
 
 Executable :
- * is packed with aPACK(0.73-0.74 big)[-], according to Detect It Easy
+ * has been unpacked from aPACK (0.73-0.74 big, according to Detect It
+   Easy) in version 1.0+2: the release archive holds the packed version,
+   of 63309 bytes. Unpacked with TEU 1.82 (CRACKED.EXE, 127488 bytes,
+   967 relocations, maxalloc 4088h as in the packed one). UNP 4.12 and
+   Tron 1.30 do not know this packer. UPC 1.11 gives an executable with
+   maxalloc FFFFh, which takes all the DOS memory and stops with "You
+   just tried to start FunTro without having enough memory for fun!".
+   An emulation of the unpacker stub (Unicorn) gave the same code, but
+   a bigger image (192896 bytes). Tested in DOSBox-X up to the end of
+   the intro.
+ * Turbo Pascal program, according to its startup code
  * asks for the sound card (Gravis UltraSound, Pro Audio Spectrum,
    Windows Sound System, Creative Sound Averager), then its port, IRQ
    and DMA
@@ -13,7 +23,8 @@ The release archive (unv-fun3.zip on scene.org) only holds FILE_ID.DIZ
 and FUNTRO3!.EXE. MUSIC2.S3M.init, in the orig tarball, is the music
 written by the intro at startup: it is no longer installed, as the
 intro now writes MUSIC2.S3M in the working directory of the user (see
-README.Debian). The orig tarball is kept unchanged.
+README.Debian). Apart from the unpacked FUNTRO3!.EXE, the orig tarball
+of version 1.0+2 holds the same files as the one of version 1.0+1.
 
 No source code found on Pouët and scene.org; Demozoo refused automated
 requests and the GitHub search API did not answer (2026-12-04).
