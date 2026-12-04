@@ -14,37 +14,89 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "funtro3-by-universe" "6" "2020-05-29" "Funtro-3 User Manuals" ""
+.TH "funtro3-by-universe" "6" "2026-12-04" "Funtro-3 User Manuals" ""
 .hy
 .SH NAME
 .PP
-funtro3-by-universe - the command to run Funtro-3.
+funtro3-by-universe - run the MS-DOS intro Funtro-3 by UniVerse in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-funtro3-by-universe [\f[I]options\f[R]]
+\f[B]funtro3-by-universe\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Funtro-3 is a demonstration released by UniVerse in 1999.
-funtro3-by-universe is the launcher that use Dosbox-x to run it.
-intro ranked 3rd at ByteFall 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Funtro-3\f[R] is a 64k intro for MS-DOS made by the group UniVerse,
+released in March 1999.
+It ranked 3rd in the PC 64k intro competition of ByteFall 1999.
+As its text says, it shows some music, a 3D effect and a picture.
+Music: Manwe.
 .PP
-\f[V]dosbox-x\f[R](1)
+\f[B]funtro3-by-universe\f[R] starts the intro in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h, IRQ 5 and DMA 3, and the CPU
+speed set to the maximum.
+The intro first shows a sound card menu, then asks for the settings of
+the card: the launcher answers \f[B]1\f[R] (Gravis UltraSound),
+\f[B]n\f[R] (no default settings), \f[B]4\f[R] (240h), \f[B]5\f[R] (IRQ
+5) and \f[B]3\f[R] (DMA 3) with the \f[B]AUTOTYPE\f[R] command of
+DOSBox-X.
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+Type \f[B]FUNTRO3!\f[R] to start it, then \f[B]1\f[R], \f[B]n\f[R],
+\f[B]4\f[R], \f[B]5\f[R] and \f[B]3\f[R] at the sound card questions.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/funtro3-by-universe/FUNTRO3!.EXE\f[R]
+The MS-DOS executable of the intro.
+.TP
+\f[I]/usr/share/funtro3-by-universe/funtro3-by-universe.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]$XDG_RUNTIME_DIR/funtro3-by-universe/\f[R]
+The working directory of the user mounted as drive X:, with links to the
+files of the intro, removed when DOSBox-X quits.
+.TP
+\f[I]$XDG_RUNTIME_DIR/funtro3-by-universe/MUSIC2.S3M\f[R]
+The music written by the intro when it starts.
+.TP
+\f[I]/usr/share/doc/funtro3-by-universe/FILE_ID.DIZ\f[R]
+The description released with the intro.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=6618
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),UniVerse.
+.PP
+The intro was made by UniVerse.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,UniVerse.

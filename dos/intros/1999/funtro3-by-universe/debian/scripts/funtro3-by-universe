@@ -1,24 +1,30 @@
 #!/bin/bash -e
 
-source  /usr/share/common-install-function-ddebs/common-install-function
+source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=funtro3-by-universe
 
 APP_FULLNAME="Funtro-3"
 APP_COPYRIGHT="UniVerse"
-APP_DESC="intro ranked 3rd at ByteFall 1999"
+APP_DESC="64k intro ranked 3rd at ByteFall 1999"
 APP_EXE="FUNTRO3!.EXE"
 APP_SETSOUND="FUNTRO3!.EXE"
+# sound card menu: 1 (Gravis UltraSound), n (no default settings), then
+# 4 (port 240h), 5 (IRQ 5) and 3 (DMA 3), as in the gus section of the conf
+APP_AUTOTYPE="-w 2 1 n 4 5 3"
+# the intro writes its music to MUSIC2.S3M in its own directory: DOSBox-X
+# mounts a writable working directory of the user, filled with links to
+# /usr/share/funtro3-by-universe
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
-	NSH_CreateTmpDomainDir
-	NSH_InstallRWFileInTmp "MUSIC2.S3M" "MUSIC2.S3M"
+	:
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

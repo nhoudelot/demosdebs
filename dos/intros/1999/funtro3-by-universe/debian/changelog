@@ -1,3 +1,44 @@
+funtro3-by-universe (1:1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/funtro3-by-universe.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher (common-install-function-ddebs 1.82) starts it in a
+    window
+  * debian/scripts/funtro3-by-universe.conf : hide the menu bar of
+    DOSBox-X (showmenu), documented in README.Debian and the manual pages
+  * debian/scripts/funtro3-by-universe : answer the sound card questions
+    (Gravis UltraSound at 240h, IRQ 5, DMA 3) with the AUTOTYPE command
+    of DOSBox-X (APP_AUTOTYPE), so the intro starts without any key
+  * debian/scripts/funtro3-by-universe : use the working directory of
+    the user (APP_USERWORKDIR), where the intro writes MUSIC2.S3M,
+    instead of a link to /tmp/funtro3-by-universe
+  * debian/install : MUSIC2.S3M.init is no longer installed, as the intro
+    writes its music itself (it is not in the release archive)
+  * debian/funtro3-by-universe.links : removed, with the
+    symlink-target-in-tmp override
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for APP_USERWORKDIR, longer description
+  * debian/scripts/funtro3-by-universe.conf : explicit GUS port, IRQ and
+    DMA, skip the BIOS screen (fastbioslogo) and the confirmation when
+    quitting (quit warning)
+  * debian/copyright : music by Manwe, debian/* under GPL-3.0+, with the
+    license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment (fixes desktop-entry-lacks-keywords-entry)
+  * debian/resources/funtro3-by-universe.png : new icon from the 3D
+    sphere, the old one cut the text of the picture
+  * debian/*.lintian-overrides : override the pandoc groff-message,
+    removed the obsolete source-contains-unsafe-symlink override
+  * debian/README.Debian, debian/README.source : describe the DOSBox-X
+    configuration, the AUTOTYPE line, the working directory and the
+    result of the source code search
+  * removed the empty .pc directory left by an old quilt run
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 01:00:00 +0100
+
 funtro3-by-universe (1:1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
