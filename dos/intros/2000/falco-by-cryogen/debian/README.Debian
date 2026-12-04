@@ -1,6 +1,26 @@
 falco-by-cryogen for Debian
 --------------------------
 
-Emulation speed setup to max with dynamic core.
+The intro is an MS-DOS program: the launcher falco-by-cryogen runs it in
+DOSBox-X, with the configuration installed in
+/usr/share/falco-by-cryogen/falco-by-cryogen.conf (only the settings
+that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 09 May 2020 00:02:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated, for the music.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+The archive also has a Sound Blaster version for Windows 95/98
+(SB_VER/FALCO_SB.EXE, with the FMOD library FSOUND.DLL). It cannot run
+in DOSBox-X, so it is not installed.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 02:01:26 +0100

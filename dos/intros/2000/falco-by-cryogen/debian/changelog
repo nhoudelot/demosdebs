@@ -1,3 +1,28 @@
+falco-by-cryogen (1:1.0+2-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/install : no longer install SB_VER/, a Win32 version that
+    cannot run in DOSBox-X
+  * debian/scripts/falco-by-cryogen.conf : start in full screen
+    (fullscreen), as on the original computer, hide the menu bar
+    (showmenu), skip the BIOS screen (fastbioslogo) and the confirmation
+    when quitting (quit warning)
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for the --window option of the launcher, longer description
+  * debian/copyright : FMOD library of the Win32 version, debian/* under
+    GPL-3.0+, with the license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/rules : removed the empty override_dh_install
+  * debian/README.Debian : describe the DOSBox-X configuration
+  * debian/README.source : added the executables and the result of the
+    source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 02:01:26 +0100
+
 falco-by-cryogen (1:1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
