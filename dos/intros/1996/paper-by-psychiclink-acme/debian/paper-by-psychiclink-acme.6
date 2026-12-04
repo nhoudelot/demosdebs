@@ -14,37 +14,79 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "paper-by-psychiclink-acme" "6" "2020-05-29" "Paper User Manuals" ""
+.TH "paper-by-psychiclink-acme" "6" "2026-12-03" "Paper User Manuals" ""
 .hy
 .SH NAME
 .PP
-paper-by-psychiclink-acme - the command to run Paper.
+paper-by-psychiclink-acme - run the MS-DOS intro Paper by Psychic Link
+and Acme in DOSBox-X
 .SH SYNOPSIS
 .PP
-paper-by-psychiclink-acme [\f[I]options\f[R]]
+\f[B]paper-by-psychiclink-acme\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Paper is a demonstration released by Psychic Link & Acme in 1996.
-paper-by-psychiclink-acme is the launcher that use Dosbox-x to run it.
-Intro ranked 1st at wired 1996
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Paper\f[R] is a 64k intro for MS-DOS made by Statix of Psychic
+Link, with music by Vic of Acme.
+It won the PC 64k intro competition at Wired 1996.
+The music is played on a Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code, graphics and design: Statix.
+Music: Vic.
+Protected mode: Tran.
+.PP
+\f[B]paper-by-psychiclink-acme\f[R] starts the intro in DOSBox-X, with
+an emulated Gravis UltraSound and the CPU speed set to the maximum.
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+Type \f[B]PAPER\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/paper-by-psychiclink-acme/PAPER.EXE\f[R]
+The MS-DOS executable of the intro.
+.TP
+\f[I]/usr/share/paper-by-psychiclink-acme/paper-by-psychiclink-acme.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/paper-by-psychiclink-acme/PAPER.NFO\f[R]
+The text released with the intro.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=75
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Psychic Link & Acme.
+.PP
+The intro was made by Statix (Psychic Link) and Vic (Acme).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Psychic Link &
+Acme.
