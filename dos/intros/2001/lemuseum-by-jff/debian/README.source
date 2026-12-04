@@ -7,13 +7,18 @@ The archive is jff-muse.zip from scene.org (final version of
 29/12/2001, with the party version MUSE-GUS.EXE).
 
 Executables, coded in Watcom C 11.0 (JFF-MUSE.NFO):
- * MUSE-GUS.EXE (party version): PMODE/W 1.24 DOS extender, packed with
-   UPX 1.20, music played by the Tiny Cubic System / MXMPlay of the
-   Cubic Team (tiny GUS XM player 1.6)
+ * MUSE-GUS.EXE (party version): PMODE/W 1.24 DOS extender, music
+   played by the Tiny Cubic System / MXMPlay of the Cubic Team (tiny GUS
+   XM player 1.6). Since 1.0+3, it is unpacked from UPX 1.20 with
+   "upx -d" (UPX 4.2.2, 65535 -> 306628 bytes); the hidden text appended
+   at the end of the file is kept, and the intro runs to the end.
  * JFF-MUSE.EXE (final version): has been unpacked from PKLITE
    (1.12-1.13) and installed as JFF-MUSE.EXE.init; a Borland Pascal 7
-   stub that runs its internal PMODE/W 1.24 executable (packed with UPX
-   0.20), music played by the USMP module player of FreddyV/Useless
+   stub with an XLINK 2.02 container (JFF.EXE and J_MUSIC.XM), music
+   played by the USMP module player of FreddyV/Useless. JFF.EXE, its
+   PMODE/W 1.24 executable, is still packed with UPX 0.20 (header
+   version 3): UPX 4.2.2 and UPX 1.25 (DOS) both answer "not packed by
+   UPX", and UPX 0.20 itself could not be found (2026-12-04).
 
 No source code found on Pouët, scene.org (jff-muse.zip: only the
 executables and the texts) and GitHub; Demozoo refused automated
