@@ -14,37 +14,72 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "acme-syw-by-acme" "6" "2020-05-29" "ACME Smoke Yellow Weed User Manuals" ""
+.TH "acme-syw-by-acme" "6" "2026-12-03" "ACME Smoke Yellow Weed User Manuals" ""
 .hy
 .SH NAME
 .PP
-acme-syw-by-acme - the command to run ACME Smoke Yellow Weed.
+acme-syw-by-acme - run the MS-DOS intro Smoke Yellow Weed by Acme in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-acme-syw-by-acme [\f[I]options\f[R]]
+\f[B]acme-syw-by-acme\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-ACME Smoke Yellow Weed is a demonstration released by Acme in 1995.
-acme-syw-by-acme is the launcher that use Dosbox-x to run it.
-Intro 64k ranked 1st at Somewhere in Holland 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Smoke Yellow Weed\f[R] (SYW) is a 64k intro for MS-DOS released by
+Acme in July 1995.
+It ranked 1st in the PC 64k intro competition at Somewhere in Holland
+1995.
+The music is played by PolyPlayer 2.0 by Lone Ranger/Acme, and needs a
+Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+\f[B]acme-syw-by-acme\f[R] starts the intro in DOSBox-X, with an
+emulated Gravis UltraSound and the CPU speed set to the maximum.
+DOSBox-X quits at the end of the intro.
+.PP
+Press \f[B]Esc\f[R] to stop the intro.
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/acme-syw-by-acme/ACME-SYW.EXE\f[R]
+The MS-DOS executable of the intro.
+.TP
+\f[I]/usr/share/acme-syw-by-acme/acme-syw-by-acme.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=2454
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Acme.
+.PP
+The intro was made by Acme.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Acme.
