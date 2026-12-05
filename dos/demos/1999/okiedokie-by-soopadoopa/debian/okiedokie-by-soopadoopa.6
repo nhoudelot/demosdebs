@@ -14,37 +14,86 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "okiedokie-by-soopadoopa" "6" "2020-05-29" "okiedokie User Manuals" ""
+.TH "okiedokie-by-soopadoopa" "6" "2026-12-05" "okiedokie User Manuals" ""
 .hy
 .SH NAME
 .PP
-okiedokie-by-soopadoopa - the command to run okiedokie.
+okiedokie-by-soopadoopa - run the MS-DOS demo okiedokie by Soopa Doopa
+in DOSBox-X
 .SH SYNOPSIS
 .PP
-okiedokie-by-soopadoopa [\f[I]options\f[R]]
+\f[B]okiedokie-by-soopadoopa\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-okiedokie is a demonstration released by soopadoopa in 1999.
-okiedokie-by-soopadoopa is the launcher that use Dosbox-x to run it.
-demo ranked 4th at the Gathering 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]okiedokie\f[R] is a demo for MS-DOS made by the group Soopa Doopa,
+ranked 4th in the PC demo competition of The Gathering 1999.
+The music is played by MIDAS on a Gravis UltraSound or a Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: craft and vipa.
+Design, graphics and 3D: thorsten.
+Graphics: mads.
+Music: falcon.
+The full list of credits is at the end of the demo.
+.PP
+\f[B]okiedokie-by-soopadoopa\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound, 24 MB of memory and the CPU speed set to the
+maximum.
+At startup, the launcher confirms the sound setup of MIDAS (Gravis
+UltraSound, port 240h, 16-bit stereo).
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]DEMO\f[R] to start it, with \f[B]-32\f[R], \f[B]-24\f[R] or
+\f[B]-15\f[R] for a colour depth, or \f[B]-8\f[R] for a greyscale mode.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/okiedokie-by-soopadoopa/DEMO.EXE\f[R]
+The MS-DOS executable of the demo, with its data.
+.TP
+\f[I]/usr/share/okiedokie-by-soopadoopa/MLB_TOUR.XM\f[R]
+The music of the demo.
+.TP
+\f[I]/usr/share/okiedokie-by-soopadoopa/okiedokie-by-soopadoopa.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/okiedokie-by-soopadoopa/OKSOURCE.ZIP\f[R]
+The source code of the demo (Watcom C 11.0, TASM, MIDAS).
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=468
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),soopadoopa.
+.PP
+The demo was made by Soopa Doopa.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Soopa Doopa.

@@ -1,11 +1,38 @@
 okiedokie-by-soopadoopa for Debian
 ---------------------------------
 
-TXT files converted to UTF8
+TXT files converted to UTF8 (NFO.NFO and FILE_ID.DIZ are plain ASCII).
 
-Executable :
- * is packed with PMODE/W(1.33)[-]
- * compiled with WATCOM C(-)
- (unpack produce a shorter file)
+The original archive is okiedoki.zip on scene.org
+(https://files.scene.org/view/parties/1999/thegathering99/demo/okiedoki.zip).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 22:50:00 +0200
+Upstream version 1.0+2 adds to the orig tarball :
+ * OKSOURCE.ZIP, the source code of the demo, released by its authors:
+   a zip of the repository okiedokie of
+   https://github.com/demoscene-source-archive (191 files, Watcom C 11.0,
+   TASM, MIDAS; README.TXT gives the credits, HOW.TXT how to build it).
+ * DEMO.EXE unpacked (see below).
+
+Executable DEMO.EXE :
+ * compiled with Watcom C 11.0, with the PMODE/W 1.33 DOS extender and
+   the MIDAS Digital Audio System 0.7b1 (Gravis UltraSound or Sound
+   Blaster, chosen in a setup at startup)
+ * the data of the demo (the HARDCOPY.DAT file built by the demo, 1071356
+   bytes, followed by its size on 4 bytes) are appended to the
+   executable
+
+How the executable was unpacked :
+ 1. The original DEMO.EXE was compressed with PMWLITE (PMODE/W 1.33).
+ 2. PMWUNLIT 1.30 decompressed it, but dropped the data appended to the
+   executable.
+ 3. The appended block (the last 1071360 bytes of the original file,
+    found with its size in the last 4 bytes) was put back at the end of
+    the decompressed executable (1949592 bytes).
+ 4. The new DEMO.EXE was tested in DOSBox-X with the configuration of
+    the package until the end credits, with the same length as the
+    original one.
+ The file keeps the date of the original DEMO.EXE (1999-04-02).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 19:30:00 +0100
