@@ -1,3 +1,43 @@
+gasoline-by-recreation (1:1.0+3-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream version 1.0+3: FADEV.EXE, the PMODE/W demo stored in the
+    XL container of GASOLINE.EXE, decompressed with PMWUNLIT (PMWLITE
+    compression), the container rebuilt; tested until the end of the
+    demo. It compresses better in the package and on the file system
+  * debian/scripts/gasoline-by-recreation : answer 1 (32 bits per pixel)
+    to the colour depth prompt with the AUTOTYPE command of DOSBox-X
+    (APP_AUTOTYPE), so the demo starts without a key
+  * debian/scripts/gasoline-by-recreation : APP_USERWORKDIR, the writable
+    copy of GASOLINE.EXE goes to a working directory private to the user
+    ($XDG_RUNTIME_DIR) instead of /tmp, so several users can run the
+    demo at the same time
+  * debian/gasoline-by-recreation.links : removed, with the
+    symlink-target-in-tmp override
+  * debian/scripts/gasoline-by-recreation.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher (common-install-function-ddebs 1.82) starts it in a
+    window
+  * debian/scripts/gasoline-by-recreation.conf : hide the menu bar of
+    DOSBox-X (showmenu), skip the BIOS screen (fastbioslogo) and the
+    confirmation when quitting (quit warning)
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    longer description, name (Gasoline)
+  * debian/copyright : credits, MIDAS, debian/* under GPL-3.0+, with the
+    license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration, the
+    AUTOTYPE line and the working directory
+  * debian/README.source : describe the XL container and how the
+    executable was unpacked, the original archive and the result of the
+    source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 18:45:00 +0100
+
 gasoline-by-recreation (1:1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

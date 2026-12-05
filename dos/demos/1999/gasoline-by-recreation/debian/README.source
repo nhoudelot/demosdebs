@@ -1,11 +1,46 @@
 gasoline-by-recreation for Debian
 --------------------------------
 
-TXT files converted to UTF8
+TXT files converted to UTF8 (GASOLINE.NFO; FILE_ID.DIZ is plain ASCII).
 
-Executable :
- * has been unpacked from PKLITE(1.12-1.13)
- * still use PMODE/W(1.33) internally
- * compiled with Borland Pascal(7.0*)
+The original archive is gasoline.zip on scene.org
+(https://files.scene.org/view/parties/1999/assembly99/demo/no-accel/gasoline.zip),
+without zepoinfo.txt (the result of the competition).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 17:06:00 +0200
+Executable GASOLINE.EXE (installed as GASOLINE.EXE.init) :
+ * a small Borland Pascal 7 loader (2724 bytes), followed by an "XL"
+   container of 47 files: the demo FADEV.EXE, its pictures (PCX, JPG)
+   and 3D scenes (3DS); the music HAIRO3.XM is a separate file
+ * FADEV.EXE uses the PMODE/W 1.33 DOS extender and the MIDAS Digital
+   Audio System (Gravis UltraSound or Sound Blaster, detected at
+   startup)
+
+How the executable was unpacked :
+ 1. The loader of the archive (1568759 bytes) was compressed with
+   PKLITE 1.12-1.13; UNP 4.12 decompressed it, keeping the container
+   (1569091 bytes, upstream version 1.0+2).
+ 2. FADEV.EXE was compressed by PMODE/W (PMWLITE, "PMW1" signature).
+   The directory of the container starts right after the loader with
+   the header "XL" 02 82, a dword 0, the number of entries (word, 0x30),
+   a word 1 and the header size (dword, 0x10); each entry has 32 bytes
+   (name on 16 bytes, size, offset from the header, 8 bytes 0), and
+   each byte of the directory is stored as (value + position) & 0xff.
+   The first entry, "_____XLC@SRT", holds the name of the program to
+   start, FADEV.EXE. The files follow each other up to the end of the
+   executable.
+ 3. FADEV.EXE was extracted, decompressed with PMWUNLIT 1.30 (394394 ->
+   771194 bytes), put back, and the offsets of the following files
+   were updated (upstream version 1.0+3, 1945891 bytes; 915 KB instead
+   of 1012 KB with xz). The other 46 files are unchanged.
+ 4. The new GASOLINE.EXE was tested in DOSBox-X with the configuration
+   of the package until the end of the demo (about 4 minutes 20
+   seconds, return to DOS), like the original one.
+ The file keeps the date of the original GASOLINE.EXE (1999-08-05).
+
+No source code found on Pouët, scene.org (the archive only has the
+executable, the music and the texts) and GitHub; Demozoo refused
+automated requests (2026-12-05).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 18:45:00 +0100
