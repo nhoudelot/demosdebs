@@ -14,37 +14,88 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "machineofmadness-by-dublus" "6" "2020-05-29" "Machine of Madness User Manuals" ""
+.TH "machineofmadness-by-dublus" "6" "2026-12-05" "Machines of Madness User Manuals" ""
 .hy
 .SH NAME
 .PP
-machineofmadness-by-dublus - the command to run Machine of Madness.
+machineofmadness-by-dublus - run the MS-DOS demo Machines of Madness by
+Dubius in DOSBox-X
 .SH SYNOPSIS
 .PP
-machineofmadness-by-dublus [\f[I]options\f[R]]
+\f[B]machineofmadness-by-dublus\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Machine of Madness is a demonstration released by dublus in 1996.
-machineofmadness-by-dublus is the launcher that use Dosbox-x to run it.
-demo ranked 1st at Assembly 1996
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Machines of Madness\f[R] is a demo for MS-DOS made by the Finnish
+group Dubius for the Assembly 1996 party, held in Helsinki, where it won
+the PC demo competition.
+Its 3D engine shows shadowed scenes modelled in 3D Studio, and its music
+player supports the Gravis UltraSound.
+The name of the package keeps the old spelling \[lq]dublus\[rq] of the
+group.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code, vector engine and music player: Tremor.
+Music: Nitro.
+Graphics and fonts: Tonic.
+3D modelling: Tremor, Nitro, Sol.
+.PP
+\f[B]machineofmadness-by-dublus\f[R] starts the demo in DOSBox-X, with
+an emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+The screen stays black for a few seconds while the demo loads.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]MACHINES\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/machineofmadness-by-dublus/MACHINES.EXE\f[R]
+The MS-DOS executable of the demo, with the DOS/32A extender.
+.TP
+\f[I]/usr/share/machineofmadness-by-dublus/MACHINES.DAT\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/machineofmadness-by-dublus/machineofmadness-by-dublus.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/machineofmadness-by-dublus/MACHINES.NFO\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=312
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),dublus.
+.PP
+The demo was made by Dubius.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Dubius.
