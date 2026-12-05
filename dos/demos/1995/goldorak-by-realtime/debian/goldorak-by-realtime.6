@@ -14,37 +14,86 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "goldorak-by-realtime" "6" "2020-05-29" "Goldorak User Manuals" ""
+.TH "goldorak-by-realtime" "6" "2026-12-04" "Goldorak User Manuals" ""
 .hy
 .SH NAME
 .PP
-goldorak-by-realtime - the command to run Goldorak.
+goldorak-by-realtime - run the MS-DOS demo Goldorak by Realtime in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-goldorak-by-realtime [\f[I]options\f[R]]
+\f[B]goldorak-by-realtime\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Goldorak is a demonstration released by Realtime in 1995.
-goldorak-by-realtime is the launcher that use Dosbox-x to run it.
-Demo rank 1st at somewhere in holland 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Goldorak\f[R] is a demo for MS-DOS made by the French group
+Realtime, released on 23 June 1995, which ranked 1st in the PC demo
+competition of Somewhere in Holland 1995.
+Its four parts (intro, takeoff, fight, end) tell the story of the robot
+Goldorak.
+The music needs a Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code, graphics and sound system: Mythos and Scarfman.
+Music: The Tac-Tac Family (TOF and Vlad), Mythos, Scarfman.
+.PP
+\f[B]goldorak-by-realtime\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound and the CPU speed set to the maximum.
+During the demo, \f[B]Enter\f[R] jumps to the next part and
+\f[B]Esc\f[R] quits.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]GOLDORAK\f[R] to start it, or \f[B]GOLDORAK\f[R] followed by a
+number from 1 to 4 to start it from that part.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/goldorak-by-realtime/GOLDORAK.EXE.init\f[R]
+The MS-DOS executable of the demo.
+It opens itself in read-write mode: the launcher puts a writable copy,
+named GOLDORAK.EXE, in a working directory private to the user,
+\f[I]$XDG_RUNTIME_DIR/goldorak-by-realtime\f[R], removed when DOSBox-X
+quits.
+.TP
+\f[I]/usr/share/goldorak-by-realtime/goldorak-by-realtime.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/goldorak-by-realtime/GOLDORAK.NFO\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=3404
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Realtime.
+.PP
+The demo was made by Realtime.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Realtime.

@@ -6,19 +6,24 @@ domain=goldorak-by-realtime
 
 APP_FULLNAME="Goldorak"
 APP_COPYRIGHT="Realtime"
-APP_DESC="demo ranked 1st at somewhere in holland 1995"
+APP_DESC="demo ranked 1st at Somewhere in Holland 1995"
 APP_EXE="GOLDORAK.EXE"
 APP_SETSOUND="GOLDORAK.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/goldorak-by-realtime, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# GOLDORAK.EXE opens itself in read-write mode (Borland overlays):
+# a writable copy of GOLDORAK.EXE.init takes its place in the working
+# directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "GOLDORAK.EXE" "GOLDORAK.EXE"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
