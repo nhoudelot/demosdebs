@@ -4,6 +4,27 @@ exine-by-anarchy for Debian
 TXT files converted to UTF8
 
 Executable :
- * is packed with Crypt by LightShow //ECLIPSE(1.21)[-]
+ * real mode loader of the "Extended Operating System" 2.19 by Ice /
+   Daniel Groth (Anarchy): protected mode 2.51, replayer 2.04 and
+   unpacker 1.6; the parts and the data of the demo are in the
+   1298264-byte overlay at the end of EXINE.EXE
+ * the 24316-byte loader is protected with "Crypt by LightShow //
+   ECLIPSE" 1.21, over a second packer. It stays as it is:
+    - UNP 4.12 does not recognize it;
+    - its stub uses INT 1 and INT 3 handlers. Run in an x86 emulator
+      (Unicorn, with these handlers) up to its jump to the real entry
+      point (0000:0602), twice with two load segments, it gives a
+      305472-byte loader with 20 relocations, without any mismatch;
+    - but with the overlay appended, the unpacked EXINE.EXE stays on the
+      screen of the Extended Operating System and never shows the demo
+      (tested in DOSBox-X in 2026-12): the overlay is probably found
+      with offsets of the original file;
+    - the gain would be small (4 KB with xz on 1.29 MB).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 05 May 2020 20:56:00 +0200
+No source code found on Pouët (no source link), scene.org (Hornet
+mirror, only the executable) and GitHub; Demozoo refused automated
+requests (2026-12-05).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100

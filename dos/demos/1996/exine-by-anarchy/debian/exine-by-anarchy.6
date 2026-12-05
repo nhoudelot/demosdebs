@@ -14,37 +14,82 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "exine-by-anarchy" "6" "2020-05-29" "Exine User Manuals" ""
+.TH "exine-by-anarchy" "6" "2026-12-05" "Exine User Manuals" ""
 .hy
 .SH NAME
 .PP
-exine-by-anarchy - the command to run Exine.
+exine-by-anarchy - run the MS-DOS demo Exine by Anarchy in DOSBox-X
 .SH SYNOPSIS
 .PP
-exine-by-anarchy [\f[I]options\f[R]]
+\f[B]exine-by-anarchy\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Exine is a demonstration released by Anarchy in 1996.
-exine-by-anarchy is the launcher that use Dosbox-x to run it.
-Demo ranked 2nd at volcanic 1996
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Exine\f[R] is a demo for MS-DOS made by the group Anarchy for the
+Volcanic 1996 party, where it ranked 2nd in the combined demo
+competition.
+It runs on the \[lq]Extended Operating System\[rq] 2.19 of Anarchy
+(protected mode, music replayer and unpacker), and its music needs a
+Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Ice (Daniel Groth).
+Music: Tom.
+.PP
+\f[B]exine-by-anarchy\f[R] starts the demo in DOSBox-X, with an emulated
+Gravis UltraSound at port 240h and the CPU speed set to the maximum,
+with the command line of RUNME.BAT (\f[B]EXINE /debug0\f[R]).
+After loading, the demo asks for the screen (\[lq]Tritube Projector\[rq]
+or \[lq]Usual Monitor\[rq]): the launcher answers \f[B]B\f[R] (Usual
+Monitor) with the \f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]EXINE /debug0\f[R] to start it, then \f[B]B\f[R] at the screen
+prompt.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/exine-by-anarchy/EXINE.EXE\f[R]
+The MS-DOS executable of the demo, with its data.
+.TP
+\f[I]/usr/share/exine-by-anarchy/exine-by-anarchy.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/exine-by-anarchy/RUNME.BAT\f[R]
+The batch file released with the demo, with its notes.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=57895
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Anarchy.
+.PP
+The demo was made by Anarchy.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Anarchy.

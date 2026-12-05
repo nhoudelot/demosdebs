@@ -6,9 +6,13 @@ domain=exine-by-anarchy
 
 APP_FULLNAME="Exine"
 APP_COPYRIGHT="Anarchy"
-APP_DESC="demo ranked 2nd at volcanic 1996"
-APP_EXE="RUNME.BAT"
-APP_SETSOUND="RUNME.BAT"
+APP_DESC="demo ranked 2nd at Volcanic 1996"
+# the command line of RUNME.BAT, without its text in UTF-8
+APP_EXE="EXINE.EXE /debug0"
+APP_SETSOUND="EXINE.EXE /debug0"
+# answer B (Usual Monitor) to the "select the correct viewer" prompt,
+# shown after the loading of the demo
+APP_AUTOTYPE="-w 12 b"
 
 function prerun()
 {
