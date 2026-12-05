@@ -14,38 +14,86 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "darkhour-by-sistavipcorporation" "6" "2020-05-30" "Dark Hour User Manuals" ""
+.TH "darkhour-by-sistavipcorporation" "6" "2026-12-05" "Dark Hour User Manuals" ""
 .hy
 .SH NAME
 .PP
-darkhour-by-sistavipcorporation - the command to run Dark Hour.
+darkhour-by-sistavipcorporation - run the MS-DOS demo Dark Hour by Sista
+Vip Corporation in DOSBox-X
 .SH SYNOPSIS
 .PP
-darkhour-by-sistavipcorporation [\f[I]options\f[R]]
+\f[B]darkhour-by-sistavipcorporation\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Dark Hour is a demonstration released by Sista Vip Corporation in 2000.
-darkhour-by-sistavipcorporation is the launcher that use Dosbox-x to run
-it.
-demo ranked 21st at Mekka & Symposium 2000
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Dark Hour\f[R] is a demo for MS-DOS coded by Key-Real of Sista Vip
+Corporation (later Very Important Pictures), ranked 21st in the PC demo
+competition of Mekka & Symposium 2000.
+This is the final version 2.7, released in 2012.
+The music, an XM module, is played by the Useless Sound System on a
+Gravis UltraSound or a Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+\f[B]darkhour-by-sistavipcorporation\f[R] starts the demo in DOSBox-X,
+with an emulated Gravis UltraSound and the CPU speed set to the maximum.
+The Useless Sound System detects the Gravis UltraSound by itself.
+DOSBox-X quits at the end of the demo, after about two minutes and a
+half.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]DOSDARK\f[R] to start it.
+The demo accepts the parameters \f[B]M\f[R] (manual sound setup),
+\f[B]L\f[R] (loop the demo), \f[B]S\f[R] (scale the 640x480 pictures to
+320x200) and \f[B]?\f[R] (help).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/darkhour-by-sistavipcorporation/DOSDARK.EXE\f[R]
+The MS-DOS executable of the demo, with the WDOSX extender.
+.TP
+\f[I]/usr/share/darkhour-by-sistavipcorporation/DARKHOUR.DAT\f[R], \f[I]/usr/share/darkhour-by-sistavipcorporation/DARKHOUR.XM\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/darkhour-by-sistavipcorporation/darkhour-by-sistavipcorporation.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]$XDG_RUNTIME_DIR/darkhour-by-sistavipcorporation\f[R]
+The working directory private to the user, with links to the files of
+the demo, mounted by DOSBox-X and removed when it quits.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=20543
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Sista Vip Corporation.
+.PP
+The demo was made by Key-Real of Sista Vip Corporation.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Sista Vip
+Corporation.

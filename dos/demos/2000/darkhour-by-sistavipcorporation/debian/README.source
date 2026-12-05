@@ -1,8 +1,36 @@
 darkhour-by-sistavipcorporation for Debian
 -----------------------------------------
 
-Executable :
- * use DOS extender WDos/X(0.97)[1996-1999 by Michael Tippach]
+The original archive is darkhour.zip on scene.org
+(https://files.scene.org/view/parties/2000/mekkasymposium00/demo/darkhour.zip),
+the final version 2.7 of 2012 (FILE_ID.DIZ: "Dark Hour v2.7 WIN+DOS").
+FILE_ID.DIZ converted to UTF-8.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 30 May 2020 15:41:27 +0200
+Executables :
+ * DOSDARK.EXE (MS-DOS version, installed) : compiled with TMT Pascal
+   3.90, WDOSX 0.97 DOS extender (Michael Tippach), music played by
+   the Useless Sound System 1.1 (FreddyV/Useless), which detects the
+   Gravis UltraSound; not compressed (stubit -nowfse)
+ * WINDARK.EXE (Win32 version of 2012, not installed) : compiled with
+   Delphi 7, with SDL.DLL and MIDAS11.DLL
 
+Source code : Key-Real published the sources of both versions in 2021,
+https://sourceforge.net/p/darkhour/code/ (git, commit d55b7e4,
+2021-01-30), linked from Pouët. The executables and data of its BIN
+folder are identical to those of the archive.
+ * SRC/DOSDARK : TMT Pascal 3.90 (C.BAT), without the port of the
+   Useless Sound System (UTILS/uss.zip)
+ * SRC/WINDARK : Delphi 7 (C_DELPHI.BAT), SDL 1.2 and MIDAS 1.1 DLLs,
+   about 10000 lines, with some inline assembler
+ * DATA : PCX pictures and the tools that build DARKHOUR.DAT
+ * DOC/LICENSE.TXT : the same license as the demo (non-commercial,
+   "may not be altered or modified without the permission of the
+   autor"); DOC/WINPORT.TXT says "play with the code, have fun"
+Debian has no TMT Pascal nor Delphi: the package keeps the MS-DOS
+executable in DOSBox-X. A native port (Free Pascal in Delphi mode, SDL2,
+libxmp instead of MIDAS) could be a separate package under linux/demos,
+after asking the author about the license.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 23:30:00 +0100

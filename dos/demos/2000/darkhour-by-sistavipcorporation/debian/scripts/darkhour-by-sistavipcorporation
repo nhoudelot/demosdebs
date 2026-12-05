@@ -5,20 +5,23 @@ source /usr/share/common-install-function-ddebs/common-install-function
 domain=darkhour-by-sistavipcorporation
 
 APP_FULLNAME="Dark Hour"
-APP_COPYRIGHT="Sista Vip Corporation"
+APP_COPYRIGHT="Sista Vip Corporation (Very Important Pictures)"
 APP_DESC="demo ranked 21st at Mekka & Symposium 2000"
 APP_EXE="DOSDARK.EXE"
-APP_SETSOUND="DOSDARK.EXE"
+APP_SETSOUND="DOSDARK.EXE M"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/darkhour-by-sistavipcorporation, instead of the installed
+# directory
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
-	NSH_CreateTmpDomainDir
-	NSH_CopyDirInTmp .
+	:
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

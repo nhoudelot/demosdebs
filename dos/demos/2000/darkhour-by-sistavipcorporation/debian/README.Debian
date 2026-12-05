@@ -1,7 +1,37 @@
 darkhour-by-sistavipcorporation for Debian
 -----------------------------------------
 
-Emulation speed setup to max with dynamic core.
-Use Gravis Ultrasound for sound
+The demo is an MS-DOS program: the launcher
+darkhour-by-sistavipcorporation runs it in DOSBox-X, with the
+configuration installed in
+/usr/share/darkhour-by-sistavipcorporation/darkhour-by-sistavipcorporation.conf
+(only the settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 30 May 2020 15:41:27 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * 24 MB of memory (memsize).
+ * Gravis UltraSound (InterWave, 1 MB) emulated: the Useless Sound
+   System detects it (ULTRASND variable) and plays the music on it.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+Before, the launcher copied the whole demo to /tmp. It now uses
+APP_USERWORKDIR (common-install-function-ddebs >= 1.82): DOSBox-X
+mounts a working directory private to the user,
+$XDG_RUNTIME_DIR/darkhour-by-sistavipcorporation (usually
+/run/user/<uid>/darkhour-by-sistavipcorporation), filled with links to
+the files of /usr/share/darkhour-by-sistavipcorporation, and removed
+when DOSBox-X quits. Several users can run the demo at the same time.
+
+The archive also contains the Win32 version of 2012 (WINDARK.EXE, with
+SDL.DLL and MIDAS11.DLL): it is not installed, the package only runs
+the MS-DOS version.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 23:30:00 +0100
