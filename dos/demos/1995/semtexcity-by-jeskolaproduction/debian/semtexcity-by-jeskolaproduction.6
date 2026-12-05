@@ -14,38 +14,89 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "semtexcity-by-jeskolaproduction" "6" "2020-05-29" "Semtex City User Manuals" ""
+.TH "semtexcity-by-jeskolaproduction" "6" "2026-12-04" "Semtex City User Manuals" ""
 .hy
 .SH NAME
 .PP
-semtexcity-by-jeskolaproduction - the command to run Semtex City.
+semtexcity-by-jeskolaproduction - run the MS-DOS demo Semtex City by
+Jeskola!
+Productions in DOSBox-X
 .SH SYNOPSIS
 .PP
-semtexcity-by-jeskolaproduction [\f[I]options\f[R]]
+\f[B]semtexcity-by-jeskolaproduction\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Semtex City is a demonstration released by Jeskola!
-Productions in 1995.
-semtexcity-by-jeskolaproduction is the launcher that use Dosbox-x to run
-it.
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Semtex City\f[R] is a demo for MS-DOS made by the Finnish group
+Jeskola!
+Productions in the night before Juhla 1995, where it ranked 1st in the
+PC demo competition.
+The music needs a Gravis UltraSound with at least 512 KB.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code and music: Taika-Jim.
+Graphics: Kowtow, Jate.
+Vector logo: Reward / Complex.
+.PP
+\f[B]semtexcity-by-jeskolaproduction\f[R] starts the demo in DOSBox-X,
+with an emulated Gravis UltraSound and the CPU speed set to the maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]SEMTEX\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/semtexcity-by-jeskolaproduction/SEMTEX.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/semtexcity-by-jeskolaproduction/SEMTEX.MOD.init\f[R]
+The music of the demo.
+The demo opens it in read-write mode: the launcher puts a writable copy,
+named SEMTEX.MOD, in a working directory private to the user,
+\f[I]$XDG_RUNTIME_DIR/semtexcity-by-jeskolaproduction\f[R], removed when
+DOSBox-X quits.
+.TP
+\f[I]/usr/share/semtexcity-by-jeskolaproduction/semtexcity-by-jeskolaproduction.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/semtexcity-by-jeskolaproduction/SEMTEX.TXT\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=4741
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Jeskola! Productions.
+.PP
+The demo was made by Jeskola!
+Productions.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Jeskola!
+Productions.

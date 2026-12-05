@@ -4,21 +4,27 @@ source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=semtexcity-by-jeskolaproduction
 
-APP_FULLNAME=" Semtex City"
+APP_FULLNAME="Semtex City"
 APP_COPYRIGHT="Jeskola! Productions"
 APP_DESC="demo ranked 1st at Juhla 1995"
 APP_EXE="SEMTEX.EXE"
 APP_SETSOUND="SEMTEX.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/semtexcity-by-jeskolaproduction, instead of the installed
+# directory
+APP_USERWORKDIR="yes"
 
+# SEMTEX.EXE opens its music SEMTEX.MOD in read-write mode:
+# a writable copy of SEMTEX.MOD.init takes its place in the working
+# directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "SEMTEX.MOD" "SEMTEX.MOD"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
