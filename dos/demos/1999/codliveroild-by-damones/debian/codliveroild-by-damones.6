@@ -14,37 +14,79 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "codliveroild-by-damones" "6" "2020-05-29" "Cod Liver Oil User Manuals" ""
+.TH "codliveroild-by-damones" "6" "2026-12-05" "Cod Liver Oil User Manuals" ""
 .hy
 .SH NAME
 .PP
-codliveroild-by-damones - the command to run Cod Liver Oil.
+codliveroild-by-damones - run the MS-DOS demo Cod Liver Oil by Damones
+in DOSBox-X
 .SH SYNOPSIS
 .PP
-codliveroild-by-damones [\f[I]options\f[R]]
+\f[B]codliveroild-by-damones\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Cod Liver Oil is a demonstration released by Damones in 1999.
-codliveroild-by-damones is the launcher that use Dosbox-x to run it.
-Demo ranked 2nd at Assembly 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Cod Liver Oil\f[R] is a demo for MS-DOS made by the Finnish group
+Damones for the non-accelerated PC demo competition of Assembly 1999,
+where it ranked 2nd.
+Its name comes from the soundtrack.
+The music is played by MIDAS on a Gravis UltraSound or a Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+Programming: Kaarlo, Karva.
+Soundtrack: Krisse.
+Design and project management: Kakka.
+Also: K4.
+.PP
+\f[B]codliveroild-by-damones\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound, 24 MB of memory and the CPU speed set to the
+maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]KUHA\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/codliveroild-by-damones/KUHA.EXE\f[R]
+The MS-DOS executable of the demo, with its 3D scenes (\f[I]*.3DS\f[R])
+and its music (\f[I]FISHLIME.XM\f[R]).
+.TP
+\f[I]/usr/share/codliveroild-by-damones/codliveroild-by-damones.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=2416
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Damones.
+.PP
+The demo was made by Damones.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Damones.
