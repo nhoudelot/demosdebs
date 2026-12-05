@@ -1,6 +1,30 @@
 fashion-by-logicdesign for Debian
 --------------------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher fashion-by-logicdesign runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/fashion-by-logicdesign/fashion-by-logicdesign.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 05 May 2020 21:03:00 +0200
+ * Emulation speed set to the maximum, with the normal core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h, found by
+   the demo with the ULTRASND variable set by DOSBox-X.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+The demo first asks "Do you want [B]igscreen mode or [M]onitor mode?".
+Both modes looked the same in DOSBox-X. The launcher sets
+APP_AUTOTYPE="-w 2 m": common-install-function (>= 1.81) adds the line
+"autotype -w 2 m" before FASHION.EXE in the autoexec section, and
+DOSBox-X types M after 2 seconds. With --debug, the demo is not started
+and nothing is typed.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100
