@@ -14,38 +14,82 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "shianlee-by-bomb" "6" "2020-05-29" "Shian Lee User Manuals" ""
+.TH "shianlee-by-bomb" "6" "2026-12-05" "Shian Lee User Manuals" ""
 .hy
 .SH NAME
 .PP
-shianlee-by-bomb - the command to run Shian Lee.
+shianlee-by-bomb - run the MS-DOS demo Shian Lee by Bomb in DOSBox-X
 .SH SYNOPSIS
 .PP
-shianlee-by-bomb [\f[I]options\f[R]]
+\f[B]shianlee-by-bomb\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Shian Lee is a demonstration released by Bomb!
-in 1997.
-shianlee-by-bomb is the launcher that use Dosbox-x to run it.
-demo ranked 1st at Volcanic 1997
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Shian Lee\f[R], \[lq]the revenge\[rq], is a demo for MS-DOS made by
+the French group Bomb for the Volcanic 3 party, held in France in
+February 1997, where it ranked 1st in the PC demo competition.
+Its music is played on the Gravis UltraSound by the cubic tiny GUS XM
+player.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Zappy, Patapom, Mick.
+Design: Made, Haplo.
+Music: Rez.
+.PP
+\f[B]shianlee-by-bomb\f[R] starts the demo in DOSBox-X, with an emulated
+Gravis UltraSound at port 240h and the CPU speed set to the maximum.
+After the credits, the demo loops on its last screen (\[lq]BOMB, we have
+explosive\[rq]): press \f[B]Escape\f[R] to quit, and DOSBox-X closes.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]SHIANLEE\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/shianlee-by-bomb/SHIANLEE.EXE\f[R]
+The MS-DOS executable of the demo, with its data and the DOS/32A
+extender.
+.TP
+\f[I]/usr/share/shianlee-by-bomb/shianlee-by-bomb.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/shianlee-by-bomb/BOMB.NFO\f[R]
+The text released with the demo, with the credits and the history of
+Bomb.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=82
 .SH BUGS
 .PP
-No known bugs.
+The demo does not quit by itself: press \f[B]Escape\f[R] on its last
+screen.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Bomb!.
+.PP
+The demo was made by Bomb.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Bomb.
