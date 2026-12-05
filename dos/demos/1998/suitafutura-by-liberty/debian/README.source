@@ -1,10 +1,39 @@
 suitafutura-by-liberty for Debian
 --------------------------------
 
-TXT files converted to UTF8
+The archive is the final version of August 1999 (lbtsuita.zip on
+scene.org, demos/groups/liberty/), without appform.txt (an application
+form of scene.org). The preview version shown at Gravity 1998 is
+suita.zip (parties/1998/gravity98/demo/).
 
-Executable :
- * replaced DOS/4GW by DOS/32A DOS Extender(04-20-06)
- * comiled with WATCOM C(-)
+LIBERTY.NFO converted from CP437 to UTF-8 (1.0+3); FILE_ID.DIZ and
+SUITA.NFO are plain ASCII.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 12:02:00 +0200
+Executable SUITA.EXE :
+ * compiled with Watcom C, music played by the Indoor Music System 0.6
+   (Niklas Beisert and pascal), Gravis UltraSound, Sound Blaster,
+   Windows Sound System and ESS cards
+ * replaced DOS/4GW by DOS/32A DOS Extender (04-20-06)
+ * unpacked from UPX 0.40 for Watcom/LE (1.0+3). No current UPX reads
+   this format (header version 5): upx 4.2.2 was rebuilt with these
+   changes in src/p_wcle.cpp, found by reading the decompression stub:
+    - header searched in the first 1024 bytes of the data pages
+      (at 535 bytes here), version 5 accepted;
+    - no object count at the end of the image: 2 objects, the 12 last
+      bytes are the entry point, the call filter byte and the image size;
+    - call filter: only E8 calls (not E9) over the length given in the
+      stub (0x57ea7), the first operand byte is the marker (0x0a) and
+      the next three bytes a big-endian address;
+    - relocations: one stream per target object (base address, then
+      position deltas, ended by 0), list ended by 0xffffffff, values
+      stored big-endian; the positions of both streams are sorted
+      before the fixup page table is built.
+   The decompressed executable runs to the end in DOSBox-X.
+
+No source code found on Pouët, scene.org (lbtsuita.zip and suita.zip:
+only the executable, the data and the texts) and GitHub; Demozoo was not
+checked (it refuses automated requests).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 13:58:59 +0100

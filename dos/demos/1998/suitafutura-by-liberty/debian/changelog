@@ -1,3 +1,32 @@
+suitafutura-by-liberty (1:1.0+3-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New orig: SUITA.EXE unpacked from UPX 0.40 for Watcom/LE, with upx
+    4.2.2 adapted to this old format (header version 5, one relocation
+    stream per object, E8 call filter of the stub), tested to the end
+    in DOSBox-X; LIBERTY.NFO converted from CP437 to UTF-8
+  * debian/scripts/suitafutura-by-liberty : press Enter twice at the
+    setup screen of the Indoor Music System (APP_AUTOTYPE), the demo
+    starts without a key
+  * debian/scripts/suitafutura-by-liberty.conf : start in full screen
+    (fullscreen), as on the original computer, hide the menu bar
+    (showmenu), skip the BIOS screen (fastbioslogo) and the confirmation
+    when quitting (quit warning)
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for the --window option of the launcher, longer description
+  * debian/copyright : Liberty credits, Indoor Music System and DOS/32A,
+    debian/* under GPL-3.0+, with the license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords and a French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration, the
+    setup screen and the end screen waiting for Escape
+  * debian/README.source : describe the archive, the unpacking and the
+    result of the source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 13:58:59 +0100
+
 suitafutura-by-liberty (1:1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

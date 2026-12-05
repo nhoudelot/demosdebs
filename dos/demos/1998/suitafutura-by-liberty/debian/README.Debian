@@ -1,7 +1,35 @@
 suitafutura-by-liberty for Debian
 --------------------------------
 
-Emulation speed setup to max with dynamic core.
-24 MB of memory is needed
+The demo is an MS-DOS program: the launcher suitafutura-by-liberty runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/suitafutura-by-liberty/suitafutura-by-liberty.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 12:02:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * 24 MB of memory (memsize), for the pictures and the modules.
+ * Gravis UltraSound (InterWave, 1 MB) emulated, for the music.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the Indoor Music System shows its setup screen, with the
+Gravis UltraSound at port 240h already selected ("2*return: start").
+The launcher sets APP_AUTOTYPE="-w 2 -p 1 enter enter":
+common-install-function (>= 1.81) then adds the line
+"autotype -w 2 -p 1 enter enter" before SUITA.EXE in the autoexec
+section, and DOSBox-X presses Enter twice after 2 seconds. With --debug,
+the demo is not started and nothing is typed.
+
+At the end, the demo shows the logo of Liberty and waits for Escape
+(the texts of the demo name the Enter and Escape keys); DOSBox-X quits
+after it.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 13:58:59 +0100
