@@ -1,6 +1,34 @@
 x14-by-orange for Debian
 -----------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher x14-by-orange runs it in
+DOSBox-X, with the configuration installed in
+/usr/share/x14-by-orange/x14-by-orange.conf (only the settings that
+differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 05 May 2020 02:48:00 +0200
+ * Emulation speed set to the maximum.
+ * Gravis UltraSound (InterWave, 1 MB) emulated.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+X14.EXE opens DATA.DAT and its music X14.S3M in read-write mode, which
+fails in the read-only /usr/share. The package installs them as
+DATA.DAT.init and X14.S3M.init. The launcher
+(common-install-function-ddebs >= 1.82, APP_USERWORKDIR) creates a
+working directory private to the user, $XDG_RUNTIME_DIR/x14-by-orange
+(usually /run/user/<uid>/x14-by-orange), with links to the files of
+/usr/share/x14-by-orange and writable copies of the .init files.
+DOSBox-X mounts this directory as drive X:, and the launcher removes it
+when DOSBox-X quits. Several users can run the demo at the same time.
+
+INFOFILE asks not to press Esc during the demo.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100

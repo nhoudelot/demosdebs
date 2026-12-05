@@ -4,22 +4,27 @@ source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=x14-by-orange
 
-APP_FULLNAME="x14"
-APP_COPYRIGHT="orange"
-APP_DESC="demo ranked 1st at Juhla2 1995"
+APP_FULLNAME="X14"
+APP_COPYRIGHT="Orange"
+APP_DESC="demo ranked 1st at Juhla 2 1995"
 APP_EXE="X14.EXE"
 APP_SETSOUND="X14.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/x14-by-orange, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# X14.EXE opens DATA.DAT and its music X14.S3M in read-write mode:
+# writable copies of the .init files take their place in the working
+# directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "DATA.DAT" "DATA.DAT"
 	NSH_InstallRWFileInTmp "X14.S3M" "X14.S3M"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
