@@ -4,11 +4,14 @@ source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=solex-by-oxygene
 
-APP_FULLNAME="solex"
+APP_FULLNAME="Solex"
 APP_COPYRIGHT="Oxygene"
-APP_DESC="demo released in may 1996"
+APP_DESC="intro released in November 1996"
 APP_EXE="O_SOLEX.EXE"
 APP_SETSOUND="O_SOLEX.EXE"
+# answer the setup menu of MIDAS: autodetected card (Enter), then
+# 16-bit stereo output (the default is mono), and start
+APP_AUTOTYPE="-w 2 -p 1.5 enter down up enter down enter"
 
 function prerun()
 {

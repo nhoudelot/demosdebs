@@ -1,6 +1,33 @@
 solex-by-oxygene for Debian
 --------------------------
 
-Emulation speed setup to max with dynamic core.
+The intro is an MS-DOS program: the launcher solex-by-oxygene runs it in
+DOSBox-X, with the configuration installed in
+/usr/share/solex-by-oxygene/solex-by-oxygene.conf (only the settings
+that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 05 May 2020 01:58:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h, detected
+   by MIDAS with the ULTRASND variable set by DOSBox-X.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+The intro starts with the setup menu of the MIDAS Sound System 0.50a:
+sound card (the detected Gravis UltraSound), then output mode (16-bit
+mono by default). The launcher sets
+APP_AUTOTYPE="-w 2 -p 1.5 enter down up enter down enter":
+common-install-function (>= 1.81) adds the line "autotype ..." before
+O_SOLEX.EXE in the autoexec section, and DOSBox-X types these keys
+after 2 seconds, one every 1.5 second. They keep the card, select
+"16-bit stereo" and start the intro. With --debug, the intro is not
+started and nothing is typed.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100

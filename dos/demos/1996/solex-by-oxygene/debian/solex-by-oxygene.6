@@ -14,36 +14,86 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "solex-by-oxygene" "6" "2020-05-29" "solex User Manuals" ""
+.TH "solex-by-oxygene" "6" "2026-12-05" "Solex User Manuals" ""
 .hy
 .SH NAME
 .PP
-solex-by-oxygene - the command to run solex.
+solex-by-oxygene - run the MS-DOS intro Solex by Oxygene in DOSBox-X
 .SH SYNOPSIS
 .PP
-solex-by-oxygene [\f[I]options\f[R]]
+\f[B]solex-by-oxygene\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-solex is a demonstration released by Oxygene in 1996.
-solex-by-oxygene is the launcher that use Dosbox-x to run it.
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Solex\f[R], \[lq]how to draw a line (part 2)\[rq], is an intro for
+MS-DOS made by the French group Oxygene.
+It was first meant for the intro competition of Wired 1996, and was
+released in November 1996 with a few graphic improvements, as the last
+production of the group.
+Its music, \[lq]Oddity\[rq], is played by the MIDAS Sound System 0.50a.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Oxbab.
+3D graphics: Spiral, Mon.
+Soundtrack: Clawz.
+.PP
+\f[B]solex-by-oxygene\f[R] starts the intro in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+The intro first shows the setup menu of MIDAS: the launcher keeps the
+detected card and chooses the 16-bit stereo output with the
+\f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+Type \f[B]O_SOLEX\f[R] to start it, then answer the setup menu of MIDAS.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/solex-by-oxygene/O_SOLEX.EXE\f[R]
+The MS-DOS executable of the intro, with the DOS/32A extender.
+.TP
+\f[I]/usr/share/solex-by-oxygene/ODDITY.XM\f[R]
+The music of the intro.
+.TP
+\f[I]/usr/share/solex-by-oxygene/solex-by-oxygene.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/solex-by-oxygene/SOLEX.TXT\f[R]
+The text released with the intro.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=3036
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Oxygene.
+.PP
+The intro was made by Oxygene.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Oxygene.
