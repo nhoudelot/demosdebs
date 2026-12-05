@@ -4,6 +4,21 @@ stars-wondersoftheworld-by-noon for Debian
 TXT files converted to UTF8
 
 Executable :
- * use PROTECT! EXE(5.0)
+ * 32-bit program with the DOS extender PMODE 3.07 by Tran, music
+   played by the player of LCA; the data of the demo are in the same
+   file
+ * the loader is protected with PROTECT! EXE 5.0. It stays as it is:
+    - run in an x86 emulator up to its jump to the real entry point
+      (7A21:0000), twice with two load segments, it gives an unpacked
+      executable with 17 relocations, without any mismatch;
+    - but the unpacked file is larger with xz (1130184 bytes instead of
+      1127480), and the demo writes into its own executable, so the
+      file read by the demo would no longer be the original one.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 06 May 2020 03:23:00 +0200
+No source code found on Pouët (no source link), scene.org (NoooN
+directory, only the executable) and GitHub; Demozoo refused automated
+requests (2026-12-05).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100

@@ -14,40 +14,87 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "stars-wondersoftheworld-by-noon" "6" "2020-05-29" "Stars: Wonders of the World User Manuals" ""
+.TH "stars-wondersoftheworld-by-noon" "6" "2026-12-05" "Stars: Wonders of the World User Manuals" ""
 .hy
 .SH NAME
 .PP
-stars-wondersoftheworld-by-noon - the command to run Stars: Wonders of
-the World.
+stars-wondersoftheworld-by-noon - run the MS-DOS demo Stars: Wonders of
+the World by NoooN in DOSBox-X
 .SH SYNOPSIS
 .PP
-stars-wondersoftheworld-by-noon [\f[I]options\f[R]]
+\f[B]stars-wondersoftheworld-by-noon\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Stars: Wonders of the World is a demonstration released by nooon in
-1996.
-stars-wondersoftheworld-by-noon is the launcher that use Dosbox-x to run
-it.
-Demo ranked 1st at Assembly 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Stars: Wonders of the World\f[R] is a demo for MS-DOS made by the
+French group NoooN for the Assembly 1995 party, held in Helsinki, where
+it won the PC demo competition.
+It runs in protected mode with PMODE 3.07 by Tran, and its music needs a
+Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+System and special effects: Karl.
+3D motion and vertices: Barti.
+Script and pixels: Ra.
+Music: Groo.
+Sound: LCA.
+.PP
+\f[B]stars-wondersoftheworld-by-noon\f[R] copies STARS.EXE to a working
+directory of the user (the demo writes into its own executable), then
+starts the demo in DOSBox-X, with an emulated Gravis UltraSound at port
+240h and the CPU speed set to the maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]STARS\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/stars-wondersoftheworld-by-noon/STARS.EXE.init\f[R]
+The MS-DOS executable of the demo, with its data, copied to the working
+directory.
+.TP
+\f[I]/usr/share/stars-wondersoftheworld-by-noon/stars-wondersoftheworld-by-noon.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]$XDG_RUNTIME_DIR/stars-wondersoftheworld-by-noon/\f[R]
+The working directory of the demo, removed when DOSBox-X quits.
+.TP
+\f[I]/usr/share/doc/stars-wondersoftheworld-by-noon/STARS.NFO\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=301
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),nooon.
+.PP
+The demo was made by NoooN.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,NoooN.

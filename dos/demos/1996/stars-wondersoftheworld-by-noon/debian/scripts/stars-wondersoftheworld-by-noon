@@ -5,14 +5,17 @@ source /usr/share/common-install-function-ddebs/common-install-function
 domain=stars-wondersoftheworld-by-noon
 
 APP_FULLNAME="Stars: Wonders of the World"
-APP_COPYRIGHT="noon"
+APP_COPYRIGHT="NoooN"
 APP_DESC="demo ranked 1st at Assembly 1995"
 APP_EXE="STARS.EXE"
 APP_SETSOUND="STARS.EXE"
+# working directory of the user, in place of links to /tmp
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
 	NSH_CreateTmpDomainDir
+	# the demo writes into its own executable
 	NSH_InstallRWFileInTmp "STARS.EXE" "STARS.EXE"
 }
 
