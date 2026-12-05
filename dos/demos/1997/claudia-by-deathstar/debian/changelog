@@ -1,3 +1,35 @@
+claudia-by-deathstar (1:1.0+2-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/claudia-by-deathstar : answer the three menus of the
+    MIDAS setup with the AUTOTYPE command of DOSBox-X (APP_AUTOTYPE);
+    the demo no longer stops at the sound card menu
+  * debian/scripts/claudia-by-deathstar.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher (common-install-function-ddebs 1.82) starts it in a
+    window
+  * debian/scripts/claudia-by-deathstar.conf : hide the menu bar of
+    DOSBox-X (showmenu), skip the BIOS screen (fastbioslogo) and the
+    confirmation when quitting (quit warning), explicit gusbase=240
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for --window and APP_AUTOTYPE; longer description
+  * debian/copyright : Source on scene.org, credits, MIDAS Sound System,
+    license of DOS/32A (in place of the PMODE/W authors), debian/* under
+    GPL-3.0+, with the license text
+  * debian/docs : install CLAUDIA.NFO, DEATH.NFO and FILE_ID.DIZ
+  * debian/install : removed the empty lines
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration and the
+    AUTOTYPE line
+  * debian/README.source : history of the executable, result of the
+    source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:04:09 +0100
+
 claudia-by-deathstar (1:1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

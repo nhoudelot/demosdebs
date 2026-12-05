@@ -14,37 +14,95 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "claudia-by-deathstar" "6" "2020-05-29" "Claudia User Manuals" ""
+.TH "claudia-by-deathstar" "6" "2026-12-05" "Claudia User Manuals" ""
 .hy
 .SH NAME
 .PP
-claudia-by-deathstar - the command to run Claudia.
+claudia-by-deathstar - run the MS-DOS demo Claudia by Deathstar in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-claudia-by-deathstar [\f[I]options\f[R]]
+\f[B]claudia-by-deathstar\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Claudia is a demonstration released by Deathstar in 1997.
-claudia-by-deathstar is the launcher that use Dosbox-x to run it.
-Demo ranked 1st at Mekka & Symposium 1997
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Claudia\f[R] is a demo for MS-DOS made by the Italian group
+Deathstar, ranked 1st in the PC demo competition of Mekka & Symposium
+1997.
+This is the final version, released after the party.
+Its 3D engine, N-Genius, draws the worlds and the body of Claudia in a
+320x240 high color VESA 2.0 mode.
+Its music is played by the MIDAS Sound System.
 .PP
-\f[V]dosbox-x\f[R](1)
+3D code: CdS.
+Art and still code: FrOYd.
+3D art and motion: Asavaris.
+Code: pix.
+Music: Ez, FrOYd.
+.PP
+\f[B]claudia-by-deathstar\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+The demo first shows the three menus of the MIDAS setup: the launcher
+answers them with their preselected choice (Gravis UltraSound, port
+240h, 16-bit stereo) with the \f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]CLAUDIA\f[R] to start it, then press \f[B]Enter\f[R] in each
+menu of the MIDAS setup.
+\f[B]CLAUDIA /SUXXX\f[R] uses a software emulation of the video mode, in
+640x480.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/claudia-by-deathstar/CLAUDIA.EXE\f[R]
+The MS-DOS executable of the demo, with the DOS/32A extender.
+.TP
+\f[I]/usr/share/claudia-by-deathstar/CLAUDIA.DAT\f[R], \f[I]/usr/share/claudia-by-deathstar/CLAUDIA.S3M\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/claudia-by-deathstar/claudia-by-deathstar.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/claudia-by-deathstar/CLAUDIA.NFO\f[R]
+The text released with the demo: its history, its engine and how to
+solve video mode problems.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=1604
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Deathstar.
+.PP
+The demo was made by Deathstar.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Deathstar.
