@@ -1,7 +1,30 @@
 muhammad-by-bbagf for Debian
 ---------------------------
 
-Emulation speed setup to max with dynamic core.
-24 MB memory needed
+The demo is an MS-DOS program: the launcher muhammad-by-bbagf runs it in
+DOSBox-X, with the configuration installed in
+/usr/share/muhammad-by-bbagf/muhammad-by-bbagf.conf (only the settings
+that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 20:26:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * 24 MB of memory (memsize), more than the default 16 MB.
+ * Gravis UltraSound (InterWave, 1 MB) emulated: the Useless Sound
+   System detects it and plays the music on it.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+The demo asks nothing at startup.
+
+The package name keeps the initials of the authors listed by the party
+(Breakin, Bliss, Abdullah, Grip, Fugue); the demo is an unofficial
+release of Outbreak.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 19:20:00 +0100

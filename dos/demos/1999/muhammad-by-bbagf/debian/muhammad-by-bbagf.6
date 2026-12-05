@@ -14,39 +14,80 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "muhammad-by-bbagf" "6" "2020-05-29" "Muhammad User Manuals" ""
+.TH "muhammad-by-bbagf" "6" "2026-12-05" "Muhammad User Manuals" ""
 .hy
 .SH NAME
 .PP
-muhammad-by-bbagf - the command to run Muhammad.
+muhammad-by-bbagf - run the MS-DOS demo Muhammad by Outbreak in DOSBox-X
 .SH SYNOPSIS
 .PP
-muhammad-by-bbagf [\f[I]options\f[R]]
+\f[B]muhammad-by-bbagf\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Muhammad is a demonstration released by Breakin, Bliss, Abullalah, Grip,
-Fugue in 1999.
-muhammad-by-bbagf is the launcher that use Dosbox-x to run it.
-demo ranked 2nd at Hype 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Muhammad\f[R] is a humorous demo for MS-DOS, an unofficial release
+of the Swedish group Outbreak, ranked 2nd in the demo competition of
+Hype 1999 in Malmö.
+The music is played by the Useless Sound System on a Gravis UltraSound
+or a Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Breakin.
+Graphics: Grip, Abdullah.
+Music: Fugue.
+Vocals and guitar: Bliss.
+Camera: Adde.
+.PP
+\f[B]muhammad-by-bbagf\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound, 24 MB of memory and the CPU speed set to the
+maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]MUHAMMAD\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/muhammad-by-bbagf/MUHAMMAD.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/muhammad-by-bbagf/MUHAMMAD.DAT\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/muhammad-by-bbagf/muhammad-by-bbagf.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://files.scene.org/view/parties/1999/hype99/demo/otb-muha.zip
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Breakin, Bliss, Abullalah,
-Grip, Fugue.
+.PP
+The demo was made by Outbreak.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Outbreak.
