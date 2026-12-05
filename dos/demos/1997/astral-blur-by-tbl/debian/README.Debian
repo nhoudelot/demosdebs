@@ -1,6 +1,31 @@
 astral-blur-by-tbl for Debian
 ----------------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher astral-blur-by-tbl runs it
+in DOSBox-X, with the configuration installed in
+/usr/share/astral-blur-by-tbl/astral-blur-by-tbl.conf (only the settings
+that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 06 May 2020 14:08:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h, found by
+   the demo with the ULTRASND variable set by DOSBox-X.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+After checking the VESA modes, the demo shows "Press ESC to exit or any
+other key to continue loading the demo". The launcher sets
+APP_AUTOTYPE="-w 3 space": common-install-function (>= 1.81) then adds
+the line "autotype -w 3 space" before ASTRAL.EXE in the autoexec
+section, and DOSBox-X presses Space after 3 seconds. With --debug, the
+demo is not started and nothing is typed. The previous versions of the
+package stopped at this prompt.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:04:09 +0100

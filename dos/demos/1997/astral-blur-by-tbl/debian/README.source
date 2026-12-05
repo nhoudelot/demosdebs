@@ -1,20 +1,38 @@
 astral-blur-by-tbl for Debian
 ----------------------------
 
-TXT files converted to UTF8
+TXT files converted to UTF8 (FILE_ID.DIZ is plain ASCII).
 
-Executable :
- * is packed with WWPACK(3.03)
- 
-Switches of ASTRAL.EXE are :
+Executable (ASTRAL.EXE, the file of astral.zip on scene.org, unchanged) :
+ * a 1743-byte real mode loader packed with WWPACK (3.03), followed by
+   an overlay of 4402732 bytes: a second executable, also packed with
+   WWPACK (19801 bytes at offset 6CFh), then the data of the demo
+ * not unpacked: UNP 4.12 ("UNP e ASTRAL.EXE", in DOSBox-X) does not
+   recognize the loader and leaves the file unchanged, and the loader
+   reads its overlay at fixed offsets. Unpacking would bring almost
+   nothing: the overlay is already compressed (xz -9e only reduces the
+   file from 4404475 to 4246672 bytes, 96 %)
+ * music on the Gravis UltraSound or the Sound Blaster
+ * tested in DOSBox-X with the configuration and the AUTOTYPE line of
+   the package until the end of the demo (about 340 seconds, then
+   DOSBox-X quits)
 
-Command switches are:
+Switches of ASTRAL.EXE (ASTRAL /H):
    /H,/?:  This help screen
    /S:     Force Sound Blaster detection (skip Gus detection)
    /N:     Force no sound
    /P:     Force Sound Blaster 2.0 on a Sound Blaster Pro
    /F:     Force the environment setting for your soundboard
+The ASTRAL.DOC mentioned by this help is not in the archive.
 
-read ASTRAL.DOC for more info
+No source code found on Pouët (no source link), scene.org (the archive
+only has the executable) and GitHub; Demozoo refused automated requests
+(2026-12-05). The Black Lotus later made iXalance (1998), a Win32 host
+that runs the protected mode executable of the demo without DOS
+(astral32.zip on scene.org); a JavaScript port of this loader under the
+GPL-2 (https://github.com/Jasper2-0/ixalance-js) also runs the original
+binary. Neither contains the source code of the demo itself.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 06 May 2020 14:08:00 +0200
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:04:09 +0100

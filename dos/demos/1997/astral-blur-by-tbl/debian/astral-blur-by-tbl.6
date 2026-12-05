@@ -14,37 +14,81 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "astral-blur-by-tbl" "6" "2020-05-29" "Astral Blur User Manuals" ""
+.TH "astral-blur-by-tbl" "6" "2026-12-05" "Astral Blur User Manuals" ""
 .hy
 .SH NAME
 .PP
-astral-blur-by-tbl - the command to run Astral Blur.
+astral-blur-by-tbl - run the MS-DOS demo Astral Blur by The Black Lotus
+in DOSBox-X
 .SH SYNOPSIS
 .PP
-astral-blur-by-tbl [\f[I]options\f[R]]
+\f[B]astral-blur-by-tbl\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Astral Blur is a demonstration released by The Black Lotus in 1997.
-astral-blur-by-tbl is the launcher that use Dosbox-x to run it.
-Demo ranked 3rd at The Gathering 1997
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Astral Blur\f[R] is a demo for MS-DOS made by The Black Lotus for
+The Gathering 1997, held in Hamar (Norway) in March 1997, where it
+ranked 3rd in the PC demo competition.
+It runs in a 320x200 high color VESA mode, with music on the Gravis
+UltraSound or the Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+The Black Lotus: Nix, Jace, Balance, Wox, Louie, Danny, Lowlife, Azazel.
+.PP
+\f[B]astral-blur-by-tbl\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+After checking the VESA modes, the demo asks to press a key to continue
+loading: the launcher presses Space with the \f[B]AUTOTYPE\f[R] command
+of DOSBox-X.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]ASTRAL\f[R] to start it, then press a key at the prompt, or
+\f[B]ASTRAL /H\f[R] to list its own options (\f[B]/S\f[R] for the Sound
+Blaster, \f[B]/N\f[R] for no sound).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/astral-blur-by-tbl/ASTRAL.EXE\f[R]
+The MS-DOS executable of the demo, with its data.
+.TP
+\f[I]/usr/share/astral-blur-by-tbl/astral-blur-by-tbl.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=1
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),The Black Lotus.
+.PP
+The demo was made by The Black Lotus.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Black
+Lotus.
