@@ -14,37 +14,92 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "303-by-acme" "6" "2020-05-29" "303 User Manuals" ""
+.TH "303-by-acme" "6" "2026-12-05" "303 User Manuals" ""
 .hy
 .SH NAME
 .PP
-303-by-acme - the command to run 303.
+303-by-acme - run the MS-DOS demo 303 by Acme in DOSBox-X
 .SH SYNOPSIS
 .PP
-303-by-acme [\f[I]options\f[R]]
+\f[B]303-by-acme\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R] |
+\f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-303 is a demonstration released by Acme in 1997.
-303-by-acme is the launcher that use Dosbox-x to run it.
-demo ranked 1st at X 1997
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]303\f[R] is a demo for MS-DOS made by Acme for the X 1997 party,
+where it ranked 1st in the PC demo competition.
+It was finished ten minutes before the competition, four hours after the
+deadline.
+Its soundtrack is an original song sung by vic, played by the MIDAS
+Sound System with the vocal extensions of statix.
+This is the bugfix version released after the party, which fixes a sync
+bug at the end.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Alex \[lq]statix\[rq] Evans.
+Voice: vic.
+Design and graphics: AAP.
+Pictures: Acryl.
+Breakdancer: Harlequin.
+.PP
+\f[B]303-by-acme\f[R] starts the demo in DOSBox-X, with an emulated
+Gravis UltraSound at port 240h and the CPU speed set to the maximum.
+The demo first unpacks its vocals.
+At the end, the screen fades to black and the demo waits: press
+\f[B]Escape\f[R] to quit, and DOSBox-X closes.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]303\f[R] to start it, or \f[B]303 /?\f[R] to list its own
+options (\f[B]-n\f[R] for no sound, \f[B]-s\f[R] to choose the sound
+card, \f[B]-p\f[R] \f[I]n\f[R] to give more time to unpack the vocals).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/303-by-acme/303.EXE\f[R]
+The MS-DOS executable of the demo, with the PMODE/W extender.
+.TP
+\f[I]/usr/share/303-by-acme/*.PAK\f[R], \f[I]/usr/share/303-by-acme/*.LZW\f[R]
+The data of the demo: pictures, music and vocals.
+.TP
+\f[I]/usr/share/303-by-acme/303-by-acme.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/303-by-acme/303.NFO\f[R], \f[I]/usr/share/doc/303-by-acme/README.NOW\f[R]
+The texts released with the demo and with the bugfix.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=44
 .SH BUGS
 .PP
-No known bugs.
+The demo does not quit by itself at the end: press \f[B]Escape\f[R] when
+the screen is black.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Acme.
+.PP
+The demo was made by Acme.
+The MIDAS Sound System was made by Sahara Surfers, PMODE/W by Charles
+Scheffold and Thomas Pytel.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Acme.

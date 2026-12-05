@@ -1,11 +1,39 @@
 303-by-acme for Debian
 ---------------------
 
-TXT files converted to UTF8
+TXT files converted to UTF8 (they are plain ASCII).
 
-Executable :
- * embed with DOS/4GW(-)[-]
- * compiled with WATCOM C
-(can be embeded with DOS32/A, but then it don't work with dosbox-x)
+Executable (303.EXE) :
+ * the 303.EXE of a303_fix.zip, the bugfix version of 8 April 1997 on
+   scene.org
+   (https://files.scene.org/view/demos/groups/acme/demos/a303_fix.zip),
+   with its README.NOW: the version of the party needed DOS/4GW, and
+   the bugfix fixes "a little sync bug at the end"
+ * was compressed by PMODE/W (1.21) and has been decompressed with
+   PMWUNLIT 1.30 (200618 to 383223 bytes), which compresses better in
+   the package and on the file system (150140 bytes with xz, instead
+   of 160488 for the DOS/4GW executable of the previous orig tarball)
+ * uses PMODE/W (1.21), compiled with Watcom C
+ * music played by the MIDAS Sound System by Sahara Surfers, with the
+   vocal extensions and the PolyTracker loader of statix
+ * tested in DOSBox-X with the configuration of the package until the
+   end of the demo (about 270 seconds, then a black screen until Escape,
+   as with the executable of the party)
+ * keeps the date of the bugfix 303.EXE (1997-04-08)
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 06 May 2020 14:08:00 +0200
+Upstream version 1.0+2 replaces the executable of the previous orig
+tarball (the 303.EXE of acme_303.zip, 414153 bytes, linked with DOS/4GW)
+and adds README.NOW. The other files are unchanged.
+
+Command line options of 303.EXE (303 /?): -v disables the vertical
+retrace syncing, -n disables the sound, -s or -c selects the MIDAS sound
+card, -p n sets the time allowed to unpack the vocals before the demo
+starts.
+
+No source code found on Pouët (no source link), scene.org (the archives
+only have the executable, its data and texts) and GitHub; Demozoo
+refused automated requests (2026-12-05).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:04:09 +0100

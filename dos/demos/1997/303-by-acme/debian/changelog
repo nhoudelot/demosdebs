@@ -1,3 +1,32 @@
+303-by-acme (1:1.0+2-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New orig tarball 1.0+2 : 303.EXE replaced by the bugfix version of
+    a303_fix.zip (PMODE/W instead of DOS/4GW, sync bug at the end
+    fixed), unpacked with PMWUNLIT, tested until the end of the demo;
+    added its README.NOW, installed as documentation
+  * debian/scripts/303-by-acme.conf : start in full screen (fullscreen),
+    as on the original computer; the --window option of the launcher
+    (common-install-function-ddebs 1.82) starts it in a window
+  * debian/scripts/303-by-acme.conf : hide the menu bar of DOSBox-X
+    (showmenu), skip the BIOS screen (fastbioslogo) and the
+    confirmation when quitting (quit warning), explicit gusbase=240
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for --window; longer description
+  * debian/copyright : Source on scene.org, credits, MIDAS Sound System
+    and PMODE/W, debian/* under GPL-3.0+, with the license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits, Escape at the end), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration and the
+    end of the demo, removed the wrong DOS/32 line
+  * debian/README.source : origin and unpacking of the executable,
+    options of 303.EXE, result of the source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:04:09 +0100
+
 303-by-acme (1:1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
