@@ -1,6 +1,35 @@
 pureness-by-waterlogic for Debian
--------------------------------
+--------------------------------
 
-Emulation speed, setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher pureness-by-waterlogic runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/pureness-by-waterlogic/pureness-by-waterlogic.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 04 May 2020 22:45:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated: the demo needs it for
+   the music.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+PURENESS.EXE opens the empty file WATERLOG.IC! of the archive in
+read-write mode, which fails in the read-only /usr/share. The package
+installs it as WATERLOG.IC!.init. The launcher
+(common-install-function-ddebs >= 1.82, APP_USERWORKDIR) creates a
+working directory private to the user,
+$XDG_RUNTIME_DIR/pureness-by-waterlogic (usually
+/run/user/<uid>/pureness-by-waterlogic), with links to the files of
+/usr/share/pureness-by-waterlogic and a writable copy of
+WATERLOG.IC!.init named WATERLOG.IC!. DOSBox-X mounts this directory as
+drive X:, and the launcher removes it when DOSBox-X quits. Several users
+can run the demo at the same time.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100

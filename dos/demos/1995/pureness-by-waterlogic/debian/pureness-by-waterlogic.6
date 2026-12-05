@@ -14,37 +14,89 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "pureness-by-waterlogic" "6" "2020-05-29" "Pureness User Manuals" ""
+.TH "pureness-by-waterlogic" "6" "2026-12-04" "Pureness User Manuals" ""
 .hy
 .SH NAME
 .PP
-pureness-by-waterlogic - the command to run Pureness.
+pureness-by-waterlogic - run the MS-DOS demo Pureness by WaterLogic in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-pureness-by-waterlogic [\f[I]options\f[R]]
+\f[B]pureness-by-waterlogic\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Pureness is a demonstration released by Waterlogic in 1995.
-pureness-by-waterlogic is the launcher that use Dosbox-x to run it.
-demo ranked 1st at The Scene 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Pureness\f[R] is a demo for MS-DOS made in ten months by the
+Singaporean group WaterLogic, winner of the demo competition of The
+Scene 1995, held in Singapore on 2 July 1995.
+The music is played by a sound system based on MikMod 2.03, and needs a
+Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Rex Deathstar.
+Graphics: Agen.
+Music: Zane.
+.PP
+\f[B]pureness-by-waterlogic\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound and the CPU speed set to the maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]PURENESS\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/pureness-by-waterlogic/PURENESS.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/pureness-by-waterlogic/PURENESS.DAT\f[R], \f[I]/usr/share/pureness-by-waterlogic/NEVER.S3M\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/pureness-by-waterlogic/WATERLOG.IC!.init\f[R]
+An empty file of the archive.
+The demo opens it in read-write mode: the launcher puts a writable copy,
+named WATERLOG.IC!, in a working directory private to the user,
+\f[I]$XDG_RUNTIME_DIR/pureness-by-waterlogic\f[R], removed when DOSBox-X
+quits.
+.TP
+\f[I]/usr/share/pureness-by-waterlogic/pureness-by-waterlogic.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/pureness-by-waterlogic/PURENESS.NFO\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=5076
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Waterlogic.
+.PP
+The demo was made by WaterLogic.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,WaterLogic.

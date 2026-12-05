@@ -5,20 +5,25 @@ source /usr/share/common-install-function-ddebs/common-install-function
 domain=pureness-by-waterlogic
 
 APP_FULLNAME="Pureness"
-APP_COPYRIGHT="Waterlogic"
+APP_COPYRIGHT="WaterLogic"
 APP_DESC="demo ranked 1st at The Scene 1995"
 APP_EXE="PURENESS.EXE"
 APP_SETSOUND="PURENESS.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/pureness-by-waterlogic, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# PURENESS.EXE opens the empty file WATERLOG.IC! in read-write mode:
+# a writable copy of WATERLOG.IC!.init takes its place in the working
+# directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "WATERLOG.IC!" "WATERLOG.IC!"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
