@@ -1,9 +1,32 @@
 dxproject-by-realtech for Debian
 -------------------------------
 
-Replaced Dos extender PMODE/W 1.16 by PMODE/W 1.33
-Emulation speed, setup to max 
-dynamic core needed to get 60+ fps
+The demo is an MS-DOS program: the launcher dxproject-by-realtech runs it
+in DOSBox-X, with the configuration installed in
+/usr/share/dxproject-by-realtech/dxproject-by-realtech.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
+ * Emulation speed set to the maximum, with the dynamic core, needed to
+   get 60+ fps.
+ * Gravis UltraSound (InterWave, 1 MB) emulated.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 03 May 2020 17:48:00 +0200
+The demo starts with a setup screen used with the mouse: click START
+DEMO. The keys Up then Enter also start the speed test of the video card
+(Realstone), but its result screen then waits for the mouse, so the
+launcher cannot answer it with the AUTOTYPE command of DOSBox-X (tested
+with DOSBox-X 2026.10.01).
+
+The DOS extender PMODE/W 1.16 of DX.EXE has been replaced by PMODE/W
+1.33.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100

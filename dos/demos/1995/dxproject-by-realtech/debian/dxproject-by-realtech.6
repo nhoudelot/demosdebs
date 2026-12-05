@@ -14,37 +14,84 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "dxproject-by-realtech" "6" "2020-05-29" "DX Project User Manuals" ""
+.TH "dxproject-by-realtech" "6" "2026-12-04" "DX Project User Manuals" ""
 .hy
 .SH NAME
 .PP
-dxproject-by-realtech - the command to run DX Project.
+dxproject-by-realtech - run the MS-DOS demo DX Project by Realtech in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-dxproject-by-realtech [\f[I]options\f[R]]
+\f[B]dxproject-by-realtech\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-DX Project is a demonstration released by realtech in 1995.
-dxproject-by-realtech is the launcher that use Dosbox-x to run it.
-Demo ranked 3rd at Assembly 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]DX Project\f[R] is a demo for MS-DOS made by the French group
+Realtech, ranked 3rd in the PC demo competition of Assembly 1995.
+It runs in Super VGA 640x480, with music in Dolby Surround played by the
+MCP/AMP sound system of Otto Chrons.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code and design: Execom.
+Graphics: Guen.
+Music and 3D graphics: Toalnkor.
+Music: Fairnight.
+.PP
+\f[B]dxproject-by-realtech\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound and the CPU speed set to the maximum.
+The demo first shows a setup screen used with the mouse: click
+\f[B]START DEMO\f[R].
+The demo then measures the speed of the video card (Realstone).
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]DX\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/dxproject-by-realtech/DX.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/dxproject-by-realtech/dxproject-by-realtech.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/dxproject-by-realtech/DX.NFO\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=955
 .SH BUGS
 .PP
-No known bugs.
+The setup screen needs the mouse: the launcher cannot start the demo by
+itself.
+The keys Up then Enter also start the speed test, but its result screen
+then waits for the mouse.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),realtech.
+.PP
+The demo was made by Realtech.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Realtech.
