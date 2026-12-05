@@ -14,38 +14,87 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "guggleme-by-doomsday" "6" "2020-05-29" "Guggle me ! User Manuals" ""
+.TH "guggleme-by-doomsday" "6" "2026-12-05" "Guggle Me User Manuals" ""
 .hy
 .SH NAME
 .PP
-guggleme-by-doomsday - the command to run Guggle me !.
+guggleme-by-doomsday - run the MS-DOS demo Guggle Me by Doomsday in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-guggleme-by-doomsday [\f[I]options\f[R]]
+\f[B]guggleme-by-doomsday\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Guggle me !
-is a demonstration released by doomsday in 1996.
-guggleme-by-doomsday is the launcher that use Dosbox-x to run it.
-Demo ranked 2nd at Skenery 1996
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Guggle Me\f[R], \[lq]the leftover demonstratum\[rq], is a demo for
+MS-DOS made by the Finnish group Doomsday for the Skenery 1996 party,
+held in Jyväskylä from 27 to 29 September 1996, where it ranked 2nd in
+the combined demo competition.
+Its music is played by the MIDAS Sound System.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Doom, Mri.
+Music: Swallow.
+Dog, scanning: Wode.
+Cow: Swallow.
+Design: Wode, Swallow.
+.PP
+\f[B]guggleme-by-doomsday\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]GUGGLEME\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/guggleme-by-doomsday/GUGGLEME.EXE\f[R]
+The MS-DOS executable of the demo, with its data and the DOS/32A
+extender.
+.TP
+\f[I]/usr/share/guggleme-by-doomsday/GUGGLEME.XM\f[R]
+The music of the demo.
+.TP
+\f[I]/usr/share/guggleme-by-doomsday/guggleme-by-doomsday.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/guggleme-by-doomsday/GUGGLEME.NFO\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=32
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),doomsday.
+.PP
+The demo was made by Doomsday.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Doomsday.
