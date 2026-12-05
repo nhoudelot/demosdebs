@@ -14,37 +14,86 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "robotnik-by-rage" "6" "2020-05-29" "Robotnik User Manuals" ""
+.TH "robotnik-by-rage" "6" "2026-12-05" "Robotnik User Manuals" ""
 .hy
 .SH NAME
 .PP
-robotnik-by-rage - the command to run Robotnik.
+robotnik-by-rage - run the MS-DOS demo Robotnik by Rage in DOSBox-X
 .SH SYNOPSIS
 .PP
-robotnik-by-rage [\f[I]options\f[R]]
+\f[B]robotnik-by-rage\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Robotnik is a demonstration released by Rage in 1997.
-robotnik-by-rage is the launcher that use Dosbox-x to run it.
-demo ranked 2nd at The Gathering 1997
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Robotnik\f[R], \[lq]punish your machine\[rq], is a demo for MS-DOS
+made by the Swedish group Rage for The Gathering 1997, held in Hamar
+(Norway) from 26 to 31 March 1997, where it ranked 2nd in the PC demo
+competition.
+Its 3D parts use the vector engine of Digimatic, and its music is played
+by the MIDAS Sound System.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Moons, Digimatic, Nadir.
+Music: Fajser.
+Graphics: Foxx.
+.PP
+\f[B]robotnik-by-rage\f[R] starts the demo in DOSBox-X, with an emulated
+Gravis UltraSound at port 240h and the CPU speed set to the maximum.
+Under DOSBox-X, the MIDAS Sound System usually cannot synchronize to the
+display refresh, and the demo waits for a key after a warning: the
+launcher presses Space with the \f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]ROBOTNIK\f[R] to start it, or \f[B]ROBOTNIK /h\f[R] to list
+its own options (\f[B]/i\f[R] for the intro only, \f[B]/d\f[R] for the
+demo only, \f[B]/s\f[R]_n_ to start at the position \f[I]n\f[R],
+\f[B]/m\f[R] for the MIDAS sound setup).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/robotnik-by-rage/ROBOTNIK.EXE\f[R]
+The MS-DOS executable of the demo, with its data and the DOS/32A
+extender.
+.TP
+\f[I]/usr/share/robotnik-by-rage/robotnik-by-rage.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/robotnik-by-rage/ROBOTNIK.NFO\f[R]
+The text released with the demo, with the credits of each part.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=81
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Rage.
+.PP
+The demo was made by Rage.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Rage.

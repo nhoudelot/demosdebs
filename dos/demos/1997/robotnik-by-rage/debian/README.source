@@ -1,11 +1,35 @@
 robotnik-by-rage for Debian
 --------------------------
 
-TXT files converted to UTF8
+TXT files converted to UTF8 (FILE_ID.DIZ is plain ASCII).
 
-Executable :
- * use DOS/4GW as DOS Extender
- * replaced with DOS/32A DOS Extender(04-20-06)
- * compiled with WATCOM C(-)
+Executable (ROBOTNIK.EXE) :
+ * 32-bit program compiled with Watcom C, music played by the MIDAS
+   Sound System 0.6.0 by Sahara Surfers
+ * the original ROBOTNIK.EXE of robotnik.zip (2545734 bytes) needed
+   DOS/4GW (DOS4GW.EXE, also in the archive); its DOS extender was
+   replaced by DOS/32A (version of 2006-04-20) in version 1.0+2 of the
+   orig tarball (2561862 bytes), and DOS4GW.EXE was left out
+ * not compressed by an executable packer (Detect It Easy finds none);
+   its data were "crunched by Titanic's cruncher" (ROBOTNIK.NFO), which
+   is why xz only reduces it to 67 %
+ * tested in DOSBox-X with the configuration and the AUTOTYPE line of
+   the package until the end of the demo (about 420 seconds, then
+   DOSBox-X quits)
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 06 May 2020 20:50:00 +0200
+Switches of ROBOTNIK.EXE (ROBOTNIK /h):
+   /sn   start at position n, 0..13
+         (run entire demo for proper synchronization)
+   /m    Midas sound configuration
+   /i    run only intro
+   /d    run only demo
+   /qn   stop after position n, 0..13
+   /h    this help
+
+No source code found on Pouët (no source link), scene.org (the archive
+only has the executable and its texts) and GitHub; Demozoo refused
+automated requests (2026-12-05).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:04:09 +0100
