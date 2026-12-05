@@ -1,3 +1,63 @@
+phenotype-by-purge (1:1.0+3-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream version 1.0+3: PHENOTYP.EXE is the executable of
+    phenofix.zip (the one installed from debian/original), decompressed
+    with PMWUNLIT (PMODE/W 1.21 compression), so it compresses better in
+    the package and on the file system
+  * debian/original : removed, the executable is now in the orig tarball
+  * debian/install, debian/copyright, debian/source/include-binaries,
+    debian/source/lintian-overrides : updated for the removal of
+    debian/original
+  * debian/README.Debian, debian/README.source : describe the
+    decompressed executable
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 15:10:00 +0100
+
+phenotype-by-purge (1:1.0+2-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/original/PHENOTYP.EXE : the executable of the original archive
+    (phenofix.zip, PMODE/W 1.21), installed instead of the unpacked
+    PHENOTYP.EXE of the orig tarball (DOS/32A), which stops just after
+    the sound setup with DOSBox-X 2026.10.01; the orig tarball is
+    unchanged
+  * debian/scripts/phenotype-by-purge : answer the sound setup menu with
+    the AUTOTYPE command of DOSBox-X (APP_AUTOTYPE), instead of a pause
+    and a message in the conf file, so the demo starts without any key
+  * debian/scripts/phenotype-by-purge.conf : explicit gusbase, gusirq
+    and gusdma, the values selected by the launcher
+  * debian/scripts/phenotype-by-purge.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher (common-install-function-ddebs 1.82) starts it in a
+    window
+  * debian/scripts/phenotype-by-purge.conf : hide the menu bar of
+    DOSBox-X (showmenu), skip the BIOS screen (fastbioslogo) and the
+    confirmation when quitting (quit warning)
+  * debian/scripts/phenotype-by-purge : APP_USERWORKDIR, the writable
+    copy of HER.DMF goes to a working directory private to the user
+    ($XDG_RUNTIME_DIR) instead of /tmp, so several users can run the
+    demo at the same time
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for APP_AUTOTYPE, APP_USERWORKDIR and --window
+  * debian/phenotype-by-purge.links : removed, with the
+    symlink-target-in-tmp override
+  * debian/source/lintian-overrides : removed the unused
+    source-contains-unsafe-symlink override
+  * debian/control : longer description, group name (Purge)
+  * debian/copyright : credits, PMODE/W, debian/* under GPL-3.0+, with
+    the license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/README.Debian : describe the DOSBox-X configuration, the
+    AUTOTYPE line, the original executable and the working directory
+  * debian/README.source : added the result of the source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100
+
 phenotype-by-purge (1:1.0+2-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

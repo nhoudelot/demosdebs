@@ -5,20 +5,28 @@ source /usr/share/common-install-function-ddebs/common-install-function
 domain=phenotype-by-purge
 
 APP_FULLNAME="Phenotype"
-APP_COPYRIGHT="purge"
+APP_COPYRIGHT="Purge"
 APP_DESC="demo ranked 3rd at Wired 1995"
 APP_EXE="PHENOTYP.EXE"
 APP_SETSOUND="PHENOTYP.EXE"
+# sound setup menu of the demo: keep Gravis Ultrasound, then select port
+# 240h (right, down, down), IRQ 5 (right, up) and DMA 3 (right, down), the
+# values of the conf file, and start the demo (enter)
+APP_AUTOTYPE="-w 2 -p 0.5 right down down right up right down enter"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/phenotype-by-purge, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# PHENOTYP.EXE opens its music HER.DMF in read-write mode:
+# a writable copy of HER.DMF.init takes its place in the working directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "HER.DMF" "HER.DMF"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

@@ -1,7 +1,50 @@
 phenotype-by-purge for Debian
 ----------------------------
 
-Emulation speed, setup to i80486DX2-66 (26800 cycles), with dynamic core.
-Fixed cycles, because sometime, the demo goeas too fast
+The demo is an MS-DOS program: the launcher phenotype-by-purge runs it
+in DOSBox-X, with the configuration installed in
+/usr/share/phenotype-by-purge/phenotype-by-purge.conf (only the settings
+that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 04 May 2020 21:50:00 +0200
+ * Emulation speed fixed to the one of an i486DX2-66 (26800 cycles/ms),
+   with the dynamic core: with cycles=max, the demo sometimes goes too
+   fast.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h, IRQ 5,
+   DMA 3.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the demo shows a sound setup menu. The launcher sets
+APP_AUTOTYPE="-w 2 -p 0.5 right down down right up right down enter":
+common-install-function (>= 1.81) then adds this autotype line before
+PHENOTYP.EXE in the autoexec section, and DOSBox-X keeps Gravis
+Ultrasound, selects port 240h, IRQ 5 and DMA 3, then starts the demo.
+With --debug, the demo is not started and nothing is typed.
+
+PHENOTYP.EXE is the executable of the original archive, decompressed
+with PMWUNLIT and kept with its DOS extender, PMODE/W 1.21. The
+executable of the previous orig tarballs (up to 1.0+2), whose DOS
+extender was replaced by DOS/32A, stopped with DOSBox-X 2026.10.01 just
+after the sound setup ("INT:Gate Selector points to illegal
+descriptor").
+
+PHENOTYP.EXE opens its music HER.DMF in read-write mode, which fails in
+the read-only /usr/share. The package installs it as HER.DMF.init. The
+launcher (common-install-function-ddebs >= 1.82, APP_USERWORKDIR) creates
+a working directory private to the user,
+$XDG_RUNTIME_DIR/phenotype-by-purge (usually
+/run/user/<uid>/phenotype-by-purge), with links to the files of
+/usr/share/phenotype-by-purge and a writable copy of HER.DMF.init named
+HER.DMF. DOSBox-X mounts this directory as drive X:, and the launcher
+removes it when DOSBox-X quits. Several users can run the demo at the
+same time.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100

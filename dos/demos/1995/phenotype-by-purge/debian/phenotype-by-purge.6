@@ -14,37 +14,95 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "phenotype-by-purge" "6" "2020-05-29" "Phenotype User Manuals" ""
+.TH "phenotype-by-purge" "6" "2026-12-04" "Phenotype User Manuals" ""
 .hy
 .SH NAME
 .PP
-phenotype-by-purge - the command to run Phenotype.
+phenotype-by-purge - run the MS-DOS demo Phenotype by Purge in DOSBox-X
 .SH SYNOPSIS
 .PP
-phenotype-by-purge [\f[I]options\f[R]]
+\f[B]phenotype-by-purge\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Phenotype is a demonstration released by purge in 1995.
-phenotype-by-purge is the launcher that use Dosbox-x to run it.
-demo ranked 3rd at Wired 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Phenotype\f[R] is a coder demo for MS-DOS made in three weeks by
+the German group Purge, ranked 3rd in the PC demo competition of Wired
+1995.
+This is the fixed version of 27 December 1995.
+The music, a DMF module, is played on the Gravis UltraSound or the Sound
+Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Hoodoo, HSMF.
+Music: Faun.
+Graphics: The Räd-Äd.
+.PP
+\f[B]phenotype-by-purge\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h, IRQ 5, DMA 3 and the speed of
+an i486DX2-66.
+The demo first shows a sound setup menu: the launcher keeps Gravis
+Ultrasound, selects port 240h, IRQ 5 and DMA 3, then starts the demo,
+with the \f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]PHENOTYP\f[R] to start it, then in the menu (arrow keys) keep
+Gravis Ultrasound, select port 240h, IRQ 5 and DMA 3, and press
+\f[B]Enter\f[R].
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/phenotype-by-purge/PHENOTYP.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/phenotype-by-purge/PHENOTYP.PUR\f[R]
+The data of the demo.
+.TP
+\f[I]/usr/share/phenotype-by-purge/HER.DMF.init\f[R]
+The music of the demo.
+The demo opens it in read-write mode: the launcher puts a writable copy,
+named HER.DMF, in a working directory private to the user,
+\f[I]$XDG_RUNTIME_DIR/phenotype-by-purge\f[R], removed when DOSBox-X
+quits.
+.TP
+\f[I]/usr/share/phenotype-by-purge/phenotype-by-purge.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/phenotype-by-purge/PHENOTYP.INF\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=1522
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),purge.
+.PP
+The demo was made by Purge.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Purge.
