@@ -14,37 +14,85 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "just-by-legenddesign" "6" "2020-05-29" "Just User Manuals" ""
+.TH "just-by-legenddesign" "6" "2026-12-04" "Just User Manuals" ""
 .hy
 .SH NAME
 .PP
-just-by-legenddesign - the command to run Just.
+just-by-legenddesign - run the MS-DOS demo Just by Legend Design in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-just-by-legenddesign [\f[I]options\f[R]]
+\f[B]just-by-legenddesign\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Just is a demonstration released by legend design in 1995.
-just-by-legenddesign is the launcher that use Dosbox-x to run it.
-demo ranked 2nd at Wired 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Just\f[R] is a demo for MS-DOS made by the German group Legend
+Design, ranked 2nd in the PC demo competition of Wired 1995 (final
+version).
+The music is played by the DSIK sound system, and is only fully
+synchronised with the Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Pit Bull.
+Pictures: Sky, Dawnrazor.
+Art: Dawnrazor, Sky, Pit Bull, Alpha, Brian, Steam.
+Music: Necros.
+GUS jingle: Steam.
+.PP
+\f[B]just-by-legenddesign\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound and the CPU speed set to the maximum.
+During the demo, \f[B]+\f[R] and \f[B]-\f[R] change the volume,
+\f[B]M\f[R] mutes it and \f[B]Esc\f[R] quits.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]JUST\f[R] to start it; \f[B]JUST -?\f[R] lists the options of
+the demo (sound card, demo looping with \f[B]-L\f[R], standard VGA modes
+with \f[B]-V\f[R]).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/just-by-legenddesign/JUST.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/just-by-legenddesign/just-by-legenddesign.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/just-by-legenddesign/JUST.DOC\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=1523
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),legend design.
+.PP
+The demo was made by Legend Design.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Legend Design.

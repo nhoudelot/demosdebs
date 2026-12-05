@@ -3,6 +3,23 @@ just-by-legenddesign for Debian
 
 TXT files converted to UTF8
 
-EXE seems use PMODE/W(1.21)[-] with compression enabled
+Executable :
+ * uses PMODE/W(1.21)[-]; it was compressed by PMODE/W and has been
+   decompressed with PMWUNLIT 1.30 (upstream version 1.0+2), which
+   compresses better in the package and on the file system
+ * the data of the demo (PBP format, 1.33 MB) is appended to the
+   executable, and the last 4 bytes of the file give its offset:
+   PMWUNLIT drops it, so it was appended again after the decompressed
+   executable, with the offset updated (106176 to 274205)
+ * built on the PBP Demo-Game-System 1.0 of Pit Bull
+ * music played by the DSIK sound system of Carlos Hassan (Gravis
+   UltraSound, Sound Blaster, Pro Audio Spectrum, Windows Sound System)
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 04 May 2020 00:54:00 +0200
+The original archive is ld_just.zip on scene.org
+(https://files.scene.org/view/parties/1995/wired95/demo/ld_just.zip).
+
+No source code found on Pouët, scene.org (the original archive only has
+the executable and its text) and GitHub; Demozoo refused automated
+requests (2026-12-04).
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100
