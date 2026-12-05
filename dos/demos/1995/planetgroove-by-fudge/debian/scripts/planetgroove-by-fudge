@@ -4,21 +4,26 @@ source /usr/share/common-install-function-ddebs/common-install-function
 
 domain=planetgroove-by-fudge
 
-APP_FULLNAME="planet groove"
-APP_COPYRIGHT="fudge"
-APP_DESC="demo Ranked 20th at The Party 1995"
+APP_FULLNAME="Planet Groove"
+APP_COPYRIGHT="Fudge"
+APP_DESC="demo ranked 20th at The Party 1995"
 APP_EXE="GROOVE.EXE"
 APP_SETSOUND="GROOVE.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/planetgroove-by-fudge, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# GROOVE.EXE opens itself (data appended to the executable) in read-write
+# mode: a writable copy of GROOVE.EXE.init takes its place in the working
+# directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "GROOVE.EXE" "GROOVE.EXE"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

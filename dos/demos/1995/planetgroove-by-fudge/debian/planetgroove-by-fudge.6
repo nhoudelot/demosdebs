@@ -14,37 +14,78 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "planetgroove-by-fudge" "6" "2020-05-29" "planet groove User Manuals" ""
+.TH "planetgroove-by-fudge" "6" "2026-12-04" "Planet Groove User Manuals" ""
 .hy
 .SH NAME
 .PP
-planetgroove-by-fudge - the command to run planet groove.
+planetgroove-by-fudge - run the MS-DOS demo Planet Groove by Fudge in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-planetgroove-by-fudge [\f[I]options\f[R]]
+\f[B]planetgroove-by-fudge\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-planet groove is a demonstration released by fudge in 1995.
-planetgroove-by-fudge is the launcher that use Dosbox-x to run it.
-Demo Ranked 20th at The Party 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Planet Groove\f[R] is a demo for MS-DOS made by the group Fudge for
+the PC demo competition of The Party 1995, where it ranked 20th.
+The music is played by MikMod and needs a Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Echo.
+Graphics: Solon, Seth.
+Music: MC.
+.PP
+\f[B]planetgroove-by-fudge\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound and the CPU speed set to the maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]GROOVE\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/planetgroove-by-fudge/GROOVE.EXE.init\f[R]
+The MS-DOS executable of the demo, with its data.
+It opens itself in read-write mode: the launcher puts a writable copy,
+named GROOVE.EXE, in a working directory private to the user,
+\f[I]$XDG_RUNTIME_DIR/planetgroove-by-fudge\f[R], removed when DOSBox-X
+quits.
+.TP
+\f[I]/usr/share/planetgroove-by-fudge/planetgroove-by-fudge.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=918
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),fudge.
+.PP
+The demo was made by Fudge.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Fudge.
