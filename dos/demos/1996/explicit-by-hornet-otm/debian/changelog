@@ -1,3 +1,43 @@
+explicit-by-hornet-otm (1:1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/explicit-by-hornet-otm : answer the sound setup of the
+    demo (9 for the Gravis UltraSound, then the default port, IRQ and DMA)
+    with the AUTOTYPE command of DOSBox-X (APP_AUTOTYPE); without it, the
+    demo waited for the answers at startup
+  * debian/scripts/explicit-by-hornet-otm : working directory of the user
+    (APP_USERWORKDIR), private, in place of /tmp/explicit-by-hornet-otm;
+    every file is copied to it, as the demo opens them in read/write mode
+  * debian/explicit-by-hornet-otm.links : removed, the links to /tmp are
+    no longer needed, with their lintian overrides
+  * debian/install : removed a trailing space and the empty lines
+  * debian/scripts/explicit-by-hornet-otm.conf : mount
+    /usr/share/explicit-by-hornet-otm/, replaced by the working directory
+    by the launcher
+  * debian/scripts/explicit-by-hornet-otm.conf : start in full screen
+    (fullscreen), as on the original computer; the --window option of
+    the launcher (common-install-function-ddebs 1.82) starts it in a
+    window
+  * debian/scripts/explicit-by-hornet-otm.conf : hide the menu bar of
+    DOSBox-X (showmenu), skip the BIOS screen (fastbioslogo) and the
+    confirmation when quitting (quit warning), explicit gusbase=240
+  * debian/control : depends on common-install-function-ddebs (>=1.82),
+    for APP_AUTOTYPE, APP_USERWORKDIR and --window
+  * debian/control : longer description
+  * debian/copyright : Source on scene.org, credits, Borland run-time
+    files, debian/* under GPL-3.0+, with the license text
+  * debian/*.6.md : rewritten to the Debian standard (options, keys,
+    files, credits), added a French translation
+  * debian/resources/*.desktop : added Keywords, the Game category and a
+    French comment
+  * debian/*.lintian-overrides : override the pandoc groff-message
+  * debian/rules : removed the empty override_dh_install
+  * debian/README.Debian : describe the DOSBox-X configuration, the
+    working directory and the AUTOTYPE line
+  * debian/README.source : added the result of the source code search
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100
+
 explicit-by-hornet-otm (1:1.0+1-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

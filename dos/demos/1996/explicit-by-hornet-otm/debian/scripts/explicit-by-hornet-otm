@@ -6,14 +6,25 @@ domain=explicit-by-hornet-otm
 
 APP_FULLNAME="Explicit"
 APP_COPYRIGHT="Hornet & OTM"
-APP_DESC="demo Ranked 3rd at NAID 1996"
+APP_DESC="demo ranked 3rd at NAID 1996"
 APP_EXE="EXPLICIT.EXE"
 APP_SETSOUND="EXPLICIT.EXE"
+# answer the sound setup of the demo: 9 (Gravis UltraSound), then Enter
+# for the port (240h), the IRQ (5), the DMA (3) and the confirmation
+APP_AUTOTYPE="-w 2 -p 1 9 enter enter enter enter enter"
+# working directory of the user, in place of links to /tmp
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
 	NSH_CreateTmpDomainDir
-	NSH_CopyDirInTmp .
+	# the Borland Pascal runtime opens the data files in read/write mode:
+	# DOSBox-X crashes on read-only links, so every file is copied
+	local f
+	for f in "${NSH_SHAREDIR}/${domain}"/*; do
+		NSH_CopyFileInTmp "$(basename "$f")"
+		chmod u+w "$NSH_TARGET"
+	done
 }
 
 function postrun()

@@ -1,6 +1,39 @@
 explicit-by-hornet-otm for Debian
 --------------------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher explicit-by-hornet-otm runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/explicit-by-hornet-otm/explicit-by-hornet-otm.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 05 May 2020 20:58:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h, IRQ 5 and
+   DMA 3: the default values of the sound setup of the demo.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+Working directory: the Borland Pascal runtime opens the data files in
+read/write mode, and DOSBox-X crashes when they are read-only links.
+The launcher sets APP_USERWORKDIR="yes" (common-install-function >=
+1.82): the working directory is $XDG_RUNTIME_DIR/explicit-by-hornet-otm,
+private to the user, and the prerun function copies every file of the
+demo into it. It is removed when DOSBox-X quits. The package has no
+link to /tmp any more.
+
+Sound setup: the demo asks for the sound card (9 for the Gravis
+UltraSound), then for its port, IRQ and DMA, and a confirmation. The
+launcher sets APP_AUTOTYPE="-w 2 -p 1 9 enter enter enter enter enter":
+common-install-function (>= 1.81) adds the line "autotype ..." before
+EXPLICIT.EXE in the autoexec section, and DOSBox-X types 9 after 2
+seconds, then Enter every second, for the default values. With --debug,
+the demo is not started and nothing is typed.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100
