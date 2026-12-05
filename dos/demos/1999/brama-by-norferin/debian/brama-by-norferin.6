@@ -14,37 +14,87 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "brama-by-norferin" "6" "2020-05-29" "Brama User Manuals" ""
+.TH "brama-by-norferin" "6" "2026-12-05" "Brama User Manuals" ""
 .hy
 .SH NAME
 .PP
-brama-by-norferin - the command to run Brama.
+brama-by-norferin - run the MS-DOS demo Brama by Norferin in DOSBox-X
 .SH SYNOPSIS
 .PP
-brama-by-norferin [\f[I]options\f[R]]
+\f[B]brama-by-norferin\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Brama is a demonstration released by Norferin in 1999.
-brama-by-norferin is the launcher that use Dosbox-x to run it.
-Demo ranked 3rd at Analogue 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Brama\f[R] (\[lq]The Gate\[rq]) is a demo for MS-DOS made by the
+Polish group Norferin for the PC demo competition of Analogue 1999 in
+Kraków, where it ranked 3rd.
+It shows raytraced and hand-painted pictures in true colour, on a poem
+by R.
+D.
+Laing.
+The music is played by MIDAS on a Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code, raytracing and design: Zsacul.
+Code, graphics and design: dr.Frankenstein.
+Music: Juve.
+3D scenes: Soulless, Yasi.
+.PP
+\f[B]brama-by-norferin\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound, 24 MB of memory and the CPU speed set to the
+maximum.
+The demo first loads its pictures, then shows a menu of video modes: the
+launcher presses Enter to select the recommended mode, 320x200 in 32-bit
+true colour.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]NFNBRAMA\f[R] to start it, then press Enter in the menu of
+video modes.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/brama-by-norferin/NFNBRAMA.EXE\f[R]
+The MS-DOS executable of the demo; its pictures are in \f[I]DANE/\f[R]
+and its music in \f[I]KILL_ME.IT\f[R].
+.TP
+\f[I]/usr/share/brama-by-norferin/brama-by-norferin.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/brama-by-norferin/BRAMA.INF\f[R]
+The information file of the demo (credits, requirements, poem).
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=15049
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Norferin.
+.PP
+The demo was made by Norferin.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Norferin.
