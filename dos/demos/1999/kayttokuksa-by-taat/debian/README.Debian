@@ -1,7 +1,31 @@
 kayttokuksa-by-taat for Debian
 ----------------------------
 
-Emulation speed setup to max with dynamic core.
-32 MB of memory needed
+The demo is an MS-DOS program: the launcher kayttokuksa-by-taat runs it
+in DOSBox-X, with the configuration installed in
+/usr/share/kayttokuksa-by-taat/kayttokuksa-by-taat.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 20:16:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * 32 MB of memory (memsize), more than the default 16 MB.
+ * Gravis UltraSound (InterWave, 1 MB) emulated: MIDAS detects it and
+   plays the music on it.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the demo asks for the video mode. The launcher sets
+APP_AUTOTYPE="-w 3 a": common-install-function (>= 1.81) then adds the
+line "autotype -w 3 a" before KUKSA.EXE in the autoexec section, and
+DOSBox-X types "a" (autodetect the best mode for graphical quality)
+after 3 seconds. With --debug, the demo is not started and nothing is
+typed.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 19:10:00 +0100

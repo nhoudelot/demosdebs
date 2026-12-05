@@ -14,37 +14,79 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "kayttokuksa-by-taat" "6" "2020-05-29" "Käyttökuksa User Manuals" ""
+.TH "kayttokuksa-by-taat" "6" "2026-12-05" "Käyttökuksa User Manuals" ""
 .hy
 .SH NAME
 .PP
-kayttokuksa-by-taat - the command to run Käyttökuksa.
+kayttokuksa-by-taat - run the MS-DOS demo Käyttökuksa by tAAt in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-kayttokuksa-by-taat [\f[I]options\f[R]]
+\f[B]kayttokuksa-by-taat\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Käyttökuksa is a demonstration released by tAAt in 1999.
-kayttokuksa-by-taat is the launcher that use Dosbox-x to run it.
-demo ranked 4th at Assembly 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Käyttökuksa\f[R] is a demo for MS-DOS made by the Finnish group
+tAAt, ranked 4th in the accelerated PC demo competition of Assembly 1999
+(version 1.1).
+The music is played by MIDAS on a Gravis UltraSound or a Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+\f[B]kayttokuksa-by-taat\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound, 32 MB of memory and the CPU speed set to the
+maximum.
+At startup, the demo asks for the video mode: the launcher answers
+\f[B]a\f[R], the best mode for graphical quality.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]KUKSA\f[R] to start it, then choose a video mode (\f[B]a\f[R]
+for the best graphical quality, \f[B]b\f[R] or Enter for speed, or a
+number).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/kayttokuksa-by-taat/KUKSA.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/kayttokuksa-by-taat/KUKSA.DAT\f[R], \f[I]/usr/share/kayttokuksa-by-taat/KUKSA.XM\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/kayttokuksa-by-taat/kayttokuksa-by-taat.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=790
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),tAAt.
+.PP
+The demo was made by tAAt.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,tAAt.
