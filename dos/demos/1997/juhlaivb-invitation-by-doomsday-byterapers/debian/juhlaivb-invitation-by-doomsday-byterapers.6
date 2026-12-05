@@ -14,39 +14,84 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "juhlaivb-invitation-by-doomsday-byterapers" "6" "2020-05-29" "Juhla IVb User Manuals" ""
+.TH "juhlaivb-invitation-by-doomsday-byterapers" "6" "2026-12-05" "Juhla IVb Invitation User Manuals" ""
 .hy
 .SH NAME
 .PP
-juhlaivb-invitation-by-doomsday-byterapers - the command to run Juhla
-IVb.
+juhlaivb-invitation-by-doomsday-byterapers - run the MS-DOS invitation
+intro Juhla IVb Invitation in DOSBox-X
 .SH SYNOPSIS
 .PP
-juhlaivb-invitation-by-doomsday-byterapers [\f[I]options\f[R]]
+\f[B]juhlaivb-invitation-by-doomsday-byterapers\f[R] [\f[B]--window\f[R]
+| \f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Juhla IVb is a demonstration released by doomsday & Byterapers in 1997.
-juhlaivb-invitation-by-doomsday-byterapers is the launcher that use
-Dosbox-x to run it.
-intro invitation to Juhla 1997
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Juhla IVb Invitation\f[R] is an invitation intro for MS-DOS made by
+the Finnish groups Doomsday and Byterapers for their party Juhla IVb,
+\[lq]Koko Perheen Multimediatapahtuma\[rq], held in Raahe (Finland) from
+7 to 9 March 1997.
+Its music is played by the MIDAS Sound System.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Doom, Micron, Wode.
+Music: Swallow.
+.PP
+\f[B]juhlaivb-invitation-by-doomsday-byterapers\f[R] starts the intro in
+DOSBox-X, with an emulated Gravis UltraSound at port 240h and the CPU
+speed set to the maximum.
+DOSBox-X quits at the end of the intro.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the intro, without running it.
+Type \f[B]JUHLA\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/juhlaivb-invitation-by-doomsday-byterapers/juhla.exe\f[R]
+The MS-DOS executable of the intro, with the DOS/32A extender.
+.TP
+\f[I]/usr/share/juhlaivb-invitation-by-doomsday-byterapers/juhla.xm\f[R]
+The music of the intro.
+.TP
+\f[I]/usr/share/juhlaivb-invitation-by-doomsday-byterapers/juhlaivb-invitation-by-doomsday-byterapers.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/juhlaivb-invitation-by-doomsday-byterapers/juhla.nfo\f[R]
+The information about the party, in Finnish.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=5532
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),doomsday & Byterapers.
+.PP
+The intro was made by Doomsday and Byterapers.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Doomsday &
+Byterapers.
