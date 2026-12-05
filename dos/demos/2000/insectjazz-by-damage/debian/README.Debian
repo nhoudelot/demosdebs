@@ -1,7 +1,25 @@
 insectjazz-by-damage for Debian
 ------------------------------
 
-Emulation speed setup to max with dynamic core.
-Use Gravis Ultrasound for sound
+The demo is an MS-DOS program: the launcher insectjazz-by-damage runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/insectjazz-by-damage/insectjazz-by-damage.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 30 May 2020 15:51:20 +0200
+ * Emulation speed set to the maximum, with the normal core: with the
+   dynamic core, the demo stops after 40 seconds with a triple fault.
+ * 24 MB of memory (memsize).
+ * Gravis UltraSound (InterWave, 1 MB) emulated: MIDAS detects it and
+   plays the music on it.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 23:30:00 +0100
