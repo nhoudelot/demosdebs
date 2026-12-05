@@ -6,19 +6,27 @@ domain=harpers-friend-by-proxima
 
 APP_FULLNAME="Harper's Friend"
 APP_COPYRIGHT="Proxima"
-APP_DESC="demo ranked 10th at the Gathering 1999"
+APP_DESC="demo ranked 10th at The Gathering 1999"
 APP_EXE="DEMO.EXE"
 APP_SETSOUND="DEMO.EXE"
+# answer the sound setup of MIDAS, after the 12 seconds of the memory
+# manager message: Gravis UltraSound, port 240h, 16-bit stereo
+APP_AUTOTYPE="-w 12 -p 2 enter enter down enter"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/harpers-friend-by-proxima, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# DEMO.EXE opens itself (data appended to the executable) in read-write
+# mode: a writable copy of DEMO.EXE.init takes its place in the working
+# directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "DEMO.EXE" "DEMO.EXE"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
