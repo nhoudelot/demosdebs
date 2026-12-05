@@ -1,6 +1,48 @@
 vip-by-popsyteam for Debian
 --------------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher vip-by-popsyteam runs it in
+DOSBox-X, with the configuration installed in
+/usr/share/vip-by-popsyteam/vip-by-popsyteam.conf (only the settings
+that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 23:39:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated: MIDAS detects it and
+   plays the music on it.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the setup of MIDAS shows the sound card it detected, then
+the demo asks for the video mode. The launcher sets
+APP_AUTOTYPE="-w 4 -p 4 enter 4": common-install-function (>= 1.81)
+then adds the line "autotype -w 4 -p 4 enter 4" before VIP.EXE in the
+autoexec section, and DOSBox-X accepts the setup after 4 seconds, then
+types 4 (320x200, 32 bits per pixel) 4 seconds later. With --debug, the
+demo is not started and nothing is typed.
+
+At the end, the demo shows the invitation text in a loop: Escape quits
+it, and DOSBox-X quits with it.
+
+VIP.EXE opens itself (its data are appended to the executable) in
+read-write mode, which fails in the read-only /usr/share. The package
+installs it as VIP.EXE.init. The launcher
+(common-install-function-ddebs >= 1.82, APP_USERWORKDIR) creates a
+working directory private to the user, $XDG_RUNTIME_DIR/vip-by-popsyteam
+(usually /run/user/<uid>/vip-by-popsyteam), with links to the files of
+/usr/share/vip-by-popsyteam and a writable copy of VIP.EXE.init named
+VIP.EXE. DOSBox-X mounts this directory as drive X:, and the launcher
+removes it when DOSBox-X quits. Several users can run the demo at the
+same time.
+
+POPSY.COM, a small program of the archive that shows the members of
+Popsy Team, is installed with the demo: start it with --debug.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 19:40:00 +0100

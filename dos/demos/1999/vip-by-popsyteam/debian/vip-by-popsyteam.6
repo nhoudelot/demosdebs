@@ -14,37 +14,87 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "vip-by-popsyteam" "6" "2020-05-29" "VIP 1 User Manuals" ""
+.TH "vip-by-popsyteam" "6" "2026-12-05" "VIP 1 User Manuals" ""
 .hy
 .SH NAME
 .PP
-vip-by-popsyteam - the command to run VIP 1.
+vip-by-popsyteam - run the MS-DOS invitation demo VIP 1 by Popsy Team in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-vip-by-popsyteam [\f[I]options\f[R]]
+\f[B]vip-by-popsyteam\f[R] [\f[B]--window\f[R] | \f[B]--fullscreen\f[R]
+| \f[B]--debug\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-VIP 1 is a demonstration released by Popsy Team in 1999.
-vip-by-popsyteam is the launcher that use Dosbox-x to run it.
-Invit demo ranked 2nd at the Arf!Party 1999
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]VIP 1\f[R] is a demo for MS-DOS made by the French group Popsy
+Team, ranked 2nd in the PC demo competition of the Arf!Party 1999.
+It invites to the Very Important Party, held in Saint-Priest near Lyon
+in July 1999.
+The music is played by MIDAS on a Gravis UltraSound or a Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: U2 and G-Hell.
+2D graphics and design: G-Hell, KilliaN and U2.
+3D modelling: G-Hell and SirPsycho.
+Music: remix by U2 of Tiara by Symbiote.
+.PP
+\f[B]vip-by-popsyteam\f[R] starts the demo in DOSBox-X, with an emulated
+Gravis UltraSound and the CPU speed set to the maximum.
+At startup, the launcher accepts the sound setup of MIDAS and chooses
+the video mode 4 (320x200, 32 bits per pixel).
+At the end, the demo shows the invitation text in a loop:
+\f[B]Escape\f[R] quits it, and DOSBox-X with it.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]VIP\f[R] to start it, or \f[B]POPSY\f[R] to see the members of
+Popsy Team.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/vip-by-popsyteam/VIP.EXE.init\f[R]
+The MS-DOS executable of the demo, with its data.
+It opens itself in read-write mode: the launcher puts a writable copy,
+named VIP.EXE, in a working directory private to the user,
+\f[I]$XDG_RUNTIME_DIR/vip-by-popsyteam\f[R], removed when DOSBox-X
+quits.
+.TP
+\f[I]/usr/share/vip-by-popsyteam/POPSY.COM\f[R]
+A small program that shows the members of Popsy Team.
+.TP
+\f[I]/usr/share/vip-by-popsyteam/vip-by-popsyteam.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=47
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Popsy Team.
+.PP
+The demo was made by Popsy Team.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Popsy Team.

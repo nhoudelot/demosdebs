@@ -6,19 +6,27 @@ domain=vip-by-popsyteam
 
 APP_FULLNAME="VIP 1"
 APP_COPYRIGHT="Popsy Team"
-APP_DESC="invit demo ranked 2nd at the Arf!Party 1999"
+APP_DESC="invitation demo ranked 2nd at Arf!Party 1999"
 APP_EXE="VIP.EXE"
 APP_SETSOUND="VIP.EXE"
+# accept the sound setup of MIDAS (Gravis UltraSound), then answer "4"
+# (320x200, 32 bits per pixel) to the video mode prompt
+APP_AUTOTYPE="-w 4 -p 4 enter 4"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/vip-by-popsyteam, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# VIP.EXE opens itself (data appended to the executable) in read-write
+# mode: a writable copy of VIP.EXE.init takes its place in the working
+# directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "VIP.EXE" "VIP.EXE"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

@@ -1,9 +1,48 @@
 vip-by-popsyteam for Debian
 --------------------------
 
-TXT files converted to UTF8
+TXT files converted to UTF8.
 
-Executable :
- * has been unpacked from PKLITE(1.12-1.13)[-]
+The original archive is vip.zip on scene.org
+(https://files.scene.org/view/parties/1999/arf99/demo/vip.zip).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 07 May 2020 23:39:00 +0200
+Executable VIP.EXE (installed as VIP.EXE.init) :
+ * a small Borland Pascal 7 loader (2724 bytes), followed by an "XL"
+   container of 55 files: the demo VIP.EXE, its pictures (JPG), 3D
+   objects (U3D) and font, and its music (XM)
+ * the inner VIP.EXE is compiled with Watcom C, with the PMODE/W 1.30
+   DOS extender and the MIDAS Digital Audio System 1.1.0
+
+POPSY.COM :
+ * a small program that shows the members of Popsy Team
+
+How the executables were unpacked :
+ 1. The loader of VIP.EXE was compressed with PKLITE 1.12-1.13; UNP
+    decompressed it, keeping the container (upstream version 1.0+2).
+ 2. The inner VIP.EXE was compressed by PMODE/W (PMWLITE, "PMW1"
+    signature). The directory of the container starts right after the
+    loader with the header "XL" 02 82, a dword 0, the number of entries
+    (word), a word 1 and the header size (dword, 0x10); each entry has
+    32 bytes (name on 16 bytes, size, offset from the header, 8 bytes
+    0), and each byte of the directory is stored as
+    (value + position) & 0xff. The first entry, "_____XLC@SRT", holds
+    the name of the program to start, VIP.EXE. The files follow each
+    other up to the end of the executable.
+ 3. The inner VIP.EXE was extracted, decompressed with PMWUNLIT 1.30
+    (253108 -> 494680 bytes), put back, and the offsets of the following
+    files were updated (2199799 bytes; 1231 KB instead of 1278 KB with
+    xz). The other files are unchanged.
+ 4. POPSY.COM was compressed with aPACK (1299 bytes). Its decompressor
+    was run in an x86 emulator (Unicorn) until it jumped to the
+    program, and the decompressed program was saved (2080 bytes).
+ 5. Both were tested in DOSBox-X with the configuration of the package:
+    the demo until the invitation text at the end, POPSY.COM until it
+    returns to DOS, like the original ones (upstream version 1.0+3).
+ The files keep the dates of the original ones.
+
+No source code found on Pouët, scene.org (the archive only has the
+executables and the texts) and GitHub.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 19:40:00 +0100
