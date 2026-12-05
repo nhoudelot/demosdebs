@@ -14,37 +14,88 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "babylon-by-psychicmonks" "6" "2020-05-29" "Babylon User Manuals" ""
+.TH "babylon-by-psychicmonks" "6" "2026-12-05" "Babylon User Manuals" ""
 .hy
 .SH NAME
 .PP
-babylon-by-psychicmonks - the command to run Babylon.
+babylon-by-psychicmonks - run the MS-DOS demo Babylon by Psychic Monks
+in DOSBox-X
 .SH SYNOPSIS
 .PP
-babylon-by-psychicmonks [\f[I]options\f[R]]
+\f[B]babylon-by-psychicmonks\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Babylon is a demonstration released by Psychics Monks in 1996.
-babylon-by-psychicmonks is the launcher that use Dosbox-x to run it.
-Demos by psychis monks released at Assembly 1996
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Babylon\f[R] is a demo for MS-DOS made by the North American group
+Psychic Monks, first planned for NAID 1996 and released at Assembly
+1996, on 16 August 1996.
+It shows a voxel landscape, a voxel tunnel, a comet, recursive textures
+and environment mapped objects, with a poem by Solstice.
+The music is played on a Gravis UltraSound.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code and music: Necros.
+Vector engine and poetry: Solstice.
+Additional code: Likuid Krystal, Pelusa (music replay, voxel tunnel),
+Ior.
+Graphics: Iv and Aahz of Carcass.
+.PP
+\f[B]babylon-by-psychicmonks\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h.
+The CPU runs at a fixed speed (22000 cycles, full core): some parts do
+not work as expected with a faster emulation.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]BABYLON\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/babylon-by-psychicmonks/BABYLON.EXE\f[R]
+The MS-DOS executable of the demo, with the DOS/32A extender.
+.TP
+\f[I]/usr/share/babylon-by-psychicmonks/PM.DAT\f[R], \f[I]/usr/share/babylon-by-psychicmonks/BABYLON.S3M\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/babylon-by-psychicmonks/babylon-by-psychicmonks.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/babylon-by-psychicmonks/BABYLON.NFO\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=3627
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Psychics Monks.
+.PP
+The demo was made by Psychic Monks.
+This product uses DOS/32 Advanced DOS Extender technology.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Psychic Monks.
