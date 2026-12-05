@@ -1,6 +1,32 @@
 juice-by-psychiclink for Debian
 ------------------------------
 
-Emulation speed, setup to emulate a i80486DX2-66 (26800 cycle/s)
+The demo is an MS-DOS program: the launcher juice-by-psychiclink runs it
+in DOSBox-X, with the configuration installed in
+/usr/share/juice-by-psychiclink/juice-by-psychiclink.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 03 May 2020 20:34:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the demo shows the detected sound card (Gravis UltraSound
+on port 240h, IRQ 5, DMA 3) and waits for a key. The launcher sets
+APP_AUTOTYPE="-w 2 enter": common-install-function (>= 1.81) then adds
+the line "autotype -w 2 enter" before JUICE.EXE in the autoexec section,
+and DOSBox-X presses Enter after 2 seconds to accept the card. With
+--debug, the demo is not started and nothing is typed.
+
+This is the party version of the demo (1.0). Psychic Link released a
+final version later (juice11.zip on scene.org).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100
