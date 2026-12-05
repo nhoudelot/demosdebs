@@ -9,6 +9,10 @@ APP_COPYRIGHT="Valhalla"
 APP_DESC="demo ranked 1st at Wired 1995"
 APP_EXE="SOLSTICE.EXE"
 APP_SETSOUND="SOLSTICE.EXE"
+# MIDAS setup at startup: Enter keeps the Gravis UltraSound, then the port
+# menu (240h selected) and the output mode menu (16-bit stereo selected)
+# ignore an Enter typed directly, so down and up come before it
+APP_AUTOTYPE="-w 2 -p 1.5 enter down up enter down up enter"
 
 function prerun()
 {

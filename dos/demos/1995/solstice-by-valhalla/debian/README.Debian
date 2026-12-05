@@ -1,6 +1,33 @@
 solstice-by-valhalla for Debian
 ------------------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher solstice-by-valhalla runs it
+in DOSBox-X, with the configuration installed in
+/usr/share/solstice-by-valhalla/solstice-by-valhalla.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 05 May 2020 01:58:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+At startup, the demo shows the setup of the MIDAS Sound System: the
+sound card (Gravis UltraSound selected), its port (240h selected), then
+the output mode (16-bit stereo selected). The launcher sets
+APP_AUTOTYPE="-w 2 -p 1.5 enter down up enter down up enter":
+common-install-function (>= 1.81) then adds this autotype line before
+SOLSTICE.EXE in the autoexec section, and DOSBox-X confirms the three
+menus. The port and output mode menus ignore an Enter typed just after
+the previous one (tested with DOSBox-X 2026.10.01): Down then Up, which
+keep the selected line, come before it. With --debug, the demo is not
+started and nothing is typed.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 04 Dec 2026 13:55:24 +0100

@@ -14,37 +14,87 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "solstice-by-valhalla" "6" "2020-05-29" "Solstice User Manuals" ""
+.TH "solstice-by-valhalla" "6" "2026-12-04" "Solstice User Manuals" ""
 .hy
 .SH NAME
 .PP
-solstice-by-valhalla - the command to run Solstice.
+solstice-by-valhalla - run the MS-DOS demo Solstice by Valhalla in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-solstice-by-valhalla [\f[I]options\f[R]]
+\f[B]solstice-by-valhalla\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Solstice is a demonstration released by Valhalla in 1995.
-solstice-by-valhalla is the launcher that use Dosbox-x to run it.
-demo ranked 1st at Wired 1995
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Solstice\f[R] is a demo for MS-DOS made by the British group
+Valhalla, released on 14 November 1995, winner of the PC demo
+competition of Wired 1995.
+The music is played by the MIDAS Sound System.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code: Sandman.
+Music: Big Jim.
+Graphics: Sandman, Dambuster, Vision FX.
+.PP
+\f[B]solstice-by-valhalla\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+The demo first shows the setup of the MIDAS Sound System (sound card,
+port, output mode): the launcher confirms Gravis UltraSound, 240h and
+16-bit stereo with the \f[B]AUTOTYPE\f[R] command of DOSBox-X.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]SOLSTICE\f[R] to start it (or \f[B]SOLSTICE rgbfix\f[R] to
+remove the banding of the hi-color effects, slower), then press
+\f[B]Enter\f[R] in the three setup menus.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/solstice-by-valhalla/SOLSTICE.EXE\f[R]
+The MS-DOS executable of the demo.
+.TP
+\f[I]/usr/share/solstice-by-valhalla/SOLSTICE.DAT\f[R], \f[I]/usr/share/solstice-by-valhalla/SOLSTICE.MOO\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/solstice-by-valhalla/solstice-by-valhalla.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/solstice-by-valhalla/README.TXT\f[R]
+The text released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=106
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Valhalla.
+.PP
+The demo was made by Valhalla.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Valhalla.
