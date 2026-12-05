@@ -9,16 +9,20 @@ APP_COPYRIGHT="Eclipse"
 APP_DESC="demo ranked 1st at Gasp 1995"
 APP_EXE="LISA.EXE"
 APP_SETSOUND="LISA.EXE"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/lisa-by-eclipse, instead of the installed directory
+APP_USERWORKDIR="yes"
 
+# LISA.EXE opens itself in read-write mode:
+# a writable copy of LISA.EXE.init takes its place in the working directory
 function prerun()
 {
-	NSH_CreateTmpDomainDir
 	NSH_InstallRWFileInTmp "LISA.EXE" "LISA.EXE"
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos
