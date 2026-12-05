@@ -1,6 +1,31 @@
 hypnotic-by-exobit for Debian
 ----------------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher hypnotic-by-exobit runs it
+in DOSBox-X, with the configuration installed in
+/usr/share/hypnotic-by-exobit/hypnotic-by-exobit.conf (only the settings
+that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 05 May 2020 21:12:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h, found by
+   the XM player of the demo with the ULTRASND variable set by DOSBox-X.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+Working directory: HYPNOTIC.DAT must be writable, so the package
+installs it as HYPNOTIC.DAT.init. The launcher sets APP_USERWORKDIR="yes"
+(common-install-function >= 1.82): the working directory is
+$XDG_RUNTIME_DIR/hypnotic-by-exobit, private to the user, with links to
+the files of /usr/share/hypnotic-by-exobit and a copy of HYPNOTIC.DAT.
+It is removed when DOSBox-X quits. The package has no link to /tmp any
+more.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100
