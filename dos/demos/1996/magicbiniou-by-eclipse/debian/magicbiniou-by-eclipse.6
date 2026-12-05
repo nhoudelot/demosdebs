@@ -14,37 +14,81 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "magicbiniou-by-eclipse" "6" "2020-05-29" "Magic Biniou User Manuals" ""
+.TH "magicbiniou-by-eclipse" "6" "2026-12-05" "Magic Biniou User Manuals" ""
 .hy
 .SH NAME
 .PP
-magicbiniou-by-eclipse - the command to run Magic Biniou.
+magicbiniou-by-eclipse - run the MS-DOS demo Magic Biniou by Eclipse in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-magicbiniou-by-eclipse [\f[I]options\f[R]]
+\f[B]magicbiniou-by-eclipse\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Magic Biniou is a demonstration released by Eclipse in 1996.
-magicbiniou-by-eclipse is the launcher that use Dosbox-x to run it.
-Demo ranked 1st at volcanic 1996
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Magic Biniou\f[R] is a demo for MS-DOS made by the French group
+Eclipse for the Volcanic Party 2, in March 1996, where it won the
+combined demo competition.
+This is version 1.01 of June 1996, which fixes the Gravis UltraSound
+support.
+It runs on EOS 2.07, the DOS extender of Eclipse.
 .PP
-\f[V]dosbox-x\f[R](1)
+Music: Rez.
+Eclipse was then Hacker Croll and Light Show (code), Zany Bird and
+Profil (graphics), and Rez (music).
+.PP
+\f[B]magicbiniou-by-eclipse\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]MAGIC\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/magicbiniou-by-eclipse/MAGIC.EXE\f[R]
+The MS-DOS executable of the demo, with its data.
+.TP
+\f[I]/usr/share/magicbiniou-by-eclipse/magicbiniou-by-eclipse.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.TP
+\f[I]/usr/share/doc/magicbiniou-by-eclipse/MAGIC.DOC\f[R], \f[I]/usr/share/doc/magicbiniou-by-eclipse/ECLIPSE.NFO\f[R]
+The texts released with the demo.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=209
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Eclipse.
+.PP
+The demo was made by Eclipse.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Eclipse.

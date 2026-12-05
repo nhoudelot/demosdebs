@@ -1,6 +1,24 @@
 magicbiniou-by-eclipse for Debian
 --------------------------------
 
-Emulation speed setup to max with dynamic core.
+The demo is an MS-DOS program: the launcher magicbiniou-by-eclipse runs
+it in DOSBox-X, with the configuration installed in
+/usr/share/magicbiniou-by-eclipse/magicbiniou-by-eclipse.conf (only the
+settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 06 May 2020 02:19:00 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * Gravis UltraSound (InterWave, 1 MB) emulated at port 240h: the demo
+   detects the card with the ULTRASND variable set by DOSBox-X
+   (MAGIC.DOC).
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100

@@ -4,6 +4,24 @@ magicbiniou-by-eclipse for Debian
 TXT files converted to UTF8
 
 Executable :
- * is packed with Crypt by LightShow //ECLIPSE(1.21)
+ * real mode loader of EOS 2.07, the DOS extender of Eclipse, with the
+   Diamond Player 1.11; the parts and the data of the demo are in the
+   overlay at the end of MAGIC.EXE
+ * the loader is protected with "Crypt by LightShow // ECLIPSE" 1.21.
+   It stays as it is:
+    - its stub uses INT 1 and INT 3 handlers. Run in an x86 emulator
+      (Unicorn, with these handlers) up to its jump to the real entry
+      point, it gives an unpacked loader without any relocation
+      mismatch;
+    - but the directory of the EOS overlay is encrypted and uses
+      absolute offsets in the original file: with the unpacked loader,
+      even with these offsets patched, the demo shows garbage, then
+      stops on a page fault (tested in DOSBox-X in 2026-12).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 06 May 2020 02:19:00 +0200
+No source code found on Pouët (no source link), scene.org (Volcanic
+1996 directory, only the executable) and GitHub; Demozoo refused
+automated requests (2026-12-05).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 12:00:00 +0100
