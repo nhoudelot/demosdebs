@@ -14,37 +14,82 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "entropia-by-exmortis" "6" "2020-05-29" "Entropia User Manuals" ""
+.TH "entropia-by-exmortis" "6" "2026-12-05" "Entropia User Manuals" ""
 .hy
 .SH NAME
 .PP
-entropia-by-exmortis - the command to run Entropia.
+entropia-by-exmortis - run the MS-DOS demo Entropia by Exmortis in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-entropia-by-exmortis [\f[I]options\f[R]]
+\f[B]entropia-by-exmortis\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--debug\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-Entropia is a demonstration released by Exmortis in 1997.
-entropia-by-exmortis is the launcher that use Dosbox-x to run it.
-Demo ranked 1st at General Probe 1997
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]Entropia\f[R] is a demo for MS-DOS made by Exmortis, ranked 1st in
+the PC demo competition of General Probe 1997.
+This is the party version of 15 February 1997, which its authors called
+unfinished.
+Its music is played by the MIDAS Sound System.
 .PP
-\f[V]dosbox-x\f[R](1)
+\f[B]entropia-by-exmortis\f[R] starts the demo in DOSBox-X, with an
+emulated Gravis UltraSound at port 240h and the CPU speed set to the
+maximum.
+DOSBox-X quits at the end of the demo.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]ENTROPIA\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/entropia-by-exmortis/ENTROPIA.EXE\f[R]
+The MS-DOS executable of the demo, with the PMODE/W extender.
+.TP
+\f[I]/usr/share/entropia-by-exmortis/GRIND\f[R], \f[I]/usr/share/entropia-by-exmortis/HAND_MG.XM\f[R]
+The data and the music of the demo.
+.TP
+\f[I]/usr/share/entropia-by-exmortis/entropia-by-exmortis.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=6843
 .SH BUGS
 .PP
-No known bugs.
+Under DOSBox-X, the demo usually fails to synchronize with the display
+refresh at startup: it prints \[lq]unable to synchronise vsync
+timer\[rq] and DOSBox-X closes after a few seconds.
+Launch it again until it starts (see
+\f[I]/usr/share/doc/entropia-by-exmortis/README.Debian\f[R]).
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Exmortis.
+.PP
+The demo was made by Exmortis.
+The MIDAS Sound System was made by Sahara Surfers, PMODE/W by Charles
+Scheffold and Thomas Pytel.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Exmortis.
