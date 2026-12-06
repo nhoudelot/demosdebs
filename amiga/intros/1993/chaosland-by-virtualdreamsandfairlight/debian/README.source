@@ -1,0 +1,37 @@
+chaosland-by-virtualdreamsandfairlight source
+---------------------------------------------
+
+The orig tarball contains an uncrunched version of the intro executable
+(upstream version 1.0+5; 1.0+4 had the crunched release executable).
+
+The release file VirtualDreams.exe (38316 bytes) is a one-hunk AmigaDOS
+executable crunched with StoneCracker 4.04 (signature "S404") in
+absolute mode: its stub decrunches the code to $2EC00-$415F7, loads
+ExecBase in a6, calls CacheClearU when Exec is V37 or newer and jumps to
+$38600.
+
+How the new executable was made:
+ - the stub was run in a 68020 emulator (Unicorn) until it jumped to
+   $38600; the memory it had written, $2EC00-$415F7 (76279 bytes), was
+   saved;
+ - a new one-hunk executable (76372 bytes) was built: a 56-byte loader
+   saves d0-d7/a0-a6, copies the image to $2EC00, calls exec
+   CacheClearU when Exec is V37 or newer, restores the registers, loads
+   ExecBase in a6 and jumps to $38600, followed by the image. It has no
+   relocations;
+ - the new executable was run in the same emulator: it writes exactly
+   the same 76279 bytes at $2EC00 before jumping to $38600;
+ - the intro was then run in fs-uae (A600, AROS ROM 20261205, WHDLoad
+   hard disk 1.21), with the same result as the crunched version.
+
+The uncrunched file is bigger, but it compresses better in the orig
+tarball and in the binary package (31 KiB instead of 37 KiB with xz).
+
+The loader copies the image without checking for overlap: the hunk must
+not be loaded inside $2EC00-$415F7. With the 4 MiB of fast memory of the
+fs-uae configuration, the loader prefers fast memory for it, and the
+intro ran fine in the tests.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 15:00:00 +0100
