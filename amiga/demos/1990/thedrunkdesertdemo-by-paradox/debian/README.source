@@ -1,0 +1,18 @@
+thedrunkdesertdemo-by-paradox source
+------------------------------------
+
+The executable DH1/thedrunkdesertdemo/DrunkDesert is kept crunched
+(Defjam 3.6 / TetraPack 2.2, as reported by diec), against the usual rule
+of the package to unpack executables.
+
+The WHDLoad slave DrunkDesert.slave (Dr Cinicus, 2012) needs this exact
+file: it loads DrunkDesert at $2000, replaces the final jump of the
+decruncher (a "jmp" written at $2188) to get control back, runs the
+decruncher, then patches the decrunched code at fixed addresses ($30122,
+$33492, $334aa, $33778...). An unpacked executable would not be patched
+and the demo would not run with WHDLoad. Changing the slave is not an
+option: it is the upstream WHDLoad install.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 18:00:00 +0100

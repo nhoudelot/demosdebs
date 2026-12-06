@@ -14,41 +14,98 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "thedrunkdesertdemo-by-paradox" "6" "2015-05-08" "The Drunk Desert Demo User Manuals" ""
+.TH "thedrunkdesertdemo-by-paradox" "6" "2026-12-06" "Version 1.0+4" "Games Manual"
 .hy
 .SH NAME
 .PP
-thedrunkdesertdemo-by-paradox - launcher for The Drunk Desert Demo
+thedrunkdesertdemo-by-paradox - launcher for the Amiga demo The Drunk
+Desert Demo by Paradox
 .SH SYNOPSIS
 .PP
-thedrunkdesertdemo-by-paradox [\f[I]options\f[R]]
+\f[B]thedrunkdesertdemo-by-paradox\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-thedrunkdesertdemo-by-paradox - is the launcher for The Drunk Desert
-Demo that use fs-uae in back-end.
-.PD 0
-.P
-.PD
-Demo by Paradox,released in 1990
+\f[B]The Drunk Desert Demo\f[R] is a demo for Amiga OCS/ECS released by
+Paradox (Mutant Frog Productions) in May 1990, with code by JP, and
+graphics, music (\[lq]Leave the Brain\[rq]) and texts by Fab.
+.PP
+\f[B]thedrunkdesertdemo-by-paradox\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 600 with 4 MiB of fast memory, booted
+with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R] package:
+no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package.
+The demo and its WHDLoad install, made by Dr Cinicus in 2012, are copied
+from \f[I]DH1.zip\f[R] to \f[I]/tmp/thedrunkdesertdemo-by-paradox/\f[R],
+mounted as a second hard disk, and removed when fs-uae exits.
+When the demo is quit, fs-uae is closed.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F10\f[R]
+Quit the demo (WHDLoad quit key).
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/thedrunkdesertdemo-by-paradox/thedrunkdesertdemo-by-paradox.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/thedrunkdesertdemo-by-paradox/DH1.zip\f[R]
+Hard disk with the demo and its WHDLoad install.
+.TP
+\f[I]/tmp/thedrunkdesertdemo-by-paradox/\f[R]
+Copy of the hard disk, mounted as DH1: while the demo runs.
+.TP
+\f[I]\[ti]/.local/share/whdload/\f[R]
+Optional directory mounted as L: on the emulated Amiga.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
+.TP
+\f[I]/usr/share/doc/thedrunkdesertdemo-by-paradox/ReadMe\f[R]
+ReadMe of the WHDLoad install.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=4428>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Paradox.
+.PP
+The Drunk Desert Demo was made by Paradox.
+The WHDLoad install was made by Dr Cinicus.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Paradox.
