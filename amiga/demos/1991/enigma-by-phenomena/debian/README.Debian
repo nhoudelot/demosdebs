@@ -1,0 +1,36 @@
+enigma-by-phenomena for Debian
+------------------------------
+
+Enigma is a demo for Amiga OCS/ECS released by Phenomena in March 1991,
+ranked 1st at the Anarchy Easter Party 1991
+(https://www.pouet.net/prod.php?which=394).
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/enigma-by-phenomena/enigma-by-phenomena.fs-uae.
+ - Emulated machine: Amiga 4000/040 (amiga_model = A4000/040) with 4 MiB
+   of fast memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The demo is the original disk image
+   (Disk.1) loaded by the WHDLoad install Enigma.slave (version 1.3, see
+   /usr/share/doc/enigma-by-phenomena/ReadMe). WHDLoad must write next to
+   its slave, so the launcher extracts DH1.zip into
+   /tmp/enigma-by-phenomena/ before the start and removes it afterwards.
+   The WHDStartup script starts the demo, then closes fs-uae with
+   "uae-configuration SPC_QUIT 1".
+
+Usage
+ - enigma-by-phenomena starts the demo in full screen (since
+   common-install-function-ddebs 1.85), enigma-by-phenomena --window in a
+   720x576 window.
+ - F10 quits the demo and fs-uae. F12 opens the fs-uae menu, Alt+Enter
+   toggles fullscreen, F12+G releases the mouse.
+ - common-install-function-ddebs 1.86 is needed: older versions created
+   the WHDSaves directory in the wrong place, and the Amiga then asked
+   for the volume "WHDSaves" instead of starting the demo.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 22:10:00 +0100
