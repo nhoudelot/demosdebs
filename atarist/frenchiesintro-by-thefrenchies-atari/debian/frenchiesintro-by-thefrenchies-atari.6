@@ -14,37 +14,84 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "frenchiesintro-by-thefrenchies-atari" "6" "2016-09-03" "Frenchies intro User Manuals" ""
+.TH "frenchiesintro-by-thefrenchies-atari" "6" "2026-12-06" "Frenchies Intro User Manuals" ""
 .hy
 .SH NAME
 .PP
-frenchiesintro-by-thefrenchies-atari - launcher for Frenchies intro
+frenchiesintro-by-thefrenchies-atari - run the Atari ST 96k intro
+Frenchies Intro in Hatari
 .SH SYNOPSIS
 .PP
-frenchiesintro-by-thefrenchies-atari [\f[I]options\f[R]]
+\f[B]frenchiesintro-by-thefrenchies-atari\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-frenchiesintro-by-thefrenchies-atari - is the launcher for Frenchies
-intro that use hatari in back-end.
-.PD 0
-.P
-.PD
-Demo by The Frenchies,released in 2004
-.SH OPTIONS
-.TP
---help
-Display help for the command
-.TP
---fullscreen
-Start in fullscreen
-.TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]Frenchies Intro\f[R] is a 96k intro for the Atari ST made by The
+Frenchies, a French cooperation of the groups Alive, Checkpoint, Dune,
+MJJ Prod, Paradize and Sector One, for the Outline 2004 party.
+It ranked 4th in the Atari 96k competition.
 .PP
-\f[V]hatari\f[R](1)
+\f[B]frenchiesintro-by-thefrenchies-atari\f[R] starts the intro in the
+Hatari emulator, as an Atari STe with 2 MB of memory and the EmuTOS ROM.
+The program is in the AUTO folder of an emulated hard disk: EmuTOS
+starts it at boot.
+.PP
+The intro first asks to press SPACE to enter it (any other key leaves
+it).
+After 10 seconds, the launcher presses SPACE through the command FIFO of
+Hatari.
+If a key is pressed before, the intro does not start: quit and start the
+launcher again.
+.PP
+Hatari starts in full screen, without its status bar.
+\f[B]F11\f[R] (or \f[B]AltGr+F\f[R]) toggles full screen, \f[B]F12\f[R]
+opens the options of Hatari and \f[B]AltGr+Q\f[R] quits, without
+confirmation.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/frenchiesintro-by-thefrenchies-atari/harddrive/auto/96ko.prg\f[R]
+The Atari ST program of the intro.
+.TP
+\f[I]/usr/share/hatari/tos.img\f[R]
+The EmuTOS ROM image, from the package hatari-emutos.
+.TP
+\f[I]\[ti]/.config/hatari/hatari.cfg\f[R]
+The configuration of Hatari (sound, display, keyboard\&...).
+The options given by the launcher take precedence over it.
+.TP
+\f[I]$XDG_RUNTIME_DIR/frenchiesintro-by-thefrenchies-atari-.fifo\f[R]
+The command FIFO of Hatari, created and deleted by Hatari (in
+\f[I]/tmp\f[R] when \f[B]XDG_RUNTIME_DIR\f[R] is not set).
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=12054
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]hatari\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),The Frenchies.
+.PP
+The intro was made by The Frenchies.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Frenchies.

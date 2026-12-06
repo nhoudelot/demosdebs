@@ -1,3 +1,45 @@
+frenchiesintro-by-thefrenchies-atari (1.0+1-0ddebs10~ubuntu26.04) resolute; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Start in full screen by default, as on the original computer, and
+    added the --window option : depends on common-install-function-ddebs
+    (>= 1.83), whose endscript_atarist gives --fullscreen or --window to
+    run(); manual pages and README.Debian updated
+  * debian/scripts/frenchiesintro-by-thefrenchies-atari : no status bar
+    and no drive LED (--statusbar false --drive-led false)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:00:00 +0100
+
+frenchiesintro-by-thefrenchies-atari (1.0+1-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/frenchiesintro-by-thefrenchies-atari : press SPACE at
+    the prompt of the intro through the command FIFO of Hatari
+    (--cmd-fifo, "hatari-event keypress 57"), so that it starts without
+    a key press
+  * debian/scripts/frenchiesintro-by-thefrenchies-atari : give the
+    options of the launcher to hatari, --fullscreen was ignored; no
+    confirmation when quitting (--confirm-quit false); long options
+  * debian/install : no longer install DESKTOP.INF, NEWDESK.INF and
+    keys.map, leftovers of an old Hatari collection not used by the
+    intro; removed "./" and trailing spaces in the paths
+  * debian/resources/frenchiesintro-by-thefrenchies-atari.png : real
+    256x256 icon (screenshot in Hatari), the file was empty
+  * debian/control : depends on hatari, called by the launcher; new
+    description with the groups and the Outline 2004 ranking
+  * debian/frenchiesintro-by-thefrenchies-atari.6.md : rewritten
+    (description, prompt, Hatari setup and shortcuts, FILES, INFOS), and
+    French version frenchiesintro-by-thefrenchies-atari.fr.6.md
+  * debian/README.Debian : options given to Hatari, answer to the prompt
+  * debian/resources/frenchiesintro-by-thefrenchies-atari.desktop : new
+    comment, Keywords, Emulator category, French comment
+  * Removed debian/frenchiesintro-by-thefrenchies-atari-docs.docs (no
+    -docs package) and the empty debian/docs
+  * debian/frenchiesintro-by-thefrenchies-atari.lintian-overrides :
+    groff-message of the pandoc manual pages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 00:45:00 +0100
+
 frenchiesintro-by-thefrenchies-atari (1.0+1-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

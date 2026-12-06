@@ -6,11 +6,33 @@ domain=frenchiesintro-by-thefrenchies-atari
 
 APP_FULLNAME="Frenchies intro"
 APP_COPYRIGHT="The Frenchies"
-APP_DESC="demo by The Frenchies released in 2004"
+APP_DESC="96k intro by The Frenchies for Atari ST, released in 2004"
 
+# The intro first asks to press SPACE to enter it (any other key leaves
+# it). Hatari reads commands from a FIFO (--cmd-fifo): 10 seconds after
+# the start, when EmuTOS has started the program of the AUTO folder, the
+# launcher presses SPACE (ST scancode 57) through it. Hatari deletes the
+# FIFO when it quits.
+# "$@" is --fullscreen (the default) or --window, from endscript_atarist
 function run()
 {
-	/usr/bin/hatari --machine ste -s 2 -d /usr/share/${domain}/harddrive
+	local fifo="${XDG_RUNTIME_DIR:-/tmp}/${domain}-$$.fifo"
+	local hatari_pid key_pid status=0
+
+	/usr/bin/hatari --confirm-quit false --statusbar false --drive-led false \
+		--machine ste --memsize 2 \
+		--cmd-fifo "$fifo" --harddrive /usr/share/$domain/harddrive "$@" &
+	hatari_pid=$!
+
+	( sleep 10
+	  if [ -p "$fifo" ] && kill -0 $hatari_pid 2>/dev/null; then
+		timeout 5 sh -c 'echo "hatari-event keypress 57" > "$1"' sh "$fifo" || true
+	  fi ) &
+	key_pid=$!
+
+	wait $hatari_pid || status=$?
+	kill $key_pid 2>/dev/null || true
+	return $status
 }
 
 source /usr/share/common-install-function-ddebs/endscript_atarist
