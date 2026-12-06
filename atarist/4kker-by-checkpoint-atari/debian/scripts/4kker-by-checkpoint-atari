@@ -6,11 +6,14 @@ domain=4kker-by-checkpoint-atari
 
 APP_FULLNAME="4KKER"
 APP_COPYRIGHT="Checkpoint"
-APP_DESC="demo by Checkpoint released in 2006"
+APP_DESC="4k intro by Checkpoint for Atari ST, released in 2006"
 
+# "$@" is --fullscreen (the default) or --window, from endscript_atarist
 function run()
 {
-	/usr/bin/hatari --machine ste -s 2 -d /usr/share/$domain/harddrive
+	/usr/bin/hatari --confirm-quit false --statusbar false --drive-led false \
+		--machine ste --memsize 2 \
+		--harddrive /usr/share/$domain/harddrive "$@"
 }
 
 source /usr/share/common-install-function-ddebs/endscript_atarist
