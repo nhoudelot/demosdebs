@@ -1,0 +1,31 @@
+4getful-by-gwem-atari for Debian
+--------------------------------
+
+The intro is an Atari STe program: the launcher 4getful-by-gwem-atari
+runs it in Hatari with these options.
+
+ * --machine ste --memsize 2: an Atari STe with 2 MB of memory.
+ * --harddrive /usr/share/4getful-by-gwem-atari/harddrive: an emulated
+   hard disk (GEMDOS drive C:) whose AUTO folder holds out_ste.prg, so
+   that EmuTOS starts it at boot.
+ * --confirm-quit false: no confirmation when quitting.
+ * --statusbar false --drive-led false: no status bar under the screen
+   and no drive LED, as on the original computer.
+ * --fullscreen (the default) or --window (option --window of the
+   launcher), given to run() by endscript_atarist
+   (common-install-function-ddebs >= 1.83).
+
+Only the STe version of the intro is installed. The upstream archive also
+has a TT version (out_tt.prg) and a Falcon version (out_falc.prg).
+
+The TOS ROM is the default one of Hatari, /usr/share/hatari/tos.img,
+installed by hatari-emutos (EmuTOS, 1024k image). The other settings
+(sound, zoom, keyboard, or another TOS image chosen in the options) come
+from the configuration of Hatari, ~/.config/hatari/hatari.cfg.
+
+F11 or AltGr+F toggles full screen, F12 opens the options of Hatari and
+AltGr+Q quits.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 00:45:00 +0100

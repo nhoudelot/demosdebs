@@ -6,11 +6,14 @@ domain=4getful-by-gwem-atari
 
 APP_FULLNAME="4getful"
 APP_COPYRIGHT="gwEm"
-APP_DESC="demo by gwEm released in 2006"
+APP_DESC="4k intro by gwEm for Atari STe, released in 2006"
 
+# "$@" is --fullscreen (the default) or --window, from endscript_atarist
 function run()
 {
-	/usr/bin/hatari --machine ste -s 2 -d /usr/share/$domain/harddrive
+	/usr/bin/hatari --confirm-quit false --statusbar false --drive-led false \
+		--machine ste --memsize 2 \
+		--harddrive /usr/share/$domain/harddrive "$@"
 }
 
 source /usr/share/common-install-function-ddebs/endscript_atarist

@@ -14,37 +14,72 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "4getful-by-gwem-atari" "6" "2016-09-02" "4getful User Manuals" ""
+.TH "4getful-by-gwem-atari" "6" "2026-12-06" "4getful User Manuals" ""
 .hy
 .SH NAME
 .PP
-4getful-by-gwem-atari - launcher for 4getful
+4getful-by-gwem-atari - run the Atari STe 4k intro 4getful by gwEm in
+Hatari
 .SH SYNOPSIS
 .PP
-4getful-by-gwem-atari [\f[I]options\f[R]]
+\f[B]4getful-by-gwem-atari\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-4getful-by-gwem-atari - is the launcher for 4getful that use hatari in
-back-end.
-.PD 0
-.P
-.PD
-Demo by gwEm,released in 2006,ranked 1st at Outline 2006
-.SH OPTIONS
-.TP
---help
-Display help for the command
-.TP
---fullscreen
-Start in fullscreen
-.TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]4getful\f[R] is a 4k intro for the Atari STe made by gwEm.
+It won the combined 4k intro competition of the Outline 2006 party.
 .PP
-\f[V]hatari\f[R](1)
+\f[B]4getful-by-gwem-atari\f[R] starts the STe version of the intro in
+the Hatari emulator, as an Atari STe with 2 MB of memory and the EmuTOS
+ROM.
+The program is in the AUTO folder of an emulated hard disk: EmuTOS
+starts it at boot.
+.PP
+Hatari starts in full screen, without its status bar.
+\f[B]F11\f[R] (or \f[B]AltGr+F\f[R]) toggles full screen, \f[B]F12\f[R]
+opens the options of Hatari and \f[B]AltGr+Q\f[R] quits, without
+confirmation.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/4getful-by-gwem-atari/harddrive/auto/out_ste.prg\f[R]
+The Atari STe program of the intro.
+.TP
+\f[I]/usr/share/hatari/tos.img\f[R]
+The EmuTOS ROM image, from the package hatari-emutos.
+.TP
+\f[I]\[ti]/.config/hatari/hatari.cfg\f[R]
+The configuration of Hatari (sound, display, keyboard\&...).
+The options given by the launcher take precedence over it.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=24961
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]hatari\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),gwEm.
+.PP
+The intro was made by gwEm.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,gwEm.
