@@ -1,0 +1,32 @@
+flashback-by-thecarebears-atari for Debian
+------------------------------------------
+
+The demo is an Atari ST floppy disk image (MSA format): the launcher
+flashback-by-thecarebears-atari boots it in Hatari with these options.
+
+ * --machine st --memsize 2: an Atari ST with 2 MB of memory.
+ * --disk-a /usr/share/flashback-by-thecarebears-atari/FLASH.MSA: the
+   floppy disk image in drive A:, to boot from.
+ * --protect-floppy on: the image is write-protected, Hatari never tries
+   to write in /usr/share.
+ * --confirm-quit false: no confirmation when quitting.
+ * --statusbar false --drive-led false: no status bar under the screen
+   and no drive LED, as on the original computer.
+ * --fullscreen (the default) or --window (option --window of the
+   launcher), given to run() by endscript_atarist
+   (common-install-function-ddebs >= 1.83).
+
+Loading from the floppy disk takes about 40 seconds on a black screen,
+as on the real computer. AltGr+X toggles the maximum speed of Hatari.
+
+The TOS ROM is the default one of Hatari, /usr/share/hatari/tos.img,
+installed by hatari-emutos (EmuTOS, 1024k image). The other settings
+(sound, zoom, keyboard, or another TOS image chosen in the options) come
+from the configuration of Hatari, ~/.config/hatari/hatari.cfg.
+
+F11 or AltGr+F toggles full screen, F12 opens the options of Hatari and
+AltGr+Q quits.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 00:45:00 +0100

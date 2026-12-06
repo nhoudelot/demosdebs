@@ -6,11 +6,15 @@ domain=flashback-by-thecarebears-atari
 
 APP_FULLNAME="Flashback"
 APP_COPYRIGHT="The Carebears"
-APP_DESC="demo by The Carebears released in 1993"
+APP_DESC="demo by The Carebears for Atari ST, released in 1993"
 
+# The demo boots from its floppy disk image, installed read-only.
+# "$@" is --fullscreen (the default) or --window, from endscript_atarist
 function run()
 {
-	/usr/bin/hatari --memsize 2 /usr/share/${domain}/FLASH.MSA
+	/usr/bin/hatari --confirm-quit false --statusbar false --drive-led false \
+		--machine st --memsize 2 \
+		--protect-floppy on --disk-a /usr/share/$domain/FLASH.MSA "$@"
 }
 
 source /usr/share/common-install-function-ddebs/endscript_atarist
