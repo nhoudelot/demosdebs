@@ -1,3 +1,34 @@
+ringingadoorbell-by-movement (1:1.0+7-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205 and the WHDLoad hard disk 1.21: the
+    intro is a short joke and closes fs-uae after about 35 seconds
+  * debian/control : credits taken from the intro, new description with
+    the emulated machine, ROM and media
+  * debian/control : depends on fs-uae (>= 2.6) and on
+    common-install-function-ddebs (>= 1.85): the intro starts in full
+    screen by default, --window starts it in a window
+  * debian/copyright : source, upstream name and credits
+  * debian/ringingadoorbell-by-movement.6.md : rewritten (options, keys,
+    files), and added a French manual page
+  * debian/ringingadoorbell-by-movement.lintian-overrides : groff-message
+    overrides for the pandoc manual pages, removed the binary prefix
+  * debian/README.Debian : added, describes how the intro is run
+  * debian/resources/ringingadoorbell-by-movement.desktop : new comment,
+    in English and French, added keywords
+  * debian/scripts/ringingadoorbell-by-movement : new description, creates
+    the WHDSaves directory mounted by the configuration
+  * debian/scripts/ringingadoorbell-by-movement.fs-uae : 4 MiB of fast
+    memory, like the other intros
+  * debian/ringingadoorbell-by-movement.links : removed, the links pointed
+    to /tmp from the old unpacked DH1 directory, unused since DH1.zip
+  * debian/source.lintian-overrides : removed, obsolete location and
+    there is no symlink in the source anymore
+  * debian/install : removed "./" and trailing spaces
+  * debian/clean : added, removes the generated DH1.zip
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 14:00:00 +0100
+
 ringingadoorbell-by-movement (1:1.0+7-0ddebs10) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

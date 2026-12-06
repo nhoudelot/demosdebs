@@ -1,0 +1,31 @@
+ringingadoorbell-by-movement for Debian
+---------------------------------------
+
+Ringing a Doorbell is a short joke intro for Amiga released by Movement
+in October 1993 (https://www.pouet.net/prod.php?which=53254). It lasts
+about half a minute, then fs-uae closes: this is the normal end of the
+intro, not a crash.
+
+How the intro is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/ringingadoorbell-by-movement/ringingadoorbell-by-movement.fs-uae.
+ - Emulated machine: Amiga 1200 (amiga_model = A1200) with 4 MiB of fast
+   memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The intro itself
+   (Movement.Doorbell/Movement.Doorbell) is on a second hard disk,
+   DH1.zip, mounted read-only. Its WHDStartup script starts the intro,
+   then closes fs-uae with "uae-configuration SPC_QUIT 1".
+
+Usage
+ - ringingadoorbell-by-movement starts the intro in full screen (since
+   common-install-function-ddebs 1.85), ringingadoorbell-by-movement
+   --window in a 720x576 window.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 14:00:00 +0100
