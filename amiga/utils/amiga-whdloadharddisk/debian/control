@@ -4,11 +4,24 @@ Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://en.wikipedia.org/wiki/Whdload
+Homepage: https://www.whdload.de/
 Rules-Requires-Root: no
 
 Package: amiga-whdloadharddisk
 Architecture: all
 Depends: ${misc:Depends}
-Description: WHDLoad hard disk for Amiga emulation
- WHDLoad hard disk, that boot for Amiga emulation
+Enhances: fs-uae
+Description: WHDLoad boot hard disk for Amiga emulation
+ Small Amiga hard disk image (FFS, 3 MiB) that boots an emulated Amiga and
+ starts a program from a second hard disk, used by the Amiga demos of the
+ demosdebs repository with fs-uae and the AROS Kickstart ROM
+ (amiga-kickstartaros).
+ .
+ The disk holds WHDLoad 20.1 with RawDIC, DIC, Patcher and WArc, the WHDLoad
+ Kickstart relocation tables, OSEmu, JST, killaga, setpatch, a few AROS
+ commands (Assign, CD, Copy, Dir, Execute, MakeDir), and the reqtools,
+ explode, lowlevel, nonvolatile and XPK libraries.
+ .
+ At boot, the Startup-Sequence runs the script WHDStartup of the DH1: disk.
+ WHDLoad keeps the saves and high scores in the WHDSaves: volume (F10
+ quits WHDLoad).

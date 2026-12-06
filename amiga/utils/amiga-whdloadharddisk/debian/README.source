@@ -1,0 +1,66 @@
+amiga-whdloadharddisk for Debian
+--------------------------------
+
+whdloadharddisk.hdf is not an upstream file: it is an Amiga FFS hard disk
+image (3 MiB, volume "_Vide", no RDB) put together by the maintainer, and
+its version (1.21) is the version of the disk, not of WHDLoad. There is no
+debian/watch file for this reason: the WHDLoad releases are on
+https://www.whdload.de/.
+
+WHDLoad 20.0 did not work with the AROS ROM of 2026-05-17, so 1.19 and 1.20
+kept WHDLoad 19.2. 1.21 has WHDLoad 20.1 (WHDLoad_20.1_usr.lzx, extracted
+with unlzx): C/WHDLoad, WHDLoadCD32, WHDLoad.VFS and DIC replaced,
+WHDLoad.VFS.020 and WArc added; RawDIC, Patcher, WHDLoad-Startup and
+WHDLoad-Cleanup are the same as in the 20.1 archive, and S/WHDLoad.prefs
+is the one of the archive with QuitKey and SavePath set. It was tested in
+fs-uae with the AROS ROM of 2026-12-05 and 4 WHDLoad demos: 9 Fingers
+(A4000/040), Love (A1200/020, zip), The Drunk Desert Demo (A600) and
+Flower Power (A1200), and F10 quits WHDLoad and fs-uae. Before a WHDLoad
+update, test some of the 16 demos that use it (grep -rlis whdload
+--include=WHDStartup in the Amiga demo directories).
+
+Contents (see debian/copyright for the authors):
+
+   C/         WHDLoad, WHDLoadCD32, WHDLoad.VFS, WHDLoad.VFS.020, WArc,
+              RawDIC, DIC, Patcher,
+              OSEmu.400, jst, MMUCode, killaga, setpatch, CPU, ls,
+              uae-configuration, AROS Assign, CD, Copy, Dir, Execute, MakeDir
+   Devs/      Kickstarts/*.RTB *.PAT (WHDLoad relocation tables),
+              system-configuration
+   Libs/      reqtools, akccplus, explode, lowlevel, nonvolatile, xpkmaster
+              and compressors/xpk*.library
+   S/         Startup-Sequence (runs DH1:WHDStartup), WHDLoad.prefs
+              (QuitKey=$59 i.e. F10, SavePath=WHDSaves:),
+              WHDLoad-Startup, WHDLoad-Cleanup
+   prefs/env-archive/sys/nv_location: "WHDSaves:nonvolatile", for
+              nonvolatile.library (high scores)
+
+Working on the disk with xdftool (amitools, pip install amitools), always on
+a copy, never on the file of the source directory:
+
+   xdftool whdloadharddisk.hdf list
+   xdftool whdloadharddisk.hdf unpack <dir>
+   xdftool whdloadharddisk.hdf write <file> C/WHDLoad
+   xdftool whdloadharddisk.hdf delete <path>
+
+Do not start fs-uae with the hdf of the source directory either: the
+emulated Amiga can write to it.
+
+The file comments (filenotes) are part of the image: check them with
+"xdftool whdloadharddisk.hdf list" and "strings whdloadharddisk.hdf" before
+making a new orig tarball, as they are published with the package. In 1.20,
+the comments of the four xpk libraries (a user and a local network address
+of the computer that copied them) were removed. The xdftool "comment"
+command of amitools 0.8.1 fails (TypeError in needs_extra_comment_block): the
+comment field of each file header block (offset 328, 80 bytes) was cleared
+and the block checksum (offset 20) fixed with a small script, then the
+files were checked with "xdftool unpack" (same content as in 1.19).
+
+The orig tarball holds only ./whdloadharddisk.hdf (no top directory):
+
+   tar -cJf amiga-whdloadharddisk-<version>.tar.xz -C <dir> --owner=0 --group=0 .
+   ln -s amiga-whdloadharddisk-<version>.tar.xz amiga-whdloadharddisk_<version>.orig.tar.xz
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:30:00 +0100

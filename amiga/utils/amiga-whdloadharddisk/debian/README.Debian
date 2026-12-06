@@ -1,0 +1,31 @@
+amiga-whdloadharddisk for Debian
+--------------------------------
+
+The disk is installed as /usr/share/amiga/whdloadharddisk/whdloadharddisk.hdf.
+It is the boot disk (DH0:) of the Amiga demos of the demosdebs repository,
+with the AROS ROM of amiga-kickstartaros. A demo adds its own files as DH1:
+(a zip file or a directory), with a WHDStartup script that the
+Startup-Sequence runs, and a writable WHDSaves: volume for WHDLoad:
+
+   kickstarts_dir = /usr/share/amiga/kickstarts
+   kickstart_file = aros-amiga-m68k-rom.bin
+   kickstart_ext_file = aros-amiga-m68k-ext.bin
+   hard_drive_0 = /usr/share/amiga/whdloadharddisk/whdloadharddisk.hdf
+   hard_drive_1 = /usr/share/<package>/DH1.zip
+   hard_drive_4 = ~/.local/share/games/fs-uae/WHDSaves/
+   hard_drive_4_label = WHDSaves
+
+Example of WHDStartup for a WHDLoad slave:
+
+   cd dh1:9finger/
+   c:WHDLoad 9finger.slave PRELOAD
+   uae-configuration SPC_QUIT 1
+
+"uae-configuration SPC_QUIT 1" closes fs-uae when the program ends. F10
+quits a WHDLoad program (QuitKey of S/WHDLoad.prefs). The saves and high
+scores go to WHDSaves: (~/.local/share/games/fs-uae/WHDSaves/), created by
+the demo launchers (NSH_CreateWHDSaves of common-install-function-ddebs).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 01:45:00 +0100
