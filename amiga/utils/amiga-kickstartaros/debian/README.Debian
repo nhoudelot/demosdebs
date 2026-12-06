@@ -1,0 +1,22 @@
+amiga-kickstartaros for Debian
+------------------------------
+
+The AROS ROM is installed in /usr/share/amiga/kickstarts:
+
+   aros-amiga-m68k-rom.bin   main ROM (512 KiB)
+   aros-amiga-m68k-ext.bin   extended ROM (512 KiB)
+
+Both files are needed. In an fs-uae configuration file:
+
+   kickstarts_dir = /usr/share/amiga/kickstarts
+   kickstart_file = aros-amiga-m68k-rom.bin
+   kickstart_ext_file = aros-amiga-m68k-ext.bin
+
+AROS replaces the Kickstart of an A500 to an A4000 (OCS, ECS and AGA
+chipsets) for most system-friendly programs, demos started from a hard disk
+and WHDLoad. Some old trackloaded demos and games call the original
+Kickstart directly and need a real Kickstart ROM.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 01:45:00 +0100

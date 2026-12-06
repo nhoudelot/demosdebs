@@ -2,17 +2,24 @@ Source: amiga-kickstartaros
 Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Build-Depends: 
+Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: http://www.aros.org/nightly1.html
+Homepage: https://aros.sourceforge.io/nightly1.html
 Rules-Requires-Root: no
 
 Package: amiga-kickstartaros
 Architecture: all
 Depends: ${misc:Depends}
-Description: Aros Kickstart ROM for Amiga emulation
- Opensource alternative Kickstart ROM.
- m68k kickstart version for use in emulator, 
- found in : amiga-m68k-boot-iso:/boot/amiga/ 
-
+Enhances: fs-uae
+Description: AROS Kickstart ROM for Amiga emulation
+ Free replacement for the Amiga Kickstart ROM, from the AROS Research
+ Operating System, built for the m68k Amiga. It lets an Amiga emulator
+ such as fs-uae boot without the copyrighted Kickstart ROM of Commodore.
+ .
+ The package installs the two halves of the ROM, as shipped in
+ /boot/amiga of the AROS amiga-m68k boot ISO (nightly build):
+  - aros-amiga-m68k-rom.bin: main ROM (512 KiB);
+  - aros-amiga-m68k-ext.bin: extended ROM (512 KiB).
+ They are installed in /usr/share/amiga/kickstarts, used by the Amiga
+ demos of the demosdebs repository.

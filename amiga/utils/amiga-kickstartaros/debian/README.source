@@ -1,11 +1,48 @@
 amiga-kickstartaros for Debian
 ------------------------------
 
-m68k binary rom taken from this page : http://www.aros.org/nightly1.html
-download : amiga-m68k-boot-iso
-roms are in : /boot/amiga
-* aros-ext.bin
-* aros-rom.bin
+The m68k ROM is not built from source: building AROS for amiga-m68k needs
+an m68k cross-toolchain and the AROS build system, absent from Debian.
+The two files come from the nightly builds of AROS:
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 17 May 2026 20:22:31 +0200
+ * page: https://aros.sourceforge.io/nightly1.html
+   (list: https://aros.sourceforge.io/cgi-bin/files?type=nightly2&lang=en)
+ * download: AROS-<date>-amiga-m68k-boot-iso.zip, for example
+   https://sourceforge.net/projects/aros/files/nightly2/20261205/Binaries/AROS-20261205-amiga-m68k-boot-iso.zip/download
+   (check it with the .md5 file next to it)
+ * in the zip: aros-amiga-m68k.iso, then /boot/amiga in the ISO
 
+Files of /boot/amiga renamed in the orig tarball:
+
+   aros-rom.bin -> aros-amiga-m68k-rom.bin
+   aros-ext.bin -> aros-amiga-m68k-ext.bin
+
+The upstream version is the date of the nightly build: 1.0+git<YYYYMMDD>.
+The ROM shows it too: strings aros-amiga-m68k-rom.bin | grep 'VER: exec'
+gives "exec.library amiga-m68k 51.19 (5.12.2026)" for 1.0+git20261205.
+The epoch 1: comes from the move of AROS from svn to git (2020), and must
+be kept in every later version.
+
+Making a new orig tarball (paths start with ./, no top directory):
+
+   unzip AROS-<date>-amiga-m68k-boot-iso.zip
+   bsdtar -xf AROS-<date>-amiga-m68k-boot-iso/aros-amiga-m68k.iso boot/amiga
+   mkdir orig
+   cp boot/amiga/aros-rom.bin orig/aros-amiga-m68k-rom.bin
+   cp boot/amiga/aros-ext.bin orig/aros-amiga-m68k-ext.bin
+   tar -cJf amiga-kickstartaros-1.0+git<date>.tar.xz -C orig --owner=0 --group=0 .
+   ln -s amiga-kickstartaros-1.0+git<date>.tar.xz \
+         amiga-kickstartaros_1.0+git<date>.orig.tar.xz
+
+`uscan --report` (debian/watch) shows the last nightly; it cannot make the
+orig tarball itself.
+
+A nightly build can break the Amiga demos that use this ROM: before
+uploading a new one, start a few of them in fs-uae (an AGA demo from a hard
+disk, a WHDLoad demo, an OCS floppy demo on A500+). 20261205 was tested with
+Xenophobia (Subspace), 9 Fingers (Spaceballs, WHDLoad) and State of the Art
+(Spaceballs, floppy).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 01:45:00 +0100
