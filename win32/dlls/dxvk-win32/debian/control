@@ -1,4 +1,4 @@
-Source: win32-dxvk
+Source: dxvk-win32
 Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,10 +8,20 @@ Standards-Version: 4.7.3
 Homepage: https://github.com/doitsujin/dxvk
 Rules-Requires-Root: no
 
-Package: win32-dxvk
+Package: dxvk-win32
 Architecture: all
 Depends:
+ wine (>= 10) | winehq-stable (>= 10) | winehq-devel (>= 10) | winehq-staging (>= 10),
  ${misc:Depends}
-Description: Translation layer for Direct3D 8/9/10/11
- A Vulkan-based translation layer for Direct3D 8/9/10/11 which allows running 3D
- applications on Linux using Wine.
+Provides: win32-dxvk (= ${binary:Version})
+Replaces: win32-dxvk (<< 2.7.1-0ddebs3~)
+Breaks: win32-dxvk (<< 2.7.1-0ddebs3~)
+Description: Vulkan-based translation layer for Direct3D 8/9/10/11 (Wine DLLs)
+ DXVK implements Direct3D 8, 9, 10 and 11 on top of Vulkan. Its DLLs replace
+ the Direct3D DLLs of Wine, which makes old 3D Windows programs run faster and
+ more accurately on Linux.
+ .
+ This package installs the 32-bit (x32) and 64-bit (x64) DLLs of the upstream
+ release under /usr/share/win32/dlls/dxvk/, where the Windows demos of the
+ demosdebs repository link them next to their executable. It needs Wine 10 or
+ later, with a Vulkan 1.3 driver.

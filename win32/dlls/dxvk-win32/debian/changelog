@@ -1,4 +1,33 @@
-win32-dxvk (2.7.1-0ddebs2) unstable; urgency=medium
+dxvk-win32 (3.2-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release (tested with fr-025 (D3D9) and gasoline2 (D3D8)
+    under Wine 10.0 and 11.23)
+  * debian/control:
+    - depends on Wine 10 or later: DXVK 3.x needs VK_KHR_load_store_op_none,
+      not exposed by the winevulkan of Wine 9.0 ("No adapters found")
+    - Provides: win32-dxvk, and versioned Breaks/Replaces, so that the demos
+      still depending on the old name can be installed
+    - longer description
+  * debian/copyright: fixed the Files paragraph (missing License field),
+    Zlib short name, Upstream-Name/Contact
+  * debian/install: removed the trailing "./" and spaces
+  * debian/rules: removed the executable bit of the DLLs
+    (executable-not-elf-or-script)
+  * debian/source/lintian-overrides: fixed the package name (alien-tag
+    win32-d7vk) and covered all the DLLs
+  * debian/watch: added (format 4, release archive from the GitHub tags)
+  * debian/README.Debian: added (shared DLLs, links, Wine version)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:43:20 +0100
+
+dxvk-win32 (2.7.1-0ddebs3) unstable; urgency=medium
+
+  * Renaming package : win32-dxvk → dxvk-win32 (Replaces: win32-dxvk)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 17 May 2026 01:09:02 +0200
+
+dxvk-win32 (2.7.1-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
   * debian/control : Updated to standards-version 4.7.3
@@ -6,7 +35,7 @@ win32-dxvk (2.7.1-0ddebs2) unstable; urgency=medium
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 02 May 2026 14:56:50 +0200
 
-win32-dxvk (2.7.1-0ddebs1) unstable; urgency=medium
+dxvk-win32 (2.7.1-0ddebs1) unstable; urgency=medium
 
   * Initial release
 

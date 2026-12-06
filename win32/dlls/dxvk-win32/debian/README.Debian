@@ -1,0 +1,33 @@
+dxvk-win32 for Debian
+---------------------
+
+This package does not set up DXVK in a Wine prefix. It only installs the
+upstream DLLs, so that several packages can share one copy:
+
+ /usr/share/win32/dlls/dxvk/x32/{d3d8,d3d9,d3d10core,d3d11,dxgi}.dll
+ /usr/share/win32/dlls/dxvk/x64/{d3d8,d3d9,d3d10core,d3d11,dxgi}.dll
+
+A Windows demo of the demosdebs repository links the DLLs it needs next to its
+executable (debian/<package>.links), for example:
+
+ usr/share/win32/dlls/dxvk/x32/d3d9.dll usr/share/win32/apps/<package>/d3d9.dll
+
+and its launcher (common-install-function-ddebs) starts Wine with
+WINEDLLOVERRIDES="ddraw,d3d8,d3d9,d3d10core,d3d11,dxgi=n,b", so that the native
+DLL found next to the executable is used before the builtin one of Wine.
+
+Wine version
+------------
+
+DXVK 3.x needs the Vulkan extension VK_KHR_load_store_op_none, which the
+winevulkan of Wine 9.0 does not expose: with it, DXVK stops with "No adapters
+found". Wine 10.0 and 11.x work. The package therefore depends on Wine 10 or
+later: on Ubuntu 24.04 (noble) and Debian 12 (bookworm), install winehq-stable
+or winehq-devel from WineHQ.
+
+To check which DXVK version a program uses, start it with DXVK_HUD=version,
+or read the <program>_d3d9.log file that DXVK writes in the working folder.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:43:20 +0100
