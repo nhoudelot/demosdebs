@@ -14,39 +14,81 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "babelfish-by-thesiriuscyberneticscorporation-atari" "6" "2016-09-03" "Babelfish User Manuals" ""
+.TH "babelfish-by-thesiriuscyberneticscorporation-atari" "6" "2026-12-06" "Babelfish User Manuals" ""
 .hy
 .SH NAME
 .PP
-babelfish-by-thesiriuscyberneticscorporation-atari - launcher for
-Babelfish
+babelfish-by-thesiriuscyberneticscorporation-atari - run the Atari ST 4k
+intro Babelfish by TSCC in Hatari
 .SH SYNOPSIS
 .PP
-babelfish-by-thesiriuscyberneticscorporation-atari [\f[I]options\f[R]]
+\f[B]babelfish-by-thesiriuscyberneticscorporation-atari\f[R]
+[\f[B]--window\f[R] | \f[B]--fullscreen\f[R] | \f[B]--version\f[R] |
+\f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-babelfish-by-thesiriuscyberneticscorporation-atari - is the launcher for
-Babelfish that use hatari in back-end.
-.PD 0
-.P
-.PD
-Demo by The Sirius Cybernetics Corporation,released in 1998
-.SH OPTIONS
-.TP
---help
-Display help for the command
-.TP
---fullscreen
-Start in fullscreen
-.TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]Babelfish\f[R] is a 4k intro for the Atari ST made by The Sirius
+Cybernetics Corporation (TSCC) for the Inter Jam 1998 party, where it
+ranked 3rd in the Atari 4k intro competition.
 .PP
-\f[V]hatari\f[R](1)
+Code: Llama.
+Music remix: Dynacore, 42 Bastian.
+.PP
+\f[B]babelfish-by-thesiriuscyberneticscorporation-atari\f[R] starts the
+intro in the Hatari emulator, as an Atari STe with 2 MB of memory and
+the EmuTOS ROM.
+The program is in the AUTO folder of an emulated hard disk: EmuTOS
+starts it at boot.
+.PP
+Hatari starts in full screen, without its status bar.
+\f[B]F11\f[R] (or \f[B]AltGr+F\f[R]) toggles full screen, \f[B]F12\f[R]
+opens the options of Hatari and \f[B]AltGr+Q\f[R] quits, without
+confirmation.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the intro in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the intro in full screen (the default).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/babelfish-by-thesiriuscyberneticscorporation-atari/harddrive/auto/FISH.PRG\f[R]
+The Atari ST program of the intro.
+.TP
+\f[I]/usr/share/hatari/tos.img\f[R]
+The EmuTOS ROM image, from the package hatari-emutos.
+.TP
+\f[I]\[ti]/.config/hatari/hatari.cfg\f[R]
+The configuration of Hatari (sound, display, keyboard\&...).
+The options given by the launcher take precedence over it.
+.TP
+\f[I]/usr/share/doc/babelfish-by-thesiriuscyberneticscorporation-atari/BABEL.TXT\f[R]
+The text released with the intro (code page 437).
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=979
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]hatari\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),The Sirius Cybernetics
-Corporation.
+.PP
+The intro was made by The Sirius Cybernetics Corporation.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Sirius
+Cybernetics Corporation.
