@@ -1,3 +1,17 @@
+common-install-function-ddebs (1.83-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * endscript_atarist : Hatari starts in full screen by default
+    (run --fullscreen), as on the original computer, like the DOSBox-X
+    launchers; added the --window option (run --window). The run()
+    function of the launcher must pass its arguments to hatari ("$@"),
+    as the Atari ST demos do since their 0ddebs9 revision; older
+    launchers ignore them and keep starting in a window
+  * NSH_std_usage_ATARI() : lists --window, --fullscreen is the default,
+    and gives the shortcuts of Hatari (F11, AltGr+Q) instead of Alt+F4
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:00:00 +0100
+
 common-install-function-ddebs (1.82-0ddebs1) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
@@ -17,6 +31,13 @@ common-install-function-ddebs (1.82-0ddebs1) unstable; urgency=medium
     APP_USERWORKDIR, the paths stay the same as in 1.81
   * NSH_InstallRWFileInTmp(), NSH_InstallRWDirInTmp() : the copies are
     made writable by the user
+  * endscript_dos : added the --window option, which starts DOSBox-X in a
+    window (-set "sdl fullscreen=false"), for the packages whose conf
+    file starts in full screen (fullscreen=true)
+  * NSH_RunAnyDOSBOX() : passes all its arguments after the first one to
+    dosbox-x, each one kept whole, instead of only $2 split on spaces
+  * NSH_RunDebugDOSBOX() : always in a window, to type the DOS commands
+  * NSH_std_usage_DOSBOX() : lists --window
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 03 Dec 2026 21:10:00 +0100
 
