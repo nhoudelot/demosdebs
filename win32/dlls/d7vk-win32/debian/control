@@ -1,4 +1,4 @@
-Source: win32-d7vk
+Source: d7vk-win32
 Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,10 +8,20 @@ Standards-Version: 4.7.3
 Homepage: https://github.com/WinterSnowfall/d7vk
 Rules-Requires-Root: no
 
-Package: win32-d7vk
+Package: d7vk-win32
 Architecture: all
 Depends:
+ wine (>= 10) | winehq-stable (>= 10) | winehq-devel (>= 10) | winehq-staging (>= 10),
  ${misc:Depends}
-Description: Translation layer for Direct3D 5/6/7
- A Vulkan-based translation layer for Direct3D 7, 6 & 5 which allows running 3D
- applications on Linux using Wine.
+Provides: win32-d7vk (= ${binary:Version})
+Replaces: win32-d7vk (<< 1.9-0ddebs1~)
+Breaks: win32-d7vk (<< 1.9-0ddebs1~)
+Description: Vulkan-based translation layer for Direct3D 5/6/7 (Wine DLL)
+ D7VK is a fork of DXVK that implements Direct3D 7, 6 and 5 (ddraw.dll) on
+ top of Vulkan. Its DLL replaces the ddraw.dll of Wine, which makes old 3D
+ Windows programs run faster and more accurately on Linux.
+ .
+ This package installs the 32-bit DLL of the upstream release under
+ /usr/share/win32/dlls/d7vk/, where the Windows demos of the demosdebs
+ repository link it next to their executable. It needs Wine 10 or later,
+ with a Vulkan 1.3 driver.

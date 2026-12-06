@@ -1,10 +1,42 @@
-win32-d7vk (1.8-0ddebs1) unstable; urgency=medium
+d7vk-win32 (2.5-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release (tested with Caillou under Wine 10.0 and 11.23);
+    the DLL is now in an x32/ folder upstream, but stays at the root of the
+    orig tarball (dpkg-source strips a single top-level folder) and the
+    installed path is unchanged
+  * debian/control:
+    - depends on Wine 10 or later: the DXVK backend needs
+      VK_KHR_load_store_op_none, not exposed by the winevulkan of Wine 9.0
+      (D7VK 1.9 already failed there with "No adapters found")
+    - Provides: win32-d7vk, and versioned Breaks/Replaces, so that the demos
+      still depending on the old name can be installed
+    - longer description
+  * debian/copyright: fixed the Files paragraph (missing License field),
+    Zlib short name, Upstream-Name/Contact
+  * debian/install: removed the trailing "./" and spaces
+  * debian/rules: removed the executable bit of the DLL
+    (executable-not-elf-or-script)
+  * debian/watch: added (format 4, release archive from the GitHub releases
+    API: the tags of the fork also contain the DXVK tags)
+  * debian/README.Debian: added (shared DLL, links, Wine version)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:43:20 +0100
+
+d7vk-win32 (1.9-0ddebs1) unstable; urgency=medium
+
+  * Renaming package : win32-d7vk → d7vk-win32 (Replaces: win32-d7vk)
+  * New Upstream Release
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 17 May 2026 01:16:02 +0200
+
+d7vk-win32 (1.8-0ddebs1) unstable; urgency=medium
 
   * New upstream release
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 02 May 2026 16:20:03 +0200
 
-win32-d7vk (1.5-0ddebs2) unstable; urgency=medium
+d7vk-win32 (1.5-0ddebs2) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
   * debian/control : Updated to standards-version 4.7.3
@@ -12,19 +44,19 @@ win32-d7vk (1.5-0ddebs2) unstable; urgency=medium
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 02 May 2026 14:56:50 +0200
 
-win32-d7vk (1.5-0ddebs1) unstable; urgency=medium
+d7vk-win32 (1.5-0ddebs1) unstable; urgency=medium
 
   * New upstream release
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 12 Mar 2026 23:54:15 +0100
 
-win32-d7vk (1.4-0ddebs1) unstable; urgency=medium
+d7vk-win32 (1.4-0ddebs1) unstable; urgency=medium
 
   * New upstream release
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 26 Feb 2026 23:49:12 +0100
 
-win32-d7vk (1.2-0ddebs1) unstable; urgency=medium
+d7vk-win32 (1.2-0ddebs1) unstable; urgency=medium
 
   * Initial release
 

@@ -1,0 +1,34 @@
+d7vk-win32 for Debian
+---------------------
+
+This package does not set up D7VK in a Wine prefix. It only installs the
+upstream DLL, so that several packages can share one copy:
+
+ /usr/share/win32/dlls/d7vk/ddraw.dll
+
+Since D7VK 2.x, upstream ships it in an x32/ folder; the orig tarball keeps
+it at its root, like before, and the installed path did not change. A Windows demo of the demosdebs repository links it next to its
+executable (debian/<package>.links), for example:
+
+ usr/share/win32/dlls/d7vk/ddraw.dll usr/share/win32/apps/<package>/ddraw.dll
+
+and its launcher (common-install-function-ddebs) starts Wine with
+WINEDLLOVERRIDES="ddraw,d3d8,d3d9,d3d10core,d3d11,dxgi=n,b", so that the native
+DLL found next to the executable is used before the builtin one of Wine.
+
+Wine version
+------------
+
+D7VK uses the DXVK backend, which needs the Vulkan extension
+VK_KHR_load_store_op_none. The winevulkan of Wine 9.0 does not expose it: D7VK
+1.9 and 2.5 both stop there with "No adapters found" / "Failed to initialize
+DXVK". Wine 10.0 and 11.x work. The package therefore depends on Wine 10 or
+later: on Ubuntu 24.04 (noble) and Debian 12 (bookworm), install winehq-stable
+or winehq-devel from WineHQ.
+
+D7VK writes a <program>_ddraw.log file in the working folder; its first lines
+give the D7VK version in use.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:43:20 +0100

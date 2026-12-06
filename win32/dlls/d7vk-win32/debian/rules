@@ -3,3 +3,6 @@
 %:
 	dh $@
 
+# Windows DLLs are loaded by Wine, they do not need the executable bit
+execute_after_dh_fixperms:
+	find debian/d7vk-win32/usr/share/win32 -type f -name '*.dll' -exec chmod 0644 {} +
