@@ -1,3 +1,36 @@
+pixeledpleasure-by-them-disk (1:1.0+5-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205
+  * debian/scripts/pixeledpleasure-by-them-disk.fs-uae : emulates an
+    Amiga 500 instead of an Amiga 500+, where the demo stayed on a black
+    screen with the AROS ROM (failed manual test of 2020-06-08)
+  * debian/scripts/pixeledpleasure-by-them-disk.fs-uae : absolute path to
+    the floppy disk image: fs-uae resolved
+    "./pixeledpleasure-by-them-disk.adz" against the current directory
+  * debian/control : Homepage moved to Pouët, title "Pixeled Pleasures"
+    and release date (May 1991) taken from Pouët, new description with
+    the emulated machine, ROM and media
+  * debian/control : depends on common-install-function-ddebs (>= 1.85):
+    the demo starts in full screen by default, --window starts it in a
+    window
+  * debian/control : removed the trailing comma of Build-Depends
+  * debian/copyright : amigascne source, path to the GPL-2
+  * debian/pixeledpleasure-by-them-disk.6.md : rewritten (options, keys,
+    files), fixed the empty maintainer name, and added a French manual
+    page
+  * debian/pixeledpleasure-by-them-disk.lintian-overrides : groff-message
+    overrides for the pandoc manual pages, removed the binary prefix
+  * debian/README.Debian : added, describes how the demo is run
+  * debian/resources/pixeledpleasure-by-them-disk.desktop : title
+    "Pixeled Pleasures", new comment, in English and French, added the
+    Game category and keywords
+  * debian/scripts/pixeledpleasure-by-them-disk : title and description
+  * debian/install : removed "./" and trailing spaces
+  * debian/clean : added, removes the generated .adz image
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 12:00:00 +0100
+
 pixeledpleasure-by-them-disk (1:1.0+5-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

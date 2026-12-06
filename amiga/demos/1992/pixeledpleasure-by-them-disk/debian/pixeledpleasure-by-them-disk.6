@@ -14,38 +14,79 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "pixeledpleasure-by-them-disk" "6" "2016-01-21" "Pixeled Pleasure User Manuals" ""
+.TH "pixeledpleasure-by-them-disk" "6" "2026-12-06" "Version 1.0+5" "Games Manual"
 .hy
 .SH NAME
 .PP
-pixeledpleasure-by-them-disk - launcher for Pixeled Pleasure
+pixeledpleasure-by-them-disk - launcher for the Amiga demo Pixeled
+Pleasures by Them
 .SH SYNOPSIS
 .PP
-pixeledpleasure-by-them-disk [\f[I]options\f[R]]
+\f[B]pixeledpleasure-by-them-disk\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-pixeledpleasure-by-them-disk - is the launcher for Pixeled Pleasure that
-use fs-uae in back-end.
-Demo Released in 1991
+\f[B]Pixeled Pleasures\f[R] is a trackmo for Amiga OCS/ECS released by
+Them in May 1991.
+.PP
+\f[B]pixeledpleasure-by-them-disk\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 500 (512 KiB of chip memory and 512 KiB
+of slow memory), booted with the free AROS ROM from the
+\f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart is needed.
+The demo boots from its original floppy disk image in drive DF0:.
+It does not close fs-uae at the end: quit fs-uae from its menu
+(\f[B]F12\f[R]) or by closing its window.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/pixeledpleasure-by-them-disk/pixeledpleasure-by-them-disk.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/pixeledpleasure-by-them-disk/pixeledpleasure-by-them-disk.adz\f[R]
+Floppy disk image of the demo (gzip-compressed ADF).
 .SH BUGS
 .PP
-No known bugs.
+The demo stays on a black screen on an emulated Amiga 500+ with the AROS
+ROM, which is why an Amiga 500 is emulated.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=83365>
 .SH AUTHORS
-(nicolas\[at]demosdebs.org),Them.
+.PP
+Pixeled Pleasures was made by Them.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Them.
