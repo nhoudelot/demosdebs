@@ -1,4 +1,4 @@
-Source: win32-fmoddll375
+Source: fmoddll375-win32
 Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,20 @@ Standards-Version: 4.7.3
 Homepage: https://web.archive.org/web/20051231045410/http://www.fmod.org/
 Rules-Requires-Root: no
 
-Package: win32-fmoddll375
+Package: fmoddll375-win32
 Architecture: all
 Depends:
  ${misc:Depends}
-Description: Programming library for audio playback
- FMOD is a fast, powerful, and easy to use sound system. It runs on
- Windows, Linux, Windows CE, and now also on Macintosh, GameCube, PS2,
- and XBox. FMOD supports 3d sound, midi, mods, mp3, ogg vorbis, wma, aiff,
- recording, obstruction/occlusion, cd playback (analog or digital), cd ripping,
- mmx, internet streaming, dsp effects, spectrum analysis, user created samples
- and streams, synchronization support, ASIO, EAX 2&3, C/C++/VB/Delphi and more.
+Provides: win32-fmoddll375 (= ${binary:Version})
+Replaces: win32-fmoddll375 (<< 1.0-0ddebs5~)
+Breaks: win32-fmoddll375 (<< 1.0-0ddebs5~)
+Description: FMOD 3.75 sound library (2005) for Windows programs run with Wine
+ FMOD by Firelight Technologies is a sound system used by many Windows demos
+ and games. Version 3.75 supports 3D sound, MIDI, MOD/S3M/XM/IT music,
+ MP3/Ogg Vorbis/WMA/AIFF streams, recording, CD playback, internet streaming,
+ DSP effects, spectrum analysis and EAX 2/3.
+ .
+ This package installs the 32-bit fmod.dll version 3.75 (unpacked from UPX)
+ under /usr/share/win32/dlls/fmod375/, where the Windows demos of the
+ demosdebs repository link it next to their executable. Some demos use it in
+ place of the older FMOD 3.x DLL they were released with.
