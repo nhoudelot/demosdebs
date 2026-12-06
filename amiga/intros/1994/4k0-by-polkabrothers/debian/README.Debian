@@ -1,0 +1,31 @@
+4k0-by-polkabrothers for Debian
+-------------------------------
+
+4ko is a 40k intro for Amiga AGA by Polka Brothers, winner of the Amiga
+40k intro competition at The Party 1994
+(https://www.pouet.net/prod.php?which=3990).
+
+How the intro is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/4k0-by-polkabrothers/4k0-by-polkabrothers.fs-uae.
+ - Emulated machine: Amiga 1200 with a 68020 (amiga_model = A1200/020)
+   and 4 MiB of fast memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The intro itself (4KO.EXE, the release
+   executable, still crunched with StoneCracker: xfdmaster 1.38 does not
+   recognize this variant) is on a second hard disk, DH1.zip, mounted
+   read-only. Its WHDStartup script starts the intro, then closes fs-uae
+   with "uae-configuration SPC_QUIT 1".
+
+Usage
+ - 4k0-by-polkabrothers starts the intro in full screen (since
+   common-install-function-ddebs 1.85), 4k0-by-polkabrothers --window in
+   a 720x576 window.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 16:00:00 +0100
