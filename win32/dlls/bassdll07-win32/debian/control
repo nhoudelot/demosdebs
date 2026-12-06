@@ -1,16 +1,26 @@
-Source: win32-bassdll07
+Source: bassdll07-win32
 Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://www.un4seen.com/download.php?bass07
+Homepage: https://www.un4seen.com/
 Rules-Requires-Root: no
 
-Package: win32-bassdll07
+Package: bassdll07-win32
 Architecture: all
 Depends:
  ${misc:Depends}
-Description: Bass.dll v0.7 by Ian Luck, released in 1999
- Sound Library for win32 app, launched with Wine.
+Provides: win32-bassdll07 (= ${binary:Version})
+Replaces: win32-bassdll07 (<< 1.0-0ddebs5~)
+Breaks: win32-bassdll07 (<< 1.0-0ddebs5~)
+Description: BASS 0.7 audio library (1999) for Windows programs run with Wine
+ BASS is an audio library by Ian Luck (un4seen developments), used by many
+ Windows demos and games of the time to play samples, MP3/WAV streams and
+ MOD/XM/IT/S3M music.
+ .
+ This package installs bass.dll version 0.7 (September 1999) under
+ /usr/share/win32/dlls/bass07/, where the Windows demos of the demosdebs
+ repository link it next to their executable. Several BASS versions are
+ packaged, as a demo only works with the version it was released with.
