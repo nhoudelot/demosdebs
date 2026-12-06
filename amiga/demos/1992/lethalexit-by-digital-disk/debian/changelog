@@ -1,3 +1,33 @@
+lethalexit-by-digital-disk (1:1.0+5-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205
+  * debian/scripts/lethalexit-by-digital-disk.fs-uae : absolute path to
+    the floppy disk image: fs-uae resolved "./lethalexit-by-digital-disk.adz"
+    against the current directory, so the demo only started from
+    /usr/share/lethalexit-by-digital-disk
+  * debian/control : Homepage moved to Pouët, credits taken from the
+    demo, new description with the emulated machine, ROM and media
+  * debian/control : depends on common-install-function-ddebs (>= 1.85):
+    the demo starts in full screen by default, --window starts it in a
+    window
+  * debian/copyright : scene.org source and credits, path to the GPL-2
+  * debian/lethalexit-by-digital-disk.6.md : rewritten (options, keys,
+    files), fixed the empty maintainer name, and added a French manual
+    page
+  * debian/lethalexit-by-digital-disk.lintian-overrides : groff-message
+    overrides for the pandoc manual pages, removed the binary prefix
+  * debian/README.Debian : added, describes how the demo is run
+  * debian/resources/lethalexit-by-digital-disk.desktop : new comment, in
+    English and French, added keywords
+  * debian/resources/lethalexit-by-digital-disk.png : the Lethal Exit
+    logo instead of the loading screen
+  * debian/scripts/lethalexit-by-digital-disk : new description
+  * debian/install : removed "./" and trailing spaces
+  * debian/clean : added, removes the generated .adz image
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 12:00:00 +0100
+
 lethalexit-by-digital-disk (1:1.0+5-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

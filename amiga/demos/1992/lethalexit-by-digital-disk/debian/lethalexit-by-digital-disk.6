@@ -14,38 +14,83 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "lethalexit-by-digital-disk" "6" "2016-01-21" "Lethal Exit User Manuals" ""
+.TH "lethalexit-by-digital-disk" "6" "2026-12-06" "Version 1.0+5" "Games Manual"
 .hy
 .SH NAME
 .PP
-lethalexit-by-digital-disk - launcher for Lethal Exit
+lethalexit-by-digital-disk - launcher for the Amiga demo Lethal Exit by
+Digital
 .SH SYNOPSIS
 .PP
-lethalexit-by-digital-disk [\f[I]options\f[R]]
+\f[B]lethalexit-by-digital-disk\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-lethalexit-by-digital-disk - is the launcher for Lethal Exit that use
-fs-uae in back-end.
-demo released: 1992-12-29 on The Party 1992
+\f[B]Lethal Exit\f[R] is a trackmo for Amiga OCS/ECS made by the French
+section of Digital for The Party 1992 in Aars (Denmark), where it took
+the 9th place of the Amiga demo competition.
+Code by Gengis, music by Reverse, graphics by Azi, Twinage and SPH.
+.PP
+\f[B]lethalexit-by-digital-disk\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 500+, booted with the free AROS ROM
+from the \f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart
+is needed.
+The demo boots from its original floppy disk image in drive DF0:.
+It does not close fs-uae at the end: quit fs-uae from its menu
+(\f[B]F12\f[R]) or by closing its window.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
 .PP
-\f[V]fs-uae\f[R](1)
+According to the scroll text, the hidden part is shown by pressing both
+mouse buttons, the joystick fire button and pushing the joystick up.
+.SH FILES
+.TP
+\f[I]/usr/share/lethalexit-by-digital-disk/lethalexit-by-digital-disk.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/lethalexit-by-digital-disk/lethalexit-by-digital-disk.adz\f[R]
+Floppy disk image of the demo (gzip-compressed ADF).
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=3226>
 .SH AUTHORS
-(nicolas\[at]demosdebs.org),Digital.
+.PP
+Lethal Exit was made by Digital.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Digital.
