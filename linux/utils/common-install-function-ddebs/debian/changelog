@@ -1,3 +1,21 @@
+common-install-function-ddebs (1.86-0ddebs1~ubuntu26.04) resolute; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * NSH_CreateWHDSaves() : creates $HOME/.local/share/games/fs-uae/WHDSaves,
+    the directory that the fs-uae configurations of all the Amiga
+    packages mount as WHDSaves:. Since 1.65 it created
+    ${NSH_LOCALUSERDIR}/WHDSaves, that is $HOME/.local/share/WHDSaves as
+    no Amiga launcher calls NSH_SetInstallPath: for a new user, fs-uae
+    did not find the directory and AmigaDOS asked to insert the volume
+    "WHDSaves", which blocked the WHDLoad demos
+  * NSH_CreateWHDSaves() : an old $HOME/.local/share/WHDSaves is moved to
+    the new place, or removed when it is empty and the new directory
+    exists; a non-empty one is left untouched. The removal of
+    WHDSaves.uaem no longer stops the launcher when the file is missing
+  * debian/install : removed "./" from the paths
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 19:00:00 +0100
+
 common-install-function-ddebs (1.85-0ddebs1) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
