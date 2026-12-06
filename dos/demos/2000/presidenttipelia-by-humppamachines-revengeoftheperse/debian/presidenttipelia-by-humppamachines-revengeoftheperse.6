@@ -14,41 +14,88 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "presidenttipelia-by-humppamachines-revengeoftheperse" "6" "2020-05-30" "presidenttipeliä User Manuals" ""
+.TH "presidenttipelia-by-humppamachines-revengeoftheperse" "6" "2026-12-05" "presidenttipeliä User Manuals" ""
 .hy
 .SH NAME
 .PP
-presidenttipelia-by-humppamachines-revengeoftheperse - the command to
-run presidenttipeliä.
+presidenttipelia-by-humppamachines-revengeoftheperse - run the MS-DOS
+demo presidenttipeliä by Humppamachines and Revenge The Perse in
+DOSBox-X
 .SH SYNOPSIS
 .PP
-presidenttipelia-by-humppamachines-revengeoftheperse [\f[I]options\f[R]]
+\f[B]presidenttipelia-by-humppamachines-revengeoftheperse\f[R]
+[\f[B]--window\f[R] | \f[B]--fullscreen\f[R] | \f[B]--debug\f[R] |
+\f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-presidenttipeliä is a demonstration released by Humppamachines & Revenge
-the Perse in 2000.
-presidenttipelia-by-humppamachines-revengeoftheperse is the launcher
-that use Dosbox-x to run it.
-demo ranked 9th at Elevator 2000
-.SH OPTIONS
-.TP
---fullscreen
-Start game in fullscreen
-.TP
---debug
-start dosbox-x environnement without running the demo
-.TP
---version
-Display version and author information
-.TP
---help
-Display help for the command
-.SH SEE ALSO
+\f[B]presidenttipeliä\f[R] (\[lq]the president game\[rq]) is a demo for
+MS-DOS made by the Finnish groups Humppamachines and Revenge The Perse,
+featuring Mankeli, about the Finnish presidential election of 2000.
+It ranked 9th in the PC demo competition of Elevator 2000.
+The music is played by MIDAS on a Gravis UltraSound or a Sound Blaster.
 .PP
-\f[V]dosbox-x\f[R](1)
+Code and graphics: hasisjuna (Revenge The Perse), a.k.a.
+humppa-peke (Humppamachines).
+Music: \[lq]hammaspeikkohumppa\[rq] (part 1) by humppa-peke,
+\[lq]politiikkaa\[rq] (part 2) by kummitusmuna (Mankeli).
+.PP
+\f[B]presidenttipelia-by-humppamachines-revengeoftheperse\f[R] starts
+the demo in DOSBox-X, with an emulated Gravis UltraSound and the CPU
+speed set to the maximum.
+The sound setup saved in MIDAS.CFG selects the Gravis UltraSound at port
+240h.
+DOSBox-X quits at the end of the demo, after about two minutes.
+.PP
+DOSBox-X starts in full screen, without its menu bar.
+\f[B]F12+F\f[R] toggles full screen and \f[B]Ctrl+F9\f[R] quits.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the demo in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the demo in full screen (the default).
+.TP
+\f[B]--debug\f[R]
+Start DOSBox-X on the drive of the demo, without running it.
+Type \f[B]PRESIDEN\f[R] to start it.
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/presidenttipelia-by-humppamachines-revengeoftheperse/PRESIDEN.EXE\f[R]
+The MS-DOS executable of the demo, with its data.
+.TP
+\f[I]/usr/share/presidenttipelia-by-humppamachines-revengeoftheperse/PRESIDEN.S3M\f[R]
+The music of the demo.
+.TP
+\f[I]/usr/share/presidenttipelia-by-humppamachines-revengeoftheperse/MIDAS.CFG\f[R]
+The sound setup of MIDAS: Gravis UltraSound at port 240h.
+.TP
+\f[I]/usr/share/presidenttipelia-by-humppamachines-revengeoftheperse/presidenttipelia-by-humppamachines-revengeoftheperse.conf\f[R]
+The DOSBox-X configuration used by the launcher.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=4728
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]dosbox-x\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Humppamachines & Revenge
-the Perse.
+.PP
+The demo was made by Humppamachines and Revenge The Perse.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Humppamachines
+& Revenge The Perse.
