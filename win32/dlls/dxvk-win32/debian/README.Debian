@@ -23,7 +23,9 @@ DXVK 3.x needs the Vulkan extension VK_KHR_load_store_op_none, which the
 winevulkan of Wine 9.0 does not expose: with it, DXVK stops with "No adapters
 found". Wine 10.0 and 11.x work. The package therefore depends on Wine 10 or
 later: on Ubuntu 24.04 (noble) and Debian 12 (bookworm), install winehq-stable
-or winehq-devel from WineHQ.
+or winehq-devel from WineHQ. The wine-devel package alone (without
+winehq-devel) is also accepted: the demo launchers use /opt/wine-devel/bin/wine
+first.
 
 To check which DXVK version a program uses, start it with DXVK_HUD=version,
 or read the <program>_d3d9.log file that DXVK writes in the working folder.
