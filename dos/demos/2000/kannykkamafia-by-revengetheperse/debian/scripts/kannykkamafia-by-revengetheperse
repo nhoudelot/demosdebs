@@ -9,15 +9,22 @@ APP_COPYRIGHT="Revenge the Perse"
 APP_DESC="demo ranked 10th at Elevator 2000"
 APP_EXE="MAFIA.EXE"
 APP_SETSOUND="MAFIA.EXE"
+# answer "All done - hit anykey" after the loading of the music and the
+# graphics
+APP_AUTOTYPE="-w 8 enter"
+# DOSBox-X mounts a working directory of the user, filled with links to
+# /usr/share/kannykkamafia-by-revengetheperse, instead of the installed
+# directory: the demo writes its music to TEMP.XM there
+APP_USERWORKDIR="yes"
 
 function prerun()
 {
-	NSH_CreateTmpDomainDir
+	:
 }
 
 function postrun()
 {
-	NSH_RemoveTmpDomainDir
+	:
 }
 
 source /usr/share/common-install-function-ddebs/endscript_dos

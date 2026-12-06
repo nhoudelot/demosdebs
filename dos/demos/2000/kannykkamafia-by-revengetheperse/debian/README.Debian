@@ -1,7 +1,43 @@
 kannykkamafia-by-revengetheperse for Debian
 ------------------------------------------
 
-Emulation speed setup to max with dynamic core.
-Use Gravis Ultrasound for sound
+The demo is an MS-DOS program: the launcher
+kannykkamafia-by-revengetheperse runs it in DOSBox-X, with the
+configuration installed in
+/usr/share/kannykkamafia-by-revengetheperse/kannykkamafia-by-revengetheperse.conf
+(only the settings that differ from the defaults of DOSBox-X).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 30 May 2020 15:58:52 +0200
+ * Emulation speed set to the maximum, with the dynamic core.
+ * 24 MB of memory (memsize).
+ * Gravis UltraSound (InterWave, 1 MB) emulated: MIDAS detects it and
+   plays the music on it.
+ * OpenGL output, at the resolution of the desktop in full screen, with
+   aspect ratio correction, and without the menu bar of DOSBox-X
+   (showmenu). F12+F toggles full screen, Ctrl+F9 quits.
+ * Full screen at startup (fullscreen), as on the original computer.
+   The option --window of the launcher starts DOSBox-X in a window
+   (common-install-function >= 1.82), and --debug always does.
+ * No BIOS screen at startup (fastbioslogo) and no confirmation when
+   quitting (quit warning).
+
+After the loading, the demo shows "All done - hit anykey (or press
+ESC)!" and waits for a key. The launcher sets APP_AUTOTYPE="-w 8 enter":
+common-install-function (>= 1.81) then adds the line
+"autotype -w 8 enter" before MAFIA.EXE in the autoexec section, and
+DOSBox-X presses Enter after 8 seconds. With --debug, the demo is not
+started and nothing is typed.
+
+The demo writes its music to TEMP.XM, in its own directory, which fails
+in the read-only /usr/share. Before, the package linked TEMP.XM to
+/tmp/kannykkamafia-by-revengetheperse. The launcher now uses
+APP_USERWORKDIR (common-install-function-ddebs >= 1.82): DOSBox-X
+mounts a working directory private to the user,
+$XDG_RUNTIME_DIR/kannykkamafia-by-revengetheperse (usually
+/run/user/<uid>/kannykkamafia-by-revengetheperse), filled with links to
+the files of /usr/share/kannykkamafia-by-revengetheperse, where the
+demo can create TEMP.XM. The directory is removed when DOSBox-X quits,
+and several users can run the demo at the same time.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 05 Dec 2026 23:30:00 +0100
