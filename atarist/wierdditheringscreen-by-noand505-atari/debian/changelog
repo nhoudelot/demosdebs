@@ -1,3 +1,46 @@
+wierdditheringscreen-by-noand505-atari (1.0+1-0ddebs10~ubuntu26.04) resolute; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Start in full screen by default, as on the original computer, and
+    added the --window option : depends on common-install-function-ddebs
+    (>= 1.83), whose endscript_atarist gives --fullscreen or --window to
+    run(); manual pages and README.Debian updated
+  * debian/scripts/wierdditheringscreen-by-noand505-atari : no status bar
+    and no drive LED (--statusbar false --drive-led false)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:00:00 +0100
+
+wierdditheringscreen-by-noand505-atari (1.0+1-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Credits : the real title is Weird Dithering Screen, by Escape (code
+    and graphics by NO/Escape, music by 505/Checkpoint), in
+    debian/control, debian/copyright, the launcher, the .desktop file and
+    the manual pages; explained in debian/README.source
+  * debian/control, debian/copyright : Homepage and Source on Pouët
+    (tammat.mbnet.fi is no longer online)
+  * debian/resources/wierdditheringscreen-by-noand505-atari.png : real
+    256x256 icon (Pouët screenshot), the file was empty
+  * debian/scripts/wierdditheringscreen-by-noand505-atari : give the
+    options of the launcher to hatari, --fullscreen was ignored; no
+    confirmation when quitting (--confirm-quit false); long options
+  * debian/control : depends on hatari, called by the launcher; new
+    description with the DHS Summer Compo 2001 ranking
+  * debian/wierdditheringscreen-by-noand505-atari.6.md : rewritten
+    (description, Hatari setup and shortcuts, FILES, INFOS), and French
+    version
+  * debian/README.Debian : options given to Hatari
+  * debian/resources/wierdditheringscreen-by-noand505-atari.desktop :
+    title fixed, new comment, Keywords, Emulator category, French comment
+  * Removed debian/wierdditheringscreen-by-noand505-atari-docs.docs (no
+    -docs package)
+  * debian/install : removed "./" and trailing spaces in the paths
+  * debian/rules : removed the empty override_dh_install
+  * debian/wierdditheringscreen-by-noand505-atari.lintian-overrides :
+    groff-message of the pandoc manual pages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 00:45:00 +0100
+
 wierdditheringscreen-by-noand505-atari (1.0+1-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

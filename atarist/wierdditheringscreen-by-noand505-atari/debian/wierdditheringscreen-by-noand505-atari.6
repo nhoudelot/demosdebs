@@ -14,38 +14,82 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "wierdditheringscreen-by-noand505-atari" "6" "2016-09-04" "Wierd Dithering Screen User Manuals" ""
+.TH "wierdditheringscreen-by-noand505-atari" "6" "2026-12-06" "Weird Dithering Screen User Manuals" ""
 .hy
 .SH NAME
 .PP
-wierdditheringscreen-by-noand505-atari - launcher for Wierd Dithering
-Screen
+wierdditheringscreen-by-noand505-atari - run the Atari ST demo screen
+Weird Dithering Screen by Escape in Hatari
 .SH SYNOPSIS
 .PP
-wierdditheringscreen-by-noand505-atari [\f[I]options\f[R]]
+\f[B]wierdditheringscreen-by-noand505-atari\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-wierdditheringscreen-by-noand505-atari - is the launcher for Wierd
-Dithering Screen that use hatari in back-end.
-.PD 0
-.P
-.PD
-Demo by No and 505,released in 2001
-.SH OPTIONS
-.TP
---help
-Display help for the command
-.TP
---fullscreen
-Start in fullscreen
-.TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]Weird Dithering Screen\f[R] is a demo screen for the Atari ST, made
+as a contribution to the DHS summer demo of 2001.
+It ranked 2nd in the Atari demo competition of the DHS Summer Compo
+2001.
 .PP
-\f[V]hatari\f[R](1)
+Code and graphics: NO/Escape.
+Music: 505/Checkpoint.
+.PP
+\f[B]wierdditheringscreen-by-noand505-atari\f[R] starts the screen in
+the Hatari emulator, as an Atari STe with 2 MB of memory and the EmuTOS
+ROM.
+The program is in the AUTO folder of an emulated hard disk: EmuTOS
+starts it at boot.
+.PP
+Hatari starts in full screen, without its status bar.
+\f[B]F11\f[R] (or \f[B]AltGr+F\f[R]) toggles full screen, \f[B]F12\f[R]
+opens the options of Hatari and \f[B]AltGr+Q\f[R] quits, without
+confirmation.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the screen in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the screen in full screen (the default).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/wierdditheringscreen-by-noand505-atari/harddrive/auto/dither.prg\f[R]
+The Atari ST program of the screen.
+.TP
+\f[I]/usr/share/hatari/tos.img\f[R]
+The EmuTOS ROM image, from the package hatari-emutos.
+.TP
+\f[I]\[ti]/.config/hatari/hatari.cfg\f[R]
+The configuration of Hatari (sound, display, keyboard\&...).
+The options given by the launcher take precedence over it.
+.TP
+\f[I]/usr/share/doc/wierdditheringscreen-by-noand505-atari/dither.txt\f[R]
+The text released with the screen.
+.SH INFOS
+.PP
+https://www.pouet.net/prod.php?which=97817
 .SH BUGS
 .PP
 No known bugs.
+The name of the package keeps the spelling \[lq]wierd\[rq] of its first
+version.
+.SH SEE ALSO
+.PP
+\f[B]hatari\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),No and 505.
+.PP
+The screen was made by NO/Escape, with music by 505/Checkpoint.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Escape.
