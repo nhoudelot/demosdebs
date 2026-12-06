@@ -7,3 +7,7 @@ override_dh_install:
 	cd DH1 && zip -r -9 ../DH1.zip .
 	dh_install
 
+override_dh_installdocs:
+	dh_installdocs
+	iconv -f ISO-8859-1 -t UTF-8 ReadMe > debian/darkroom-by-stellar/usr/share/doc/darkroom-by-stellar/ReadMe
+
