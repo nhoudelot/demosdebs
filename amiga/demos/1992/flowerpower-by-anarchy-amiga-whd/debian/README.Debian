@@ -1,0 +1,42 @@
+flowerpower-by-anarchy-amiga-whd for Debian
+-------------------------------------------
+
+Flower Power is a trackmo for Amiga OCS/ECS released by Anarchy in
+October 1992, winner of the Amiga demo competition at Digital Symposium
+1992 (https://www.pouet.net/prod.php?which=3037).
+
+The package version (1.1) is the version of the WHDLoad install
+(StingRay, 18.03.2022), see /usr/share/doc/flowerpower-by-anarchy-amiga-whd/ReadMe.
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/flowerpower-by-anarchy-amiga-whd/flowerpower-by-anarchy-amiga-whd.fs-uae.
+ - Emulated machine: Amiga 1200 (amiga_model = A1200) with 4 MiB of fast
+   memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. WHDLoad must write next to its slave,
+   so the launcher extracts DH1.zip into
+   /tmp/flowerpower-by-anarchy-amiga-whd/, mounted as DH1:, and removes
+   it when fs-uae exits. The WHDStartup script runs
+   "WHDLoad FlowerPower.Slave PRELOAD", then closes fs-uae with
+   "uae-configuration SPC_QUIT 1".
+
+Usage
+ - flowerpower-by-anarchy-amiga-whd starts the demo in full screen
+   (since common-install-function-ddebs 1.85),
+   flowerpower-by-anarchy-amiga-whd --window in a 720x576 window.
+ - F10 quits the demo (WHDLoad QuitKey), then fs-uae.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Known issue
+ - With WHDLoad 20.1 (amiga-whdloadharddisk 1.21), WHDLoad stopped once
+   in three tests at about 30 s with 'Exception "Line 1111 Emulator"
+   ($2C) at $50000'. The other runs, and all runs with WHDLoad 19.2,
+   played the demo normally. Restart the demo if it happens.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 12:00:00 +0100
