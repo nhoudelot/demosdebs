@@ -1,3 +1,35 @@
+falling-by-realitybytes-amiga-whd (1.0+1-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205 and the WHDLoad hard disk 1.21
+  * debian/resources/falling-by-realitybytes-amiga-whd.png : added the
+    icon (Falling logo of the intro), the file was empty
+  * debian/control : credits and Icing 1999 compo result taken from
+    Pouët and from rb!-Falling.nfo, new description with the emulated
+    machine, ROM and media
+  * debian/control : depends on common-install-function-ddebs (>= 1.85):
+    the intro starts in full screen by default, --window starts it in a
+    window
+  * debian/scripts/falling-by-realitybytes-amiga-whd.fs-uae : DH1.zip is
+    mounted read-only from /usr/share instead of being extracted in /tmp
+    (the intro does not use WHDLoad and writes nothing), removed the
+    old ~/.local/share/whdload/ hard disk
+  * debian/scripts/falling-by-realitybytes-amiga-whd : no more extraction
+    in /tmp, new description
+  * debian/copyright : scene.org source and credits
+  * debian/falling-by-realitybytes-amiga-whd.6.md : rewritten (options,
+    keys, files), and added a French manual page
+  * debian/falling-by-realitybytes-amiga-whd.lintian-overrides :
+    groff-message overrides for the pandoc manual pages, removed the
+    binary prefix
+  * debian/README.Debian : added, describes how the intro is run
+  * debian/resources/falling-by-realitybytes-amiga-whd.desktop : new
+    comment, in English and French, added keywords
+  * debian/install : removed "./"
+  * debian/clean : added, removes the generated DH1.zip
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 16:30:00 +0100
+
 falling-by-realitybytes-amiga-whd (1.0+1-0ddebs10) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
