@@ -14,37 +14,76 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "final-by-unknown-atari" "6" "2016-09-03" "final User Manuals" ""
+.TH "final-by-unknown-atari" "6" "2026-12-06" "final User Manuals" ""
 .hy
 .SH NAME
 .PP
-final-by-unknown-atari - launcher for final
+final-by-unknown-atari - run the Atari ST scroller screen final by Zork
+of S.O.T.E.
+in Hatari
 .SH SYNOPSIS
 .PP
-final-by-unknown-atari [\f[I]options\f[R]]
+\f[B]final-by-unknown-atari\f[R] [\f[B]--window\f[R] |
+\f[B]--fullscreen\f[R] | \f[B]--version\f[R] | \f[B]--help\f[R]]
 .SH DESCRIPTION
 .PP
-final-by-unknown-atari - is the launcher for final that use hatari in
-back-end.
-.PD 0
-.P
-.PD
-Demo by unknown,released in 1997
-.SH OPTIONS
-.TP
---help
-Display help for the command
-.TP
---fullscreen
-Start in fullscreen
-.TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]final\f[R] is a small Atari ST screen with a three-bitplane bending
+scroller.
+Its scroll text says that the code was written by Zork of S.O.T.E.
+at the Mega-Leif convention in Uppsala, Sweden, in 1992, and that the
+text was typed in January 1997 in the STonX emulator.
+The music was ripped by Jacky of ACF.
 .PP
-\f[V]hatari\f[R](1)
+\f[B]final-by-unknown-atari\f[R] starts the screen in the Hatari
+emulator, as an Atari STe with 2 MB of memory and the EmuTOS ROM.
+The program is in the AUTO folder of an emulated hard disk: EmuTOS
+starts it at boot.
+.PP
+Hatari starts in full screen, without its status bar.
+\f[B]F11\f[R] (or \f[B]AltGr+F\f[R]) toggles full screen, \f[B]F12\f[R]
+opens the options of Hatari and \f[B]AltGr+Q\f[R] quits, without
+confirmation.
+.SH OPTIONS
+.PP
+Only one option can be given.
+.TP
+\f[B]--window\f[R]
+Start the screen in a window.
+.TP
+\f[B]--fullscreen\f[R]
+Start the screen in full screen (the default).
+.TP
+\f[B]--version\f[R]
+Display the launcher name and the copyright information, then exit.
+.TP
+\f[B]--help\f[R]
+Display help for the command and exit.
+.SH FILES
+.TP
+\f[I]/usr/share/final-by-unknown-atari/harddrive/auto/final.prg\f[R]
+The Atari ST program of the screen.
+.TP
+\f[I]/usr/share/hatari/tos.img\f[R]
+The EmuTOS ROM image, from the package hatari-emutos.
+.TP
+\f[I]\[ti]/.config/hatari/hatari.cfg\f[R]
+The configuration of Hatari (sound, display, keyboard\&...).
+The options given by the launcher take precedence over it.
 .SH BUGS
 .PP
 No known bugs.
+The name of the package says \[lq]unknown\[rq] because the author was
+not known when it was made.
+.SH SEE ALSO
+.PP
+\f[B]hatari\f[R](1)
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),unknown.
+.PP
+The screen was made by Zork of S.O.T.E.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Zork of
+S.O.T.E..

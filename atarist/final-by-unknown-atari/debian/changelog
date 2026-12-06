@@ -1,3 +1,42 @@
+final-by-unknown-atari (1.0+1-0ddebs10~ubuntu26.04) resolute; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Start in full screen by default, as on the original computer, and
+    added the --window option : depends on common-install-function-ddebs
+    (>= 1.83), whose endscript_atarist gives --fullscreen or --window to
+    run(); manual pages and README.Debian updated
+  * debian/scripts/final-by-unknown-atari : no status bar and no drive
+    LED (--statusbar false --drive-led false)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:00:00 +0100
+
+final-by-unknown-atari (1.0+1-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Credits : the author is Zork of S.O.T.E. (scroll text of final.prg),
+    in debian/control, debian/copyright, the launcher, the .desktop file
+    and the manual pages; explained in debian/README.source
+  * debian/control, debian/copyright : removed the Homepage on
+    tammat.mbnet.fi, no longer online (no Pouët page)
+  * debian/resources/final-by-unknown-atari.png : real 256x256 icon
+    (screenshot in Hatari), the file was empty
+  * debian/scripts/final-by-unknown-atari : give the options of the
+    launcher to hatari, --fullscreen was ignored; no confirmation when
+    quitting (--confirm-quit false); long options
+  * debian/control : depends on hatari, called by the launcher
+  * debian/final-by-unknown-atari.6.md : rewritten (description, Hatari
+    setup and shortcuts, FILES), and French version
+  * debian/README.Debian : options given to Hatari
+  * debian/resources/final-by-unknown-atari.desktop : new comment,
+    Keywords, Emulator category, French comment
+  * Removed debian/final-by-unknown-atari-docs.docs (no -docs package) and
+    the empty debian/docs
+  * debian/install : removed the trailing space
+  * debian/final-by-unknown-atari.lintian-overrides : groff-message of
+    the pandoc manual pages
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 00:45:00 +0100
+
 final-by-unknown-atari (1.0+1-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

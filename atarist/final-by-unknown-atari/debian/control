@@ -5,16 +5,21 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://tammat.mbnet.fi/hatari/games.shtml
 Rules-Requires-Root: no
 
 Package: final-by-unknown-atari
 Architecture: all
 Depends:
+ hatari,
  hatari-emutos,
- ${misc:Depends},
- common-install-function-ddebs(>=1.74)
-Description: Demo for Atari released in 1997
- Demo by unknown released in 1997
+ common-install-function-ddebs(>=1.83),
+ ${misc:Depends}
+Description: scroller screen for Atari ST by Zork of SOTE, 1992-1997
+ final is a small Atari ST screen with a three-bitplane bending scroller.
+ Its scroll text says that the code was written by Zork of S.O.T.E. at
+ the Mega-Leif convention in Uppsala, Sweden, in 1992, and that the text
+ was typed in January 1997 in the STonX emulator. The music was ripped by
+ Jacky of ACF.
  .
- -Atari program launched using hatari
+ The Atari ST program runs in the Hatari emulator, as an Atari STe with
+ EmuTOS (package hatari-emutos).
