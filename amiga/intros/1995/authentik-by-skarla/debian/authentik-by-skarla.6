@@ -14,37 +14,87 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "authentik-by-skarla" "6" "2015-08-15" "Authentik User Manuals" ""
+.TH "authentik-by-skarla" "6" "2026-12-06" "Version 1.0+5" "Games Manual"
 .hy
 .SH NAME
 .PP
-authentik-by-skarla - launcher for Authentik
+authentik-by-skarla - launcher for the Amiga demo Authentik by Skarla
 .SH SYNOPSIS
 .PP
-authentik-by-skarla [\f[I]options\f[R]]
+\f[B]authentik-by-skarla\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-authentik-by-skarla - is the launcher for Authentik that use fs-uae in
-back-end.
-.PD 0
-.P
-.PD
-demo discalified at The Party 1995
+\f[B]Authentik\f[R] is a demo for Amiga AGA released by Skarla at The
+Party 1995, where it was disqualified from the Amiga demo competition.
+Code by Jamie and MajorX, graphics by Norm, music by Marvin and objects
+by Horus.
+.PP
+\f[B]authentik-by-skarla\f[R] starts the demo with \f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 4000/040 with 8 MiB of fast memory,
+booted with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R]
+package: no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package.
+The demo and its WHDLoad installer, written by Psygore in 2002, are read
+from a second, read-only hard disk (\f[I]DH1.zip\f[R]).
+When the demo exits, fs-uae is closed.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F10\f[R]
+Quit the demo (WHDLoad quit key) and close fs-uae.
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/authentik-by-skarla/authentik-by-skarla.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/authentik-by-skarla/DH1.zip\f[R]
+Hard disk with the demo and its WHDLoad installer, mounted as DH1:.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=3716>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Skarla.
+.PP
+Authentik was made by Skarla.
+The WHDLoad installer was written by Psygore.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Skarla.

@@ -1,3 +1,33 @@
+authentik-by-skarla (1:1.0+5-0ddebs12) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205 and the WHDLoad hard disk 1.21
+  * debian/control : Authentik is a demo (Amiga AGA demo competition of
+    The Party 1995), not an intro; new description with the credits from
+    Pouët and from the demo, the emulated machine, ROM and media
+  * debian/control : depends on common-install-function-ddebs (>= 1.85):
+    the demo starts in full screen by default, --window starts it in a
+    window
+  * debian/copyright : scene.org source, credits, and the WHDLoad
+    installer by Psygore
+  * debian/scripts/authentik-by-skarla.fs-uae : removed the obsolete
+    hard_drive_2 (~/.local/share/whdload/), replaced by WHDSaves: since
+    the WHDLoad hard disk 1.7; fs-uae warned that the directory was
+    missing
+  * debian/authentik-by-skarla.6.md : rewritten (options, keys, files),
+    and added a French manual page
+  * debian/authentik-by-skarla.lintian-overrides : groff-message
+    overrides for the pandoc manual pages, national-encoding override for
+    the upstream ReadMe (ISO-8859-1), removed the binary prefix
+  * debian/README.Debian : added, describes how the demo is run
+  * debian/resources/authentik-by-skarla.desktop : new comment, in
+    English and French, added keywords
+  * debian/scripts/authentik-by-skarla : new description
+  * debian/install : removed "./"
+  * debian/clean : added, removes the generated DH1.zip
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 14:00:00 +0100
+
 authentik-by-skarla (1:1.0+5-0ddebs11) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
