@@ -1,0 +1,35 @@
+realityhasnomeaning-by-balance source
+-------------------------------------
+
+The orig tarball contains an uncrunched version of the intro executable
+(upstream version 1.0+5; 1.0+4 had the crunched release executable).
+
+The release file RealityHasNoMeaning (40880 bytes) is a one-hunk
+AmigaDOS executable crunched with Crunch-Mania 1.4-1.91 in address mode:
+its stub decrunches the absolute code to $30000, restores the registers
+saved at entry (movem.l (sp)+,d1-d7/a0-a6) and jumps to $30000.
+
+How the new executable was made:
+ - the stub was run in a 68020 emulator (Unicorn) until it jumped to
+   $30000; the memory it had written, $30000-$51674 (136820 bytes), was
+   saved;
+ - a new one-hunk executable (136908 bytes) was built: a 52-byte loader
+   saves d0-d7/a0-a6, copies the image to $30000, calls exec
+   CacheClearU when Exec is V37 or newer, restores the registers and
+   jumps to $30000, followed by the image. It has no relocations;
+ - the new executable was run in the same emulator: it writes exactly
+   the same 136820 bytes at $30000 before jumping to $30000;
+ - the intro was then run in fs-uae (A600, AROS ROM 20261205, WHDLoad
+   hard disk 1.21), with the same result as the crunched version.
+
+The uncrunched file is bigger, but it compresses better in the orig
+tarball and in the binary package (29 KiB instead of 39 KiB with xz).
+
+The loader copies the image without checking for overlap: the hunk must
+not be loaded inside $30000-$51674. With the 4 MiB of fast memory of the
+fs-uae configuration, the loader prefers fast memory for it, and the
+intro ran fine in the tests.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 15:00:00 +0100

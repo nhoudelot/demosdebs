@@ -14,41 +14,83 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "realityhasnomeaning-by-balance" "6" "2015-08-24" "Reality Has No Meaning User Manuals" ""
+.TH "realityhasnomeaning-by-balance" "6" "2026-12-06" "Version 1.0+5" "Games Manual"
 .hy
 .SH NAME
 .PP
-realityhasnomeaning-by-balance - launcher for Reality Has No Meaning
+realityhasnomeaning-by-balance - launcher for the Amiga intro Reality
+Has No Meaning by Balance
 .SH SYNOPSIS
 .PP
-realityhasnomeaning-by-balance [\f[I]options\f[R]]
+\f[B]realityhasnomeaning-by-balance\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-realityhasnomeaning-by-balance - is the launcher for Reality Has No
-Meaning that use fs-uae in back-end.
-.PD 0
-.P
-.PD
-intro ranked 4th at The Gathering 1993
+\f[B]Reality Has No Meaning\f[R] is a 40k intro for Amiga OCS/ECS by
+Balance, ranked 4th in the Amiga 40k intro competition at The Gathering
+1993.
+.PP
+\f[B]realityhasnomeaning-by-balance\f[R] starts the intro with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 600 with 4 MiB of fast memory, booted
+with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R] package:
+no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package, and the intro is read from a
+second, read-only hard disk (\f[I]DH1.zip\f[R]).
+When the intro exits, fs-uae is closed.
+.PP
+By default the intro runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the intro in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the intro in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/realityhasnomeaning-by-balance/realityhasnomeaning-by-balance.fs-uae\f[R]
+fs-uae configuration of the intro.
+.TP
+\f[I]/usr/share/realityhasnomeaning-by-balance/DH1.zip\f[R]
+Hard disk with the intro, mounted as DH1:.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=32190>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),balance.
+.PP
+Reality Has No Meaning was made by Balance.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Balance.
