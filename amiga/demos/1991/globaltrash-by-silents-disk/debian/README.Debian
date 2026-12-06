@@ -1,0 +1,29 @@
+globaltrash-by-silents-disk for Debian
+--------------------------------------
+
+Global Trash is a demo for Amiga OCS/ECS released by The Silents in April
+1991, ranked 1st at the Amiga Summit Convention 1991
+(https://www.pouet.net/prod.php?which=405).
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/globaltrash-by-silents-disk/globaltrash-by-silents-disk.fs-uae.
+ - Emulated machine: Amiga 500+ (amiga_model = A500+).
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the demo boots from its disk image, inserted in DF0:. The ADF
+   file is installed compressed with gzip (globaltrash-by-silents-disk.adz),
+   fs-uae reads it directly. There is no hard disk and no WHDLoad. The
+   demo starts after about 20 seconds.
+
+Usage
+ - globaltrash-by-silents-disk starts the demo in full screen (since
+   common-install-function-ddebs 1.85), globaltrash-by-silents-disk
+   --window in a 720x576 window.
+ - The demo does not close fs-uae when it ends. F12 opens the fs-uae menu
+   (which can quit fs-uae), Alt+Enter toggles fullscreen, F12+G releases
+   the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 22:10:00 +0100
