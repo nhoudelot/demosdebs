@@ -1,0 +1,28 @@
+hatari-emutos for Debian
+-----------------------
+
+The orig tarball is the binary archive emutos-1024k-<version>.zip of
+EmuTOS, repacked as tar.xz without its top directory (debian/watch,
+option repack):
+  https://sourceforge.net/projects/emutos/files/emutos/
+
+Why the 1024k image: since EmuTOS 1.x, the emutos-512k archive only has
+one image per language, made for the TT and the Falcon. The 1024 KB image
+etos1024k.img is multilingual and, according to its readme.txt, "the
+optimal one for Hatari, with any combination of emulated hardware" (it
+needs Hatari > 2.3.1 for an emulated TT or Falcon: bookworm and noble
+have 2.4.1). It is also the tos.img shipped with the upstream binaries
+of Hatari. Up to 1.0.1, this package installed etos512k.img.
+
+The Atari ST demos of the demosdebs repository were tested with this
+image in Hatari 2.4.1 (4getful, 4KKER, Babelfish, final, Flashback,
+Frenchies Intro, Weird Dithering Screen).
+
+The ROM image is not built from source: EmuTOS needs an m68k-atari-mint
+(or m68k-elf) cross-compiler, which Debian does not provide. The sources
+of each release are on the same SourceForge page (emutos-src-<version>
+archive), as required by the GPL.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 00:45:00 +0100

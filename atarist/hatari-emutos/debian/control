@@ -5,17 +5,22 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://emutos.sourceforge.net/
+Homepage: https://emutos.sourceforge.io/
 Rules-Requires-Root: no
 
 Package: hatari-emutos
 Architecture: all
 Depends:
- ${misc:Depends},
- hatari
-Description:  Free operating system for Atari hardware
- Free operating system for computers based on Motorola 68000 or ColdFire
- microprocessors.
+ hatari,
+ ${misc:Depends}
+Description: EmuTOS, free TOS replacement, as default ROM image of Hatari
+ EmuTOS is a free operating system for computers based on Motorola 68000
+ or ColdFire microprocessors. It is mainly designed to run on traditional
+ Atari hardware (ST, STe, Mega, TT, Falcon) and their emulators, and can
+ replace the original Atari TOS ROM.
  .
- EmuTOS is mainly designed to run on traditional Atari hardware (ST, TT, 
- Falcon) and their emulators.
+ This package installs the 1024 KB multilanguage image of EmuTOS, the one
+ recommended by the EmuTOS developers for Hatari with any emulated
+ machine, and makes it the default TOS image of Hatari
+ (/usr/share/hatari/tos.img). The Atari ST demos of this repository use
+ it to boot.

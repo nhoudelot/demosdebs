@@ -1,3 +1,27 @@
+hatari-emutos (1.4-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New upstream release 1.4
+  * Use the 1024k multilanguage image (etos1024k.img) instead of
+    etos512k.img: since EmuTOS 1.x the 512k archive only has one image per
+    language for the TT and the Falcon, and the 1024k image is the one
+    recommended for Hatari with any emulated machine
+  * debian/watch : follow emutos-1024k, and also match versions with two
+    numbers (1.3, 1.4)
+  * debian/hatari-emutos.links : ship the link /usr/share/hatari/tos.img
+    in the package, instead of creating it in postinst and deleting it in
+    postrm; postinst only creates it again on upgrade from an older
+    version, whose postrm deletes it
+  * debian/rules : install doc/changelog.txt as upstream changelog
+  * debian/docs : add incompatible.txt, emudesk.txt and tools.txt, drop
+    license.txt (GPL-2, already in debian/copyright)
+  * Removed the lintian overrides, the tags are fixed (one was malformed)
+  * debian/control : new description, Homepage on emutos.sourceforge.io
+  * debian/copyright : updated years, full GPL-2+ license header
+  * debian/README.source : origin of the orig tarball, choice of the image
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 00:45:00 +0100
+
 hatari-emutos (1.0.1-0ddebs5) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
