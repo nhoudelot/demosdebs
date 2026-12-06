@@ -1,0 +1,31 @@
+mindexpanding-by-melondezign for Debian
+---------------------------------------
+
+Mind Expanding is an intro for Amiga by Melon Dezign, ranked 22nd in the
+Amiga demo competition at The Party 1993
+(https://www.pouet.net/prod.php?which=4433).
+
+How the intro is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/mindexpanding-by-melondezign/mindexpanding-by-melondezign.fs-uae.
+ - Emulated machine: Amiga 1200 (amiga_model = A1200) with 4 MiB of fast
+   memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The intro itself (MindExpanding) is on a
+   second hard disk, DH1.zip, mounted read-only. Its WHDStartup script
+   starts the intro, then closes fs-uae with "uae-configuration SPC_QUIT 1".
+
+Usage
+ - mindexpanding-by-melondezign starts the intro in full screen (since
+   common-install-function-ddebs 1.85), mindexpanding-by-melondezign
+   --window in a 720x576 window.
+ - The intro starts with a text screen and waits for the left mouse
+   button.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 14:00:00 +0100
