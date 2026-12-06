@@ -14,42 +14,85 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "thekillingofanegg-by-slimproductions" "6" "2015-09-03" "The Killing of an Egg User Manuals" ""
+.TH "thekillingofanegg-by-slimproductions" "6" "2026-12-06" "Version 1.0+4" "Games Manual"
 .hy
 .SH NAME
 .PP
-thekillingofanegg-by-slimproductions - launcher for The Killing of an
-Egg
+thekillingofanegg-by-slimproductions - launcher for the Amiga intro The
+Killing of an Egg by Slim Productions
 .SH SYNOPSIS
 .PP
-thekillingofanegg-by-slimproductions [\f[I]options\f[R]]
+\f[B]thekillingofanegg-by-slimproductions\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-thekillingofanegg-by-slimproductions - is the launcher for The Killing
-of an Egg that use fs-uae in back-end.
-.PD 0
-.P
-.PD
-Intro ranked 5th at The Party 1994
+\f[B]The Killing of an Egg\f[R] is a 40k intro for Amiga OCS/ECS by Slim
+Productions, ranked 5th in the Amiga 40k intro competition at The Party
+1994, with code and design by Slim, graphics and animations by Nic, and
+the end tune by TDK.
+.PP
+\f[B]thekillingofanegg-by-slimproductions\f[R] starts the intro with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 1200 with 4 MiB of fast memory, booted
+with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R] package:
+no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package, and the intro is read from a
+second, read-only hard disk (\f[I]DH1.zip\f[R]).
+When the intro exits, fs-uae is closed.
+.PP
+By default the intro runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the intro in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the intro in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/thekillingofanegg-by-slimproductions/thekillingofanegg-by-slimproductions.fs-uae\f[R]
+fs-uae configuration of the intro.
+.TP
+\f[I]/usr/share/thekillingofanegg-by-slimproductions/DH1.zip\f[R]
+Hard disk with the intro, mounted as DH1:.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=8205>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Slim Productions.
+.PP
+The Killing of an Egg was made by Slim Productions.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Slim
+Productions.
