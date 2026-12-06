@@ -1,0 +1,31 @@
+censurationii-by-therapy source
+-------------------------------
+
+The orig tarball contains an uncrunched version of the intro executable
+(upstream version 1.0+5; 1.0+4 had the crunched release executable).
+
+The release file therapy.exe (40972 bytes, as on Aminet, demo/tp94) is
+an AmigaDOS executable crunched with Crunch-Mania ("CrunchMania Normal").
+
+How the new executable was made:
+ - therapy.exe was decrunched in fs-uae (AROS ROM 20261205, WHDLoad hard
+   disk 1.21) with xfdDecrunch 1.9 and xfdmaster.library, the standard
+   Amiga decruncher, which restores the original hunk executable
+   (218596 bytes);
+ - xfdmaster 1.38 (Aminet util/pack/xfdmaster.lha) gives the same
+   result;
+ - the intro was then run in fs-uae (A1200/020, AROS ROM 20261205,
+   WHDLoad hard disk 1.21) for 150 seconds, with the same effects as
+   the crunched version; it starts a few seconds earlier, since nothing
+   has to be decrunched.
+
+The uncrunched file is bigger, but it compresses better in the orig
+tarball (31 KiB instead of 40 KiB with xz) and in the binary package.
+
+The other crunched intros of 1994 (PowerPacker and StoneCracker
+variants) are not recognized by xfdmaster 1.9 or 1.38 and stay
+crunched.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 16:00:00 +0100
