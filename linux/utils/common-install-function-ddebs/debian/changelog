@@ -1,3 +1,28 @@
+common-install-function-ddebs (1.85-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * endscript_amiga : fs-uae starts in full screen by default
+    (--fullscreen), as on the original computer, like the DOSBox-X and
+    Hatari launchers; added the --window option, which gives
+    --fullscreen=0 to fs-uae (its options win over "fullscreen = " in the
+    configuration file of the package). This applies at once to all the
+    Amiga packages, which all use endscript_amiga
+  * NSH_std_usage_AMIGA() : lists --window, --fullscreen is the default
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 13:00:00 +0100
+
+common-install-function-ddebs (1.84-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * endscript_amiga : --fullscreen now gives --fullscreen to fs-uae,
+    instead of -fullscreen, that fs-uae ignores (its log shows
+    "fullscreen = 0"): the option did nothing for the Amiga demos
+  * NSH_std_usage_AMIGA() : gives the shortcuts of fs-uae to switch
+    between window and full screen (Alt+Enter, F12+F)
+  * NSH_RunAMIGA() : documented its two arguments
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 02:30:00 +0100
+
 common-install-function-ddebs (1.83-0ddebs1) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
