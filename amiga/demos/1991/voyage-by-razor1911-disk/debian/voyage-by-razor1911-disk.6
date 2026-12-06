@@ -14,41 +14,80 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "voyage-by-razor1911-disk" "6" "2014-12-08" "Voyage User Manuals" ""
+.TH "voyage-by-razor1911-disk" "6" "2026-12-06" "Version 1.0+6" "Games Manual"
 .hy
 .SH NAME
 .PP
-voyage-by-razor1911-disk - launcher for Voyage
+voyage-by-razor1911-disk - launcher for the Amiga demo Voyage by Razor
+1911
 .SH SYNOPSIS
 .PP
-voyage-by-razor1911-disk [\f[I]options\f[R]]
+\f[B]voyage-by-razor1911-disk\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-voyage-by-razor1911-disk - is the launcher for Voyage that use fs-uae in
-back-end.
-.PD 0
-.P
-.PD
-demo ranked 3rd at The Party 1991
+\f[B]Voyage\f[R] is a demo for Amiga OCS/ECS released by Razor 1911 in
+December 1991, ranked 3rd in the Amiga demo competition of The Party
+1991.
+.PP
+\f[B]voyage-by-razor1911-disk\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 500, booted with the free AROS ROM from
+the \f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart is
+needed.
+The demo boots from its disk image, inserted in the first floppy drive
+(DF0:), and starts after about 20 seconds.
+.PP
+By default the demo runs in full screen.
+The demo does not close fs-uae when it ends: quit fs-uae from its menu
+(\f[B]F12\f[R]) or close its window.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu, which can also quit fs-uae.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/voyage-by-razor1911-disk/voyage-by-razor1911-disk.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/voyage-by-razor1911-disk/voyage-by-razor1911-disk.adz\f[R]
+Disk image of the demo (gzip-compressed ADF).
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=3521>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Razor1911.
+.PP
+Voyage was made by Razor 1911.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Razor 1911.

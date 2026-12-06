@@ -1,0 +1,29 @@
+voyage-by-razor1911-disk for Debian
+-----------------------------------
+
+Voyage is a demo for Amiga OCS/ECS released by Razor 1911 in December
+1991, ranked 3rd at The Party 1991
+(https://www.pouet.net/prod.php?which=3521).
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/voyage-by-razor1911-disk/voyage-by-razor1911-disk.fs-uae.
+ - Emulated machine: Amiga 500 (amiga_model = A500).
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the demo boots from its disk image, inserted in DF0:. The ADF
+   file is installed compressed with gzip (voyage-by-razor1911-disk.adz),
+   fs-uae reads it directly. There is no hard disk and no WHDLoad. The
+   demo starts after about 20 seconds.
+
+Usage
+ - voyage-by-razor1911-disk starts the demo in full screen (since
+   common-install-function-ddebs 1.85), voyage-by-razor1911-disk --window
+   in a 720x576 window.
+ - The demo does not close fs-uae when it ends. F12 opens the fs-uae menu
+   (which can quit fs-uae), Alt+Enter toggles fullscreen, F12+G releases
+   the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 06 Dec 2026 22:10:00 +0100
