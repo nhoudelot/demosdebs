@@ -1,16 +1,25 @@
-Source: win32-ijldll112
+Source: ijldll112-win32
 Section: utils
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://www.un4seen.com/download.php?bass10
+Homepage: https://web.archive.org/web/20010124060400/http://developer.intel.com:80/software/products/perflib/ijl/index.htm
 Rules-Requires-Root: no
 
-Package: win32-ijldll112
+Package: ijldll112-win32
 Architecture: all
 Depends:
  ${misc:Depends}
-Description: Bass.dll v1.0 by Ian Luck, released in 2001
- Sound Library for win32 app, launched with Wine.
+Provides: win32-ijldll112 (= ${binary:Version})
+Replaces: win32-ijldll112 (<< 1.0-0ddebs5~)
+Breaks: win32-ijldll112 (<< 1.0-0ddebs5~)
+Description: Intel JPEG Library 1.1.2 (1999) for Windows programs run with Wine
+ The Intel JPEG Library (IJL) decodes and encodes JPEG images with
+ MMX-optimized code. Many Windows demos of the years 2000 load their pictures
+ and textures with it.
+ .
+ This package installs ijl11.dll version 1.1.2 (retail version, 1999) under
+ /usr/share/win32/dlls/ijl112/, where the Windows demos of the demosdebs
+ repository link it next to their executable.
