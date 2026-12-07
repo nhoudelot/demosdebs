@@ -1,0 +1,37 @@
+plays2unlimited-by-scoopex for Debian
+-------------------------------------
+
+Scoopex Plays 2 Unlimited is a two-disk music disk for Amiga OCS/ECS
+released by Scoopex at The Gathering 1993
+(https://www.pouet.net/prod.php?which=21401).
+
+The package version (1.1a) is the version of the WHDLoad install
+(StingRay, 29.05.2022), see /usr/share/doc/plays2unlimited-by-scoopex/ReadMe.
+
+How the music disk is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/plays2unlimited-by-scoopex/plays2unlimited-by-scoopex.fs-uae.
+ - Emulated machine: Amiga 4000/040 (amiga_model = A4000/040) with 4 MiB
+   of fast memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. WHDLoad must write next to its slave,
+   so the launcher extracts DH1.zip into /tmp/plays2unlimited-by-scoopex/,
+   mounted as DH1:, and removes it when fs-uae exits. The WHDStartup
+   script runs "WHDLoad ScoopexPlays2Unlimited.slave PRELOAD", then closes
+   fs-uae with "uae-configuration SPC_QUIT 1".
+
+Usage
+ - plays2unlimited-by-scoopex starts the music disk in full screen (since
+   common-install-function-ddebs 1.85), plays2unlimited-by-scoopex
+   --window in a 720x576 window.
+ - After the title screens, click the left mouse button ("press mouse")
+   to start the music disk.
+ - F10 quits the music disk (WHDLoad QuitKey), then fs-uae.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 01:00:00 +0100

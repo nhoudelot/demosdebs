@@ -14,41 +14,92 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "plays2unlimited-by-scoopex" "6" "2015-08-11" "Plays 2 unlimited User Manuals" ""
+.TH "plays2unlimited-by-scoopex" "6" "2026-12-07" "Version 1.1a" "Games Manual"
 .hy
 .SH NAME
 .PP
-plays2unlimited-by-scoopex - launcher for Plays 2 unlimited
+plays2unlimited-by-scoopex - launcher for the Amiga music disk Scoopex
+Plays 2 Unlimited
 .SH SYNOPSIS
 .PP
-plays2unlimited-by-scoopex [\f[I]options\f[R]]
+\f[B]plays2unlimited-by-scoopex\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-plays2unlimited-by-scoopex - is the launcher for Plays 2 unlimited that
-use fs-uae in back-end.
-.PD 0
-.P
-.PD
-released at The Gathering 1993
+\f[B]Scoopex Plays 2 Unlimited\f[R] is a two-disk music disk for Amiga
+OCS/ECS released by Scoopex at The Gathering 1993, made by Jaz and
+Decker.
+.PP
+\f[B]plays2unlimited-by-scoopex\f[R] starts the music disk with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 4000/040 with 4 MiB of fast memory,
+booted with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R]
+package: no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package.
+The music disk is run by WHDLoad, with the install made by Mick (version
+1.0) and StingRay (version 1.1A): its files are extracted from
+\f[I]DH1.zip\f[R] into \f[I]/tmp/plays2unlimited-by-scoopex/\f[R],
+mounted as DH1:, and removed when fs-uae exits.
+When the music disk is quit, fs-uae is closed.
+.PP
+By default the music disk runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the music disk in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the music disk in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F10\f[R]
+Quit the music disk (WHDLoad quit key), then fs-uae.
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/plays2unlimited-by-scoopex/plays2unlimited-by-scoopex.fs-uae\f[R]
+fs-uae configuration of the music disk.
+.TP
+\f[I]/usr/share/plays2unlimited-by-scoopex/DH1.zip\f[R]
+WHDLoad install of the music disk.
+.TP
+\f[I]/tmp/plays2unlimited-by-scoopex/\f[R]
+Temporary copy of DH1.zip, mounted as DH1: while the music disk runs.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=21401>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Scoopex.
+.PP
+Scoopex Plays 2 Unlimited was made by Scoopex.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Scoopex.
