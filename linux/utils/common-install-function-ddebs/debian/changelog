@@ -1,4 +1,22 @@
-common-install-function-ddebs (1.86-0ddebs1~ubuntu26.04) resolute; urgency=medium
+common-install-function-ddebs (1.87-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * endscript_wine : it is again the launcher of the Windows packages, with
+    the content of endscript_wine2 (Wine, dxvk, d7vk). The PlayOnLinux
+    options (--setintegrated, --setvdesktop, --setwine, --reset) are
+    removed: they called NSH_WINE_prepare_std_first_run, which no longer
+    exists
+  * endscript_wine2 : only sources endscript_wine, for the packages that
+    still use it. --reset is removed there too
+  * NSH_WINE_std_usage(), NSH_WINE_version(), NSH_WINE_run(),
+    NSH_WINE_run_specific() : the functions of endscript_wine, before named
+    NSH_WINE2_*; NSH_WINE2_std_usage(), NSH_WINE2_version(),
+    NSH_WINE2_run() and NSH_WINE2_run_specific() are kept and call them
+  * NSH_WINE_std_usage() : lists APP_DXVK_DEBUG
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 23:10:00 +0100
+
+common-install-function-ddebs (1.86-0ddebs1) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
   * NSH_CreateWHDSaves() : creates $HOME/.local/share/games/fs-uae/WHDSaves,
