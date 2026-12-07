@@ -8,3 +8,9 @@ override_dh_install:
 	cd DH1 && zip -r -9 ../DH1.zip .
 	dh_install
 
+override_dh_installdocs:
+	dh_installdocs
+	for f in debian/quest-by-iris/usr/share/doc/quest-by-iris/*; do \
+		iconv -f UTF-8 -t UTF-8 "$$f" > /dev/null 2>&1 || \
+		{ iconv -f ISO-8859-1 -t UTF-8 "$$f" > "$$f.utf8" && mv "$$f.utf8" "$$f"; }; \
+	done
