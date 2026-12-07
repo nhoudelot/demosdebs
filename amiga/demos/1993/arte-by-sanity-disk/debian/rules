@@ -4,6 +4,5 @@
 	dh $@
 
 override_dh_install:
-	gzip -c arte-by-sanity-disk.adf > arte-by-sanity-disk.adz
+	cd DH1 && zip -r -9 ../DH1.zip .
 	dh_install
-

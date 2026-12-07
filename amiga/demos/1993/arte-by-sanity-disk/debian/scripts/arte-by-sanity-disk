@@ -6,16 +6,17 @@ domain=arte-by-sanity-disk
 
 APP_FULLNAME="Arte"
 APP_COPYRIGHT="Sanity"
-APP_DESC="demo ranked 3rd at The Party 1993"
+APP_DESC="Amiga demo ranked 3rd at The Party 1993"
 
 function prerun()
 {
-	sleep 1
+	NSH_CreateWHDSaves
+	NSH_ExtractDH1
 }
 
 function postrun()
 {
-	sleep 1
+	NSH_RemoveDH1
 }
 
 source /usr/share/common-install-function-ddebs/endscript_amiga

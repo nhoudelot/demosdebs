@@ -3,7 +3,8 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13)
+ debhelper-compat (= 13),
+ zip
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=1477
 Rules-Requires-Root: no
@@ -11,12 +12,16 @@ Rules-Requires-Root: no
 Package: arte-by-sanity-disk
 Architecture: all
 Depends:
- fs-uae(>=2.6),
- common-install-function-ddebs(>=1.71),
- ${misc:Depends},
+ fs-uae (>= 2.6),
  amiga-kickstartaros,
-Description: Amiga demo released in 1993
- demo ranked 3rd at The Party 1993
+ amiga-whdloadharddisk (>= 1.10),
+ common-install-function-ddebs (>= 1.86),
+ ${misc:Depends}
+Description: Amiga demo by Sanity released in 1993
+ Arte is a demo for Amiga OCS/ECS released by Sanity at The Party 1993,
+ where it ranked 3rd in the Amiga demo competition. Code by Chaos and
+ Mr. Pet, music by Moby.
  .
- -Amiga program launched using fs-uae
- -Kickstart *NOT* needed
+ The demo is run by WHDLoad from the image of its original disk, with
+ the install made by Mr.Larmer and Wepl (version 1.5). fs-uae emulates
+ an Amiga 1200 with the free AROS ROM: no Commodore Kickstart is needed.
