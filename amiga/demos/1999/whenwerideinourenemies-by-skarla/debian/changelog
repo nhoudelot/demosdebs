@@ -1,3 +1,33 @@
+whenwerideinourenemies-by-skarla (1:1.0+3-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205 and the WHDLoad hard disk 1.21
+  * debian/resources/whenwerideinourenemies-by-skarla.png : added the
+    icon, the file was empty (taken from the end title of the demo)
+  * debian/control : new description with the party ranking, the credits
+    (Pouët and Readme.txt), the emulated machine, ROM and media
+  * debian/control : depends on common-install-function-ddebs (>= 1.86):
+    the demo starts in full screen by default, --window starts it in a
+    window, and WHDSaves is created in the right place
+  * debian/copyright : scene.org source and credits, full GPL-2 notice
+  * debian/whenwerideinourenemies-by-skarla.6.md : rewritten (options,
+    keys, files), and added a French manual page
+  * debian/whenwerideinourenemies-by-skarla.lintian-overrides :
+    groff-message overrides for the pandoc manual pages, override for
+    using-first-person-in-description ("We" and "Our" come from the
+    title of the demo), removed the binary prefix
+  * debian/README.Debian : added, describes how the demo is run
+  * debian/resources/whenwerideinourenemies-by-skarla.desktop : new
+    comment, in English and French, added keywords
+  * debian/scripts/whenwerideinourenemies-by-skarla : new description,
+    creates the WHDSaves directory
+  * debian/scripts/whenwerideinourenemies-by-skarla.fs-uae : removed the
+    obsolete hard_drive_2 (~/.local/share/whdload/)
+  * debian/install : removed "./" and trailing spaces
+  * debian/clean : added, removes the generated DH1.zip
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 12:00:00 +0100
+
 whenwerideinourenemies-by-skarla (1:1.0+3-0ddebs9) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

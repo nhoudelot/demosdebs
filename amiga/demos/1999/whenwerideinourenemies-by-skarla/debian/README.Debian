@@ -1,0 +1,30 @@
+whenwerideinourenemies-by-skarla for Debian
+-------------------------------------------
+
+When We Ride On Our Enemies is a 3D demo for Amiga AGA by Skarla,
+released at Mekka & Symposium 1999, where it ranked 2nd in the Amiga demo
+competition (https://www.pouet.net/prod.php?which=2857). It was made for
+a 68060, and also runs on a 68030 or 68040 with FPU.
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/whenwerideinourenemies-by-skarla/whenwerideinourenemies-by-skarla.fs-uae.
+ - Emulated machine: Amiga 4000/040 (amiga_model = A4000/040) with 8 MiB
+   of fast memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The demo itself (Ride.exe) is on a
+   second hard disk, DH1.zip, mounted read-only. Its WHDStartup script
+   runs SetPatch, starts the demo, then closes fs-uae with
+   "uae-configuration SPC_QUIT 1".
+
+Usage
+ - whenwerideinourenemies-by-skarla starts the demo in full screen,
+   whenwerideinourenemies-by-skarla --window in a 720x576 window.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 12:00:00 +0100
