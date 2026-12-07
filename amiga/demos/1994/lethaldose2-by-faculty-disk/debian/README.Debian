@@ -1,0 +1,36 @@
+lethaldose2-by-faculty-disk for Debian
+--------------------------------------
+
+Lethal Dose 2 is a two-disk demo for Amiga AGA released by Faculty in
+April 1994 at The Hammering 1994, where it won the Amiga demo
+competition (https://www.pouet.net/prod.php?which=12348).
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/lethaldose2-by-faculty-disk/lethaldose2-by-faculty-disk.fs-uae.
+ - Emulated machine: Amiga 1200 with a 68020 (amiga_model = A1200/020)
+   and 4 MiB of fast memory. Up to 1:1.0+3-0ddebs8 the configuration
+   used a plain A1200 without fast memory: with the AROS ROM 20261205
+   the demo then stays on a grey screen. With the 68020 and fast memory
+   it boots, as with a Commodore Kickstart 3.1.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the images of the two original disks (trackmo, no AmigaDOS
+   filesystem), gzipped as .adz. The first disk is in DF0:, both disks
+   are in the fs-uae swap list. There is no WHDLoad install of this demo.
+
+Changing disks
+ - When the first part is over, the demo shows "Insert Disk and Press
+   Mouse". Open the fs-uae menu (F12), put disk 2 in DF0:, close the
+   menu, then press the right mouse button. The demo only reads DF0:.
+
+Usage
+ - lethaldose2-by-faculty-disk starts the demo in full screen (since
+   common-install-function-ddebs 1.85), lethaldose2-by-faculty-disk
+   --window in a 720x576 window.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse. fs-uae is not closed at the end of the demo.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 02:00:00 +0100

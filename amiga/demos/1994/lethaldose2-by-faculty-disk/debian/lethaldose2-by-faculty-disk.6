@@ -14,41 +14,84 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "lethaldose2-by-faculty-disk" "6" "2014-12-10" "Lethal Dose 2 User Manuals" ""
+.TH "lethaldose2-by-faculty-disk" "6" "2026-12-07" "Version 1.0+3" "Games Manual"
 .hy
 .SH NAME
 .PP
-lethaldose2-by-faculty-disk - launcher for Lethal Dose 2
+lethaldose2-by-faculty-disk - launcher for the Amiga demo Lethal Dose 2
+by Faculty
 .SH SYNOPSIS
 .PP
-lethaldose2-by-faculty-disk [\f[I]options\f[R]]
+\f[B]lethaldose2-by-faculty-disk\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-lethaldose2-by-faculty-disk - is the launcher for Lethal Dose 2 that use
-fs-uae in back-end.
-.PD 0
-.P
-.PD
-demo ranked 1st at The Hammering 1994
+\f[B]Lethal Dose 2\f[R] is a two-disk demo for Amiga AGA released by
+Faculty in April 1994 at The Hammering 1994, where it won the Amiga demo
+competition.
+.PP
+\f[B]lethaldose2-by-faculty-disk\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 1200 with a 68020 and 4 MiB of fast
+memory, booted with the free AROS ROM from the
+\f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart is needed.
+The demo boots from the image of its first disk in DF0:.
+.PP
+When the first part is over, the demo shows \[lq]Insert Disk and Press
+Mouse\[rq]: open the fs-uae menu (\f[B]F12\f[R]), put the second disk
+(\f[I]lethaldose2-by-faculty-disk2.adz\f[R]) in DF0:, close the menu,
+then press the right mouse button.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu, to change the disk in DF0: or quit fs-uae.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/lethaldose2-by-faculty-disk/lethaldose2-by-faculty-disk.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/lethaldose2-by-faculty-disk/lethaldose2-by-faculty-disk1.adz\f[R], \f[I]lethaldose2-by-faculty-disk2.adz\f[R]
+Images of the two disks of the demo.
 .SH BUGS
 .PP
-No known bugs.
+The second disk must be inserted by hand from the fs-uae menu.
+fs-uae is not closed at the end of the demo: use the fs-uae menu or
+close the window.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=12348>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Faculty.
+.PP
+Lethal Dose 2 was made by Faculty.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Faculty.

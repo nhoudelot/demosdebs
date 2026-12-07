@@ -1,3 +1,32 @@
+lethaldose2-by-faculty-disk (1:1.0+3-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205
+  * debian/scripts/lethaldose2-by-faculty-disk.fs-uae : Amiga 1200 with a
+    68020 and 4 MiB of fast memory: with a plain A1200 the demo stayed on
+    a grey screen
+  * debian/control : party (The Hammering 1994, 1st) taken from Pouët, new
+    description with the emulated machine, ROM, media and disk change
+  * debian/control : depends on common-install-function-ddebs (>= 1.86):
+    the demo starts in full screen by default, --window starts it in a
+    window
+  * debian/copyright : upstream name and contact, scene.org source of the
+    two disks
+  * debian/lethaldose2-by-faculty-disk.6.md : rewritten (options, keys,
+    files, how to insert the second disk), and added a French manual page
+  * debian/lethaldose2-by-faculty-disk.lintian-overrides : groff-message
+    overrides for the pandoc manual pages, removed the binary prefix
+  * debian/README.Debian : added, describes how the demo is run and how
+    to insert the second disk
+  * debian/resources/lethaldose2-by-faculty-disk.desktop : new comment, in
+    English and French, added keywords
+  * debian/scripts/lethaldose2-by-faculty-disk : new description
+  * debian/install : removed "./" and trailing spaces
+  * debian/rules : gzip -9 -n for the disk images
+  * debian/clean : added, removes the generated .adz files
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 02:00:00 +0100
+
 lethaldose2-by-faculty-disk (1:1.0+3-0ddebs8) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
