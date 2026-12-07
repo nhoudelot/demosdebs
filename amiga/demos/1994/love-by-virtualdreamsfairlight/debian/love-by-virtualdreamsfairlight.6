@@ -14,38 +14,90 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "love-by-virtualdreamsfairlight" "6" "2014-12-13" "Love User Manuals" ""
+.TH "love-by-virtualdreamsfairlight" "6" "2026-12-07" "Version 1.0+5" "Games Manual"
 .hy
 .SH NAME
 .PP
-love-by-virtualdreamsfairlight - launcher for Love
+love-by-virtualdreamsfairlight - launcher for the Amiga demo Love by
+Virtual Dreams and Fairlight
 .SH SYNOPSIS
 .PP
-love-by-virtualdreamsfairlight [\f[I]options\f[R]]
+\f[B]love-by-virtualdreamsfairlight\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-love-by-virtualdreamsfairlight - is the launcher for Love that use
-fs-uae in back-end.
-.PD 0
-.P
-.PD
-Demo ranked 1st at South Sealand Party 1994
+\f[B]Love\f[R] is a demo for Amiga AGA released by Virtual Dreams and
+Fairlight in June 1994 at the South Sealand Party, where it won the
+Amiga demo competition.
+Code by Skull, graphics by Sulevi, music by Jogeir.
+.PP
+\f[B]love-by-virtualdreamsfairlight\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 1200 with a 68020 and 4 MiB of fast
+memory, booted with the free AROS ROM from the
+\f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package.
+The demo is run by the WHDLoad install made by Mr.Larmer and Wepl
+(version 1.0), from a second, read-only hard disk (\f[I]DH1.zip\f[R]).
+When the demo is quit, fs-uae is closed.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F10\f[R]
+Quit the demo (WHDLoad QuitKey), then fs-uae.
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/love-by-virtualdreamsfairlight/love-by-virtualdreamsfairlight.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/love-by-virtualdreamsfairlight/DH1.zip\f[R]
+Hard disk with the demo and its WHDLoad install, mounted as DH1:.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=409>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Virtual Dreams and
-Fairlight.
+.PP
+Love was made by Virtual Dreams and Fairlight.
+The WHDLoad install was made by Mr.Larmer and Wepl.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Virtual Dreams
+and Fairlight.
