@@ -1,0 +1,29 @@
+adn-by-oxygene for Debian
+-------------------------
+
+ADN (Another Dream Now) is a demo for Amiga AGA released by Oxygene in
+September 1994 at the 3S Party, where it won the Amiga demo competition
+(https://www.pouet.net/prod.php?which=7621).
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/adn-by-oxygene/adn-by-oxygene.fs-uae.
+ - Emulated machine: Amiga 1200 with a 68020 (amiga_model = A1200/020)
+   and 4 MiB of fast memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The demo itself (ADN2.exe) is on a
+   second hard disk, DH1.zip, mounted read-only. Its WHDStartup script
+   starts the demo, then closes fs-uae with "uae-configuration SPC_QUIT 1".
+
+Usage
+ - adn-by-oxygene starts the demo in full screen (since
+   common-install-function-ddebs 1.85), adn-by-oxygene --window in a
+   720x576 window.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 02:00:00 +0100
