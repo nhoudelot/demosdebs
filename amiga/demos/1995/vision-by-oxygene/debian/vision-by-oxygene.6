@@ -14,41 +14,82 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "vision-by-oxygene" "6" "2015-08-15" "vision User Manuals" ""
+.TH "vision-by-oxygene" "6" "2026-12-07" "Version 1.0+4" "Games Manual"
 .hy
 .SH NAME
 .PP
-vision-by-oxygene - launcher for vision
+vision-by-oxygene - launcher for the Amiga demo Vision by Oxygene
 .SH SYNOPSIS
 .PP
-vision-by-oxygene [\f[I]options\f[R]]
+\f[B]vision-by-oxygene\f[R] [\f[B]--fullscreen\f[R] | \f[B]--window\f[R]
+| \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-vision-by-oxygene - is the launcher for vision that use fs-uae in
-back-end.
-.PD 0
-.P
-.PD
-demo ranked 2nd at The Party 1995
+\f[B]Vision\f[R] is a demo for Amiga AGA released by Oxygene in December
+1995, ranked 2nd in the Amiga demo competition at The Party 1995, with
+code by Oxbab, graphics by Niko, Mon and Spiral, and music by Clawz of
+Bomb.
+.PP
+\f[B]vision-by-oxygene\f[R] starts the demo with \f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 1200 with a 68020 and 4 MiB of fast
+memory, booted with the free AROS ROM from the
+\f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package, and the demo is read from a
+second, read-only hard disk (\f[I]DH1.zip\f[R]).
+When the demo exits, fs-uae is closed.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/vision-by-oxygene/vision-by-oxygene.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/vision-by-oxygene/DH1.zip\f[R]
+Hard disk with the demo, mounted as DH1:.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=3032>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Oxygene.
+.PP
+Vision was made by Oxygene.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Oxygene.
