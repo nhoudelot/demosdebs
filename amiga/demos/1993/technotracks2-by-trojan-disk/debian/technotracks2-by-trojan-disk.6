@@ -14,41 +14,78 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "technotracks2-by-trojan-disk" "6" "2015-08-11" "Techno Tracks 2 User Manuals" ""
+.TH "technotracks2-by-trojan-disk" "6" "2026-12-07" "Version 1.0+5" "Games Manual"
 .hy
 .SH NAME
 .PP
-technotracks2-by-trojan-disk- launcher for Techno Tracks 2
+technotracks2-by-trojan-disk - launcher for the Amiga demo Techno Tracks
+2 by Trojans
 .SH SYNOPSIS
 .PP
-technotracks2-by-trojan-disk [\f[I]options\f[R]]
+\f[B]technotracks2-by-trojan-disk\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-technotracks2-by-trojan-disk - is the launcher for Techno Tracks 2 that
-use fs-uae in back-end.
-.PD 0
-.P
-.PD
-Released at The Gathering 1993
+\f[B]Techno Tracks 2\f[R] is a demo for Amiga OCS/ECS released by
+Trojans at The Gathering 1993.
+.PP
+\f[B]technotracks2-by-trojan-disk\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 500+, booted with the free AROS ROM
+from the \f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart
+is needed.
+The demo boots from its floppy disk image in drive DF0:.
+It does not close fs-uae at the end: quit fs-uae from its menu
+(\f[B]F12\f[R]) or by closing its window.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/technotracks2-by-trojan-disk/technotracks2-by-trojan-disk.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/technotracks2-by-trojan-disk/technotracks2-by-trojan-disk.adz\f[R]
+Floppy disk image of the demo (gzip-compressed ADF).
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=16468>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Trojans.
+.PP
+Techno Tracks 2 was made by Trojans.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Trojans.
