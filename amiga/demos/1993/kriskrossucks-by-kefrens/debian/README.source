@@ -1,0 +1,38 @@
+kriskrossucks-by-kefrens source
+-------------------------------
+
+The orig tarball contains an uncrunched version of the intro executable
+(upstream version 1.0+5; 1.0+4 had the crunched release executable).
+
+The release file Kefrens.KrisKros (335676 bytes) is a one-hunk AmigaDOS
+executable crunched with StoneCracker 2.70-2.71 in absolute mode: its
+stub saves d0-d7/a0-a6, decrunches the absolute code to $123000-$194000
+(in the second MiB of chip memory), restores the registers
+(movem.l (sp)+,d0-d7/a0-a6) and jumps to $123000.
+
+How the new executable was made:
+ - the stub was run in a 68020 emulator (Unicorn) until it jumped to
+   $123000; the memory it had written, $123000-$194000 (462848 bytes),
+   was saved;
+ - a new one-hunk executable (462936 bytes) was built: a 52-byte loader
+   saves d0-d7/a0-a6, copies the image to $123000, calls exec
+   CacheClearU when Exec is V37 or newer, restores the registers and
+   jumps to $123000, followed by the image. It has no relocations;
+ - the new executable was run in the same emulator: it writes exactly
+   the same 462848 bytes at $123000 before jumping to $123000;
+ - the intro was then run in fs-uae (A1200, AROS ROM 20261205, WHDLoad
+   hard disk 1.21), with the same result as the crunched version, minus
+   the colour stripes of the decrunching.
+
+The uncrunched file is bigger, but it compresses better in the orig
+tarball and in the binary package (264 KiB instead of 319 KiB with xz).
+
+The loader copies the image without checking for overlap: the hunk must
+not be loaded inside $123000-$194000. With the 4 MiB of fast memory of
+the fs-uae configuration, the loader prefers fast memory for it, and the
+intro ran fine in the tests. The intro needs 2 MiB of chip memory, like
+the original.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 01:00:00 +0100
