@@ -1,0 +1,36 @@
+harmagedon-by-infect-amiga-whd for Debian
+-----------------------------------------
+
+Harmagedon is a demo for Amiga AGA released by Infect at The Party 1993,
+where it ranked 5th in the Amiga demo competition
+(https://www.pouet.net/prod.php?which=12435).
+
+The package version (1.01) is the version of the WHDLoad install
+(StingRay, 16.01.2022), see /usr/share/doc/harmagedon-by-infect-amiga-whd/ReadMe.
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/harmagedon-by-infect-amiga-whd/harmagedon-by-infect-amiga-whd.fs-uae.
+ - Emulated machine: Amiga 4000/040 (amiga_model = A4000/040) with 4 MiB
+   of fast memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. WHDLoad must write next to its slave,
+   so the launcher extracts DH1.zip into
+   /tmp/harmagedon-by-infect-amiga-whd/, mounted as DH1:, and removes it
+   when fs-uae exits. The WHDStartup script runs
+   "WHDLoad Harmagedon.slave PRELOAD", then closes fs-uae with
+   "uae-configuration SPC_QUIT 1".
+
+Usage
+ - harmagedon-by-infect-amiga-whd starts the demo in full screen (since
+   common-install-function-ddebs 1.85), harmagedon-by-infect-amiga-whd
+   --window in a 720x576 window.
+ - F10 quits the demo (WHDLoad QuitKey), then fs-uae.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 01:00:00 +0100

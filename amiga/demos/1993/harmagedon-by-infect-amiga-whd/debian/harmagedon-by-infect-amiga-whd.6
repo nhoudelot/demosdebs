@@ -14,37 +14,91 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "harmagedon-by-infect-amiga-whd" "6" "2020-06-09" "Harmagedon User Manuals" ""
+.TH "harmagedon-by-infect-amiga-whd" "6" "2026-12-07" "Version 1.01" "Games Manual"
 .hy
 .SH NAME
 .PP
-harmagedon-by-infect-amiga-whd - the command to run Harmagedon.
+harmagedon-by-infect-amiga-whd - launcher for the Amiga demo Harmagedon
+by Infect
 .SH SYNOPSIS
 .PP
-harmagedon-by-infect-amiga-whd [\f[I]options\f[R]]
+\f[B]harmagedon-by-infect-amiga-whd\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-Harmagedon is a demonstration released by Infect in 1993.
-harmagedon-by-infect-amiga-whd is the launcher to run it.
+\f[B]Harmagedon\f[R] is a demo for Amiga AGA released by Infect at The
+Party 1993, where it ranked 5th in the Amiga demo competition.
+.PP
+\f[B]harmagedon-by-infect-amiga-whd\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 4000/040 with 4 MiB of fast memory,
+booted with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R]
+package: no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package.
+The demo is run by WHDLoad, with the install made by StingRay (version
+1.01): its files are extracted from \f[I]DH1.zip\f[R] into
+\f[I]/tmp/harmagedon-by-infect-amiga-whd/\f[R], mounted as DH1:, and
+removed when fs-uae exits.
+When the demo is quit, fs-uae is closed.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---fullscreen
-Start demo in fullscreen
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---version
-Display version and author information
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---help
-Display help for the command
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F10\f[R]
+Quit the demo (WHDLoad quit key), then fs-uae.
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/harmagedon-by-infect-amiga-whd/harmagedon-by-infect-amiga-whd.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/harmagedon-by-infect-amiga-whd/DH1.zip\f[R]
+WHDLoad install of the demo.
+.TP
+\f[I]/tmp/harmagedon-by-infect-amiga-whd/\f[R]
+Temporary copy of DH1.zip, mounted as DH1: while the demo runs.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=12435>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Infect.
+.PP
+Harmagedon was made by Infect.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Infect.

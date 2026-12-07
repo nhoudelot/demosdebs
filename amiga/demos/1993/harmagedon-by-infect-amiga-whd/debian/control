@@ -3,8 +3,8 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- zip,
- debhelper-compat (= 13)
+ debhelper-compat (= 13),
+ zip
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=12435
 Rules-Requires-Root: no
@@ -12,14 +12,15 @@ Rules-Requires-Root: no
 Package: harmagedon-by-infect-amiga-whd
 Architecture: all
 Depends:
- fs-uae(>=2.8),
+ fs-uae (>= 2.8),
  amiga-kickstartaros,
- amiga-whdloadharddisk(>=1.10),
- common-install-function-ddebs(>=1.71),
- ${misc:Depends},
-Description: Demo for Amiga, released in 1993
- Demo by Infect, released in 1993
- ranked 5th at The Party 1993
+ amiga-whdloadharddisk (>= 1.10),
+ common-install-function-ddebs (>= 1.86),
+ ${misc:Depends}
+Description: Amiga demo by Infect released in 1993
+ Harmagedon is a demo for Amiga AGA released by Infect at The Party 1993,
+ where it ranked 5th in the Amiga demo competition.
  .
- -Amiga program launched using fs-uae
- -Kickstart *NOT* needed
+ The demo is run by WHDLoad, with the install made by StingRay (version
+ 1.01). fs-uae emulates an Amiga 4000/040 with the free AROS ROM: no
+ Commodore Kickstart is needed.
