@@ -1,0 +1,34 @@
+extension-by-pygmyprojects-amiga-whd for Debian
+-----------------------------------------------
+
+Extension is a demo for Amiga OCS/ECS released by Pygmy Projects in
+August 1993, winner of the Amiga demo competition at Assembly 1993
+(https://www.pouet.net/prod.php?which=3038).
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/extension-by-pygmyprojects-amiga-whd/extension-by-pygmyprojects-amiga-whd.fs-uae.
+ - Emulated machine: Amiga 1200 (amiga_model = A1200) with 4 MiB of fast
+   memory.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The demo is run by the WHDLoad install
+   made by Kyzer, Wepl and StingRay (version 1.4, 05.09.2016). WHDLoad
+   must write next to its slave, so the launcher extracts DH1.zip into
+   /tmp/extension-by-pygmyprojects-amiga-whd/, mounted as DH1:, and
+   removes it when fs-uae exits. The WHDStartup script runs
+   "WHDLoad Extension.slave PRELOAD", then closes fs-uae with
+   "uae-configuration SPC_QUIT 1".
+
+Usage
+ - extension-by-pygmyprojects-amiga-whd starts the demo in full screen
+   (since common-install-function-ddebs 1.85),
+   extension-by-pygmyprojects-amiga-whd --window in a 720x576 window.
+ - F10 quits the demo (WHDLoad QuitKey), then fs-uae.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 01:00:00 +0100
