@@ -1,0 +1,32 @@
+nexus7-by-andromeda for Debian
+------------------------------
+
+Nexus-7 is a demo for Amiga AGA released by Andromeda in December 1994
+at The Party 1994, where it won the Amiga demo competition
+(https://www.pouet.net/prod.php?which=402).
+
+How the demo is run
+ - Emulator: fs-uae, configuration in
+   /usr/share/nexus7-by-andromeda/nexus7-by-andromeda.fs-uae.
+ - Emulated machine: Amiga 1200 with a 68020 (amiga_model = A1200/020)
+   and 4 MiB of fast memory. The demo needs at least a 68020.
+ - ROM: the free AROS ROM of the amiga-kickstartaros package. No Commodore
+   Kickstart is needed.
+ - Media: the boot disk is the WHDLoad hard disk of the
+   amiga-whdloadharddisk package. The demo itself (Nexus7, "Nexus Seven
+   version 1.0") is on a second hard disk, DH1.zip, mounted read-only.
+   Its WHDStartup script starts the demo, then closes fs-uae with
+   "uae-configuration SPC_QUIT 1".
+ - The executable is not crunched: its code is readable, only its data
+   is packed, which is why it barely compresses.
+
+Usage
+ - nexus7-by-andromeda starts the demo in full screen (since
+   common-install-function-ddebs 1.85), nexus7-by-andromeda --window in a
+   720x576 window.
+ - F12 opens the fs-uae menu, Alt+Enter toggles fullscreen, F12+G
+   releases the mouse.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 02:00:00 +0100
