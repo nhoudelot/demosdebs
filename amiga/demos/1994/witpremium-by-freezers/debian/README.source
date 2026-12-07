@@ -1,0 +1,28 @@
+witpremium-by-freezers source
+-----------------------------
+
+The executable wit-premium.exe (429004 bytes) is still crunched: the orig
+tarball contains the release file.
+
+It is crunched with StoneCracker 3.00 (Mr.Spiv/Cave, "NuS300" id) in a
+form that takes over the machine: its first hunk (428868 bytes) is a stub
+that writes INTENA, DMACON and ADKCON, enters supervisor mode through an
+illegal instruction, copies its decruncher to $20000, decrunches the demo
+to $70000 and jumps there. The second hunk only holds a text
+("FREEZERS: -PREMIUM- AGA DEMO...").
+
+Decrunching was tried on 2026-12-07:
+ - xfdDecrunch 1.9 (xfdmaster.library 39, from Aminet), run in fs-uae
+   with the AROS ROM, answers "Not crunched": xfd recognises StoneCracker
+   3.00 files, but not this absolute, OS-killing variant. The same run
+   decrunched the Titanics Cruncher 1.2 files of starcondom-by-hexodnova;
+ - emulating the stub with Unicorn stops at the illegal instruction used
+   to enter supervisor mode, so the decrunched image could not be dumped.
+
+A decrunched image would also have to be loaded at $70000 by a new
+loader. The crunched executable runs fine in fs-uae with the AROS ROM
+20261205 (captures at 10, 20, 35, 50 and 70 seconds).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 02:00:00 +0100
