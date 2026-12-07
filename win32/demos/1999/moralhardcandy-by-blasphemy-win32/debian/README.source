@@ -1,8 +1,22 @@
 moralhardcandy-by-blasphemy-win32 for Debian
--------------------------------------
+--------------------------------------------
 
-Executable :
- * win32
- * compiled with Watcom C/C++32
+The orig tarball contains the content of moralhardcandy-patched.zip
+(scene.org), with the patched executables of the PATCH.TXT note.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 07 Feb 2021 18:56:00 +0100
+Executables:
+ * CANDYW.EXE: Windows version (PE32, Watcom C/C++, DirectDraw). This is the
+   one installed and launched by Wine, with d7vk as ddraw.dll.
+ * CANDYD.EXE: MS-DOS version (PMODE/W 1.33 extender, packed with
+   PMWLITE). Wine cannot run it, so it is not installed. It stays in the
+   orig tarball, which is not repacked.
+
+BASS.DLL is the BASS 0.6a library (26 July 1999), compressed with PEtite
+2.2 as released by un4seen. No shared bassdll*-win32 package provides this
+version, so the demo keeps its own copy. It is not unpacked: the BASS
+license only allows the distribution of the BASS files "INTACT AND
+UNMODIFIED".
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 22:56:29 +0100

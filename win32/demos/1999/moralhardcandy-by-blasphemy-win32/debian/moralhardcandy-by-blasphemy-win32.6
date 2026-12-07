@@ -14,40 +14,70 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "moralhardcandy-by-blasphemy-win32" "6" "2023-05-20" "moral hard candy User Manuals" ""
+.TH "moralhardcandy-by-blasphemy-win32" "6" "2026-12-07" "moral hard candy User Manuals" ""
 .hy
 .SH NAME
 .PP
-moralhardcandy-by-blasphemy-win32 - launcher for moral hard candy
+moralhardcandy-by-blasphemy-win32 - launcher for the moral hard candy
+demo by Blasphemy
 .SH SYNOPSIS
 .PP
-moralhardcandy-by-blasphemy-win32 [\f[I]options\f[R]]
+\f[B]moralhardcandy-by-blasphemy-win32\f[R] [\f[B]--help\f[R] |
+\f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-moralhardcandy-by-blasphemy-win32 - is the launcher for moral hard candy
-that call PlayOnLinux in backend.
-Demo released at summer encounter 1999
+\f[B]moralhardcandy-by-blasphemy-win32\f[R] starts \f[I]moral hard candy
+[kingsizebullmaster]\f[R], a Windows demo by Blasphemy feat.
+MD [tpolm], ranked 1st in the combined demo compo at Summer Encounter
+1999.
+.PP
+The Windows executable is run with \f[B]wine\f[R](1), in the Wine prefix
+\f[I]\[ti]/.wine\f[R].
+The d7vk library replaces the DirectDraw of Wine (DirectDraw over
+Vulkan).
+The demo switches the screen to 640x480.
+.PP
+Without option, the demo is started.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--help\f[R]
+Display the help and exit.
 .TP
---version
-Display version and author information
-.SH ENVIRONMENT VARIABLE
+\f[B]--version\f[R]
+Display the name of the launcher and the copyright of the demo, then
+exit.
+.SH ENVIRONMENT
 .TP
-\ APP_RES [widthxheight]
-start the app in a widthxheight virtual desktop
-.PD 0
-.P
-.PD
-ex.
-APP_RES=800x600 moralhardcandy-by-blasphemy-win32
-.SH SEE ALSO
-.PP
-\f[V]wine\f[R](1)
+\f[B]APP_RES\f[R]=\f[I]width\f[R]x\f[I]height\f[R]
+Start the demo in a Wine virtual desktop of this size, instead of full
+screen.
+Example: \f[V]APP_RES=800x600 moralhardcandy-by-blasphemy-win32\f[R]
+.TP
+\f[B]APP_DXVK_DEBUG\f[R]
+When set to any value, display the d7vk HUD (DXVK_HUD=full).
+.SH FILES
+.TP
+\f[I]/usr/share/win32/apps/moralhardcandy-by-blasphemy-win32/\f[R]
+The demo files: CANDYW.EXE, CANDY.DAT, 7KINGSI2.XM, BASS.DLL (BASS 0.6a)
+and the link to the ddraw.dll of d7vk.
+.TP
+\f[I]/etc/moralhardcandy-by-blasphemy-win32.conf\f[R]
+Name, description and executable of the demo, read by the launcher.
 .SH BUGS
 .PP
-No known bugs.
+If the demo is killed, the screen can stay in 640x480: restore it with
+\f[B]xrandr\f[R](1).
+The MS-DOS version of the demo (CANDYD.EXE) is not installed.
+.SH SEE ALSO
+.PP
+\f[B]wine\f[R](1), https://www.pouet.net/prod.php?which=11
 .SH AUTHORS
-(nicolas\[at]demosdebs.org),Blasphemy.
+.PP
+moral hard candy was made by Blasphemy: code and graphics by Slyde,
+graphics by Byter, music by kschzt.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Blasphemy.
