@@ -1,0 +1,31 @@
+starcondom-by-hexodnova source
+------------------------------
+
+The orig tarball contains uncrunched versions of the two executables
+(upstream version 1.0+5; 1.0+4 had the crunched release files). The other
+files are unchanged.
+
+The release files starcondom (442916 bytes) and starcondomintro (420228
+bytes) are AMOS programs crunched with Titanics Cruncher 1.2: a 780-byte
+loader hunk and an overlay (HUNK_OVERLAY) read from the file at run time.
+
+How the new executables were made:
+ - xfdDecrunch 1.9 (xfdmaster.library 39, xfdmaster.lha from Aminet) was
+   run in fs-uae (A1200/020, AROS ROM 20261205, WHDLoad hard disk 1.21)
+   on copies of the two files: "Decrunching "Titanics Cruncher 1.2"
+   file...";
+ - the results are normal AmigaDOS executables without overlay:
+   starcondom (556848 bytes, 32 hunks) and starcondomintro (508552
+   bytes, 11 hunks), with the AMOS banks (AmSp, Pac.Pic., Tracker) in
+   their data hunks;
+ - the demo was then run in fs-uae (A4000/040, AROS ROM 20261205) with
+   the original and with the decrunched files: the captures taken at 10,
+   25, 40, 60 and 90 seconds show the same intro and demo.
+
+The decrunched files are bigger, but compress better in the orig tarball
+and in the binary package (xz -9: 320 KiB instead of 412 KiB for
+starcondom, 297 KiB instead of 398 KiB for starcondomintro).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 02:00:00 +0100

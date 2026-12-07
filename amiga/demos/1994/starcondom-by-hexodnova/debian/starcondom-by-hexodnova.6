@@ -14,38 +14,81 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "starcondom-by-hexodnova" "6" "2014-12-12" "Star Condom User Manuals" ""
+.TH "starcondom-by-hexodnova" "6" "2026-12-07" "Version 1.0+5" "Games Manual"
 .hy
 .SH NAME
 .PP
-starcondom-by-hexodnova - launcher for Star Condom
+starcondom-by-hexodnova - launcher for the Amiga demo Star Condom by
+Hexod and Nova
 .SH SYNOPSIS
 .PP
-starcondom-by-hexodnova [\f[I]options\f[R]]
+\f[B]starcondom-by-hexodnova\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-starcondom-by-hexodnova - is the launcher for Star Condom that use
-fs-uae in back-end.
-.PD 0
-.P
-.PD
-Released: 1994-04-23 on Saturne Party 2 1994, ranked 9 in the Demo
-competition
+\f[B]Star Condom\f[R] is a demo for Amiga OCS/ECS, written in AMOS,
+released by Hexod and Nova in April 1994 at the Saturne Party 2, where
+it ranked 9th in the Amiga demo competition.
+.PP
+\f[B]starcondom-by-hexodnova\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 4000/040 with 8 MiB of fast memory,
+booted with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R]
+package: no Commodore Kickstart is needed.
+The boot disk is a read-only hard disk (\f[I]DH0.zip\f[R]) made from the
+files of the original disk: its startup sequence runs the intro
+(StarCondomIntro), then the demo (STARCONDOM).
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu, which can also quit fs-uae.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/starcondom-by-hexodnova/starcondom-by-hexodnova.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/starcondom-by-hexodnova/DH0.zip\f[R]
+Boot hard disk with the demo, mounted as DH0:.
 .SH BUGS
 .PP
-No known bugs.
+fs-uae is not closed at the end of the demo: the boot disk is the
+original one and has no command to quit the emulator.
+Use the fs-uae menu (\f[B]F12\f[R]) or close the window.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=92567>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Hexod & Nova.
+.PP
+Star Condom was made by Hexod and Nova.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Hexod & Nova.
