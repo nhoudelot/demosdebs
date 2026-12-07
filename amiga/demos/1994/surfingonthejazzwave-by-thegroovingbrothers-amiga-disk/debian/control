@@ -3,7 +3,7 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13),
+ debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=12752
 Rules-Requires-Root: no
@@ -11,13 +11,14 @@ Rules-Requires-Root: no
 Package: surfingonthejazzwave-by-thegroovingbrothers-amiga-disk
 Architecture: all
 Depends:
- fs-uae,
- common-install-function-ddebs(>=1.71),
- ${misc:Depends},
+ fs-uae (>= 2.6),
  amiga-kickstartaros,
-Description: Amiga demo released in 1994
- Musicdisk by the grooving brothers,
- released in 1994
+ common-install-function-ddebs (>= 1.86),
+ ${misc:Depends}
+Description: Amiga musicdisk by The Grooving Brothers released in 1994
+ Surfing on the Jazz Wave is a two-disk jazz musicdisk for Amiga made by
+ The Grooving Brothers (Tone, Chrylian and Marck).
  .
- -Amiga program launched using fs-uae
- -Kickstart *NOT* needed
+ The musicdisk boots from the images of its original disks in fs-uae,
+ which emulates an Amiga 1200 with a 68020 and the free AROS ROM: no
+ Commodore Kickstart is needed.

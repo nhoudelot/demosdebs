@@ -14,43 +14,82 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "surfingonthejazzwave-by-thegroovingbrothers-amiga-disk" "6" "2015-09-04" "surfing on the jazz wave User Manuals" ""
+.TH "surfingonthejazzwave-by-thegroovingbrothers-amiga-disk" "6" "2026-12-07" "Version 1.0+2" "Games Manual"
 .hy
 .SH NAME
 .PP
 surfingonthejazzwave-by-thegroovingbrothers-amiga-disk - launcher for
-surfing on the jazz wave
+the Amiga musicdisk Surfing on the Jazz Wave by The Grooving Brothers
 .SH SYNOPSIS
 .PP
-surfingonthejazzwave-by-thegroovingbrothers-amiga-disk
-[\f[I]options\f[R]]
+\f[B]surfingonthejazzwave-by-thegroovingbrothers-amiga-disk\f[R]
+[\f[B]--fullscreen\f[R] | \f[B]--window\f[R] | \f[B]--help\f[R] |
+\f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-surfingonthejazzwave-by-thegroovingbrothers-amiga-disk - is the launcher
-for surfing on the jazz wave that use fs-uae in back-end.
-.PD 0
-.P
-.PD
-Demo by the grooving brothers,released in 1994
+\f[B]Surfing on the Jazz Wave\f[R] is a two-disk jazz musicdisk for
+Amiga made by The Grooving Brothers (Tone, Chrylian and Marck).
+.PP
+\f[B]surfingonthejazzwave-by-thegroovingbrothers-amiga-disk\f[R] starts
+the musicdisk with \f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 1200 with a 68020 and 2 MiB of fast
+memory, booted with the free AROS ROM from the
+\f[B]amiga-kickstartaros\f[R] package: no Commodore Kickstart is needed.
+The first disk is in DF0: and the second one in DF1:, so no disk change
+is needed.
+After a short text from the authors, the musicdisk decrunches itself and
+starts.
+.PP
+By default the musicdisk runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the musicdisk in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the musicdisk in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH NOTE
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-An original Kickstart is \f[B]not\f[R] necessary because it uses the
-builtin Aros Kickstart.
-.SH SEE ALSO
-.PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu, which can also quit fs-uae.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/surfingonthejazzwave-by-thegroovingbrothers-amiga-disk/surfingonthejazzwave-by-thegroovingbrothers-amiga-disk.fs-uae\f[R]
+fs-uae configuration of the musicdisk.
+.TP
+\f[I]/usr/share/surfingonthejazzwave-by-thegroovingbrothers-amiga-disk/surfingonthejazzwave-by-thegroovingbrothers-amiga-disk1.adz\f[R], \f[I]surfingonthejazzwave-by-thegroovingbrothers-amiga-disk2.adz\f[R]
+Images of the two disks of the musicdisk.
 .SH BUGS
 .PP
-No known bugs.
+fs-uae is not closed at the end: use the fs-uae menu (\f[B]F12\f[R]) or
+close the window.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=12752>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),the grooving brothers.
+.PP
+Surfing on the Jazz Wave was made by The Grooving Brothers.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,The Grooving
+Brothers.
