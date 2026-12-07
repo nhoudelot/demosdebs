@@ -1,3 +1,31 @@
+outofspice-by-kinkyproductions (1:1.0+4-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Tested with the AROS ROM 20261205 and the WHDLoad hard disk 1.21
+  * Fixed the group name: Kinky Productions, not "Kinky Porductions"
+  * debian/control : credits taken from OutOfSpice.README, new
+    description with the emulated machine, ROM and media
+  * debian/control : depends on common-install-function-ddebs (>= 1.86):
+    full screen by default, --window, and WHDSaves created in the right
+    directory
+  * debian/copyright : scene.org source and credits
+  * debian/outofspice-by-kinkyproductions.6.md : rewritten (options,
+    keys, files), and added a French manual page
+  * debian/outofspice-by-kinkyproductions.lintian-overrides :
+    groff-message overrides for the pandoc manual pages, removed the
+    binary prefix
+  * debian/README.Debian : added, describes how the demo is run
+  * debian/resources/outofspice-by-kinkyproductions.desktop : new
+    comment, in English and French, added keywords
+  * debian/scripts/outofspice-by-kinkyproductions : new description,
+    creates the WHDSaves directory mounted by the configuration
+  * debian/scripts/outofspice-by-kinkyproductions.fs-uae : removed the
+    old ~/.local/share/whdload/ hard disk, not used by the demo
+  * debian/install : removed "./"
+  * debian/clean : added, removes the generated DH1.zip
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 07 Dec 2026 12:00:00 +0100
+
 outofspice-by-kinkyproductions (1:1.0+4-0ddebs10) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04

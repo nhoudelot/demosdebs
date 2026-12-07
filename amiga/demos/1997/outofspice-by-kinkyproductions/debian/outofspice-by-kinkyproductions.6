@@ -14,37 +14,89 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "outofspice-by-kinkyproductions" "6" "2014-12-17" "out of spice User Manuals" ""
+.TH "outofspice-by-kinkyproductions" "6" "2026-12-07" "Version 1.0+4" "Games Manual"
 .hy
 .SH NAME
 .PP
-outofspice-by-kinkyproductions - launcher for out of spice
+outofspice-by-kinkyproductions - launcher for the Amiga demo Out of
+Spice by Kinky Productions
 .SH SYNOPSIS
 .PP
-outofspice-by-kinkyproductions [\f[I]options\f[R]]
+\f[B]outofspice-by-kinkyproductions\f[R] [\f[B]--fullscreen\f[R] |
+\f[B]--window\f[R] | \f[B]--help\f[R] | \f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-outofspice-by-kinkyproductions - is the launcher for out of spice that
-use fs-uae in back-end.
-.PD 0
-.P
-.PD
-demo ranked 2nd at Abduction 1997
+\f[B]Out of Spice\f[R] is a Spice Girls demo for Amiga AGA by the Dutch
+group Kinky Productions (Kinky!), ranked 2nd in the Amiga demo
+competition of Abduction 1997.
+Code by Infant, music by Substance (intro and end) and iSo (main part),
+design by Kinky!.
+.PP
+\f[B]outofspice-by-kinkyproductions\f[R] starts the demo with
+\f[B]fs-uae\f[R](1).
+The emulated machine is an Amiga 1200/020 with 4 MiB of fast memory,
+booted with the free AROS ROM from the \f[B]amiga-kickstartaros\f[R]
+package: no Commodore Kickstart is needed.
+The boot disk is the WHDLoad hard disk image of the
+\f[B]amiga-whdloadharddisk\f[R] package, and the demo is read from a
+second, read-only hard disk (\f[I]DH1.zip\f[R]).
+When the demo exits, fs-uae is closed.
+.PP
+By default the demo runs in full screen.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--fullscreen\f[R]
+Start the demo in full screen.
+This is the default.
 .TP
---fullscreen
-Start in fullscreen
+\f[B]--window\f[R]
+Start the demo in a 720x576 window.
 .TP
---version
-Display version and author information
-.SH SEE ALSO
+\f[B]--help\f[R]
+Display a short help message and exit.
+.TP
+\f[B]--version\f[R]
+Display version and author information and exit.
 .PP
-\f[V]fs-uae\f[R](1)
+Only one option can be given.
+.SH KEYS
+.TP
+\f[B]F12\f[R]
+Open the fs-uae menu.
+.TP
+\f[B]Alt+Enter\f[R]
+Toggle between fullscreen and window mode.
+.TP
+\f[B]F12+G\f[R]
+Release the mouse.
+.SH FILES
+.TP
+\f[I]/usr/share/outofspice-by-kinkyproductions/outofspice-by-kinkyproductions.fs-uae\f[R]
+fs-uae configuration of the demo.
+.TP
+\f[I]/usr/share/outofspice-by-kinkyproductions/DH1.zip\f[R]
+Hard disk with the demo, mounted as DH1:.
+.TP
+\f[I]\[ti]/.local/share/games/fs-uae/WHDSaves/\f[R]
+Directory mounted as WHDSaves: on the emulated Amiga.
+.TP
+\f[I]/usr/share/doc/outofspice-by-kinkyproductions/OutOfSpice.README\f[R]
+Original readme of the demo.
 .SH BUGS
 .PP
 No known bugs.
+.SH SEE ALSO
+.PP
+\f[B]fs-uae\f[R](1)
+.PP
+Pouët page: <https://www.pouet.net/prod.php?which=14053>
 .SH AUTHORS
-Nicolas HOUDELOT (nicolas\[at]demosdebs.org),Kinky Porductions.
+.PP
+Out of Spice was made by Kinky Productions.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Kinky
+Productions.
