@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "moralhardcandy-by-blasphemy-win32" "6" "2026-12-07" "moral hard candy User Manuals" ""
+.TH "moralhardcandy-by-blasphemy-win32" "6" "2026-12-08" "moral hard candy User Manuals" ""
 .hy
 .SH NAME
 .PP
@@ -35,7 +35,12 @@ The Windows executable is run with \f[B]wine\f[R](1), in the Wine prefix
 \f[I]\[ti]/.wine\f[R].
 The d7vk library replaces the DirectDraw of Wine (DirectDraw over
 Vulkan).
-The demo switches the screen to 640x480.
+The demo has no configuration window: it starts directly in full screen
+in 640x480.
+.PP
+When \f[B]gamescope\f[R](1) is installed, the demo runs inside
+gamescope, which shows it in full screen with its 4:3 aspect ratio kept
+(black borders), without changing the screen mode.
 .PP
 Without option, the demo is started.
 .SH OPTIONS
@@ -50,8 +55,12 @@ exit.
 .TP
 \f[B]APP_RES\f[R]=\f[I]width\f[R]x\f[I]height\f[R]
 Start the demo in a Wine virtual desktop of this size, instead of full
-screen.
+screen, without gamescope.
 Example: \f[V]APP_RES=800x600 moralhardcandy-by-blasphemy-win32\f[R]
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+When set to any value, do not use gamescope: the demo switches the
+screen to 640x480 itself.
 .TP
 \f[B]APP_DXVK_DEBUG\f[R]
 When set to any value, display the d7vk HUD (DXVK_HUD=full).
@@ -65,12 +74,15 @@ and the link to the ddraw.dll of d7vk.
 Name, description and executable of the demo, read by the launcher.
 .SH BUGS
 .PP
-If the demo is killed, the screen can stay in 640x480: restore it with
-\f[B]xrandr\f[R](1).
+Without gamescope, the screen switches to 640x480, which some drivers
+stretch to the width of a wide screen, and if the demo is killed, the
+screen can stay in 640x480: restore it with \f[B]xrandr\f[R](1).
+.PP
 The MS-DOS version of the demo (CANDYD.EXE) is not installed.
 .SH SEE ALSO
 .PP
-\f[B]wine\f[R](1), https://www.pouet.net/prod.php?which=11
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=11
 .SH AUTHORS
 .PP
 moral hard candy was made by Blasphemy: code and graphics by Slyde,

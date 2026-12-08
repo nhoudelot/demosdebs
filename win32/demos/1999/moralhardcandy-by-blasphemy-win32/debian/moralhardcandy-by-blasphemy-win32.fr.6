@@ -14,7 +14,7 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "moralhardcandy-by-blasphemy-win32" "6" "2026-12-07" "Manuel de moral hard candy" ""
+.TH "moralhardcandy-by-blasphemy-win32" "6" "2026-12-08" "Manuel de moral hard candy" ""
 .hy
 .SH NOM
 .PP
@@ -35,7 +35,12 @@ L\[cq]exécutable Windows est lancé avec \f[B]wine\f[R](1), dans le
 préfixe Wine \f[I]\[ti]/.wine\f[R].
 La bibliothèque d7vk remplace le DirectDraw de Wine (DirectDraw sur
 Vulkan).
-La démo passe l\[cq]écran en 640x480.
+La démo n\[cq]a pas de fenêtre de configuration : elle démarre
+directement en plein écran en 640x480.
+.PP
+Quand \f[B]gamescope\f[R](1) est installé, la démo tourne dans
+gamescope, qui l\[cq]affiche en plein écran en gardant son ratio 4:3
+(bandes noires), sans changer le mode de l\[cq]écran.
 .PP
 Sans option, la démo est lancée.
 .SH OPTIONS
@@ -49,8 +54,12 @@ Affiche le nom du lanceur et le copyright de la démo, puis quitte.
 .TP
 \f[B]APP_RES\f[R]=\f[I]largeur\f[R]x\f[I]hauteur\f[R]
 Lance la démo dans un bureau virtuel Wine de cette taille, au lieu du
-plein écran.
+plein écran, sans gamescope.
 Exemple : \f[V]APP_RES=800x600 moralhardcandy-by-blasphemy-win32\f[R]
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+Avec une valeur quelconque, n\[cq]utilise pas gamescope : la démo passe
+elle-même l\[cq]écran en 640x480.
 .TP
 \f[B]APP_DXVK_DEBUG\f[R]
 Avec une valeur quelconque, affiche le HUD de d7vk (DXVK_HUD=full).
@@ -64,12 +73,16 @@ Les fichiers de la démo : CANDYW.EXE, CANDY.DAT, 7KINGSI2.XM, BASS.DLL
 Nom, description et exécutable de la démo, lus par le lanceur.
 .SH BOGUES
 .PP
-Si la démo est tuée, l\[cq]écran peut rester en 640x480 : rétablissez-le
-avec \f[B]xrandr\f[R](1).
+Sans gamescope, l\[cq]écran passe en 640x480, mode que certains pilotes
+étirent sur toute la largeur d\[cq]un écran large, et si la démo est
+tuée, l\[cq]écran peut rester en 640x480 : rétablissez-le avec
+\f[B]xrandr\f[R](1).
+.PP
 La version MS-DOS de la démo (CANDYD.EXE) n\[cq]est pas installée.
 .SH VOIR AUSSI
 .PP
-\f[B]wine\f[R](1), https://www.pouet.net/prod.php?which=11
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=11
 .SH AUTEURS
 .PP
 moral hard candy a été réalisée par Blasphemy : code et graphismes par

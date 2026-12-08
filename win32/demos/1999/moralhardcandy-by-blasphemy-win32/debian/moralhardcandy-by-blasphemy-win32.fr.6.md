@@ -1,6 +1,6 @@
 % moralhardcandy-by-blasphemy-win32(6) Manuel de moral hard candy
 % Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Blasphemy
-% 2026-12-07
+% 2026-12-08
 
 # NOM
 moralhardcandy-by-blasphemy-win32 - lanceur de la démo moral hard candy de Blasphemy
@@ -15,7 +15,12 @@ classée 1re de la compétition « combined demo » de la Summer Encounter 1999.
 
 L'exécutable Windows est lancé avec **wine**(1), dans le préfixe Wine
 *~/.wine*. La bibliothèque d7vk remplace le DirectDraw de Wine
-(DirectDraw sur Vulkan). La démo passe l'écran en 640x480.
+(DirectDraw sur Vulkan). La démo n'a pas de fenêtre de configuration :
+elle démarre directement en plein écran en 640x480.
+
+Quand **gamescope**(1) est installé, la démo tourne dans gamescope, qui
+l'affiche en plein écran en gardant son ratio 4:3 (bandes noires), sans
+changer le mode de l'écran.
 
 Sans option, la démo est lancée.
 
@@ -29,7 +34,12 @@ Sans option, la démo est lancée.
 # ENVIRONNEMENT
 **APP_RES**=*largeur*x*hauteur*
 :   Lance la démo dans un bureau virtuel Wine de cette taille, au lieu du
-    plein écran. Exemple : `APP_RES=800x600 moralhardcandy-by-blasphemy-win32`
+    plein écran, sans gamescope.
+    Exemple : `APP_RES=800x600 moralhardcandy-by-blasphemy-win32`
+
+**APP_NOKEEPRATIO**
+:   Avec une valeur quelconque, n'utilise pas gamescope : la démo passe
+    elle-même l'écran en 640x480.
 
 **APP_DXVK_DEBUG**
 :   Avec une valeur quelconque, affiche le HUD de d7vk (DXVK_HUD=full).
@@ -43,12 +53,14 @@ Sans option, la démo est lancée.
 :   Nom, description et exécutable de la démo, lus par le lanceur.
 
 # BOGUES
-Si la démo est tuée, l'écran peut rester en 640x480 : rétablissez-le avec
-**xrandr**(1). La version MS-DOS de la démo (CANDYD.EXE) n'est pas
-installée.
+Sans gamescope, l'écran passe en 640x480, mode que certains pilotes
+étirent sur toute la largeur d'un écran large, et si la démo est tuée,
+l'écran peut rester en 640x480 : rétablissez-le avec **xrandr**(1).
+
+La version MS-DOS de la démo (CANDYD.EXE) n'est pas installée.
 
 # VOIR AUSSI
-**wine**(1), https://www.pouet.net/prod.php?which=11
+**wine**(1), **gamescope**(1), https://www.pouet.net/prod.php?which=11
 
 # AUTEURS
 moral hard candy a été réalisée par Blasphemy : code et graphismes par
