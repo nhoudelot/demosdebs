@@ -1,4 +1,4 @@
-Source: win32-glass-by-psikorp
+Source: glass-by-psikorp-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,13 +8,16 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=94
 Rules-Requires-Root: no
 
-Package: win32-glass-by-psikorp
+Package: glass-by-psikorp-win32
 Architecture: all
+Replaces: win32-glass-by-psikorp (<< 1:1.0+4-0ddebs8~)
+Breaks: win32-glass-by-psikorp (<< 1:1.0+4-0ddebs8~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.87),
  ${misc:Depends}
 Description: Win32 Intro released in 2000
- intro ranked 1st at The Gathering 2000
+ glass, a 64k intro by Psikorp (Sweden), ranked 1st in the combined 64k
+ intro compo at The Gathering 2000.
  .
- -windows program launched using PlayOnLinux
+ The Windows program (OpenGL) is launched using Wine.
