@@ -1,20 +1,26 @@
-Source: win32-sx7302-by-darkeden
+Source: sx7302-by-darkeden-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://demozoo.org/productions/52358/
+Homepage: https://www.pouet.net/prod.php?which=71473
 Rules-Requires-Root: no
 
-Package: win32-sx7302-by-darkeden
+Package: sx7302-by-darkeden-win32
 Architecture: all
+Replaces: win32-sx7302-by-darkeden (<< 1:1.0+4-0ddebs4~)
+Breaks: win32-sx7302-by-darkeden (<< 1:1.0+4-0ddebs4~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2001
- intro ranked 3rd at Addict Anniversary 2001
+ sx7302, a 32k intro by Keph of Dark Eden and Exile, ranked 3rd in the PC
+ 64k intro compo at Addict Anniversary 2001. It uses MiniFMOD.
  .
- -windows program launched using PlayOnLinux
+ The Windows program (OpenGL) is launched using Wine. With gamescope, the
+ full screen intro keeps its 4:3 aspect ratio.

@@ -1,18 +1,30 @@
-win32-sx7302-by-darkeden for Debian
+sx7302-by-darkeden-win32 for Debian
 ----------------------------------
 
-* Executable have been unpacked
+The orig tarball contains the content of sx7302.zip (scene.org, Addict
+Anniversary 2001 PC 64k intro compo), with an unpacked executable.
 
-* Detect It Easy info from the original executable :
+* Detect It Easy info from the original executable (31993 bytes):
 PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
+    Operating system: Windows(95)[I386, 32 bits, GUI]
     Packer: UPX(0.72)[-]
-    Compilateur: Microsoft Visual C/C++
-    Lier: Microsoft Linker(5.0)
-    Outil: Visual Studio
-    
-* use OpenGL with Glu32
-* Music is a FastTracker 2 module
+    Compiler: Microsoft Visual C/C++
+    Linker: Microsoft Linker(5.0)
+    Tool: Visual Studio
 
+* The unpacked sx7302.exe uses OpenGL (imports OPENGL32.dll and
+  GLU32.dll): dxvk and d7vk, which only translate Direct3D, cannot be
+  used. The music is a FastTracker 2 module played by MiniFMOD.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 19:30:08 +0100
+* No source code was found on 2026-12-08 (Pouët, Demozoo, GitHub, web
+  search), so the Windows executable is kept rather than a Linux port.
+
+* The executable has no icon: the icon of the package is the Pouët
+  screenshot, cropped and scaled to 256x256.
+
+* Tested on 2026-12-08 with Wine 12.0-rc1: the intro runs in 640x480 full
+  screen.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 01:42:13 +0100
