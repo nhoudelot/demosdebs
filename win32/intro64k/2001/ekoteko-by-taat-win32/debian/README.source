@@ -1,8 +1,30 @@
-win32-ekoteko-by-taat for Debian
+ekoteko-by-taat-win32 for Debian
 -------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0) C
+The orig tarball contains the content of ekoteko.zip (scene.org), with
+unpacked executables. The license.txt of the zip is not in the orig
+tarball: its text is in debian/copyright.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 28 Feb 2021 21:46:34 +0100
+Executables (PE32, Microsoft Visual C++ 6.0). Both were packed with
+UPX 1.08 (43008 bytes each); the unpacked executables are installed. They
+load ddraw.dll at run time (DirectDrawCreate), without importing it:
+ * ekoteko-windowed.exe: windowed version, 320x200. This is the one
+   launched by the package, with d7vk as ddraw.dll.
+ * ekoteko.exe: full screen version, 640x480 screen mode with the
+   320x200 picture in its centre. It works with d7vk too.
+
+The license of tAAt says that the material "may not be altered or
+modified without the permission" of the authors: the unpacking of the
+executables may need their permission.
+
+The executables have no icon: the icon of the package is the Pouët
+screenshot, cropped and scaled to 256x256.
+
+No source code was found on 2026-12-08 (Pouët, Demozoo, GitHub, web
+search), so the Windows executables are kept rather than a Linux port.
+
+Tested on 2026-12-08 with Wine 12.0-rc1 and d7vk 2.5, both executables.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 01:42:13 +0100
