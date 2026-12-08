@@ -3,6 +3,5 @@
 %:
 	dh $@
 
-override_dh_install:
-	dh_install
-
+execute_after_dh_fixperms:
+	find debian/sf2kinvitro-by-aardbei-win32/usr/share/win32 -type f -name '*.dll' -exec chmod 0644 {} +

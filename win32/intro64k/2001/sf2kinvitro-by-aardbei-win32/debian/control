@@ -1,4 +1,4 @@
-Source: win32-sf2kinvitro-by-aardbei
+Source: sf2kinvitro-by-aardbei-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,22 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=1493
 Rules-Requires-Root: no
 
-Package: win32-sf2kinvitro-by-aardbei
+Package: sf2kinvitro-by-aardbei-win32
 Architecture: all
+Replaces: win32-sf2kinvitro-by-aardbei (<< 1:1.0+4-0ddebs7~)
+Breaks: win32-sf2kinvitro-by-aardbei (<< 1:1.0+4-0ddebs7~)
 Depends:
  wine,
- win32-dxvk,
- common-install-function-ddebs(>=1.76),
+ dxvk-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
-Description: Intro for windows, released in 2001
- Intro ranked 3rd at Ambience 2001
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2001
+ SF2K Invitro, the invitation demo for the sf2k 2001 party by Aardbei,
+ ranked 3rd in the PC demo compo at Ambience 2001. Code by Ile and Rob,
+ graphics by Mirage, music by Screes, sync by Joegi.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 8 over
+ Vulkan). It plays its music with FMOD 3.20a. With gamescope, the demo
+ is shown in full screen with its 4:3 aspect ratio kept.

@@ -1,4 +1,49 @@
-win32-sf2kinvitro-by-aardbei (1:1.0+4-0ddebs6) unstable; urgency=medium
+sf2kinvitro-by-aardbei-win32 (1:1.0+4-0ddebs9) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts/*.conf: APP_KEEPRATIO=640x480, the demo window is shown
+    in full screen by gamescope with its 4:3 aspect ratio kept
+  * debian/control: depends on common-install-function-ddebs (>= 1.89),
+    recommends gamescope
+  * debian/*.6.md: gamescope and APP_NOKEEPRATIO
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 02:34:13 +0100
+
+sf2kinvitro-by-aardbei-win32 (1:1.0+4-0ddebs8) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/control:
+    - versioned Breaks/Replaces on the old package name
+    - depends on dxvk-win32 (new name of win32-dxvk) and
+      common-install-function-ddebs (>= 1.87)
+    - longer description (invitation demo for sf2k 2001, 3rd at Ambience
+      2001, credits, Wine, dxvk and FMOD 3.20a)
+  * debian/resources: new 256x256 icon from the Pouët screenshot (the
+    previous icon was an empty file, and the executable has no icon)
+  * debian/install: install the Gfx, Music and Objects directories at
+    once, removed the trailing "./" and spaces
+  * debian/rules: removed the empty override_dh_install; fmod.dll
+    installed 0644
+  * debian/copyright: Upstream-Name, Source on scene.org, fmod.dll
+  * debian/resources/*.desktop: fixed the French name, French comment
+  * debian/scripts/sf2kinvitro-by-aardbei-win32: sources endscript_wine,
+    the Windows launcher again since common-install-function-ddebs 1.87
+  * debian/*.6.md: rewritten (no more PlayOnLinux, credits, FILES, log
+    file, APP_DXVK_DEBUG), and new French manual page
+  * debian/README.source: new
+  * debian/lintian-overrides: groff-message from the pandoc preamble;
+    debian/source/lintian-overrides: prebuilt Windows executable and DLL
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 01:42:13 +0100
+
+sf2kinvitro-by-aardbei-win32 (1:1.0+4-0ddebs7) unstable; urgency=medium
+
+  * Renaming package : win32-sf2kinvitro-by-aardbei → sf2kinvitro-by-
+    aardbei-win32 (Replaces: win32-sf2kinvitro-by-aardbei)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 17 May 2026 02:25:16 +0200
+
+sf2kinvitro-by-aardbei-win32 (1:1.0+4-0ddebs6) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
   * debian/control : Updated to standards-version 4.7.3
@@ -6,20 +51,20 @@ win32-sf2kinvitro-by-aardbei (1:1.0+4-0ddebs6) unstable; urgency=medium
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 02 May 2026 13:39:09 +0200
 
-win32-sf2kinvitro-by-aardbei (1:1.0+4-0ddebs5) unstable; urgency=medium
+sf2kinvitro-by-aardbei-win32 (1:1.0+4-0ddebs5) unstable; urgency=medium
 
   * using dxvk in addition to wine
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 19 Jan 2026 00:40:16 +0100
 
-win32-sf2kinvitro-by-aardbei (1:1.0+4-0ddebs4) unstable; urgency=medium
+sf2kinvitro-by-aardbei-win32 (1:1.0+4-0ddebs4) unstable; urgency=medium
 
   * Updated to standards-version 4.6.2
   * use debhelper compatibility v13
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 30 Apr 2024 20:29:30 +0200
 
-win32-sf2kinvitro-by-aardbei (1:1.0+4-0ddebs3) unstable; urgency=medium
+sf2kinvitro-by-aardbei-win32 (1:1.0+4-0ddebs3) unstable; urgency=medium
 
   * update to standards-version 4.6.0.1
   * make use of debhelper-compat (= 12) dependency, and remove
