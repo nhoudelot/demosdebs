@@ -1,14 +1,24 @@
-win32-fr-08theproduct-by-farbrausch for Debian
+fr-08theproduct-by-farbrausch-win32 for Debian
 ---------------------------------------------
 
-* Executable have been unpacked
+The orig tarball contains the content of fr08_final.zip (scene.org, final
+version 1.01), with an unpacked executable.
 
-* Detect It Easy info from the original executable :
+* Detect It Easy info from the original executable:
 PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
+    Operating system: Windows(95)[I386, 32 bits, GUI]
     Packer: UPX(-)[modified]
     Packer: kkrunchy(-)[-]
 
-* use DirectX 8
+* The unpacked fr08v101.exe uses Direct3D 8 (imports D3D8.DLL) and
+  DirectSound. dxvk replaces the d3d8.dll and d3d9.dll of Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 18:40:48 +0100
+* Tested on 2026-12-08 with Wine 12.0-rc1 and dxvk 3.2: the intro runs in
+  800x600 full screen.
+
+* The upstream version is 1.01 ("final version 1.01", fr08v101.exe), but
+  the package keeps 1.0+4.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 00:20:49 +0100
