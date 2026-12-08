@@ -1,4 +1,4 @@
-Source: win32-frektaali-by-taat
+Source: frektaali-by-taat-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,18 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=550
 Rules-Requires-Root: no
 
-Package: win32-frektaali-by-taat
+Package: frektaali-by-taat-win32
 Architecture: all
+Replaces: win32-frektaali-by-taat (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-frektaali-by-taat (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- win32-d7vk,
- common-install-function-ddebs(>=1.76),
+ d7vk-win32,
+ common-install-function-ddebs (>= 1.87),
  ${misc:Depends}
 Description: Win32 Intro released in 2000
- intro ranked 5th at Assembly 2000
+ FREKTAALI, a 64k intro by tAAt, ranked 5th in the combined 64k intro
+ compo at Assembly 2000.
  .
- -windows program launched using wine and d7vk
+ The Windows program (windowed version, 320x200) is launched using Wine
+ and d7vk (DirectDraw over Vulkan).

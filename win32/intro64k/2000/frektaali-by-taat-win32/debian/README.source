@@ -1,8 +1,18 @@
-win32-frektaali-by-taat for Debian
+frektaali-by-taat-win32 for Debian
 ---------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0 SP5) C
+The orig tarball contains the content of frektaal.zip (scene.org,
+Assembly 2000 64k intro compo).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 28 Feb 2021 14:01:34 +0100
+Executables (PE32, Microsoft Visual C 6.0, not packed). Both load
+ddraw.dll at run time (DirectDrawCreate), without importing it:
+ * frekta_w.exe: windowed version, 320x200. This is the one installed
+   and launched by Wine, with d7vk as ddraw.dll.
+ * frekta.exe: full screen version, 320x200. It crashes with Wine 12, with
+   d7vk 2.5 and with the builtin ddraw of Wine (tested on 2026-12-08), so
+   it is not installed. It stays in the orig tarball, which is not
+   repacked.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 00:20:49 +0100
