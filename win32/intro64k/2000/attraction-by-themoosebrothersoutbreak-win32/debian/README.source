@@ -1,9 +1,22 @@
-win32-attraction-by-themoosebrothersoutbreak for Debian
+attraction-by-themoosebrothersoutbreak-win32 for Debian
 ------------------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0 SP5) C++
- * use DirectX 7
+The orig tarball contains the content of attracti.zip (scene.org, Assembly
+2000 64k intro compo).
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 28 Feb 2021 00:22:34 +0100
+Executable attract.exe:
+ * PE32, compiled with Microsoft Visual C++ 6.0, not packed
+ * uses DirectDraw and Direct3D 7 (imports DDRAW.dll): d7vk replaces the
+   ddraw.dll of Wine
+ * opens a setup window first; with d7vk, the render device is called
+   "D7VK HAL" (to_org.txt asks for "Direct3D HAL T&L", the name of the
+   device on Windows)
+
+The executable has no icon: the icon of the package is the Pouët
+screenshot, cropped and scaled to 256x256.
+
+Tested on 2026-12-08 with Wine 12.0-rc1 and d7vk 2.5.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 00:20:49 +0100

@@ -1,4 +1,4 @@
-Source: win32-attraction-by-themoosebrothersoutbreak
+Source: attraction-by-themoosebrothersoutbreak-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,19 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=4332
 Rules-Requires-Root: no
 
-Package: win32-attraction-by-themoosebrothersoutbreak
+Package: attraction-by-themoosebrothersoutbreak-win32
 Architecture: all
+Replaces: win32-attraction-by-themoosebrothersoutbreak (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-attraction-by-themoosebrothersoutbreak (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- win32-d7vk,
- common-install-function-ddebs(>=1.76),
+ d7vk-win32,
+ common-install-function-ddebs (>= 1.87),
  ${misc:Depends}
 Description: Win32 Intro released in 2000
- intro ranked 6th at Assembly 2000
+ Attraction, a 64k intro by The Moose Brothers and Outbreak, ranked 6th
+ in the combined 64k intro compo at Assembly 2000. Code by Gosub, Breakin
+ and Bizze, graphics by Thec, music by Oxygener (Aardbei).
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (Direct3D 7 over
+ Vulkan).
