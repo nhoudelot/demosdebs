@@ -1,12 +1,25 @@
-win32-fr-011ms2001invitation-by-farbrausch for Debian
+fr-011ms2001invitation-by-farbrausch-win32 for Debian
 ----------------------------------------------------
 
-* Executable have been unpacked
+The orig tarball contains the content of fr011.zip (scene.org, Ambience
+2001 PC 64k intro compo), with an unpacked executable.
 
-* Detect It Easy info from the original executable :
+* Detect It Easy info from the original executable (42496 bytes):
 PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
+    Operating system: Windows(95)[I386, 32 bits, GUI]
     Packer: UPX(-)[modified]
-* Use DirectX 8
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 19:18:26 +0100
+* The unpacked fr011.exe uses Direct3D 8 (imports D3D8.DLL) and
+  DirectSound. dxvk replaces the d3d8.dll and d3d9.dll of Wine.
+
+* No source code was found on 2026-12-08: the Farbrausch source release
+  (github.com/farbrausch/fr_public) starts with RauschGenerator 2
+  (fr-013) and does not contain the fr-08 demo system used for this
+  intro. The Windows executable is kept rather than a Linux port.
+
+* Tested on 2026-12-08 with Wine 12.0-rc1 and dxvk 3.2: the intro runs in
+  640x480 full screen.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 01:42:13 +0100

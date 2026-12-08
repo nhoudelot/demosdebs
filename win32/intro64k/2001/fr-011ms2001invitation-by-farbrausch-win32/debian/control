@@ -1,4 +1,4 @@
-Source: win32-fr-011ms2001invitation-by-farbrausch
+Source: fr-011ms2001invitation-by-farbrausch-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,23 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=1473
 Rules-Requires-Root: no
 
-Package: win32-fr-011ms2001invitation-by-farbrausch
+Package: fr-011ms2001invitation-by-farbrausch-win32
 Architecture: all
+Replaces: win32-fr-011ms2001invitation-by-farbrausch (<< 1:1.0+4-0ddebs5~)
+Breaks: win32-fr-011ms2001invitation-by-farbrausch (<< 1:1.0+4-0ddebs5~)
 Depends:
  wine,
- win32-dxvk,
- common-install-function-ddebs(>=1.76),
+ dxvk-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2001
- intro ranked 1st at Ambience 2001
+ fr-011: ms2001 invitation, the unofficial invitation intro for Mekka
+ Symposium 2001 by Farbrausch, ranked 1st in the PC 64k intro compo at
+ Ambience 2001. Made during the party with the fr-08 demo system: code by
+ Chaos, sound by KB.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 8 over
+ Vulkan). With gamescope, the full screen intro keeps its 4:3 aspect
+ ratio.
