@@ -37,6 +37,10 @@ La bibliothèque dxvk remplace le Direct3D 8 de Wine (Direct3D 8 sur
 Vulkan).
 L\[cq]intro passe l\[cq]écran en 800x600.
 .PP
+Quand \f[B]gamescope\f[R](1) est installé, l\[cq]intro tourne dans
+gamescope, qui l\[cq]affiche en plein écran en gardant son ratio 4:3
+(bandes noires), sans changer le mode de l\[cq]écran.
+.PP
 Sans option, l\[cq]intro est lancée.
 .SH OPTIONS
 .TP
@@ -49,8 +53,12 @@ Affiche le nom du lanceur et le copyright de l\[cq]intro, puis quitte.
 .TP
 \f[B]APP_RES\f[R]=\f[I]largeur\f[R]x\f[I]hauteur\f[R]
 Lance l\[cq]intro dans un bureau virtuel Wine de cette taille, au lieu
-du plein écran.
+du plein écran et sans gamescope.
 Exemple : \f[V]APP_RES=800x600 fr-08theproduct-by-farbrausch-win32\f[R]
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+Avec une valeur quelconque, n\[cq]utilise pas gamescope : l\[cq]intro
+passe elle-même l\[cq]écran en 800x600.
 .TP
 \f[B]APP_DXVK_DEBUG\f[R]
 Avec une valeur quelconque, affiche le HUD de dxvk (DXVK_HUD=full).
@@ -64,11 +72,13 @@ d3d8.dll et d3d9.dll de dxvk.
 Nom, description et exécutable de l\[cq]intro, lus par le lanceur.
 .SH BOGUES
 .PP
-Si l\[cq]intro est tuée, l\[cq]écran peut rester en 800x600 :
-rétablissez-le avec \f[B]xrandr\f[R](1).
+Sans gamescope, le mode 800x600 est étiré sur toute la largeur d\[cq]un
+écran large, et si l\[cq]intro est tuée, l\[cq]écran peut rester en
+800x600 : rétablissez-le avec \f[B]xrandr\f[R](1).
 .SH VOIR AUSSI
 .PP
-\f[B]wine\f[R](1), https://www.pouet.net/prod.php?which=1221
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=1221
 .SH AUTEURS
 .PP
 fr-08: .the .product a été réalisée par Farbrausch : code principal par

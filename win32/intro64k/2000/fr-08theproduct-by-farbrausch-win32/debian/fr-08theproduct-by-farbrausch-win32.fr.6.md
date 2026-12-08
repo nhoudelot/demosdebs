@@ -17,6 +17,10 @@ L'exécutable Windows est lancé avec **wine**(1), dans le préfixe Wine
 *~/.wine*. La bibliothèque dxvk remplace le Direct3D 8 de Wine
 (Direct3D 8 sur Vulkan). L'intro passe l'écran en 800x600.
 
+Quand **gamescope**(1) est installé, l'intro tourne dans gamescope, qui
+l'affiche en plein écran en gardant son ratio 4:3 (bandes noires), sans
+changer le mode de l'écran.
+
 Sans option, l'intro est lancée.
 
 # OPTIONS
@@ -29,7 +33,12 @@ Sans option, l'intro est lancée.
 # ENVIRONNEMENT
 **APP_RES**=*largeur*x*hauteur*
 :   Lance l'intro dans un bureau virtuel Wine de cette taille, au lieu du
-    plein écran. Exemple : `APP_RES=800x600 fr-08theproduct-by-farbrausch-win32`
+    plein écran et sans gamescope. Exemple :
+    `APP_RES=800x600 fr-08theproduct-by-farbrausch-win32`
+
+**APP_NOKEEPRATIO**
+:   Avec une valeur quelconque, n'utilise pas gamescope : l'intro passe
+    elle-même l'écran en 800x600.
 
 **APP_DXVK_DEBUG**
 :   Avec une valeur quelconque, affiche le HUD de dxvk (DXVK_HUD=full).
@@ -43,11 +52,12 @@ Sans option, l'intro est lancée.
 :   Nom, description et exécutable de l'intro, lus par le lanceur.
 
 # BOGUES
-Si l'intro est tuée, l'écran peut rester en 800x600 : rétablissez-le avec
-**xrandr**(1).
+Sans gamescope, le mode 800x600 est étiré sur toute la largeur d'un écran
+large, et si l'intro est tuée, l'écran peut rester en 800x600 :
+rétablissez-le avec **xrandr**(1).
 
 # VOIR AUSSI
-**wine**(1), https://www.pouet.net/prod.php?which=1221
+**wine**(1), **gamescope**(1), https://www.pouet.net/prod.php?which=1221
 
 # AUTEURS
 fr-08: .the .product a été réalisée par Farbrausch : code principal par

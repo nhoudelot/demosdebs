@@ -17,6 +17,10 @@ The Windows executable is run with **wine**(1), in the Wine prefix
 *~/.wine*. The dxvk library replaces the Direct3D 8 of Wine (Direct3D 8
 over Vulkan). The intro switches the screen to 800x600.
 
+When **gamescope**(1) is installed, the intro runs inside gamescope, which
+shows it in full screen with its 4:3 aspect ratio kept (black borders),
+without changing the screen mode.
+
 Without option, the intro is started.
 
 # OPTIONS
@@ -29,7 +33,12 @@ Without option, the intro is started.
 # ENVIRONMENT
 **APP_RES**=*width*x*height*
 :   Start the intro in a Wine virtual desktop of this size, instead of full
-    screen. Example: `APP_RES=800x600 fr-08theproduct-by-farbrausch-win32`
+    screen and without gamescope. Example:
+    `APP_RES=800x600 fr-08theproduct-by-farbrausch-win32`
+
+**APP_NOKEEPRATIO**
+:   When set to any value, do not use gamescope: the intro switches the
+    screen to 800x600 itself.
 
 **APP_DXVK_DEBUG**
 :   When set to any value, display the dxvk HUD (DXVK_HUD=full).
@@ -43,11 +52,12 @@ Without option, the intro is started.
 :   Name, description and executable of the intro, read by the launcher.
 
 # BUGS
-If the intro is killed, the screen can stay in 800x600: restore it with
-**xrandr**(1).
+Without gamescope, the 800x600 screen mode is stretched to the width of a
+wide screen, and if the intro is killed, the screen can stay in 800x600:
+restore it with **xrandr**(1).
 
 # SEE ALSO
-**wine**(1), https://www.pouet.net/prod.php?which=1221
+**wine**(1), **gamescope**(1), https://www.pouet.net/prod.php?which=1221
 
 # AUTHORS
 fr-08: .the .product was made by Farbrausch: main code by Chaos, concept,
