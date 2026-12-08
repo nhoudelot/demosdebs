@@ -1,8 +1,26 @@
-win32-cryonicsweare-by-cryonics for Debian
+cryonicsweare-by-cryonics-win32 for Debian
 -----------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0) C++
+The orig tarball contains the executable of
+cryonics_we_are_by_cryonics_2.zip (scene.org, Dreamhack 2001 64k intro
+compo), unpacked. The readme.txt of the zip is not in the orig tarball.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 28 Feb 2021 21:15:34 +0100
+Executable we_are_cryonics.exe:
+ * the original "cryonics we are.exe" (57344 bytes) was packed with
+   UPX 1.01; the unpacked executable is installed
+ * PE32, compiled with Microsoft Visual C++ 6.0
+ * uses OpenGL (imports OPENGL32.dll and GLU32.dll): dxvk and d7vk, which
+   only translate Direct3D, cannot be used
+ * asks first whether to run in full screen (640x480) or in a window
+
+The executable has no icon: the icon of the package is the Pouët
+screenshot, cropped and scaled to 256x256.
+
+No source code was found on 2026-12-08 (Pouët, Demozoo, GitHub, web
+search), so the Windows executable is kept rather than a Linux port.
+
+Tested on 2026-12-08 with Wine 12.0-rc1, in full screen and in a window.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 01:42:13 +0100

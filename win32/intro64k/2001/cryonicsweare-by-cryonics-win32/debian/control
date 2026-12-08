@@ -1,4 +1,4 @@
-Source: win32-cryonicsweare-by-cryonics
+Source: cryonicsweare-by-cryonics-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,13 +8,20 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=4591
 Rules-Requires-Root: no
 
-Package: win32-cryonicsweare-by-cryonics
+Package: cryonicsweare-by-cryonics-win32
 Architecture: all
+Replaces: win32-cryonicsweare-by-cryonics (<< 1:1.0+4-0ddebs8~)
+Breaks: win32-cryonicsweare-by-cryonics (<< 1:1.0+4-0ddebs8~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2001
- intro ranked 1st at dreamhack 2001
+ Cryonics we are, a 64k intro by Cryonics, ranked 1st in the combined 64k
+ intro compo at Dreamhack 2001. Code and music by Steffo, graphics by
+ Java.
  .
- -windows program launched using PlayOnLinux
+ The Windows program (OpenGL) is launched using Wine. With gamescope, the
+ intro is shown in full screen with its 4:3 aspect ratio kept.
