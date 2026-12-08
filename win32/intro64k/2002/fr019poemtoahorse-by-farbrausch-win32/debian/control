@@ -1,4 +1,4 @@
-Source: win32-fr019poemtoahorse-by-farbrausch
+Source: fr019poemtoahorse-by-farbrausch-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,23 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=5569
 Rules-Requires-Root: no
 
-Package: win32-fr019poemtoahorse-by-farbrausch
+Package: fr019poemtoahorse-by-farbrausch-win32
 Architecture: all
+Replaces: win32-fr019poemtoahorse-by-farbrausch (<< 1:1.0+4-0ddebs5~)
+Breaks: win32-fr019poemtoahorse-by-farbrausch (<< 1:1.0+4-0ddebs5~)
 Depends:
  wine,
- win32-dxvk,
- common-install-function-ddebs(>=1.76),
+ dxvk-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2002
- intro ranked 1st at Mekka and Syposium 2002
+ fr-019: poemtoahorse, "newandimproved" version 1.10 of the 64k intro by
+ Farbrausch, ranked 1st in the PC 64k intro compo at Mekka & Symposium
+ 2002. Code by Chaos, KB, Doj and ryg, graphics by Fiver2, sound by
+ Ronny.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 8 over
+ Vulkan). With gamescope, the full screen intro keeps its 4:3 aspect
+ ratio.
