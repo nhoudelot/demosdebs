@@ -1,3 +1,39 @@
+common-install-function-ddebs (1.89-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * NSH_WINE_gamescope() : the program runs in gamescope without a Wine
+    virtual desktop. APP_KEEPRATIO is the size of the screen inside
+    gamescope, which gives the aspect ratio. Inside a virtual desktop, a
+    setup dialog listed only the modes up to the desktop size, and a smaller
+    mode stayed small in the top-left corner of the screen. Without it, a
+    mode chosen by the program is scaled to full screen by gamescope, with
+    the aspect ratio kept
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 02:43:12 +0100
+
+common-install-function-ddebs (1.88-0ddebs1) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * NSH_WINE_run(), NSH_WINE_run_specific() : with APP_RES, the program is
+    given to "wine explorer /desktop=" with its full path
+    (NSH_WINE_DesktopExe()). Wine 10, 11 and 12 do not find a program given
+    by its name alone in a virtual desktop, even from its directory: the
+    desktop stayed empty and the demo did not start
+  * NSH_WINE_gamescope() : new. With APP_KEEPRATIO=WIDTHxHEIGHT in the conf
+    file of a package, the program runs in a Wine virtual desktop of that
+    size, shown in full screen by gamescope with its aspect ratio kept
+    (black borders), without changing the screen mode. It is used only
+    when gamescope is installed and neither APP_RES nor APP_NOKEEPRATIO
+    is set. Full screen DirectDraw programs are not shown in a Wine
+    virtual desktop: use it for Direct3D 8/9 (dxvk) and OpenGL ones
+  * NSH_WINE_ScreenSize() : new, size of the primary monitor from xrandr,
+    for the output size of gamescope
+  * NSH_WINE_std_usage() : lists APP_NOKEEPRATIO for the packages using
+    APP_KEEPRATIO
+  * debian/control : Suggests gamescope and x11-xserver-utils (xrandr)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 02:15:27 +0100
+
 common-install-function-ddebs (1.87-0ddebs1) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5
