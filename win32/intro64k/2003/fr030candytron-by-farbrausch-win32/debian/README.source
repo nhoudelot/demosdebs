@@ -1,13 +1,34 @@
-win32-fr030candytron-by-farbrausch for Debian
+fr030candytron-by-farbrausch-win32 for Debian
 --------------------------------------------
 
-* Executable have been unpacked
+The orig tarball contains the content of fr-030_candytron_final.zip
+(scene.org, final version 1.01), with an unpacked executable. The
+scene.org text file of the zip is not in the orig tarball.
 
-* Detect It Easy info from the original executable :
+* Detect It Easy info from the original executable (65536 bytes):
 PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
+    Operating system: Windows(95)[I386, 32 bits, GUI]
     Packer: kkrunchy(-)[-]
+  The unpacked executable (262656 bytes) is installed.
 
-* Use DirectX 9
+* fr030-candytron-final-101.exe loads d3d9.dll at run time (Direct3D 9)
+  and uses DirectSound. dxvk replaces the d3d9.dll of Wine. The
+  executable has no icon: the icon of the package is the Pouët
+  screenshot, cropped and scaled to 256x256.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 20:50:53 +0100
+* Tested on 2026-12-08 with Wine 12.0-rc1 and dxvk 3.2: the intro shows
+  a black screen while it computes its data, then runs in 800x600 full
+  screen, without configuration dialog.
+
+* The upstream version is 1.01 ("this is the 1.01 version",
+  fr030-candytron-final-101.exe), but the package keeps 1.0+4.
+
+* Source code: the farbrausch/fr_public repository on GitHub has GenThree,
+  the tool and player used for Candytron, with the Candytron data. It is
+  Windows code (Visual C++ projects, Direct3D 9, x86 assembler, the V2
+  synthesizer): a Linux port would be a separate work, so the Windows
+  executable is kept.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 14:35:07 +0100

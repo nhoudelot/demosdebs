@@ -1,4 +1,4 @@
-Source: win32-fr030candytron-by-farbrausch
+Source: fr030candytron-by-farbrausch-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,23 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=9424
 Rules-Requires-Root: no
 
-Package: win32-fr030candytron-by-farbrausch
+Package: fr030candytron-by-farbrausch-win32
 Architecture: all
+Replaces: win32-fr030candytron-by-farbrausch (<< 1:1.0+4-0ddebs5~)
+Breaks: win32-fr030candytron-by-farbrausch (<< 1:1.0+4-0ddebs5~)
 Depends:
  wine,
- win32-dxvk,
- common-install-function-ddebs(>=1.76),
+ dxvk-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2003
- intro ranked 2nd at Breakpoint 2003
+ fr-030: candytron, final version 1.01 of the 64k intro by Farbrausch,
+ ranked 2nd in the PC 64k intro compo at Breakpoint 2003. Code by Chaos
+ and ryg, textures, models and animations by Gizmo, music, sound code and
+ voice synthesizer by KB.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 9 over
+ Vulkan). With gamescope, the full screen intro keeps its 4:3 aspect
+ ratio.
