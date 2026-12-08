@@ -1,8 +1,26 @@
-win32-dropletvsocean-by-sands for Debian
+dropletvsocean-by-sands-win32 for Debian
 ---------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0) C
+The orig tarball contains the content of
+droplet_vs_ocean_by_digimind___manwe.zip (scene.org, Assembly 2001 64k
+intro compo), with an unpacked executable.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 28 Feb 2021 21:44:34 +0100
+Executable droplet.exe:
+ * the original executable (34304 bytes) was packed with UPX 1.06; the
+   unpacked executable is installed
+ * PE32, compiled with Microsoft Visual C++ 6.0
+ * loads ddraw.dll at run time (DirectDrawCreate), without importing it:
+   d7vk replaces the ddraw.dll of Wine
+ * runs in full screen, 640x480
+
+The executable has no icon: the icon of the package is the Pouët
+screenshot, cropped and scaled to 256x256.
+
+No source code was found on 2026-12-08 (Pouët, Demozoo, GitHub, web
+search), so the Windows executable is kept rather than a Linux port.
+
+Tested on 2026-12-08 with Wine 12.0-rc1 and d7vk 2.5.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 01:42:13 +0100

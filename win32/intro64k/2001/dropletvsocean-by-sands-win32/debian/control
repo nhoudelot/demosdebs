@@ -1,4 +1,4 @@
-Source: win32-dropletvsocean-by-sands
+Source: dropletvsocean-by-sands-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,18 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=3367
 Rules-Requires-Root: no
 
-Package: win32-dropletvsocean-by-sands
+Package: dropletvsocean-by-sands-win32
 Architecture: all
+Replaces: win32-dropletvsocean-by-sands (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-dropletvsocean-by-sands (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- win32-d7vk,
- common-install-function-ddebs(>=1.76),
+ d7vk-win32,
+ common-install-function-ddebs (>= 1.87),
  ${misc:Depends}
 Description: Win32 Intro released in 2001
- intro ranked 15th at Assembly 2001
+ droplet vs. ocean, a 64k intro by SandS, ranked 15th in the combined 64k
+ intro compo at Assembly 2001. Code by Digimind, music by Manwe.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (DirectDraw over
+ Vulkan).
