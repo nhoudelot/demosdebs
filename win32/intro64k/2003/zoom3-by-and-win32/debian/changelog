@@ -1,4 +1,43 @@
-win32-zoom3-by-and (1:1.02+2-0ddebs4) unstable; urgency=medium
+zoom3-by-and-win32 (1:1.02+2-0ddebs6) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * New orig tarball, created from the upstream files of the package
+    directory (no orig tarball was left), and new zoom3-by-and-win32.apbuild
+  * debian/control:
+    - versioned Breaks/Replaces on the old package name
+    - depends on dxvk-win32 (new name of win32-dxvk) and
+      common-install-function-ddebs (>= 1.89), recommends gamescope
+    - longer description (final version 1.02, 1st at Assembly 2003,
+      credits, Wine and dxvk)
+  * debian/scripts/*.conf: APP_KEEPRATIO=1024x768 instead of
+    APP_RES=800x600, the full screen intro runs in gamescope with its 4:3
+    aspect ratio kept
+  * debian/scripts/zoom3-by-and-win32: sources endscript_wine, the Windows
+    launcher again since common-install-function-ddebs 1.87
+  * debian/resources: new 256x256 icon from the Pouët screenshot (the
+    previous icon was an empty file, and the executable has no icon)
+  * debian/install: removed the trailing "./" and spaces
+  * debian/copyright: Upstream-Name, Upstream-Contact, Source on scene.org,
+    Cybermag
+  * debian/resources/*.desktop: French comment
+  * debian/*.6.md: rewritten (no more PlayOnLinux, configuration dialog,
+    gamescope, SAPI voice, credits, FILES, APP_DXVK_DEBUG), and new French
+    manual page
+  * debian/README.source: translated, configuration dialog, SAPI voice
+    and zoom3fix, tested with Wine 12 and dxvk 3.2
+  * debian/lintian-overrides: groff-message from the pandoc preamble;
+    debian/source/lintian-overrides: prebuilt Windows executable
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 14:36:54 +0100
+
+zoom3-by-and-win32 (1:1.02+2-0ddebs5) unstable; urgency=medium
+
+  * Renaming package : win32-zoom3-by-and → zoom3-by-and-win32
+    (Replaces: win32-zoom3-by-and)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 17 May 2026 02:25:54 +0200
+
+zoom3-by-and-win32 (1:1.02+2-0ddebs4) unstable; urgency=medium
 
   * Recompile for ubuntu 26.04
   * debian/control : Updated to standards-version 4.7.3
@@ -6,26 +45,26 @@ win32-zoom3-by-and (1:1.02+2-0ddebs4) unstable; urgency=medium
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 02 May 2026 13:39:12 +0200
 
-win32-zoom3-by-and (1:1.02+2-0ddebs3) unstable; urgency=medium
+zoom3-by-and-win32 (1:1.02+2-0ddebs3) unstable; urgency=medium
 
   * using dxvk in addition to wine
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 19 Jan 2026 22:47:59 +0100
 
-win32-zoom3-by-and (1:1.02+2-0ddebs2) unstable; urgency=medium
+zoom3-by-and-win32 (1:1.02+2-0ddebs2) unstable; urgency=medium
 
   * Updated to standards-version 4.6.2
   * use debhelper compatibility v13
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 30 Apr 2024 20:29:32 +0200
 
-win32-zoom3-by-and (1:1.02+2-0ddebs1) unstable; urgency=medium
+zoom3-by-and-win32 (1:1.02+2-0ddebs1) unstable; urgency=medium
 
   * Executable have been unpacked
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 21:00:55 +0100
 
-win32-zoom3-by-and (1:1.02+1-0ddebs3) unstable; urgency=medium
+zoom3-by-and-win32 (1:1.02+1-0ddebs3) unstable; urgency=medium
 
   * update to standards-version 4.6.0.1
   * make use of debhelper-compat (= 12) dependency, and remove
@@ -35,14 +74,14 @@ win32-zoom3-by-and (1:1.02+1-0ddebs3) unstable; urgency=medium
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 22 May 2023 12:45:17 +0200
 
-win32-zoom3-by-and (1:1.02+1-0ddebs2) unstable; urgency=medium
+zoom3-by-and-win32 (1:1.02+1-0ddebs2) unstable; urgency=medium
 
-  * Update debian/scripts/win32-zoom3-by-and to common-install-function-
+  * Update debian/scripts/zoom3-by-and-win32 to common-install-function-
     ddebs(>=1.71)
 
  -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 06 Mar 2021 10:51:50 +0100
 
-win32-zoom3-by-and (1:1.02+1-0ddebs1) unstable; urgency=medium
+zoom3-by-and-win32 (1:1.02+1-0ddebs1) unstable; urgency=medium
 
   * renamed package
   * fixed version to match real version of the program

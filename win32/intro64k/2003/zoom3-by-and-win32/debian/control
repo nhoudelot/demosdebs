@@ -1,4 +1,4 @@
-Source: win32-zoom3-by-and
+Source: zoom3-by-and-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,23 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=10545
 Rules-Requires-Root: no
 
-Package: win32-zoom3-by-and
+Package: zoom3-by-and-win32
 Architecture: all
+Replaces: win32-zoom3-by-and (<< 1:1.02+2-0ddebs5~)
+Breaks: win32-zoom3-by-and (<< 1:1.02+2-0ddebs5~)
 Depends:
  wine,
- win32-dxvk,
- common-install-function-ddebs(>=1.76),
+ dxvk-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2003
- Intro 64k ranked 1st at Assembly 2003
+ Zoom 3 (trance generation), final version 1.02 of the 64k intro by AND
+ (Dmitry Andreev) and Cybermag (Kyril Neznamov), ranked 1st in the
+ combined 64k intro compo at Assembly 2003. Code, design, 3D models,
+ softsynth and speech by AND, main music by Cybermag.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 9 over
+ Vulkan). With gamescope, the full screen intro keeps its 4:3 aspect
+ ratio.

@@ -1,16 +1,39 @@
-win32-zoom3-by-and for Debian
+zoom3-by-and-win32 for Debian
 ----------------------------
 
-* Executable have been unpacked
+The orig tarball contains the content of zoom3_v1_02_final.zip
+(scene.org, Assembly 2003 combined 64k intro compo, final version 1.02),
+with an unpacked executable. The scene.org text file of the zip is not
+in the orig tarball. The orig tarball was created on 2026-12-08 from the
+files of the package directory, as no orig tarball was left.
 
-* Detect It Easy info from the original executable :
+* Detect It Easy info from the original executable (65536 bytes):
 PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
+    Operating system: Windows(95)[I386, 32 bits, GUI]
     Packer: UPX(-)[modified]
-    Compilateur: Microsoft Visual C/C++
-    Lier: Microsoft Linker(6.0)
-    Outil: Visual Studio
+    Compiler: Microsoft Visual C/C++
+    Linker: Microsoft Linker(6.0)
+  The unpacked executable (248832 bytes) is installed.
 
-* Use DirectX 9
+* zoom3_v1_02.exe uses Direct3D 9 (imports d3d9.dll) with vertex and
+  pixel shaders, and DirectSound. dxvk replaces the d3d9.dll of Wine.
+  The executable has no icon: the icon of the package is the Pouët
+  screenshot, cropped and scaled to 256x256.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 20:59:55 +0100
+* At start, a dialog "ZOOM III v1.02" offers Fullscreen, the video mode
+  (up to 1024x768, 640x480 by default), Show FPS, Disable blur and
+  Loop demo. APP_KEEPRATIO is set to 1024x768, the largest mode.
+
+* The voice of the intro uses the Microsoft Speech API with the voice
+  "Microsoft Sam". Wine only provides its own default voice. The
+  zoom3fix.zip of scene.org (Win7 speech fix by Peter Ferrie) starts the
+  intro with the voice "Anna" of Windows 7 instead: it is not used here.
+
+* Tested on 2026-12-08 with Wine 12.0-rc1 and dxvk 3.2: the intro runs
+  in 640x480 after "Start".
+
+* No source code was found on 2026-12-08 (Pouët, scene.org).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 14:36:54 +0100
