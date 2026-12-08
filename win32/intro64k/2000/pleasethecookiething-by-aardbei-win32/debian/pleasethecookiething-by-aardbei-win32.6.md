@@ -17,6 +17,15 @@ The Windows executable uses OpenGL. It is run with **wine**(1), in the
 Wine prefix *~/.wine*, and its OpenGL calls go to the OpenGL driver of the
 system: dxvk and d7vk, which only translate Direct3D, are not used.
 
+The intro first opens a setup window: choose the screen and texture
+colour depths (16 or 32 bits), the screen resolution (from 640x480 to
+1600x1200), **Run windowed** and **Save/Load textures**, then click
+**OK**.
+
+When **gamescope**(1) is installed, the intro runs inside gamescope, which
+shows the chosen mode in full screen with its aspect ratio kept (black
+borders), without changing the screen mode.
+
 Without option, the intro is started.
 
 # OPTIONS
@@ -29,7 +38,12 @@ Without option, the intro is started.
 # ENVIRONMENT
 **APP_RES**=*width*x*height*
 :   Start the intro in a Wine virtual desktop of this size.
-    Example: `APP_RES=800x600 pleasethecookiething-by-aardbei-win32`
+    Example: `APP_RES=800x600 pleasethecookiething-by-aardbei-win32`.
+    gamescope is not used.
+
+**APP_NOKEEPRATIO**
+:   When set to any value, do not use gamescope: in full screen, the intro
+    switches the screen to the chosen mode itself.
 
 # FILES
 */usr/share/win32/apps/pleasethecookiething-by-aardbei-win32/*
@@ -39,10 +53,15 @@ Without option, the intro is started.
 :   Name, description and executable of the intro, read by the launcher.
 
 # BUGS
-No known bugs.
+In gamescope, a thin white border can be seen around the picture.
+
+Without gamescope, a 4:3 mode is stretched to the width of a wide screen.
 
 # SEE ALSO
-**wine**(1), https://www.pouet.net/prod.php?which=232
+**wine**(1), **gamescope**(1), https://www.pouet.net/prod.php?which=232
+
+A JavaScript/WebGL restoration of the intro, rebuilt from the executable:
+https://jasper2-0.github.io/ptct-webgl/
 
 # AUTHORS
 please the cookie thing was made by Aardbei: textures by oyise, 3D
