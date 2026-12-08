@@ -1,16 +1,32 @@
-win32-19595256-by-rgba for Debian
----------------------------
+19595256-by-rgba-win32 for Debian
+--------------------------------
 
-* sources have been repackaged
+The orig tarball contains the "win32_pc" edition of the final version of
+195/95/256 (rgba_195_95_256_win32_pc.exe and rgba_195_95_256.txt, dated
+2006), with an unpacked executable. The final version on scene.org
+(rgba_195_95_256_final.zip, Euskal Encounter 13 combined 64k compo) has
+the same intro packed in rgba_195_95_256.exe (64000 bytes).
 
-* Executable have been unpacked
-
-* Detect It Easy info from the original executable :
+* Detect It Easy info from the original executable:
 PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
+    Operating system: Windows(95)[I386, 32 bits, GUI]
     Packer: kkrunchy(0.2X)[-]
 
-* Use OpenGL
+* The unpacked executable uses OpenGL (imports OPENGL32.dll and
+  WINMM.dll): dxvk and d7vk, which only translate Direct3D, cannot be
+  used. It has no resources, so no icon.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 22:41:02 +0100
+* The information file lists Linux 32 and 64 bits versions, but they
+  were not found on 2026-12-08 (scene.org, Pouët), and no source code was
+  released, so the Windows executable is kept.
 
+* The icon of the package is a frame of the Pouët screenshot, cropped
+  and scaled to 256x256 (the previous icon was an empty file).
+
+* Tested on 2026-12-08 with Wine 12.0-rc1: no configuration window, the
+  intro switches to 800x600 full screen, shows "wait while loading..."
+  during its precalculation, then runs.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 20:26:49 +0100

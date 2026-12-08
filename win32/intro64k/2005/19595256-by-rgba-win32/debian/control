@@ -1,20 +1,28 @@
-Source: win32-19595256-by-rgba
+Source: 19595256-by-rgba-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13),
+ debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=18252
 Rules-Requires-Root: no
 
-Package: win32-19595256-by-rgba
+Package: 19595256-by-rgba-win32
 Architecture: all
+Replaces: win32-19595256-by-rgba (<< 1:1.0+3-0ddebs4~)
+Breaks: win32-19595256-by-rgba (<< 1:1.0+3-0ddebs4~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2005
- Demo by Rgba,released in 2005
+ 195/95/256, a 64k intro by Rgba, ranked 1st in the combined 64k compo at
+ Euskal Encounter 13 (2005). It squeezes the original demo by Plastic
+ into 64 KB, with a software synthesizer for the music. This is the final
+ version, with a faster precalculation.
  .
- -windows program launched using Wine
+ The Windows program (OpenGL) is launched using Wine. With gamescope, the
+ full screen intro keeps its 4:3 aspect ratio.
