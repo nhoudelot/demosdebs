@@ -1,14 +1,29 @@
-win32-realfinality-by-darkeden for Debian
+realfinality-by-darkeden-win32 for Debian
 ----------------------------------------
 
-* Executable have been unpacked
+The orig tarball contains the content of real_finality.zip (scene.org,
+Addict Anniversary 2001 PC 64k intro compo), with an unpacked executable.
 
-* Detect It Easy info from the original executable :
+* Detect It Easy info from the original executable (41384 bytes):
 PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
+    Operating system: Windows(95)[I386, 32 bits, GUI]
     Packer: UPX(0.72)[-]
-    Compilateur: Microsoft Visual C/C++
-    Lier: Microsoft Linker(5.0)
-    Outil: Visual Studio
+    Compiler: Microsoft Visual C/C++
+    Linker: Microsoft Linker(5.0)
+    Tool: Visual Studio
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 19:17:54 +0100
+* The unpacked realfin.exe uses OpenGL (imports OPENGL32.dll and
+  GLU32.dll): dxvk and d7vk, which only translate Direct3D, cannot be
+  used.
+
+* The icon of the package is the 32x32 icon of the executable.
+
+* No source code was found on 2026-12-08 (Pouët, Demozoo, GitHub, web
+  search), so the Windows executable is kept rather than a Linux port.
+
+* Tested on 2026-12-08 with Wine 12.0-rc1: the intro runs in 640x480 full
+  screen, after about twenty seconds of black screen.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 01:42:13 +0100

@@ -1,20 +1,26 @@
-Source: win32-realfinality-by-darkeden
+Source: realfinality-by-darkeden-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://free.of.pl/d/darkeden/index2.html
+Homepage: https://www.pouet.net/prod.php?which=71474
 Rules-Requires-Root: no
 
-Package: win32-realfinality-by-darkeden
+Package: realfinality-by-darkeden-win32
 Architecture: all
+Replaces: win32-realfinality-by-darkeden (<< 1:1.0+4-0ddebs4~)
+Breaks: win32-realfinality-by-darkeden (<< 1:1.0+4-0ddebs4~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2001
- intro released at Affict Anniversary 2001
+ real finality, "a benchmark in 40k" by Dark Eden (darkeden studios),
+ ranked 5th in the PC 64k intro compo at Addict Anniversary 2001.
  .
- -windows program launched using PlayOnLinux
+ The Windows program (OpenGL) is launched using Wine. With gamescope, the
+ full screen intro keeps its 4:3 aspect ratio.
