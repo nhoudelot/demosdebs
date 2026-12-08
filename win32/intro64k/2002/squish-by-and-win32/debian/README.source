@@ -1,9 +1,27 @@
-win32-squish-by-and for Debian
+squish-by-and-win32 for Debian
 -----------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0) C
- * use DirectX 8
+The orig tarball contains the content of squish_by_and.zip (scene.org,
+Assembly 2002 64k intro compo, party version), with an unpacked
+executable. The scene.org text file of the zip is not in the orig
+tarball.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 28 Feb 2021 23:21:34 +0100
+* The original squish.exe (65536 bytes) was packed with UPX 1.20
+  (Detect It Easy: Microsoft Visual C/C++ 13.00, Direct3D 8). The unpacked
+  executable (3178496 bytes) is installed.
+
+* squish.exe uses Direct3D 8 (imports d3d8.dll): dxvk replaces the
+  d3d8.dll and d3d9.dll of Wine. It has no icon: the icon of the package
+  is the Pouët screenshot, cropped and scaled to 256x256.
+
+* At start, a dialog asks "640x480 Fullscreen ?" (Yes/No).
+
+* Tested on 2026-12-08 with Wine 12.0-rc1 and dxvk 3.2: the intro runs in
+  640x480 full screen after "Yes".
+
+* No source code was found on 2026-12-08 (Pouët, scene.org, GitHub, the
+  web archive of the author's site and.intercon.ru).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 10:22:51 +0100

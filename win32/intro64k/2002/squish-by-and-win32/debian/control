@@ -1,4 +1,4 @@
-Source: win32-squish-by-and
+Source: squish-by-and-win32
 Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
@@ -8,14 +8,22 @@ Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=7135
 Rules-Requires-Root: no
 
-Package: win32-squish-by-and
+Package: squish-by-and-win32
 Architecture: all
+Replaces: win32-squish-by-and (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-squish-by-and (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- win32-dxvk,
- common-install-function-ddebs(>=1.76),
+ dxvk-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Intro released in 2002
- intro ranked 1st at Assembly 2002
+ Squish, party version of the 64k intro by AND (Dmitry Andreev), ranked
+ 1st in the combined 64k intro compo at Assembly 2002. Code, graphics and
+ music by AND.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 8 over
+ Vulkan). With gamescope, the full screen intro keeps its 4:3 aspect
+ ratio.
