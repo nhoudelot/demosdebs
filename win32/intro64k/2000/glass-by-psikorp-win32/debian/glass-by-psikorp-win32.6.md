@@ -16,6 +16,14 @@ The Windows executable uses OpenGL. It is run with **wine**(1), in the
 Wine prefix *~/.wine*, and its OpenGL calls go to the OpenGL driver of the
 system: dxvk and d7vk, which only translate Direct3D, are not used.
 
+The intro first opens a setup window: choose the resolution in the list
+(from 160x120 to 1600x1200), check or uncheck **Fullscreen** and
+**Music**, then click **OK**.
+
+When **gamescope**(1) is installed, the intro runs inside gamescope, which
+shows the chosen mode in full screen with its aspect ratio kept (black
+borders), without changing the screen mode.
+
 Without option, the intro is started.
 
 # OPTIONS
@@ -28,7 +36,12 @@ Without option, the intro is started.
 # ENVIRONMENT
 **APP_RES**=*width*x*height*
 :   Start the intro in a Wine virtual desktop of this size.
-    Example: `APP_RES=800x600 glass-by-psikorp-win32`
+    Example: `APP_RES=800x600 glass-by-psikorp-win32`. gamescope is not
+    used.
+
+**APP_NOKEEPRATIO**
+:   When set to any value, do not use gamescope: in full screen, the intro
+    switches the screen to the chosen mode itself.
 
 # FILES
 */usr/share/win32/apps/glass-by-psikorp-win32/*
@@ -38,10 +51,10 @@ Without option, the intro is started.
 :   Name, description and executable of the intro, read by the launcher.
 
 # BUGS
-No known bugs.
+Without gamescope, a 4:3 mode is stretched to the width of a wide screen.
 
 # SEE ALSO
-**wine**(1), https://www.pouet.net/prod.php?which=94
+**wine**(1), **gamescope**(1), https://www.pouet.net/prod.php?which=94
 
 # AUTHORS
 glass was made by Psikorp, in Sweden.

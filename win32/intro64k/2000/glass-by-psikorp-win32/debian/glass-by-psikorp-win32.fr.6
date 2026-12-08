@@ -34,6 +34,14 @@ Il est lancé avec \f[B]wine\f[R](1), dans le préfixe Wine
 \f[I]\[ti]/.wine\f[R], et ses appels OpenGL vont au pilote OpenGL du
 système : dxvk et d7vk, qui ne traduisent que Direct3D, ne servent pas.
 .PP
+L\[cq]intro ouvre d\[cq]abord une fenêtre de configuration : choisissez
+la résolution dans la liste (de 160x120 à 1600x1200), cochez ou décochez
+\f[B]Fullscreen\f[R] et \f[B]Music\f[R], puis cliquez sur \f[B]OK\f[R].
+.PP
+Quand \f[B]gamescope\f[R](1) est installé, l\[cq]intro tourne dans
+gamescope, qui affiche le mode choisi en plein écran en gardant son
+ratio (bandes noires), sans changer le mode de l\[cq]écran.
+.PP
 Sans option, l\[cq]intro est lancée.
 .SH OPTIONS
 .TP
@@ -46,7 +54,12 @@ Affiche le nom du lanceur et le copyright de l\[cq]intro, puis quitte.
 .TP
 \f[B]APP_RES\f[R]=\f[I]largeur\f[R]x\f[I]hauteur\f[R]
 Lance l\[cq]intro dans un bureau virtuel Wine de cette taille.
-Exemple : \f[V]APP_RES=800x600 glass-by-psikorp-win32\f[R]
+Exemple : \f[V]APP_RES=800x600 glass-by-psikorp-win32\f[R].
+gamescope n\[cq]est pas utilisé.
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+Avec une valeur quelconque, n\[cq]utilise pas gamescope : en plein
+écran, l\[cq]intro passe elle-même l\[cq]écran dans le mode choisi.
 .SH FICHIERS
 .TP
 \f[I]/usr/share/win32/apps/glass-by-psikorp-win32/\f[R]
@@ -56,10 +69,12 @@ L\[cq]exécutable de l\[cq]intro, glAss.exe.
 Nom, description et exécutable de l\[cq]intro, lus par le lanceur.
 .SH BOGUES
 .PP
-Aucun bogue connu.
+Sans gamescope, un mode 4:3 est étiré sur toute la largeur d\[cq]un
+écran large.
 .SH VOIR AUSSI
 .PP
-\f[B]wine\f[R](1), https://www.pouet.net/prod.php?which=94
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=94
 .SH AUTEURS
 .PP
 glass a été réalisée par Psikorp, en Suède.

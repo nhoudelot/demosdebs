@@ -34,6 +34,14 @@ It is run with \f[B]wine\f[R](1), in the Wine prefix
 \f[I]\[ti]/.wine\f[R], and its OpenGL calls go to the OpenGL driver of
 the system: dxvk and d7vk, which only translate Direct3D, are not used.
 .PP
+The intro first opens a setup window: choose the resolution in the list
+(from 160x120 to 1600x1200), check or uncheck \f[B]Fullscreen\f[R] and
+\f[B]Music\f[R], then click \f[B]OK\f[R].
+.PP
+When \f[B]gamescope\f[R](1) is installed, the intro runs inside
+gamescope, which shows the chosen mode in full screen with its aspect
+ratio kept (black borders), without changing the screen mode.
+.PP
 Without option, the intro is started.
 .SH OPTIONS
 .TP
@@ -47,7 +55,12 @@ exit.
 .TP
 \f[B]APP_RES\f[R]=\f[I]width\f[R]x\f[I]height\f[R]
 Start the intro in a Wine virtual desktop of this size.
-Example: \f[V]APP_RES=800x600 glass-by-psikorp-win32\f[R]
+Example: \f[V]APP_RES=800x600 glass-by-psikorp-win32\f[R].
+gamescope is not used.
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+When set to any value, do not use gamescope: in full screen, the intro
+switches the screen to the chosen mode itself.
 .SH FILES
 .TP
 \f[I]/usr/share/win32/apps/glass-by-psikorp-win32/\f[R]
@@ -57,10 +70,12 @@ The intro executable, glAss.exe.
 Name, description and executable of the intro, read by the launcher.
 .SH BUGS
 .PP
-No known bugs.
+Without gamescope, a 4:3 mode is stretched to the width of a wide
+screen.
 .SH SEE ALSO
 .PP
-\f[B]wine\f[R](1), https://www.pouet.net/prod.php?which=94
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=94
 .SH AUTHORS
 .PP
 glass was made by Psikorp, in Sweden.
