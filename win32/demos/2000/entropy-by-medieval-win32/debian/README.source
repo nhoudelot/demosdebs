@@ -1,9 +1,18 @@
 entropy-by-medieval-win32 for Debian
------------------------------
+------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0)
- * Use MFC4.2
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 15 Feb 2021 11:05:02 +0100
+Executable (Detect It Easy):
+ * Entropy.exe: Microsoft Visual C++ 6.0, MFC 4.2, FMOD, not packed.
+ * ptc.dll, hermes.dll: OpenPTC and Hermes, Microsoft Visual C++ 6.0.
+
+DLL:
+ * fmod.dll (FMOD 3.6) of the orig is installed as is.
+ * mfc42.dll is not in the orig: the launcher installs it in the Wine
+   prefix with winetricks (see README.Debian).
+ * ddraw.dll is a link to the d7vk package (DirectDraw 7 on Vulkan).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100

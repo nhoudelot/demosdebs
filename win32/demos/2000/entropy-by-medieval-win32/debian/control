@@ -10,14 +10,20 @@ Rules-Requires-Root: no
 
 Package: entropy-by-medieval-win32
 Architecture: all
-Replaces: win32-entropy-by-medieval
-Breaks: win32-entropy-by-medieval
+Replaces: win32-entropy-by-medieval (<< 1:1.0+4-0ddebs10~)
+Breaks: win32-entropy-by-medieval (<< 1:1.0+4-0ddebs10~)
 Depends:
  wine,
+ winetricks,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 7th at The Party 2000
+ entropy, by Medieval, ranked 7th in the PC demo compo at The Party 2000.
+ Code by Ector, graphics by Hexxon, sound by Bozo, 3D by Luminous and
+ Curly.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (DirectDraw over
+ Vulkan).
