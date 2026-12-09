@@ -1,10 +1,19 @@
 whitenoisecantjump-by-alienprophet-win32 for Debian
---------------------------------------------
+---------------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0 SP5) C++
- * use bass.dll 0.8
- * packed with UPX 3.08 (unpacked)
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 20 Feb 2021 01:19:31 +0100
+Executable (Detect It Easy):
+ * demo.exe: Microsoft Visual C++ 6.0, DirectDraw, Video for Windows.
+   The original file was packed with UPX 3.08; the orig already contains
+   the unpacked file.
+
+DLL:
+ * bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * ddraw.dll is a link to the d7vk package (DirectDraw 7 on Vulkan).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100
