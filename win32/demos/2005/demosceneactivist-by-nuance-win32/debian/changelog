@@ -1,3 +1,28 @@
+demosceneactivist-by-nuance-win32 (1:1.0+4-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts: use endscript_wine of common-install-function-ddebs
+    1.89 instead of endscript_wine2, and run the demo in gamescope with a
+    1024x768 screen (APP_KEEPRATIO), the largest mode of its
+    configuration window
+  * debian/control: Homepage on Pouet, versioned Replaces/Breaks on the
+    old win32-* name, Depends on common-install-function-ddebs (>= 1.89),
+    Recommends: gamescope, new long description (party, ranking, credits)
+  * debian/resources: new 256x256 icon from the Pouet screenshot (the
+    previous one was empty and the executable has no icon), French
+    comment in the desktop file
+  * debian/copyright: Upstream-Name and Source point to the release
+    archive
+  * debian/install: removed the trailing "./"
+  * Rewrote the English manual page (no more PlayOnLinux, configuration
+    window, gamescope) and added a French one
+  * Added source lintian overrides for the prebuilt Windows executables
+    and groff-message overrides for both manual pages
+  * Rewrote README.Debian and README.source (Detect It Easy analysis,
+    configuration window)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 22:20:38 +0100
+
 demosceneactivist-by-nuance-win32 (1:1.0+4-0ddebs9) unstable; urgency=medium
 
   * Renaming package : win32-demosceneactivist-by-nuance →

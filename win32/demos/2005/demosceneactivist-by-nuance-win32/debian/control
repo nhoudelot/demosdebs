@@ -5,19 +5,26 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://nuance.untergrund.net/
+Homepage: https://www.pouet.net/prod.php?which=16365
 Rules-Requires-Root: no
 
 Package: demosceneactivist-by-nuance-win32
 Architecture: all
-Replaces: win32-demosceneactivist-by-nuance
-Breaks: win32-demosceneactivist-by-nuance
+Replaces: win32-demosceneactivist-by-nuance (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-demosceneactivist-by-nuance (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  fmoddll375-win32,
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2005
- demo ranked 6th at Breakpoint 2005
+ Demoscene Activist, by Nuance, ranked 6th in the PC demo competition at
+ Breakpoint 2005. It is the official invitation to Buenzli 14.
  .
- -windows program launched using PlayOnLinux
+ Code by pro and naitandu, music by malik trey featuring svenja, 3D
+ graphics by cosmic, 2D graphics by raven and fireball, sync and design
+ by gendrift.
+ .
+ The Windows program is launched using Wine (OpenGL).
