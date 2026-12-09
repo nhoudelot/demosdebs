@@ -1,9 +1,18 @@
 volatile-by-addict-win32 for Debian
-----------------------------
+-----------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0) C++
- * use bass.dll 0.8a
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 20 Feb 2021 00:59:31 +0100
+Executables (Detect It Easy):
+ * Volatile.exe: Microsoft Visual C++ 6.0, not packed.
+ * Dragon2.dll: Microsoft Visual C++ 6.0, DirectDraw, not packed.
+
+DLL:
+ * bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * ddraw.dll is a link to the d7vk package (DirectDraw 7 on Vulkan).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100

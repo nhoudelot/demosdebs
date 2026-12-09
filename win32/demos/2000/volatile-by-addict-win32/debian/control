@@ -10,15 +10,19 @@ Rules-Requires-Root: no
 
 Package: volatile-by-addict-win32
 Architecture: all
-Replaces: win32-volatile-by-addict
-Breaks: win32-volatile-by-addict
+Replaces: win32-volatile-by-addict (<< 1:1.0+4-0ddebs10~)
+Breaks: win32-volatile-by-addict (<< 1:1.0+4-0ddebs10~)
 Depends:
  wine,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 3rd at Satellite 2000
+ Volatile, a fast demo by ADDiCT, ranked 3rd in the PC demo compo at
+ Satellite 2000. Made by Bayger, Hex, Reve and Neuroup.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (Direct3D 7 over
+ Vulkan).
