@@ -10,13 +10,17 @@ Rules-Requires-Root: no
 
 Package: nowhere-by-threestate-win32
 Architecture: all
-Replaces: win32-nowhere-by-threestate
-Breaks: win32-nowhere-by-threestate
+Replaces: win32-nowhere-by-threestate (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-nowhere-by-threestate (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ fmoddll320a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 2nd at Takeover 2000
+ nowhere, by Threestate, ranked 2nd in the PC demo compo at Takeover
+ 2000 (patched version). Code by Sagacity and Sarix, design by Stevie.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (DirectDraw, Direct3D).
