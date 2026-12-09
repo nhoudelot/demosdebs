@@ -14,40 +14,86 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "recycled-by-byterapersanddoomsday-win32" "6" "2016-01-17" "Recycled User Manuals" ""
+.TH "recycled-by-byterapersanddoomsday-win32" "6" "2026-12-09" "Recycled User Manuals" ""
 .hy
 .SH NAME
 .PP
-recycled-by-byterapersanddoomsday-win32 - launcher for Recycled
+recycled-by-byterapersanddoomsday-win32 - launcher for the Recycled demo
+by Byterapers Inc.\ and Doomsday
 .SH SYNOPSIS
 .PP
-recycled-by-byterapersanddoomsday-win32 [\f[I]options\f[R]]
+\f[B]recycled-by-byterapersanddoomsday-win32\f[R] [\f[B]--help\f[R] |
+\f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-recycled-by-byterapersanddoomsday-win32 - is the launcher for Recycled
-that call PlayOnLinux in backend.
-Demo ranked 3rd at Assembly 2001
+\f[B]recycled-by-byterapersanddoomsday-win32\f[R] starts
+\f[I]Recycled\f[R], a non accelerated Windows demo by Byterapers
+Inc.\ and Doomsday, ranked 3rd in the combined demo compo at Assembly
+2001.
+.PP
+The Windows executable is run with \f[B]wine\f[R](1), in the Wine prefix
+\f[I]\[ti]/.wine\f[R].
+It draws in software with OpenPTC, and the d7vk library replaces the
+DirectDraw of Wine (DirectDraw over Vulkan).
+A small window opens first: keep \[lq]Fullscreen\[rq] ticked and click
+\[lq]Start\[rq].
+The demo runs in 640x480.
+.PP
+When \f[B]gamescope\f[R](1) is installed, the demo runs inside gamescope
+with a 640x480 screen, which gamescope shows in full screen with its 4:3
+aspect ratio kept (black borders), without changing the screen mode.
+.PP
+Without option, the demo is started.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--help\f[R]
+Display the help and exit.
 .TP
---version
-Display version and author information
-.SH ENVIRONMENT VARIABLES
+\f[B]--version\f[R]
+Display the name of the launcher and the copyright of the demo, then
+exit.
+.SH ENVIRONMENT
 .TP
-\ APP_RES [widthxheight]
-start the app in a widthxheight virtual desktop
-.PD 0
-.P
-.PD
-ex.
-APP_RES=800x600 recycled-by-byterapersanddoomsday-win32
-.SH SEE ALSO
-.PP
-\f[V]wine\f[R](1)
+\f[B]APP_RES\f[R]=\f[I]width\f[R]x\f[I]height\f[R]
+Start the demo in a Wine virtual desktop of this size, instead of full
+screen, without gamescope.
+Example:
+\f[V]APP_RES=800x600 recycled-by-byterapersanddoomsday-win32\f[R]
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+When set to any value, do not use gamescope: the demo switches the
+screen to 640x480.
+.TP
+\f[B]APP_DXVK_DEBUG\f[R]
+When set to any value, display the d7vk HUD (DXVK_HUD=full).
+.SH FILES
+.TP
+\f[I]/usr/share/win32/apps/recycled-by-byterapersanddoomsday-win32/\f[R]
+The demo files: recycled.exe, recycled.dat, celebrant.mp3 (the music),
+ptc.dll and hermes.dll (OpenPTC), the link bass.dll to the BASS 1.6
+library of the bassdll16a-win32 package and the link to the ddraw.dll of
+d7vk.
+.TP
+\f[I]/etc/recycled-by-byterapersanddoomsday-win32.conf\f[R]
+Name, description and executable of the demo, read by the launcher.
 .SH BUGS
 .PP
-No known bugs.
+Without gamescope, the screen switches to 640x480, and if the demo is
+killed, the screen can stay in that mode: restore it with
+\f[B]xrandr\f[R](1).
+.SH SEE ALSO
+.PP
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=3287
 .SH AUTHORS
-(nicolas\[at]demosdebs.org),Byterapers and dommsday.
+.PP
+Recycled was made by Byterapers Inc.\ and Doomsday: code by Sivu and
+Mr.Sex, effects by Wode and Dice, graphics by Wode, Dice and
+Kidlove/Scoopex, music by Firestorm.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Byterapers
+Inc.\ and Doomsday.

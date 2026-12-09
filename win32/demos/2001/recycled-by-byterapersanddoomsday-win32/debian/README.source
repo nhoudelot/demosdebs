@@ -1,9 +1,25 @@
 recycled-by-byterapersanddoomsday-win32 for Debian
--------------------------------------------
+--------------------------------------------------
 
-Executable :
- * win32
- * compiled with Watcom C/C++
- * use bass.dll 1.0
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 19:12:19 +0100
+Executables (Detect It Easy):
+ * recycled.exe: Watcom C/C++, not packed. A non accelerated demo: it
+   draws in software with OpenPTC, shown with DirectDraw.
+ * ptc.dll (OpenPTC) and hermes.dll (HERMES, its pixel format conversion
+   library, LGPL): Microsoft Visual C++ 6.0 (linker 6.00.8141), not
+   packed.
+
+DLLs:
+ * The release of 2001 used BASS 1.0. An older version of this package
+   replaced it in the orig by bass.dll 1.6 (build of 2002-06-28, packed
+   with PEtite). It is not installed: the package installs a link to the
+   bass.dll 1.6 of the bassdll16a-win32 package instead, with which the
+   demo works. A bassdll10-win32 package exists now; the demo was not
+   tested with it yet.
+ * DirectDraw is provided by d7vk (d7vk-win32 package): ddraw.dll is a
+   link to the ddraw.dll of d7vk.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
