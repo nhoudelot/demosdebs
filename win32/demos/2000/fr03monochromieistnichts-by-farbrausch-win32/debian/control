@@ -5,20 +5,24 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://www.farbrausch.de/prod&which=11.py
+Homepage: https://www.pouet.net/prod.php?which=1403
 Rules-Requires-Root: no
 
 Package: fr03monochromieistnichts-by-farbrausch-win32
 Architecture: all
-Replaces: win32-fr03monochromieistnichts-by-farbrausch
-Breaks: win32-fr03monochromieistnichts-by-farbrausch
+Replaces: win32-fr03monochromieistnichts-by-farbrausch (<< 1:1.0+3-0ddebs10~)
+Breaks: win32-fr03monochromieistnichts-by-farbrausch (<< 1:1.0+3-0ddebs10~)
 Depends:
  wine,
  gstreamer1.0-plugins-base:i386,
  gstreamer1.0-libav:i386,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo released at Mekka and Symposium 2000
+ fr-03: monochromie ist nichts, by Farbrausch, shown in the PC demo compo
+ at Mekka & Symposium 2000 (not ranked). Code by Torus, Yoda, Ryg, Chaos
+ and kb, graphics by ck and Fiver, music by rp.
  .
- -windows program launched using wine
+ The Windows program is launched using Wine (DirectDraw, Direct3D 7).
