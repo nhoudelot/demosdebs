@@ -10,14 +10,18 @@ Rules-Requires-Root: no
 
 Package: energia-by-sunflower-win32
 Architecture: all
-Replaces: win32-energia-by-sunflower
-Breaks: win32-energia-by-sunflower
+Replaces: win32-energia-by-sunflower (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-energia-by-sunflower (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2001
- Demo ranked 6th at Assembly 2001
+ energia, by Sunflower, ranked 6th in the combined demo compo at
+ Assembly 2001 (fixed version). Code by Unreal and Yoghurt, graphics by
+ Louie500 and Saffron, music by Yolk.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
