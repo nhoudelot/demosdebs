@@ -1,3 +1,24 @@
+swampfly-by-faemiyah (1:1.0+git20170414-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * Fixed the revision suffix : 0deebs (typo since 0deebs1) is back to
+    0ddebs. As 0ddebs10 sorts lower than 0deebs9, an epoch is added. The
+    orig tarball is unchanged.
+  * debian/patches : reorganised by topic, no change in the built code
+    (the patched tree is identical to 0deebs9) :
+    - 03_fix_warnings_and_64bit_portability.patch : merges the former
+      03_fix_warnings.patch and 08_fix-64bit-portability.patch
+    - 04_migrate_to_SDL2.patch : merges the former 04_migrate_to_SDL2,
+      05_better_quit, 06_automatic_resize, 07_add_fullscreen_key and
+      09_vsync-and-aspect-ratio patches, and the SDL_GLContext fix of
+      the former 08
+  * debian/README.Debian : added, explains the epoch
+  * debian/source/lintian-overrides : override
+    epoch-changed-but-upstream-version-did-not-go-backwards, the epoch
+    only fixes the misspelt revision
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 10:15:07 +0100
+
 swampfly-by-faemiyah (1.0+git20170414-0deebs9) unstable; urgency=medium
 
   * Changes prepared with Claude Opus 5.5

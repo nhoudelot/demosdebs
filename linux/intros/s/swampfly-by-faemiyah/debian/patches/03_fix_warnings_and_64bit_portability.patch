@@ -1,9 +1,14 @@
-Description: fixing several simple warnings 
+Description: fix compiler warnings and 64-bit portability
+ Fix several simple compiler warnings.
+ .
+ Use the standard <stdint.h> types instead of a local uint8_t typedef,
+ cast the pointer used by the filter cutoff slide to uintptr_t instead
+ of int, and keep the Park-Miller random generator on 32-bit integers.
 Author: Nicolas HOUDELOT <nicolas@demosdebs.org>
-Applied-Upstream: no
-Last-Update: 2020-04-28
----
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+Assisted-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+Forwarded: not-needed
+Last-Update: 2026-12-09
 --- a/src/record.c
 +++ b/src/record.c
 @@ -3,12 +3,12 @@
@@ -54,6 +59,15 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
  #endif
  
  //######################################
+@@ -262,7 +262,7 @@
+    * Park and Miller, Communications of the ACM, vol. 31, no. 10,
+    * October 1988, p. 1195.
+    */
+-  long hi, lo, x;
++  int32_t hi, lo, x;
+ 
+   /* Can't be initialized with 0, so use another value. */
+   if(bsd_rand_next == 0)
 @@ -454,7 +454,7 @@
  #endif
  
@@ -127,3 +141,31 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
          default:
            break;
        }
+--- a/src/synth.h
++++ b/src/synth.h
+@@ -1,6 +1,7 @@
+ // Yes, this acts as a header. Fuck that.
+ 
+ #include "sys/types.h"
++#include <stdint.h>
+ #include "math.h"
+ #include "notetable.h"
+ 
+@@ -30,8 +31,6 @@
+ //
+ #define N_SINES 8
+ 
+-typedef unsigned char uint8_t;
+-
+ #define VOICES 3
+ 
+ //ICONST uint8_t song[SONGLEN * VOICES] = {
+@@ -212,7 +211,7 @@
+ 						*(op) = (int16_t)(op_s + (int)s_in);
+ 					} else { 
+ 						// cutoff slide
+-						if (f > 4000 && ((int)op & 4)) {
++						if (f > 4000 && ((uintptr_t)op & 4u)) {
+ 							f--;
+ 						}
+ 
