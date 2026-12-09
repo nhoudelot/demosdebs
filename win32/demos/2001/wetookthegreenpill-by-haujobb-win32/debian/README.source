@@ -1,9 +1,19 @@
 wetookthegreenpill-by-haujobb-win32 for Debian
----------------------------------------
+----------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C++
- * use bass.dll 0.8a
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 22 Feb 2021 00:10:07 +0100
+Executable (Detect It Easy):
+ * we.exe: Microsoft Visual C++ 6.0 (linker 6.00.8168), OpenGL, not
+   packed.
+
+DLLs:
+ * BASS.DLL of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * ijl11.dll of the orig is the Intel JPEG Library 1.1.2, identical to
+   the file of ijldll112-win32: the package installs a link to it.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
