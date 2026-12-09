@@ -10,14 +10,18 @@ Rules-Requires-Root: no
 
 Package: flashback-by-voidman-win32
 Architecture: all
-Replaces: win32-flashback-by-voidman
-Breaks: win32-flashback-by-voidman
+Replaces: win32-flashback-by-voidman (<< 1:1.0+4-0ddebs10~)
+Breaks: win32-flashback-by-voidman (<< 1:1.0+4-0ddebs10~)
 Depends:
  wine,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
-Description: Windows Demo released in 2000
- Demo ranked 8th at Dialogos 2000
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2000
+ Flashback, by Void Main, ranked 8th in the PC demo compo at Dialogos
+ 2000.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (Direct3D 7 over
+ Vulkan).
