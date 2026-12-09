@@ -10,13 +10,16 @@ Rules-Requires-Root: no
 
 Package: eternal-by-flyinpig-win32
 Architecture: all
-Replaces: win32-eternal-by-flyinpig
-Breaks: win32-eternal-by-flyinpig
+Replaces: win32-eternal-by-flyinpig (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-eternal-by-flyinpig (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
-Description: Windows Demo released in 2000
- Demo ranked 3rd at Abort 2000
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2000
+ Eternal, "a very short Flyin'Pig production", ranked 3rd in the PC demo
+ compo at Abort 2000.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (DirectDraw, Direct3D 7).
