@@ -3,20 +3,23 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13),
+ debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=6639
 Rules-Requires-Root: no
 
 Package: sunkdemo-by-evilninjamob-win32
 Architecture: all
-Replaces: win32-sunkdemo-by-evilninjamob
-Breaks: win32-sunkdemo-by-evilninjamob
+Replaces: win32-sunkdemo-by-evilninjamob (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-sunkdemo-by-evilninjamob (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 8th at Dreamhack 2000
+ SunkDemo, by Evilninjamob, ranked 8th in the PC 3D accelerated demo
+ compo at Dreamhack 2000.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
