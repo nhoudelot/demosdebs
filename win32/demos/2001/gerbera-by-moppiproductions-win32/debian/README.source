@@ -1,10 +1,23 @@
 gerbera-by-moppiproductions-win32 for Debian
--------------------------------------
+--------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C++
- * use DemopajaPlayer
- * use fmod 3.3
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 23:26:19 +0100
+Executables (Detect It Easy):
+ * PajaPlayer.exe: Microsoft Visual C++ 6.0, OpenGL, FMOD, not packed. It
+   is the player of Demopaja, the demo system of Moppi Productions.
+ * plugins/opengldriver.dll: Microsoft Visual C++ 6.0, OpenGL, packed with
+   UPX 1.20. debian/rules unpacks it with "upx -d" into debian/upx/plugins,
+   and the package installs the unpacked file.
+
+DLLs:
+ * fmod.dll is FMOD 3.3, not packed. No package of the win32 DLLs
+   provides this version (only fmoddll320a-win32 and fmoddll375-win32
+   exist), so the file of the orig is installed.
+ * ijl11.dll of the orig is the Intel JPEG Library 1.1.2 (another build
+   than the one of ijldll112-win32). It is replaced by a link to the file
+   of the ijldll112-win32 package; the demo works with it.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100

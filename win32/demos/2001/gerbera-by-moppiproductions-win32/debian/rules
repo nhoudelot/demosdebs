@@ -3,3 +3,6 @@
 %:
 	dh $@
 
+execute_before_dh_install:
+	mkdir -p debian/upx/plugins
+	upx -d -q -o debian/upx/plugins/opengldriver.dll plugins/opengldriver.dll

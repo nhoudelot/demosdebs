@@ -3,21 +3,27 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13)
+ debhelper-compat (= 13),
+ upx-ucl
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=3286
 Rules-Requires-Root: no
 
 Package: gerbera-by-moppiproductions-win32
 Architecture: all
-Replaces: win32-gerbera-by-moppiproductions
-Breaks: win32-gerbera-by-moppiproductions
+Replaces: win32-gerbera-by-moppiproductions (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-gerbera-by-moppiproductions (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
  ijldll112-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2001
- Demo ranked 2nd at Assembly 2001
+ gerbera, by Moppi Productions, ranked 2nd in the combined demo compo at
+ Assembly 2001. Code, modelling and design by Memon, 3D graphics and
+ design by Gstep, music and design by Sumo Lounge. The demo is played by
+ Demopaja, the demo system of Moppi.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
