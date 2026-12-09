@@ -10,15 +10,19 @@ Rules-Requires-Root: no
 
 Package: tavor-by-kolor-win32
 Architecture: all
-Replaces: win32-tavor-by-kolor
-Breaks: win32-tavor-by-kolor
+Replaces: win32-tavor-by-kolor (<< 1:1.0+3-0ddebs10~)
+Breaks: win32-tavor-by-kolor (<< 1:1.0+3-0ddebs10~)
 Depends:
  wine,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 8th by Mekka and Symposium 2000
+ Tavor, by Kolor, ranked 8th in the PC demo compo at Mekka & Symposium
+ 2000. Code and graphics by Noize, music by Kritix.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (DirectDraw over
+ Vulkan).
