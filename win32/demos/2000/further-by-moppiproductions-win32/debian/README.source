@@ -1,11 +1,22 @@
 further-by-moppiproductions-win32 for Debian
--------------------------------------
+--------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio C++ (6.0 SP5)
- * Use Moppi Demopaja
- * Use MFC4.2
- * Use bass.dll 0.8
+The demo is a prebuilt Windows executable, run with Wine. It is played
+by the Moppi Demopaja player.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 15 Feb 2021 11:27:42 +0100
+Executables (Detect It Easy):
+ * demopaja.exe: Microsoft Visual C++ 6.0, MFC 4.2, OpenGL, not packed.
+ * plugins/*.dll, MSVCP60.DLL: Microsoft Visual C++ 6.0, not packed.
+
+DLL:
+ * bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * ijl11.dll of the orig is the Intel JPEG Library 1.1.2. It is replaced
+   by a link to the file of the ijldll112-win32 package.
+ * mfc42.dll is not in the orig: the launcher installs it in the Wine
+   prefix with winetricks (see README.Debian).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100

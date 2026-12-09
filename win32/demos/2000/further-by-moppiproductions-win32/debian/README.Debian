@@ -1,7 +1,23 @@
 further-by-moppiproductions-win32 for Debian
--------------------------------------
+--------------------------------------------
 
-* install vcrun6 to provide MFC42.dll
-* bass.dll impossible to replace
+Demopaja, the player of the demo, needs MFC42.DLL (Microsoft Foundation
+Classes 4.2), which Wine does not provide. Before each start, the
+launcher runs:
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 15 Feb 2021 11:27:42 +0100
+  winetricks -q mfc42
+
+in the Wine prefix of the demo (~/.wine). The first time, winetricks
+downloads the Visual C++ 6 runtime from the Internet and installs
+mfc42.dll in ~/.wine/drive_c/windows/syswow64; afterwards it sees that
+mfc42 is already installed and does nothing. Without an Internet
+connection at the first start, the demo shows nothing. The older
+"winetricks vcrun6" of the launcher installed the whole runtime, which
+is not needed.
+
+In gamescope, the screen of the demo is 640x480 (APP_KEEPRATIO): with a
+1024x768 screen, the picture of the demo is misplaced.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100
