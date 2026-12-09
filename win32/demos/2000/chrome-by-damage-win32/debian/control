@@ -10,14 +10,17 @@ Rules-Requires-Root: no
 
 Package: chrome-by-damage-win32
 Architecture: all
-Replaces: win32-chrome-by-damage
-Breaks: win32-chrome-by-damage
+Replaces: win32-chrome-by-damage (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-chrome-by-damage (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
- bassdll08a-win32,
+ bassdll08-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
-Description: Windows Demo released in 2000
- Demo ranked 2rd at The Party 2000
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2000
+ Chrome, by Damage, ranked 3rd in the PC demo compo at The Party 2000.
+ Art direction and graphics by Adam, code by Ther, music by db_.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
