@@ -1,10 +1,22 @@
 bluemchen-by-kekse-win32 for Debian
-----------------------------
+-----------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0 SP5)
- * using DemopajaProject
- * use bass.dll 0.8a
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 19:12:19 +0100
+Executables (Detect It Easy):
+ * DemopajaPlayer.exe: Microsoft Visual C++ 6.0, OpenGL, not packed. It
+   is the player of Demopaja, the demo system of Moppi Productions.
+ * plugins/ImagePlugin.dll, plugins/jpegimp.dll, plugins/TestPlugin.dll:
+   Microsoft Visual C++ 6.0, not packed.
+
+DLLs:
+ * bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * ijl11.dll of the orig is the Intel JPEG Library 1.1.2 (another build
+   than the one of ijldll112-win32). It is replaced by a link to the file
+   of the ijldll112-win32 package; the demo works with it.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
