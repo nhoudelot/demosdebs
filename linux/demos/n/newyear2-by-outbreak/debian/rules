@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+
+PKG := newyear2-by-outbreak
+EXE := debian/$(PKG)/usr/lib/i386-linux-gnu/$(PKG)/newyear2-elf
+
+%:
+	dh $@
+
+override_dh_strip:
+	dh_strip -Xnewyear2-elf
+
+# The libraries below only exist through the compatibility links of
+# debian/$(PKG).links or in the demosdebs repository, and are listed by
+# hand in debian/control. dpkg-shlibdeps computes the remaining ones.
+override_dh_shlibdeps:
+	cp $(EXE) debian/shlibs-check
+	patchelf --remove-needed libfmod-3.73.so \
+		--remove-needed libSDL-1.2.so.0 \
+		--remove-needed libGL.so.1 \
+		--remove-needed libGLU.so.1 \
+		--remove-needed libstdc++.so.5 \
+		--remove-needed libpng12.so.0 \
+		--remove-needed libjpeg.so.62 \
+		debian/shlibs-check
+	dpkg-shlibdeps -Tdebian/$(PKG).substvars -edebian/shlibs-check
+	rm -f debian/shlibs-check

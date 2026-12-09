@@ -1,0 +1,41 @@
+Source: newyear2-by-outbreak
+Section: demos
+Priority: optional
+Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ patchelf,
+ zlib1g
+Standards-Version: 4.7.3
+Homepage: https://www.pouet.net/prod.php?which=15123
+Rules-Requires-Root: no
+
+Package: newyear2-by-outbreak
+Architecture: i386
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ common-install-function-ddebs (>= 1.18),
+ libstdc++5,
+ libjpeg62-turbo | libjpeg62,
+ libpng12-0,
+ libsdl1.2-compat,
+ libfmod3,
+ libgl1,
+ libglu1-mesa | libglu1,
+ newyear2-by-outbreak-data
+Description: Demo by Outbreak for Linux, released in 2004
+ Newyear2 (Happy New Year 2005) is a demo by the Swedish group Outbreak,
+ released in December 2004: fireworks over a 3D city at night.
+ .
+ This package contains the original Linux executable (i386), linked to
+ the compatibility libraries libfmod3, libpng12-0 and libstdc++5.
+
+Package: newyear2-by-outbreak-data
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends}
+Description: Data files for newyear2-by-outbreak
+ 3D city, pictures, font, script and music used by Newyear2, a demo by
+ Outbreak released in December 2004.
