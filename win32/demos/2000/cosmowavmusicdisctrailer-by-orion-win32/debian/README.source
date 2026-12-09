@@ -1,10 +1,19 @@
 cosmowavmusicdisctrailer-by-orion-win32 for Debian
--------------------------------------------
+--------------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0)
- * upgraded bass.dll from 0.8a to 1.6 (fix wine sound)
- * using DirectX 7
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 18 Feb 2021 01:51:04 +0100
+Executable (Detect It Easy):
+ * CosmoWave.exe: Microsoft Visual C++ 6.0, DirectDraw, Video for
+   Windows, not packed.
+
+DLL:
+ * bass.dll of the orig is packed with PEtite and does not play sound
+   under Wine. It is not installed: the package installs a link to the
+   BASS 1.6a file of the bassdll16a-win32 package instead, which plays
+   the music.
+ * ddraw.dll is a link to the d7vk package (DirectDraw 7 on Vulkan).
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100
