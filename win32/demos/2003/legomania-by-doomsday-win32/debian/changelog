@@ -1,3 +1,27 @@
+legomania-by-doomsday-win32 (1:1.0+4-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts: run the demo in gamescope at 1600x1200
+    (APP_KEEPRATIO, its largest 4:3 mode), with endscript_wine of
+    common-install-function-ddebs 1.89; fixed the group name and the
+    "Asembly" typo
+  * debian/control: versioned Replaces/Breaks on the old win32-* name,
+    Depends on common-install-function-ddebs (>= 1.89), Recommends:
+    gamescope, new long description (party version, ranking, credits)
+  * debian/copyright: Upstream-Name and Source point to the release
+    archive, licenses of fmod.dll (FMOD 3.40) and ijl11.dll
+  * debian/resources: French comment and keywords in the desktop file
+  * debian/install: removed the "./" and trailing spaces
+  * Rewrote the English manual page (no more PlayOnLinux, start window,
+    gamescope, credits, FILES) and added a French one
+  * Added source lintian overrides for the prebuilt Windows binaries and
+    groff-message overrides for both manual pages
+  * Rewrote README.source (Detect It Easy analysis, Demopaja plugins,
+    why ijl11.dll is needed); it takes over the notes of the removed
+    README.Debian
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 14:50:00 +0100
+
 legomania-by-doomsday-win32 (1:1.0+4-0ddebs9) unstable; urgency=medium
 
   * Renaming package : win32-legomania-by-doomsday → legomania-by-

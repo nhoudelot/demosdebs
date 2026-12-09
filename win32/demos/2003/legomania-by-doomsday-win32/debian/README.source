@@ -1,10 +1,34 @@
 legomania-by-doomsday-win32 for Debian
--------------------------------------
+--------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (2003) C++
- * use Fmod 3.4
- * use ijl 1.1.2
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 27 Feb 2021 23:51:07 +0100
+Executable (Detect It Easy):
+ * dsd_lm.exe: Microsoft Visual C++ 7.1 (Visual Studio 2003), OpenGL,
+   FMOD, not packed. Detect It Easy reports a false "PELock (2.X)" and a
+   high entropy: the data of the demo (about 6.5 MB) is appended to the
+   executable. It is a Moppi Demopaja player: at start, it extracts its
+   plugins (jpegimp.dll, pngimp.dll, Plasma.dll...) to the folder
+   %TEMP%\john316 of the Wine prefix and loads them.
+
+DLLs:
+ * fmod.dll is FMOD 3.40 (FSOUND_GetVersion), not shared with another
+   demo: it is installed from the orig. FMOD 3.75 (fmoddll375-win32) does
+   not work: "Call to unimplemented function
+   fmod.dll._FSOUND_Stream_OpenFile@12".
+ * ijl11.dll is needed by the jpegimp.dll plugin: without it, Wine
+   reports "Library ijl11.dll (which is needed by ...\john316\jpegimp.dll)
+   not found". The ijl11.dll of the orig is not installed: the package
+   links the Intel JPEG Library 1.1.2 of the ijldll112-win32 package (same
+   version, other build).
+
+Aspect ratio:
+ * The start window offers only 4:3 modes, from 400x300 to 1600x1200. The
+   demo runs in gamescope with a 1600x1200 screen (APP_KEEPRATIO), checked
+   on a 2560x1440 screen: full screen with black borders.
+
+Tested on 2026-12-09 with Wine 12.0-rc1 and gamescope 3.16.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 14:50:00 +0100
