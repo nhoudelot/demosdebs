@@ -14,40 +14,82 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "lobotomia2000-by-moppiproductions-win32" "6" "2016-01-17" "Lobotomia 2000 User Manuals" ""
+.TH "lobotomia2000-by-moppiproductions-win32" "6" "2026-12-08" "Lobotomia 2000 User Manuals" ""
 .hy
 .SH NAME
 .PP
-lobotomia2000-by-moppiproductions-win32 - launcher for Lobotomia 2000
+lobotomia2000-by-moppiproductions-win32 - launcher for the Lobotomia
+2000 invitation by Moppi Productions
 .SH SYNOPSIS
 .PP
-lobotomia2000-by-moppiproductions-win32 [\f[I]options\f[R]]
+\f[B]lobotomia2000-by-moppiproductions-win32\f[R] [\f[B]--help\f[R] |
+\f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-lobotomia2000-by-moppiproductions-win32 - is the launcher for Lobotomia
-2000 that call PlayOnLinux in backend.
-invit demo released in august 2000
+\f[B]lobotomia2000-by-moppiproductions-win32\f[R] starts \f[I]Lobotomia
+2000\f[R], the invitation to the Lobotomia 2000 party, a Windows demo by
+Moppi Productions released in August 2000.
+It is played by Demopaja, the demo system of Moppi.
+.PP
+The Windows executable is run with \f[B]wine\f[R](1), in the Wine prefix
+\f[I]\[ti]/.wine\f[R], and draws with OpenGL.
+The invitation has no configuration window: it starts directly in full
+screen, after a few seconds of loading.
+.PP
+When \f[B]gamescope\f[R](1) is installed, the invitation runs inside
+gamescope with a 640x480 screen, which gamescope shows in full screen
+with its 4:3 aspect ratio kept (black borders), without changing the
+screen mode.
+.PP
+Without option, the invitation is started.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--help\f[R]
+Display the help and exit.
 .TP
---version
-Display version and author information
-.SH ENVIRONMENT VARIABLES
+\f[B]--version\f[R]
+Display the name of the launcher and the copyright of the invitation,
+then exit.
+.SH ENVIRONMENT
 .TP
-\ APP_RES [widthxheight]
-start the app in a widthxheight virtual desktop
-.PD 0
-.P
-.PD
-ex.
-APP_RES=800x600 lobotomia2000-by-moppiproductions-win32
-.SH SEE ALSO
-.PP
-\f[V]wine\f[R](1)
+\f[B]APP_RES\f[R]=\f[I]width\f[R]x\f[I]height\f[R]
+Start the invitation in a Wine virtual desktop of this size, instead of
+full screen, without gamescope.
+Example:
+\f[V]APP_RES=800x600 lobotomia2000-by-moppiproductions-win32\f[R]
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+When set to any value, do not use gamescope: the invitation changes the
+screen mode itself.
+.SH FILES
+.TP
+\f[I]/usr/share/win32/apps/lobotomia2000-by-moppiproductions-win32/\f[R]
+The files of the invitation: intro.exe, intro.dmo, l_fin.mp3, the
+Demopaja plugins (unpacked from UPX when the package is built), the link
+bass.dll to the BASS 0.8a library of the bassdll08a-win32 package and
+the link ijl11.dll to the Intel JPEG Library 1.1.2 of the
+ijldll112-win32 package.
+.TP
+\f[I]/etc/lobotomia2000-by-moppiproductions-win32.conf\f[R]
+Name, description and executable of the invitation, read by the
+launcher.
 .SH BUGS
 .PP
-No known bugs.
+Without gamescope, the invitation changes the screen mode, and if it is
+killed, the screen can stay in that mode: restore it with
+\f[B]xrandr\f[R](1).
+.SH SEE ALSO
+.PP
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=728
 .SH AUTHORS
-(nicolas\[at]demosdebs.org),Moppi Productions.
+.PP
+Lobotomia 2000 was made by Moppi Productions: code and graphics by
+Memon, music by Sumo Lounge.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Moppi
+Productions.

@@ -3,23 +3,28 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13)
+ debhelper-compat (= 13),
+ upx-ucl
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=728
 Rules-Requires-Root: no
 
 Package: lobotomia2000-by-moppiproductions-win32
 Architecture: all
-Replaces: win32-lobotomia2000-by-moppiproductions
-Breaks: win32-lobotomia2000-by-moppiproductions
+Replaces: win32-lobotomia2000-by-moppiproductions (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-lobotomia2000-by-moppiproductions (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
  ijldll112-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
-Description: Windows Demo released in 2000
- invit demo released in august 2000
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2000
+ Lobotomia 2000, by Moppi Productions, the invitation to the Lobotomia
+ 2000 party, released in August 2000. Code and graphics by Memon, music
+ by Sumo Lounge. The invitation is played by Demopaja, the demo system of
+ Moppi.
  .
- -windows program launched using PlayOnLinux
-
+ The Windows program is launched using Wine (OpenGL).

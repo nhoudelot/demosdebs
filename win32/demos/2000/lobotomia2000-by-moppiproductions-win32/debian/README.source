@@ -1,9 +1,22 @@
 lobotomia2000-by-moppiproductions-win32 for Debian
--------------------------------------------
+-------------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio C++ (6.0 SP5)
- * use bass.dll 0.8
+The intro is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 18 Feb 2021 14:56:12 +0100
+Executables (Detect It Easy):
+ * intro.exe: Microsoft Visual C++ 6.0, OpenGL, not packed.
+ * plugins/3DEngine.dll, plugins/jpegimp.dll, plugins/TestPlugin.dll:
+   Microsoft Visual C++ 6.0, packed with UPX 1.01. debian/rules unpacks
+   them with "upx -d" into debian/upx/plugins, and the package installs
+   the unpacked files.
+
+DLL:
+ * bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * ijl11.dll of the orig is the Intel JPEG Library 1.1.2. It is replaced
+   by a link to the file of the ijldll112-win32 package.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100
