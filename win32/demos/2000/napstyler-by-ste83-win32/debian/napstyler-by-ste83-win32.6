@@ -14,40 +14,79 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "napstyler-by-ste83-win32" "6" "2016-01-17" "napstyler User Manuals" ""
+.TH "napstyler-by-ste83-win32" "6" "2026-12-08" "napstyler User Manuals" ""
 .hy
 .SH NAME
 .PP
-napstyler-by-ste83-win32 - launcher for napstyler
+napstyler-by-ste83-win32 - launcher for the napstyler demo by Ste83
 .SH SYNOPSIS
 .PP
-napstyler-by-ste83-win32 [\f[I]options\f[R]]
+\f[B]napstyler-by-ste83-win32\f[R] [\f[B]--help\f[R] |
+\f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-napstyler-by-ste83-win32 - is the launcher for napstyler that call
-PlayOnLinux in backend.
-Demo ranked 6th at Evoke 2000
+\f[B]napstyler-by-ste83-win32\f[R] starts \f[I]napstyler\f[R], a Windows
+demo by Ste83 (Deluxe, a subdivision of Woorlic), ranked 6th in the
+combined demo compo at Evoke 2000.
+.PP
+The Windows executable is run with \f[B]wine\f[R](1), in the Wine prefix
+\f[I]\[ti]/.wine\f[R].
+The d7vk library replaces the DirectDraw of Wine (DirectDraw over
+Vulkan).
+A small window asks for the mode first: click \[lq]Fullscreen mode\[rq]
+or \[lq]Windowed mode\[rq] within 3 seconds.
+.PP
+When \f[B]gamescope\f[R](1) is installed, the demo runs inside gamescope
+with a 640x480 screen, which gamescope shows in full screen with its 4:3
+aspect ratio kept (black borders), without changing the screen mode.
+Choose \[lq]Fullscreen mode\[rq] there.
+.PP
+Without option, the demo is started.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--help\f[R]
+Display the help and exit.
 .TP
---version
-Display version and author information
-.SH ENVIRONMENT VARIABLES
+\f[B]--version\f[R]
+Display the name of the launcher and the copyright of the demo, then
+exit.
+.SH ENVIRONMENT
 .TP
-\ APP_RES [widthxheight]
-start the app in a widthxheight virtual desktop
-.PD 0
-.P
-.PD
-ex.
-APP_RES=800x600 napstyler-by-ste83-win32
-.SH SEE ALSO
-.PP
-\f[V]wine\f[R](1)
+\f[B]APP_RES\f[R]=\f[I]width\f[R]x\f[I]height\f[R]
+Start the demo in a Wine virtual desktop of this size, instead of full
+screen, without gamescope.
+Example: \f[V]APP_RES=800x600 napstyler-by-ste83-win32\f[R]
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+When set to any value, do not use gamescope: in full screen mode, the
+demo changes the screen mode itself.
+.TP
+\f[B]APP_DXVK_DEBUG\f[R]
+When set to any value, display the d7vk HUD (DXVK_HUD=full).
+.SH FILES
+.TP
+\f[I]/usr/share/win32/apps/napstyler-by-ste83-win32/\f[R]
+The demo files: COMPU.EXE, COMPU.TAH, KL-JEPP.MP3, INFOFILE.TXT, the
+link BASS.DLL to the BASS 0.7 library of the bassdll07-win32 package and
+the link to the ddraw.dll of d7vk.
+.TP
+\f[I]/etc/napstyler-by-ste83-win32.conf\f[R]
+Name, description and executable of the demo, read by the launcher.
 .SH BUGS
 .PP
-No known bugs.
+Without gamescope, the full screen mode changes the screen mode, and if
+the demo is killed, the screen can stay in that mode: restore it with
+\f[B]xrandr\f[R](1).
+.SH SEE ALSO
+.PP
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=13615
 .SH AUTHORS
-(nicolas\[at]demosdebs.org),ste83.
+.PP
+napstyler was made by Ste83.
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,Ste83.

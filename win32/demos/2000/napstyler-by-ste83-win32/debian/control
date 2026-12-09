@@ -10,14 +10,19 @@ Rules-Requires-Root: no
 
 Package: napstyler-by-ste83-win32
 Architecture: all
-Replaces: win32-napstyler-by-ste83
-Breaks: win32-napstyler-by-ste83
+Replaces: win32-napstyler-by-ste83 (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-napstyler-by-ste83 (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
+ bassdll07-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 6th at Evoke 2000
+ napstyler, by Ste83 (Deluxe, a subdivision of Woorlic), ranked 6th in
+ the combined demo compo at Evoke 2000.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (DirectDraw over
+ Vulkan).
