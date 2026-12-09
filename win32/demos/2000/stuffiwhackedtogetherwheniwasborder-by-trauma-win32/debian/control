@@ -3,20 +3,25 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13),
+ debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=473
 Rules-Requires-Root: no
 
 Package: stuffiwhackedtogetherwheniwasborder-by-trauma-win32
 Architecture: all
-Replaces: win32-stuffiwhackedtogetherwheniwasborder-by-trauma
-Breaks: win32-stuffiwhackedtogetherwheniwasborder-by-trauma
+Replaces: win32-stuffiwhackedtogetherwheniwasborder-by-trauma (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-stuffiwhackedtogetherwheniwasborder-by-trauma (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ fmoddll320a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 7th at Assembly 2000
+ Stuff I whacked together when I was bored, by Trauma, ranked 7th in the
+ combined demo compo at Assembly 2000. Code and design by Sol_HSA, music
+ by Teque.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (DirectDraw).
