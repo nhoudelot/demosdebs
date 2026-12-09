@@ -1,9 +1,20 @@
-napstyler-by-ste83 for Debian
-----------------------------
+fairplaytothequeen-by-candela-win32 for Debian
+---------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (2003)
- * use Fmod 3.74
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Fri, 26 Feb 2021 10:42:07 +0100
+Executables (Detect It Easy):
+ * queen.exe: Microsoft Visual C++ 2003 (7.1), OpenGL and FMOD. Detect
+   It Easy reports "PELock (2.X)", but the sections are not packed
+   (entropy of .text 6.48) and the program runs as is. It has no
+   resources (no icon, no configuration window), and switches the screen
+   to 640x480 in full screen: APP_KEEPRATIO is set to 640x480.
+ * fmod.dll: FMOD 3.74, not packed (the UPX packed DLL of the release was
+   unpacked in 0ddebs3). It is not installed: the fmoddll375-win32
+   package provides FMOD 3.75.
+
+The icon of the package (256x256, grayscale) is kept as it is.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 22:20:38 +0100

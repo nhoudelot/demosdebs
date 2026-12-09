@@ -1,3 +1,27 @@
+fairplaytothequeen-by-candela-win32 (1:1.0+1-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts: use endscript_wine of common-install-function-ddebs
+    1.89 instead of endscript_wine2, removed the duplicated APP_FULLNAME
+    and APP_COPYRIGHT of the launcher, and run the demo in gamescope with
+    a 640x480 screen (APP_KEEPRATIO), the mode it sets, instead of an
+    800x600 virtual desktop (APP_RES)
+  * debian/control: versioned Replaces/Breaks on the old win32-* name,
+    Depends on common-install-function-ddebs (>= 1.89), Recommends:
+    gamescope, new long description (party, ranking, credits)
+  * debian/resources: French comment in the desktop file
+  * debian/copyright: Upstream-Name and Source point to the release
+    archive
+  * debian/install, debian/docs: removed the leading and trailing "./"
+  * Rewrote the English manual page (no more PlayOnLinux nor
+    --setdesktop) and added a French one
+  * Added source lintian overrides for the prebuilt Windows executables
+    and groff-message overrides for both manual pages
+  * Rewrote README.Debian and README.source, which had the title of
+    another package (Detect It Easy analysis, screen mode)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 22:20:38 +0100
+
 fairplaytothequeen-by-candela-win32 (1:1.0+1-0ddebs9) unstable; urgency=medium
 
   * Renaming package : win32-fairplaytothequeen-by-candela →

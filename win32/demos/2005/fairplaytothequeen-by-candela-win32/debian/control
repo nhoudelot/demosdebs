@@ -10,14 +10,21 @@ Rules-Requires-Root: no
 
 Package: fairplaytothequeen-by-candela-win32
 Architecture: all
-Replaces: win32-fairplaytothequeen-by-candela
-Breaks: win32-fairplaytothequeen-by-candela
+Replaces: win32-fairplaytothequeen-by-candela (<< 1:1.0+1-0ddebs9~)
+Breaks: win32-fairplaytothequeen-by-candela (<< 1:1.0+1-0ddebs9~)
 Depends:
+ wine,
+ common-install-function-ddebs (>= 1.89),
  fmoddll375-win32,
- ${misc:Depends},
- common-install-function-ddebs(>=1.76),
- wine
-Description: Demo for Windows, released in 2005
- Demo by Candela, released in 2005
+ ${misc:Depends}
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2005
+ Fair play to the queen, by Candela, ranked 1st in the combined demo
+ competition at Birdie 15 (2005). It celebrates the 10th anniversary of
+ Candela, and is their first demo.
  .
- -windows program launched using PlayOnLinux
+ Music by teetow, code by matricks and phobos, levels by red com, robot
+ by mad.
+ .
+ The Windows program is launched using Wine (OpenGL).
