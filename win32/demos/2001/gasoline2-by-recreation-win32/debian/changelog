@@ -1,3 +1,28 @@
+gasoline2-by-recreation-win32 (1:1.0+4-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/links: fixed the crash at start ("Failed to get D3D9 Bridge"):
+    the d3d8.dll of dxvk needs the d3d9.dll of dxvk, now linked too
+  * debian/links: fmod.dll is FMOD 3.20a, identical to the file of the
+    fmoddll320a-win32 package: replaced by a link to it
+  * debian/scripts: run the demo in gamescope at 1024x768
+    (APP_KEEPRATIO), with endscript_wine of common-install-function-ddebs
+    1.89
+  * debian/control: versioned Replaces/Breaks on the old win32-* name,
+    Depends on fmoddll320a-win32 and common-install-function-ddebs
+    (>= 1.89), Recommends: gamescope, new long description (party,
+    ranking, credits)
+  * debian/copyright: Upstream-Name and Source point to the release
+    archive, license of fmod.dll
+  * debian/resources: French comment in the desktop file
+  * debian/install: removed the "./" and trailing spaces
+  * Rewrote the English manual page and added a French one
+  * Added source lintian overrides for the prebuilt Windows binaries and
+    groff-message overrides for both manual pages
+  * Rewrote README.source (Detect It Easy analysis, DLLs)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
+
 gasoline2-by-recreation-win32 (1:1.0+4-0ddebs10) unstable; urgency=medium
 
   * Renaming package : win32-gasoline2-by-recreation → gasoline2-by-

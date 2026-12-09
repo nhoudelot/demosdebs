@@ -1,10 +1,20 @@
 gasoline2-by-recreation-win32 for Debian
----------------------------------
+----------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C
- * use fmod 3.20a
- * use DirectX 8
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 23:23:19 +0100
+Executable (Detect It Easy):
+ * gasoline2.exe: Microsoft Visual C++ 6.0, Direct3D 8, FMOD, not packed.
+
+DLLs:
+ * fmod.dll of the orig is FMOD 3.20a, identical to the file of the
+   fmoddll320a-win32 package. It is not installed: the package installs a
+   link to that file instead.
+ * Direct3D 8 is provided by dxvk (dxvk-win32 package): d3d8.dll and
+   d3d9.dll are links to the 32-bit DLLs of dxvk. The d3d8.dll of dxvk
+   only translates Direct3D 8 to Direct3D 9: without the d3d9.dll of dxvk
+   next to it, the demo crashes at start ("Failed to get D3D9 Bridge").
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
