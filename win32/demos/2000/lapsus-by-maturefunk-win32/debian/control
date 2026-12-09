@@ -10,13 +10,18 @@ Rules-Requires-Root: no
 
 Package: lapsus-by-maturefunk-win32
 Architecture: all
-Replaces: win32-lapsus-by-maturefunk
-Breaks: win32-lapsus-by-maturefunk
+Replaces: win32-lapsus-by-maturefunk (<< 1:1.0+4-0ddebs10~)
+Breaks: win32-lapsus-by-maturefunk (<< 1:1.0+4-0ddebs10~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ fmoddll320a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 3rd at Assembly 2000
+ lapsus, by Maturefurk, ranked 3rd in the combined demo compo at
+ Assembly 2000. Code by Petrih, graphics by Visualice, 3D graphics by
+ Eetu, music by Radix.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
