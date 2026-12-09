@@ -1,3 +1,29 @@
+liquidwen-by-haujobb-win32 (1:1.0+4-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts: run the demo in gamescope at 640x480
+    (APP_KEEPRATIO), with endscript_wine of common-install-function-ddebs
+    1.89; fixed the name of the demo ("Liquid... Wen?")
+  * debian/control: versioned Replaces/Breaks on the old win32-* name,
+    Depends on common-install-function-ddebs (>= 1.89), Recommends:
+    gamescope, new long description (party, ranking, credits), removed
+    the mention of PlayOnLinux
+  * debian/copyright: Upstream-Name and Source point to the release
+    archive, licenses of BASS.DLL and ijl11.dll
+  * debian/resources: French comment in the desktop file
+  * debian/install: removed the "./" and trailing spaces
+  * Rewrote the English manual page (no more PlayOnLinux) and added a
+    French one
+  * Added source lintian overrides for the prebuilt Windows binaries and
+    binary overrides groff-message for both manual pages
+  * Rewrote README.source (Detect It Easy analysis, DLLs: the demo
+    ships BASS 1.6 and is linked to BASS 1.6a of bassdll16a-win32)
+  * Removed debian/source/options: custom xz compression settings
+    (lintian custom-compression-in-debian-source-options), xz is the
+    default of dpkg-source
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 14:00:00 +0100
+
 liquidwen-by-haujobb-win32 (1:1.0+4-0ddebs9) unstable; urgency=medium
 
   * Renaming package : win32-liquidwen-by-haujobb → liquidwen-by-
