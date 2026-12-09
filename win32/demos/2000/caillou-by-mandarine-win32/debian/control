@@ -10,15 +10,20 @@ Rules-Requires-Root: no
 
 Package: caillou-by-mandarine-win32
 Architecture: all
-Replaces: win32-caillou-by-mandarine
-Breaks: win32-caillou-by-mandarine
+Replaces: win32-caillou-by-mandarine (<< 1:1.0+3-0ddebs10~)
+Breaks: win32-caillou-by-mandarine (<< 1:1.0+3-0ddebs10~)
 Depends:
  wine,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- demo ranked 7th at lucky and Tigrou Party 2000
+ Caillou, by Mandarine, ranked 7th in the PC demo compo at the Lucky &
+ Tigrou Party 2000. Code by Tuo and Analogue, graphics by Danube, Fra and
+ Alexkidd, music by Kenet and Redribbon.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (Direct3D 7 over
+ Vulkan).
