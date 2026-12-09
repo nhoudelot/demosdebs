@@ -1,3 +1,25 @@
+heroes-by-fairlight-win32 (1:1.0+3-0ddebs11) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts: run the cracktro in gamescope at 640x480
+    (APP_KEEPRATIO), with endscript_wine of common-install-function-ddebs
+    1.89
+  * debian/control: versioned Replaces/Breaks on the old win32-* name,
+    Depends on common-install-function-ddebs (>= 1.89), Recommends:
+    gamescope, new long description (credits)
+  * debian/copyright: Upstream-Name and Source point to the release
+    archive, license of ijl10.dll
+  * debian/resources: new 256x256 icon made from the Pouet screenshot (the
+    old one was an empty file, the executable has no icon), French comment
+    in the desktop file
+  * debian/install: removed the "./" and trailing spaces
+  * Rewrote the English manual page and added a French one
+  * Added source lintian overrides for the prebuilt Windows binaries and
+    groff-message overrides for both manual pages
+  * Rewrote README.source (Detect It Easy analysis, DLLs)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
+
 heroes-by-fairlight-win32 (1:1.0+3-0ddebs10) unstable; urgency=medium
 
   * Renaming package : win32-heroes-by-fairlight → heroes-by-fairlight-

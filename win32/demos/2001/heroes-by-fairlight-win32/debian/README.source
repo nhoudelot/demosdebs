@@ -1,8 +1,19 @@
 heroes-by-fairlight-win32 for Debian
------------------------------
+------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C++
+The cracktro is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 23:31:19 +0100
+Executable (Detect It Easy):
+ * 0xdeadbeef.exe: Microsoft Visual C++ 6.0, not packed. It loads
+   ddraw.dll at run time (DirectDraw).
+
+DLLs:
+ * ijl10.dll is the Intel JPEG Library 1.0.5, not packed, used to load
+   the pictures. No package of the win32 DLLs provides this version (only
+   ijldll112-win32 exists), so the file of the orig is installed.
+ * DirectDraw is provided by d7vk (d7vk-win32 package): ddraw.dll is a
+   link to the ddraw.dll of d7vk.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100

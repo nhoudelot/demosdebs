@@ -10,14 +10,18 @@ Rules-Requires-Root: no
 
 Package: heroes-by-fairlight-win32
 Architecture: all
-Replaces: win32-heroes-by-fairlight
-Breaks: win32-heroes-by-fairlight
+Replaces: win32-heroes-by-fairlight (<< 1:1.0+3-0ddebs10~)
+Breaks: win32-heroes-by-fairlight (<< 1:1.0+3-0ddebs10~)
 Depends:
  wine,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2001
- Cracktro by Fairlight
+ heroes, a cracktro by Fairlight with Marvel comics heroes. Code by
+ Macaw, music by Andromeda, logo and font by Graffik.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (DirectDraw over
+ Vulkan).
