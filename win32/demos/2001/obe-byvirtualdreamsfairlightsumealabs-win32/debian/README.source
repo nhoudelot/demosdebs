@@ -1,10 +1,25 @@
 obe-byvirtualdreamsfairlightsumealabs-win32 for Debian
------------------------------------------------
+------------------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C++
- * use fmod 3.33
- * use DirectX 8
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 23:39:19 +0100
+Executables (Detect It Easy):
+ * obe.exe: Microsoft Visual C++ 6.0, not packed.
+ * gd_d3d8.dll: Microsoft Visual C++ 6.0, Direct3D 8, not packed. It is
+   the graphics driver of the engine and includes libjpeg.
+
+DLLs:
+ * fmod.dll is FMOD 3.33, not packed. No package of the win32 DLLs
+   provides this version (only fmoddll320a-win32 and fmoddll375-win32
+   exist), so the file of the orig is installed.
+ * Msvcp60.dll is the Microsoft C++ runtime 6.00.8168, installed from the
+   orig.
+ * Direct3D 8 is provided by dxvk (dxvk-win32 package): d3d8.dll and
+   d3d9.dll are links to the 32-bit DLLs of dxvk.
+
+obe.txt, installed as documentation, lists the command line options of
+obe.exe; the launcher passes them from the APP_ARG variable.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
