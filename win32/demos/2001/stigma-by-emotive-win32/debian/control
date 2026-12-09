@@ -10,15 +10,19 @@ Rules-Requires-Root: no
 
 Package: stigma-by-emotive-win32
 Architecture: all
-Replaces: win32-stigma-by-emotive
-Breaks: win32-stigma-by-emotive
+Replaces: win32-stigma-by-emotive (<< 1:1.0+3-0ddebs10~)
+Breaks: win32-stigma-by-emotive (<< 1:1.0+3-0ddebs10~)
 Depends:
  wine,
  dxvk-win32,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2001
- demo ranked 1st at Ambience 2001
+ Stigma, by Emotive, winner of the PC demo compo at Ambience 2001, made
+ in three days. It runs in 800x600.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 8 over
+ Vulkan).

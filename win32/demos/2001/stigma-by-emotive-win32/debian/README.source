@@ -1,10 +1,26 @@
 stigma-by-emotive-win32 for Debian
----------------------------
+----------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C++
- * use bass.dll 0.8a
- * use DirectX 8
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 23:58:19 +0100
+Executable (Detect It Easy):
+ * Stigma.exe: Microsoft Visual C++ 6.0 (linker 6.20.8755), Direct3D 8,
+   not packed.
+
+DLLs:
+ * Bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * Direct3D 8 is provided by dxvk (dxvk-win32 package): d3d8.dll and
+   d3d9.dll are links to the 32-bit DLLs of dxvk.
+
+Files written by the demo:
+ * The demo writes Data/Bol.msh, Data/Hedra.msh, Data/Stekels.msh,
+   Data/Scape1.map and Data/Scape2.map at run time. The orig holds their
+   initial content as *.init files; the launcher copies them to
+   /tmp/stigma-by-emotive-win32/ before the start, and the files of Data/
+   are links to these copies.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100

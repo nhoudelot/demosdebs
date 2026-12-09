@@ -7,9 +7,8 @@ source /etc/$domain.conf
 
 function prerun()
 {
-	NSH_SetInstallPath wine
 	NSH_CreateTmpDomainDir
-    NSH_InstallRWFileInTmp Data/Bol.msh Bol.msh
+	NSH_InstallRWFileInTmp Data/Bol.msh Bol.msh
 	NSH_InstallRWFileInTmp Data/Hedra.msh Hedra.msh
 	NSH_InstallRWFileInTmp Data/Scape1.map Scape1.map
 	NSH_InstallRWFileInTmp Data/Stekels.msh Stekels.msh
@@ -21,4 +20,4 @@ function postrun()
 	NSH_RemoveTmpDomainDir
 }
 
-source /usr/share/common-install-function-ddebs/endscript_wine2
+source /usr/share/common-install-function-ddebs/endscript_wine
