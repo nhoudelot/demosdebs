@@ -10,14 +10,17 @@ Rules-Requires-Root: no
 
 Package: 96-by-damage-win32
 Architecture: all
-Replaces: win32-96-by-damage
-Breaks: win32-96-by-damage
-Depends: 
+Replaces: win32-96-by-damage (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-96-by-damage (<< 1:1.0+4-0ddebs9~)
+Depends:
  wine,
- common-install-function-ddebs(>=1.76),
- bassdll08a-win32,
+ bassdll08-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 10th at Mekka and Symposium 2000
+ 96, by Damage, ranked 10th in the PC demo compo at Mekka & Symposium
+ 2000. Code by Ther, graphics by Teppo-, music by Biotek and db_.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
