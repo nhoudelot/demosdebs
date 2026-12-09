@@ -1,0 +1,33 @@
+softworld-by-justforfun for Debian
+----------------------------------
+
+This package is built from the original Windows sources of Softworld,
+published by Just For Fun in June 2002, ported to Linux by
+debian/patches/01_port-to-sdl2-and-libxmp.patch:
+
+ - the window and the OpenGL context use SDL2, and V-Sync is enabled;
+ - the XM module embedded in the code is played by libxmp (minifmod in
+   the original intro), which also gives the order and row used to
+   synchronize the effects;
+ - the effects move by a fixed step at each frame, as in the original:
+   the frames are shown at a fixed rate of 60 per second, whatever the
+   refresh rate of the screen;
+ - the intro runs in fullscreen mode by default (--fullscreen), or in a
+   window with --window;
+ - Escape, q or closing the window quits, f switches between fullscreen
+   and window;
+ - the intro quits at the end of the music. The original Windows intro
+   started the module again, and its first part then came back with the
+   effects in their final state.
+
+In fullscreen mode, the intro does not switch the screen to 640x480: it
+uses the desktop resolution and keeps the 4:3 ratio of the original, with
+black borders on a 16:9 screen. The window can be resized, with the same
+black borders when its ratio is not 4:3.
+
+The Windows executable run by Wine is still available in the
+softworld-by-justforfun-win32 package.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 10:22:51 +0100

@@ -1,0 +1,31 @@
+Source: softworld-by-justforfun
+Section: demos
+Priority: optional
+Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-exec (>= 0.3),
+ pkgconf,
+ libgl-dev,
+ libglu1-mesa-dev | libglu-dev,
+ libsdl2-dev,
+ libxmp-dev
+Standards-Version: 4.7.3
+Homepage: https://www.pouet.net/prod.php?which=5339
+Rules-Requires-Root: no
+
+Package: softworld-by-justforfun
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends}
+Description: Intro by Just For Fun, released in 2002
+ Softworld is a 64k OpenGL intro by Just For Fun, ranked 2nd in the PC
+ 64k intro competition at Synthesis Party 2002 (Corbeil-Essonnes,
+ France).
+ .
+ Code by Judge Miguel, King Valjean and White Stallion, graphics by Bat
+ and Exocet, star object by Shi, music by Benji.
+ .
+ This package is built from the original Windows sources, ported to
+ SDL2, with libxmp for the music.

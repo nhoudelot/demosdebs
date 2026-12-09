@@ -1,0 +1,28 @@
+softworld-by-justforfun for Debian
+----------------------------------
+
+The orig tarball contains the unchanged content of jff-softworld-src.zip
+(https://files.scene.org/view/demos/groups/just_for_fun/jff-softworld-src.zip,
+"Softworld - the SOURCE", 24/06/2002), repacked as tar.xz without top
+directory, with the permissions of the files set to 0644 and of the
+directories to 0755 (0600 and 0700 in the zip).
+
+It also contains Windows-only files which are not used by the build: the
+Visual C++ 6 and .NET project files, MiniFMOD 1.6 (src/lib, minifmod.lib,
+test.exe, without.exe, Main.cpp), Winmm.lib, fexp.exe, the metaballs demo
+of Nate Robins (shadow.c, trackball.c) and src/final/jff-softworld.zip,
+the party release with the original packed softworld.exe.
+
+The data of the intro (XM module, GIF textures, 3D objects) are C arrays
+in the headers of src/essai, compiled into the executable.
+
+The Linux port (SDL2 and libxmp) and its Makefile are added by
+debian/patches/01_port-to-sdl2-and-libxmp.patch. intro.cpp and 3d_intro.h
+are Latin-1 files with CRLF line endings: the patch keeps both.
+
+The executable has no icon: the icon of the package is a part of the
+Pouët screenshot (the tunnel with the star), scaled to 256x256.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 10:22:51 +0100
