@@ -1,9 +1,21 @@
 radon-by-thethirdfoundation-win32 for Debian
--------------------------------------
+--------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C++
- * use bass.dll 0.8a
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sun, 21 Feb 2021 23:47:19 +0100
+Executable (Detect It Easy):
+ * radon.exe: Microsoft Visual C++ 6.0 (linker 6.00.8168), not packed.
+   It uses DirectDraw and Direct3D 7, with D3DX 7 statically linked; Wine
+   provides them (no d7vk, which the demo does not need).
+
+DLLs:
+ * bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+
+The Homepage of the previous versions (Pouet 1492) was another demo; the
+right page of Radon is https://www.pouet.net/prod.php?which=15357.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100

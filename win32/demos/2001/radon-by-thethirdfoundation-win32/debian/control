@@ -5,19 +5,23 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://www.pouet.net/prod.php?which=1492
+Homepage: https://www.pouet.net/prod.php?which=15357
 Rules-Requires-Root: no
 
 Package: radon-by-thethirdfoundation-win32
 Architecture: all
-Replaces: win32-radon-by-thethirdfoundation
-Breaks: win32-radon-by-thethirdfoundation
+Replaces: win32-radon-by-thethirdfoundation (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-radon-by-thethirdfoundation (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
-Description: Windows Demo released in 2001
- Demo released in march 2001
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2001
+ Radon, by The Third Foundation and AiR, ranked 2nd in the PC demo
+ compo at Ambience 2001. Main code and demo system by The Awakener,
+ code by Sabre2th, pictures by Myst and Voltath, soundtrack by Arathorn.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (Direct3D 7).
