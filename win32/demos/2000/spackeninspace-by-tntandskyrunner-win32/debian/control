@@ -3,20 +3,24 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13),
+ debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=14826
 Rules-Requires-Root: no
 
 Package: spackeninspace-by-tntandskyrunner-win32
 Architecture: all
-Replaces: win32-spackeninspace-by-tntandskyrunner
-Breaks: win32-spackeninspace-by-tntandskyrunner
+Replaces: win32-spackeninspace-by-tntandskyrunner (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-spackeninspace-by-tntandskyrunner (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ fmoddll320a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 9th at Dialogs 2000
+ Spacken in Space, by TnT and Skyrunner, ranked 9th in the PC demo compo
+ at Dialogos 2000. Code by TnT, music by Skyrunner.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).

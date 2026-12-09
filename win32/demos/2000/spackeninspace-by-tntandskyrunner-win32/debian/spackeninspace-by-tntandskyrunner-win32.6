@@ -14,40 +14,77 @@
 . ftr VB CB
 . ftr VBI CBI
 .\}
-.TH "spackeninspace-by-tntandskyrunner-win32" "6" "2016-01-17" "Spacken in Space User Manuals" ""
+.TH "spackeninspace-by-tntandskyrunner-win32" "6" "2026-12-08" "Spacken in Space User Manuals" ""
 .hy
 .SH NAME
 .PP
-spackeninspace-by-tntandskyrunner-win32 - launcher for Spacken in Space
+spackeninspace-by-tntandskyrunner-win32 - launcher for the Spacken in
+Space demo by TnT and Skyrunner
 .SH SYNOPSIS
 .PP
-spackeninspace-by-tntandskyrunner-win32 [\f[I]options\f[R]]
+\f[B]spackeninspace-by-tntandskyrunner-win32\f[R] [\f[B]--help\f[R] |
+\f[B]--version\f[R]]
 .SH DESCRIPTION
 .PP
-spackeninspace-by-tntandskyrunner-win32 - is the launcher for Spacken in
-Space that call PlayOnLinux in backend.
-Demo ranked 9th at Dialogs 2000
+\f[B]spackeninspace-by-tntandskyrunner-win32\f[R] starts \f[I]Spacken in
+Space\f[R], a Windows demo by TnT and Skyrunner, ranked 9th in the PC
+demo compo at Dialogos 2000.
+.PP
+The Windows executable is run with \f[B]wine\f[R](1), in the Wine prefix
+\f[I]\[ti]/.wine\f[R], and draws with OpenGL.
+The demo first asks \[lq]Would You Like To Run In FullScreen Mode?\[rq]:
+answer \[lq]Yes\[rq] for full screen, \[lq]No\[rq] for a window.
+.PP
+When \f[B]gamescope\f[R](1) is installed, the demo runs inside gamescope
+with a 640x480 screen, which gamescope shows in full screen with its 4:3
+aspect ratio kept (black borders), without changing the screen mode.
+Answer \[lq]Yes\[rq] there.
+.PP
+Without option, the demo is started.
 .SH OPTIONS
 .TP
---help
-Display help for the command
+\f[B]--help\f[R]
+Display the help and exit.
 .TP
---version
-Display version and author information
-.SH ENVIRONMENT VARIABLES
+\f[B]--version\f[R]
+Display the name of the launcher and the copyright of the demo, then
+exit.
+.SH ENVIRONMENT
 .TP
-\ APP_RES [widthxheight]
-start the app in a widthxheight virtual desktop
-.PD 0
-.P
-.PD
-ex.
-APP_RES=800x600 spackeninspace-by-tntandskyrunner-win32
-.SH SEE ALSO
-.PP
-\f[V]wine\f[R](1)
+\f[B]APP_RES\f[R]=\f[I]width\f[R]x\f[I]height\f[R]
+Start the demo in a Wine virtual desktop of this size, instead of full
+screen, without gamescope.
+Example:
+\f[V]APP_RES=800x600 spackeninspace-by-tntandskyrunner-win32\f[R]
+.TP
+\f[B]APP_NOKEEPRATIO\f[R]
+When set to any value, do not use gamescope: in full screen, the demo
+changes the screen mode itself.
+.SH FILES
+.TP
+\f[I]/usr/share/win32/apps/spackeninspace-by-tntandskyrunner-win32/\f[R]
+The demo files: Spacken_in_Space.exe, glaux.dll, the data directory and
+the link fmod.dll to the FMOD 3.20a library of the fmoddll320a-win32
+package.
+.TP
+\f[I]/etc/spackeninspace-by-tntandskyrunner-win32.conf\f[R]
+Name, description and executable of the demo, read by the launcher.
 .SH BUGS
 .PP
-No known bugs.
+Without gamescope, the full screen mode changes the screen mode, and if
+the demo is killed, the screen can stay in that mode: restore it with
+\f[B]xrandr\f[R](1).
+.SH SEE ALSO
+.PP
+\f[B]wine\f[R](1), \f[B]gamescope\f[R](1),
+https://www.pouet.net/prod.php?which=14826
 .SH AUTHORS
-(nicolas\[at]demosdebs.org),TNT and Skyrunner.
+.PP
+Spacken in Space was made by TnT (code) and Skyrunner (music).
+.PP
+This manual page was written by Claude Opus 5.5 <noreply@anthropic.com>
+for the Debian package, and reviewed by Nicolas HOUDELOT
+<nicolas@demosdebs.org>.
+.SH AUTHORS
+Nicolas HOUDELOT <nicolas@demosdebs.org>,Claude Opus 5.5,TnT and
+Skyrunner.
