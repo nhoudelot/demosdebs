@@ -3,20 +3,25 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13),
+ debhelper-compat (= 13)
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=2582
 Rules-Requires-Root: no
 
 Package: systemapoc-by-astral-win32
 Architecture: all
-Replaces: win32-systemapoc-by-astral
-Breaks: win32-systemapoc-by-astral
+Replaces: win32-systemapoc-by-astral (<< 1:1.0+5-0ddebs4~)
+Breaks: win32-systemapoc-by-astral (<< 1:1.0+5-0ddebs4~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 12th at the Mekka and Symposium 2000
+ System Apoc, by Astral, ranked 12th in the PC demo compo at Mekka &
+ Symposium 2000. Code and design by A'rpi, code and modelling by
+ Strepto, graphics and 3D scenes by Immortal Rat, modelling by Wad,
+ music by TowerX, additional graphics by Magicboy.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
