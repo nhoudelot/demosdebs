@@ -10,14 +10,17 @@ Rules-Requires-Root: no
 
 Package: leveltwo-by-peon-win32
 Architecture: all
-Replaces: win32-leveltwo-by-peon
-Breaks: win32-leveltwo-by-peon
+Replaces: win32-leveltwo-by-peon (<< 1:1.0+4-0ddebs4~)
+Breaks: win32-leveltwo-by-peon (<< 1:1.0+4-0ddebs4~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
- bassdll08a-win32,
+ bassdll08-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
-Description: Windows Demo released in 2000
- Demo ranked 8th at Demobit 2000
+Recommends:
+ gamescope
+Description: Win32 Demo released in 2000
+ Level two, by Peon, ranked 8th in the PC demo compo at Demobit 2000.
+ The music comes from the Lord of the Dance musical.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
