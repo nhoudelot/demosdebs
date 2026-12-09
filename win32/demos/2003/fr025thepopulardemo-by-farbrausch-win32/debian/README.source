@@ -1,9 +1,28 @@
 fr025thepopulardemo-by-farbrausch-win32 for Debian
--------------------------------------------------
+--------------------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (12) C++
- * Using DirectX 9
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 27 Feb 2021 23:56:07 +0100
+Executable (Detect It Easy):
+ * fr-025-final2.exe: Microsoft Visual C++ 6.0, Direct3D 9 (d3d9.dll,
+   dsound.dll and dinput8.dll loaded at run time). The original release
+   was packed with UPX; the orig contains the unpacked executable
+   (0ddebs1 of version 1.3, 2017). Detect It Easy still reports a high
+   entropy for the .text section: it holds the compressed data of the
+   demo, not a packer.
+
+DLLs:
+ * Direct3D 9 is provided by dxvk (dxvk-win32 package): d3d9.dll is a
+   link to the 32-bit DLL of dxvk.
+
+Aspect ratio:
+ * The configuration window of the demo has a "Monitor Aspect Ratio"
+   setting (4:3, 16:10, 16:9), preselected from the ratio of the desktop.
+   The picture keeps its proportions even in a 4:3 screen mode stretched
+   to a wide screen, so the demo is not run in gamescope (APP_KEEPRATIO).
+
+Tested on 2026-12-09 with Wine 12.0-rc1 and dxvk 3.2.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 14:40:00 +0100
