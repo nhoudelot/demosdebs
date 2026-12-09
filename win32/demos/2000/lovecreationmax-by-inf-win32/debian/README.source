@@ -1,9 +1,16 @@
 lovecreationmax-by-inf-win32 for Debian
---------------------------------
+---------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C
- * use FMOD 3.6
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 18 Feb 2021 22:52:18 +0100
+Executable (Detect It Easy):
+ * love.exe: Microsoft Visual C++ 6.0, OpenGL, FMOD, not packed.
+
+DLL:
+ * fmod.dll of the orig is FMOD 3.6, packed with UPX 3.08. debian/rules
+   unpacks it with "upx -d" into debian/upx, and the package installs
+   the unpacked file.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100

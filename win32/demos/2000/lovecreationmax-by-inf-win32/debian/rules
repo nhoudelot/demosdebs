@@ -1,7 +1,8 @@
 #!/usr/bin/make -f
 
-export DH_OPTIONS
-
 %:
 	dh $@
 
+execute_before_dh_install:
+	mkdir -p debian/upx
+	upx -d -q -o debian/upx/fmod.dll fmod.dll

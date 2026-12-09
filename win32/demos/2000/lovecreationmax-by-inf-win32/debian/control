@@ -3,20 +3,24 @@ Section: demos
 Priority: optional
 Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
- debhelper-compat (= 13)
+ debhelper-compat (= 13),
+ upx-ucl
 Standards-Version: 4.7.3
 Homepage: https://www.pouet.net/prod.php?which=1230
 Rules-Requires-Root: no
 
 Package: lovecreationmax-by-inf-win32
 Architecture: all
-Replaces: win32-lovecreationmax-by-inf
-Breaks: win32-lovecreationmax-by-inf
+Replaces: win32-lovecreationmax-by-inf (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-lovecreationmax-by-inf (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 1st at The Party 2000
+ love creation MAX, by inf, ranked 1st in the PC demo compo at The Party
+ 2000. Code by Krav, graphics by Tmk.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
