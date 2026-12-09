@@ -1,3 +1,29 @@
+fr031fadedmemories-by-farbrausch-win32 (1:1.0+4-0ddebs6) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/scripts: sources endscript_wine, the Windows launcher again
+    since common-install-function-ddebs 1.87; fixed the name of the demo
+    (fr-031) and of the group
+  * debian/control: versioned Replaces/Breaks on the old win32-* name,
+    Depends on common-install-function-ddebs (>= 1.87), new long
+    description (party, ranking, credits)
+  * No gamescope: the demo has its own "Monitor Aspect Ratio" setting
+    and keeps its proportions in a stretched 4:3 mode (tested with
+    Wine 12.0-rc1 and dxvk 3.2)
+  * debian/copyright: Upstream-Name, Upstream-Contact, Source on scene.org
+  * debian/resources: French comment and keywords in the desktop file
+  * debian/install: removed the "./" and trailing spaces, the release
+    notes are only installed as documentation (with file_id.diz)
+  * Rewrote the English manual page (no more PlayOnLinux, configuration
+    window, credits, FILES) and added a French one
+  * Added a source lintian override for the prebuilt Windows executable,
+    binary overrides for the long file name of the .deb and groff-message
+    for both manual pages
+  * Rewrote README.source in English (Detect It Easy analysis, DLL,
+    aspect ratio)
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 14:45:00 +0100
+
 fr031fadedmemories-by-farbrausch-win32 (1:1.0+4-0ddebs5) unstable; urgency=medium
 
   * Renaming package : win32-fr031fadedmemories-by-farbrausch →

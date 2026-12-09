@@ -1,16 +1,32 @@
 fr031fadedmemories-by-farbrausch-win32 for Debian
-------------------------------------------------
+-------------------------------------------------
 
-* Executable have been unpacked
+The demo is a prebuilt Windows executable, run with Wine.
 
-* Detect It Easy info from the original executable :
-PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
-    Packer: UPX(-)[modified]
-    Compilateur: Microsoft Visual C/C++(13.00.9178)[C++]
-    Lier: Microsoft Linker(7.10.3077)
-    Outil: Visual Studio(2003)
-* Using DirectX 9
+Executable (Detect It Easy):
+ * The original fr-031.exe was packed with a modified UPX:
+     PE32, Windows(95)[I386, 32 bits, GUI]
+     Packer: UPX(-)[modified]
+     Compiler: Microsoft Visual C/C++(13.00.9178)[C++]
+     Linker: Microsoft Linker(7.10.3077)
+     Tool: Visual Studio(2003)
+   The orig contains the unpacked executable (2023). Detect It Easy now
+   reports "XVolkolak [unpacked]" and a false "PELock (2.X)": the
+   remaining entropy comes from the compressed data of the demo.
+ * Direct3D 9 (d3d9.dll, dsound.dll and dinput8.dll loaded at run time).
 
+DLLs:
+ * Direct3D 9 is provided by dxvk (dxvk-win32 package): d3d9.dll is a
+   link to the 32-bit DLL of dxvk.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 14:30:38 +0100
+Aspect ratio:
+ * The configuration window of the demo ("Werkkzeug") has a "Monitor
+   Aspect Ratio" setting (4:3, 16:10, 16:9). The picture keeps its
+   proportions even in a 4:3 screen mode stretched to a wide screen, so
+   the demo is not run in gamescope (APP_KEEPRATIO).
+
+Tested on 2026-12-09 with Wine 12.0-rc1 and dxvk 3.2.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 14:45:00 +0100
