@@ -5,19 +5,23 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://www.tatanka.pl/niespodzianka/english.htm
+Homepage: https://www.pouet.net/prod.php?which=1867
 Rules-Requires-Root: no
 
 Package: vertex-by-tatanka-win32
 Architecture: all
-Replaces: win32-vertex-by-tatanka
-Breaks: win32-vertex-by-tatanka
+Replaces: win32-vertex-by-tatanka (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-vertex-by-tatanka (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
- bassdll08a-win32,
+ bassdll07-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2001
- demo ranked 1st at Addict Anniversary 2001
+ Vertex, by Tatanka (Pyshtoff, HeY, .misha., Graff, Koshu and Angel),
+ winner of the PC demo compo at Addict Anniversary 2001 in Warsaw. This
+ is the final version (v2).
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (Direct3D 7).

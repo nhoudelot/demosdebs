@@ -1,3 +1,29 @@
+vertex-by-tatanka-win32 (1:1.0+3-0ddebs10) unstable; urgency=medium
+
+  * Changes prepared with Claude Opus 5.5
+  * debian/links: BASS.DLL is BASS 0.7, link it to the file of
+    bassdll07-win32 (identical to the one of the orig) instead of BASS
+    0.8a; debian/install no longer installs the file of the orig over
+    the link
+  * debian/control: Depends on bassdll07-win32 instead of bassdll08a-win32,
+    Homepage points to the Pouet page (the old page of Tatanka is gone),
+    versioned Replaces/Breaks on the old win32-* name, Depends on
+    common-install-function-ddebs (>= 1.89), Recommends: gamescope, new
+    long description (party, credits)
+  * debian/scripts: run the demo in gamescope at 640x480 (APP_KEEPRATIO),
+    with endscript_wine of common-install-function-ddebs 1.89
+  * debian/copyright: Upstream-Name and Source point to the release
+    archive, license of BASS.DLL
+  * debian/resources: French comment in the desktop file
+  * debian/install: removed the "./" and trailing spaces
+  * Rewrote the English manual page and added a French one
+  * Added source lintian overrides for the prebuilt Windows binaries and
+    groff-message overrides for both manual pages
+  * Rewrote README.source (Detect It Easy analysis, DLLs)
+  * Removed README.Debian: bass.dll 0.7 is now provided by bassdll07-win32
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
+
 vertex-by-tatanka-win32 (1:1.0+3-0ddebs9) unstable; urgency=medium
 
   * Renaming package : win32-vertex-by-tatanka → vertex-by-tatanka-win32

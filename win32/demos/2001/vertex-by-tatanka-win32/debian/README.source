@@ -1,9 +1,18 @@
 vertex-by-tatanka-win32 for Debian
----------------------------
+----------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio (6.0) C++
- * use bass.dll 0.7
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Mon, 22 Feb 2021 00:01:07 +0100
+Executable (Detect It Easy):
+ * vertex.exe: Microsoft Visual C++ 6.0 (linker 6.00.8168), not packed.
+   It uses DirectDraw and Direct3D 7, provided by Wine.
+
+DLLs:
+ * BASS.DLL of the orig is BASS 0.7 (1999-09-30), packed with PEtite.
+   It is not installed: the package installs a link to the identical file
+   of the bassdll07-win32 package instead. Up to 1:1.0+3-0ddebs9 the link
+   pointed to BASS 0.8a by mistake.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100
