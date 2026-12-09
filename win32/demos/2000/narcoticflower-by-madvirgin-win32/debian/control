@@ -5,18 +5,22 @@ Maintainer: Nicolas HOUDELOT <nicolas@demosdebs.org>
 Build-Depends:
  debhelper-compat (= 13)
 Standards-Version: 4.7.3
-Homepage: https://www.madvirgin.org/
+Homepage: https://www.pouet.net/prod.php?which=876
 Rules-Requires-Root: no
 
 Package: narcoticflower-by-madvirgin-win32
 Architecture: all
-Replaces: win32-narcoticflower-by-madvirgin
-Breaks: win32-narcoticflower-by-madvirgin
+Replaces: win32-narcoticflower-by-madvirgin (<< 1:1.0+4-0ddebs9~)
+Breaks: win32-narcoticflower-by-madvirgin (<< 1:1.0+4-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- Demo ranked 1st at VEP 2000
+ Narcotic Flower, by Mad Virgin, ranked 1st in the PC 3D accelerated
+ demo compo at VEP 2000. Code by NoaH, graphics by Ramona and Freak,
+ music by Ilke/PasMas, 3D modelling by Moneych.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
