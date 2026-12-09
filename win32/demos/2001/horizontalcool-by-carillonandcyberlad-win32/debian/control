@@ -10,15 +10,20 @@ Rules-Requires-Root: no
 
 Package: horizontalcool-by-carillonandcyberlad-win32
 Architecture: all
-Replaces: win32-horizontalcool-by-carillonandcyberlad
-Breaks: win32-horizontalcool-by-carillonandcyberlad
+Replaces: win32-horizontalcool-by-carillonandcyberlad (<< 1:1.0+3-0ddebs10~)
+Breaks: win32-horizontalcool-by-carillonandcyberlad (<< 1:1.0+3-0ddebs10~)
 Depends:
  wine,
  dxvk-win32,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2001
- Demo ranked 8th at Assembly 2001
+ Horizontal Cool, by Carillon & Cyberiad (CNCD), ranked 8th in the
+ combined demo compo at Assembly 2001. Graphics and design by Destop,
+ music by Yolk. The demo hides a game.
  .
- -windows program launched using wine and dxvk
+ The Windows program is launched using Wine and dxvk (Direct3D 8 over
+ Vulkan).
