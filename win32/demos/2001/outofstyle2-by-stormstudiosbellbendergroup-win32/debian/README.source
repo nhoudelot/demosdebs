@@ -1,14 +1,22 @@
 outofstyle2-by-stormstudiosbellbendergroup-win32 for Debian
-----------------------------------------------------
+-----------------------------------------------------------
 
-* Executable have been unpacked
+The demo is a prebuilt Windows executable, run with Wine.
 
-* Detect It Easy info from the original executable :
-PE32
-    Le système d'exploitation: Windows(95)[I386, 32 bits, GUI]
-    Packer: UPX(1.01)[NRV,brute]
-    Compilateur: Microsoft Visual C/C++(12.00.8447)[C++]
-    Lier: Microsoft Linker(6.00.8447)
-    Outil: Visual Studio(6.0)
+Executables (Detect It Easy):
+ * out.exe: Microsoft Visual C++ 6.0 (linker 6.00.8447). The release was
+   packed with UPX 1.01; the orig holds the unpacked executable (since
+   1:1.0+4-0ddebs1). It uses OpenPTC with DirectDraw.
+ * hermes.dll: HERMES 1.2, the pixel format conversion library of
+   OpenPTC (LGPL), not packed.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Sat, 25 Nov 2023 14:06:06 +0100
+DLLs:
+ * BASS.DLL of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link bass.dll to the identical file
+   of the bassdll08a-win32 package instead.
+ * DirectDraw is provided by d7vk (d7vk-win32 package): ddraw.dll is a
+   link to the ddraw.dll of d7vk.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Wed, 09 Dec 2026 12:00:00 +0100

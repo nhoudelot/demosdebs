@@ -10,15 +10,21 @@ Rules-Requires-Root: no
 
 Package: outofstyle2-by-stormstudiosbellbendergroup-win32
 Architecture: all
-Replaces: win32-outofstyle2-by-stormstudiosbellbendergroup
-Breaks: win32-outofstyle2-by-stormstudiosbellbendergroup
+Replaces: win32-outofstyle2-by-stormstudiosbellbendergroup (<< 1:1.0+4-0ddebs5~)
+Breaks: win32-outofstyle2-by-stormstudiosbellbendergroup (<< 1:1.0+4-0ddebs5~)
 Depends:
  wine,
  d7vk-win32,
- common-install-function-ddebs(>=1.76),
- win32-bassdll08a,
+ bassdll08a-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2001
- Demo ranked 15th at Assembly 2001
+ Out of Style 2, by Storm Studios and Hellbender Group, ranked 15th in
+ the combined demo compo at Assembly 2001. Code by Geltorn and FatCrazer
+ (also design), 3D models by Red, 2D art by Yuran G, iCE DraGon and
+ NUR 5D, music by Manwe.
  .
- -windows program launched using wine and d7vk
+ The Windows program is launched using Wine and d7vk (DirectDraw over
+ Vulkan).
