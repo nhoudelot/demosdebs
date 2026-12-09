@@ -1,9 +1,19 @@
 mikrostrange-by-haujobb-win32 for Debian
----------------------------------
+----------------------------------------
 
-Executable :
- * win32
- * compiled with Microsoft Visual Studio(6.0)
- * use bass.dll 0.8
+The demo is a prebuilt Windows executable, run with Wine.
 
- -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Thu, 18 Feb 2021 23:32:18 +0100
+Executables (Detect It Easy):
+ * fscreen.exe, windowed.exe: Microsoft Visual C++ 6.0, OpenGL, not
+   packed. The launcher runs fscreen.exe.
+
+DLL:
+ * bass.dll of the orig is BASS 0.8a, packed with PEtite. It is not
+   installed: the package installs a link to the identical file of the
+   bassdll08a-win32 package instead.
+ * IJL11.DLL of the orig is the Intel JPEG Library 1.1.2. It is replaced
+   by a link to the file of the ijldll112-win32 package.
+
+Written by Claude Opus 5.5 <noreply@anthropic.com>, reviewed by Nicolas HOUDELOT.
+
+ -- Nicolas HOUDELOT <nicolas@demosdebs.org>  Tue, 08 Dec 2026 23:00:00 +0100

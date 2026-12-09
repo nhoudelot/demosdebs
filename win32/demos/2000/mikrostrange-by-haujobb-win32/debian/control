@@ -10,15 +10,18 @@ Rules-Requires-Root: no
 
 Package: mikrostrange-by-haujobb-win32
 Architecture: all
-Replaces: win32-mikrostrange-by-haujobb
-Breaks: win32-mikrostrange-by-haujobb
+Replaces: win32-mikrostrange-by-haujobb (<< 1:1.0+3-0ddebs9~)
+Breaks: win32-mikrostrange-by-haujobb (<< 1:1.0+3-0ddebs9~)
 Depends:
  wine,
- common-install-function-ddebs(>=1.76),
  bassdll08a-win32,
  ijldll112-win32,
+ common-install-function-ddebs (>= 1.89),
  ${misc:Depends}
+Recommends:
+ gamescope
 Description: Win32 Demo released in 2000
- demo ranked 2nd at Mekka and Symposium 2000
+ Mikrostrange, by Haujobb, ranked 2nd in the PC demo compo at Mekka &
+ Symposium 2000. Code by Hfr and Cynic, graphics by Acryl, music by Rtz.
  .
- -windows program launched using PlayOnLinux
+ The Windows program is launched using Wine (OpenGL).
